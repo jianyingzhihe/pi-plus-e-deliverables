@@ -1,0 +1,46 @@
+import VerifiedExtensions.D288BiquadCertificate
+import VerifiedExtensions.D51CompleteCertificate
+import VerifiedExtensions.GeneralNormTransfer
+
+/-! Print kernel dependencies for the supplementary arithmetic checks. -/
+
+#print axioms D288BiquadCertificate.ZBq.mul_four_conjugates
+#print axioms D288BiquadCertificate.ZBq.normZ_eq_zero_iff
+#print axioms D288BiquadCertificate.ZBq.zBq_norm_ge_one
+#print axioms D288BiquadCertificate.D8_base_period_norm
+#print axioms D288BiquadCertificate.D72_quartic_factor
+#print axioms D288BiquadCertificate.D72_w72_is_root
+#print axioms D288BiquadCertificate.D72_R72_exact
+#print axioms D288BiquadCertificate.D72_j72_exact
+#print axioms D288BiquadCertificate.D72_alg72_exact
+#print axioms D288BiquadCertificate.D72_T72_exact
+#print axioms D288BiquadCertificate.D288_y0_forward_cubic
+#print axioms D288BiquadCertificate.D288_y1_dual_cubic
+#print axioms D288BiquadCertificate.D288_tau0_j_exact
+#print axioms D288BiquadCertificate.D288_tau0_alg_exact
+#print axioms D288BiquadCertificate.D288_tau0_T_exact
+#print axioms D288BiquadCertificate.D288_tau1_j_eq_sigma_mm
+#print axioms D288BiquadCertificate.D288_tau1_alg_eq_sigma_mm
+#print axioms D288BiquadCertificate.D288_tau1_T_eq_pos_sigma_mm
+#print axioms D288BiquadCertificate.D288_kf_r1_exact
+#print axioms D288BiquadCertificate.D288_kf_r2_exact
+#print axioms D288BiquadCertificate.D288_cleared_110_exact
+#print axioms D288BiquadCertificate.D288_hilbert_class_poly_root
+#print axioms D288BiquadCertificate.D288_phi2_codex_tau0
+#print axioms D288BiquadCertificate.D288_phi2_codex_tau1
+
+#print axioms D51CompleteCertificate.ZSq17.norm_eq_zero_iff
+#print axioms D51CompleteCertificate.ZSq17.zSqrt17_norm_ge_one
+#print axioms D51CompleteCertificate.D51_hilbert_root
+#print axioms D51CompleteCertificate.D51_T_matches_codex
+#print axioms D51CompleteCertificate.D51_phi3_and_period_ratio
+#print axioms D51CompleteCertificate.D51_chowla_selberg_norm
+#print axioms D51CompleteCertificate.D51_second_derivative_s2
+#print axioms D51CompleteCertificate.D51_kf_r1_r2_and_cleared_935
+
+#print axioms GeneralNormTransfer.elim_linear_comb_int
+#print axioms GeneralNormTransfer.nonvanishing_selection_generic
+#print axioms GeneralNormTransfer.cleared_casoratian_identity
+#print axioms GeneralNormTransfer.unified_eq_h1_cleared
+#print axioms GeneralNormTransfer.unified_eq_h2_single_cleared
+#print axioms GeneralNormTransfer.unified_degree_h_balance

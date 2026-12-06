@@ -1,0 +1,8 @@
+\section{A norm inequality for rational approximations}\label{sec:norm}
+Let $K$ be a number field of degree $h$, counting complex embeddings individually. Fix $\alpha\in\mathbb R$. Let $P_n,Q_n$ be algebraic integers in $K$ with $P_nQ_{n+1}-P_{n+1}Q_n\ne0$ for every sufficiently large $n$. For each embedding $i$, suppose $|P_n^{(i)}|+|Q_n^{(i)}|\le\exp(A_i n+o(n))$. Suppose a nonempty set $S$ of embeddings also satisfies $|\alpha Q_n^{(i)}-P_n^{(i)}|\le\exp(R_i n+o(n))$. The individual $R_i$ may be positive.
+\begin{lemma}\label{lem:norm}
+Put $g=-\sum_{i\in S}R_i-\sum_{i\notin S}A_i$ and $M=\max_{i\in S}(A_i-R_i)$. If $g,M>0$, then $\alpha$ is irrational and $\mu(\alpha)\le hM/g$.
+\end{lemma}
+\begin{proof}
+Fix $t>h/g$ and $\nu>tM$. Given a fraction $u/v$ within $v^{-\nu}$ of $\alpha$, choose $m$ from $\lfloor t\log v\rfloor$ and the next integer so that $uQ_m-vP_m\ne0$. At $i\in S$, the term $|u/v-\alpha|\,|Q_m^{(i)}|$ is at most $\exp(R_i m+o(m))$ since $\nu>tM$. The remaining embeddings contribute at most $\exp(A_i m+o(m))$ after division by $v$, since $u/v$ is bounded. Thus the absolute norm of the nonzero integer is at most $v^h\exp(-gm+o(m))$, which tends to zero. This also rules out equality $\alpha=u/v$ by using arbitrary multiples of its denominator. Let $t$ decrease to $h/g$.
+\end{proof}

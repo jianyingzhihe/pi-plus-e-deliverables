@@ -1,0 +1,473 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\emergencystretch=1.5em
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!45!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\PP}{\mathcal{P}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Nnorm}{N_{K/\Q}}
+
+\title[All-Degree Co-Pisot / Co-Salem Four-Exponentials Theorem]{%
+An Unconditional All-Degree Co-Pisot and Co-Salem\\
+Four-Exponentials Theorem via Polynomial Stripping,\\
+Tilted-Ellipse HCIZ Determinants, and a Universal Log-Gas Ceiling}
+
+\author{Wenkang Wei}
+\email{yizhilouyi@mail.ustc.edu.cn}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+The classical Four Exponentials Conjecture remains open even for four positive rational integers $(p_1, p_2, a_1, a_2)$ satisfying $p_1^\lambda = a_1$ and $p_2^\lambda = a_2$ with irrational $\lambda > 0$. By combining a \emph{polynomial-stripping} device for Laurent interpolation determinants with $45^\circ$-tilted elliptical lattice subsets and the Harish-Chandra--Itzykson--Zuber (HCIZ) integral, we prove an unconditional \emph{all-degree} algebraic-number-field theorem: for \emph{every} real number field $K \subset \mathbb{R}$ of arbitrary degree $d_K = [K:\mathbb{Q}] \ge 1$, no four co-Pisot or co-Salem algebraic integers $(p_1, p_2, a_1, a_2) \in \mathcal{O}_K^4$ with $\mathbb{Q}$-linearly independent $(\ln p_1, \ln p_2)$ and $p_1^\lambda = a_1$, $p_2^\lambda = a_2$ ($\lambda \in \mathbb{R}_{>0} \setminus \mathbb{Q}$) can satisfy
+\[
+  S \;:=\; (\ln p_1 \cdot \ln p_2 \cdot \ln a_1 \cdot \ln a_2)^{1/4} \;<\; S_{\mathrm{ell,VN}} \;=\; 1.3821026529989\dots
+\]
+via a completely elementary proof (requiring zero random matrix theory, zero zero-estimates, and zero Diophantine hypotheses on $\lambda$), and
+\[
+  S \;<\; S_{\mathrm{ell,opt}} \;=\; 1.4722457151016\dots
+\]
+via the Guionnet--Zeitouni semicircle HCIZ free energy. Because polynomial stripping bounds every non-identity conjugate by $|\sigma_k(\Delta_N^{\mathrm{red}})| \le N!$, the conjugate contribution $(d_K - 1)\ln(N!)/N^2 = O((\ln N)/N)$ vanishes at order $N^2$ for \emph{every} fixed degree $d_K \ge 1$. This produces explicit infinite all-degree families (including $d$-bonacci tuples for every $d \ge 2$, pure cubic Pisot units in $\mathbb{Q}(\cos 2\pi/7)$ where boxes and disks both fail, and Lehmer's degree-$10$ Salem field).
+
+We further establish: (i) a generalized excess-Mahler multiplier $\kappa = 1 + \frac{1}{2}\sum_b \delta_K(b)/\ln b$ extending the theorem to hybrid non-Pisot tuples; (ii) an unconditional universal ceiling $S_{\max} \le 3\sqrt{2}\,e^{-1/4} = 3.304171889\dots$ across \emph{all} hard-core probability densities $0 \le \rho_A, \rho_Z \le 1$ on $\mathbb{R}^2$ (with no symmetry, convexity, or connectedness assumptions, bridged to discrete lattice subsets via Baker's theorem); and (iii) a $p$-adic rank-$2$ obstruction proving that non-archimedean divisibility at primes $\mathfrak{p} \mid (p_1-1, p_2-1, a_1-1, a_2-1)$ contributes only $O(N^{3/2}) = o(N^2)$ and cannot widen the window beyond $1.472246$ without an independent $\mathfrak{p}$-adic rank-$1$ collapse.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+The \emph{Four Exponentials Conjecture} asserts that if $x_1, x_2 \in \C$ are $\Q$-linearly independent and $y_1, y_2 \in \C$ are $\Q$-linearly independent, then at least one of the four exponentials $e^{x_i y_j}$ ($i, j \in \{1, 2\}$) is transcendental (see Waldschmidt~\cite{Waldschmidt2000}). While the Six Exponentials Theorem ($2 \times 3$ matrices) was proved in the 1960s by Lang and Ramachandra---and later recast cleanly via Michel Laurent's method of interpolation determinants~\cite{Laurent1991}---the $2 \times 2$ case sits right on the boundary where the analytic decay $\Theta(N^2)$ of an $N \times N$ interpolation determinant matches the arithmetic height growth $\Theta(N^2)$.
+
+In fact, for the classical rectangular $D \times D$ box ($N = D^2$) on four positive rational integers $(p_1, p_2, a_1, a_2) \in \Z_{\ge 2}^4$ with $p_1^\lambda = a_1$, $p_2^\lambda = a_2$ ($\lambda \in \R_{>0} \setminus \Q$, $\ln p_1 / \ln p_2 \notin \Q$), the minimum possible geometric scale is $S := (\ln p_1 \ln p_2 \ln a_1 \ln a_2)^{1/4} = \sqrt{\ln a_1 \ln p_2} \ge \ln 3 = 1.098612\dots$, yet the HCIZ--Jensen lower bound forces the reduced box determinant to diverge super-exponentially whenever $S > S_{\mathrm{box,lead}} = 1.0934308\dots < \ln 3$: boxes fail on \emph{every} rational-integer tuple.
+
+Two new ingredients break through this impasse simultaneously across \emph{all} number field degrees $d_K \ge 1$:
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em]
+  \item \emph{Variational shape optimization ($45^\circ$-tilted ellipse):} Replacing the $D \times D$ box by a $45^\circ$-tilted ellipse $(\tau u)^2 + (v/\tau)^2 \le N/\pi$ aligned with the linear forms $u \propto i + \lambda j$ and $u' \propto m_1 \ln p_1 + m_2 \ln p_2$ gives Wigner semicircle marginals (simultaneously minimizing both the Calvez--Carrillo--Hoffmann fair-competition functional~\cite{CCH2017} and the Lieb--Thirring moment-$L^3$ invariant), raising the critical scale from $1.09343$ (box) and $1.10757$ (disk) to $S_{\mathrm{ell,VN}} = 1.38210265\dots$ (elementary $1$-line bound) and $S_{\mathrm{ell,opt}} = 1.47224571\dots$ (exact semicircle HCIZ).
+  \item \emph{The Polynomial-Stripping Miracle:} Passing from $\Z$ to a real number field $K \subset \R$ of arbitrary degree $d_K \ge 1$, stripping the exact minimal rearrangement monomial from the indeterminate determinant $P(X_1,X_2,Y_1,Y_2)$ yields a polynomial $Q \in \Z[X_1,X_2,Y_1,Y_2]$ with all exponents nonnegative. At every non-identity embedding $\sigma_k$ ($k \ge 2$) where $|\sigma_k(b)| \le 1$, each of the $N!$ Leibniz terms has modulus $\le 1$, so $|\sigma_k(\Delta_N^{\mathrm{red}})| \le N! = \exp(O(N \ln N)) = \exp(o(N^2))$---completely eliminating the degree penalty $(d_K - 1)$ at order $N^2$!
+\end{enumerate}
+
+\begin{definition}[Co-Pisot and Co-Salem Tuples]\label{def:copisot}
+Let $K \subset \R$ be a real number field of degree $d_K = [K:\Q] \ge 1$, with distinguished real embedding $\sigma_1 = \mathrm{id} : K \hookrightarrow \R$ and remaining embeddings $\sigma_2, \dots, \sigma_{d_K} : K \hookrightarrow \C$. An algebraic integer $b \in \OO_K$ is called \emph{co-Pisot / co-Salem} (with respect to $\sigma_1$) if $b > 1$ (under $\sigma_1$) and $|\sigma_k(b)| \le 1$ for all $k = 2, \dots, d_K$. (When $d_K = 1$, i.e., $K = \Q$, the conjugate condition is vacuous and every integer $b \in \Z_{\ge 2}$ qualifies.)
+\end{definition}
+
+\begin{theorem}[All-Degree Co-Pisot / Co-Salem Four-Exponentials Theorem]\label{thm:copisot-4exp}
+Let $K \subset \R$ be any real number field of arbitrary degree $d_K = [K:\Q] \ge 1$. Suppose $p_1, p_2, a_1, a_2 \in \OO_K$ are four co-Pisot or co-Salem algebraic integers with respect to $\sigma_1 = \mathrm{id}$ such that $\ln p_1, \ln p_2$ are $\Q$-linearly independent and there exists $\lambda \in \R_{>0} \setminus \Q$ with $p_1^\lambda = a_1$ and $p_2^\lambda = a_2$. Set
+\[
+  S \;:=\; (\ln p_1 \cdot \ln p_2 \cdot \ln a_1 \cdot \ln a_2)^{1/4} \;=\; \sqrt{\lambda \ln p_1 \ln p_2} \;=\; \sqrt{\ln a_1 \cdot \ln p_2}.
+\]
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em]
+  \item \emph{(Elementary $1$-line Cauchy--Schwarz / Von Neumann bound, zero RMT):}
+  \[
+    S \;\ge\; S_{\mathrm{ell,VN}} \;\in\; [1.3821026529989,\; 1.3821026529990].
+  \]
+  \item \emph{(Sharp semicircle HCIZ bound via Guionnet--Zeitouni~\cite{GuionnetZeitouni2002}):}
+  \[
+    S \;\ge\; S_{\mathrm{ell,opt}} \;\in\; [1.4722457151016,\; 1.4722457151017].
+  \]
+\end{enumerate}
+Neither part requires any zero estimate (total positivity guarantees $\Delta_N^{\mathrm{red}} \neq 0$) or any Diophantine hypothesis on $\lambda$ (upper semicontinuity handles even Liouville $\lambda$).
+\end{theorem}
+
+Because $S = \sqrt{\ln a_1 \cdot \ln p_2}$ is completely independent of $p_1$ when $a_1 = p_2$, Theorem~\ref{thm:copisot-4exp} immediately yields explicit unconditional exclusions in \emph{every} degree $d \ge 2$:
+
+\begin{corollary}[Explicit Infinite All-Degree Families]\label{cor:all-degree}
+\leavevmode
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em]
+  \item \emph{(All-degree $d$-bonacci family):} For every integer $d \ge 2$, let $\alpha_d \in (1.618, 2)$ be the unique $d$-bonacci Pisot unit (root $> 1$ of $x^d - x^{d-1} - \dots - x - 1 = 0$). For every integer $m \ge 2$ and every integer $k \ge 1$ such that $m \max_{j \ge 2} |\sigma_j(\alpha_d)|^k \le 1$, the real number
+  \[
+    \alpha_d^{\,\frac{\ln \alpha_d}{\ln m + k \ln \alpha_d}}
+  \]
+  is \emph{not} a co-Pisot or co-Salem algebraic integer in $\Q(\alpha_d)$ (since $S = \ln \alpha_d < \ln 2 = 0.69315 < S_{\mathrm{ell,VN}}$).
+  \item \emph{(Pure Pisot units):} Let $K \subset \R$ be any real number field containing two multiplicatively independent Pisot units $u_1, u_2 \in \OO_K^\times$ with $\ln u_1 < S_{\mathrm{ell,opt}}$ (no upper bound on $u_2$). Then $u_1^{\ln u_1 / \ln u_2}$ is not a co-Pisot or co-Salem integer in $K$. In particular, for the totally real cubic field $K = \Q(\cos(2\pi/7))$ (discriminant $49$) with fundamental Pisot units $u_1 = 2.2469796\dots$ ($\ln u_1 = 0.809587$) and $u_2 = 4.0489173\dots$ ($\ln u_2 = 1.398450 \in (S_{\mathrm{ell,VN}}, S_{\mathrm{ell,opt}})$), \emph{neither} $u_1^{\ln u_1 / \ln u_2}$ \emph{nor} $u_2^{\ln u_2 / \ln u_1}$ is a co-Pisot or co-Salem integer in $K$ (the latter lies strictly in the tilted-ellipse HCIZ window where both boxes and disks diverge!).
+  \item \emph{(Lehmer's degree-$10$ Salem field):} Let $\alpha_L = 1.176280818\dots$ be Lehmer's degree-$10$ Salem number ($\ln \alpha_L = 0.162358 \ll S_{\mathrm{ell,VN}}$). For every co-Pisot integer $\beta \in \OO_{\Q(\alpha_L)}$ (infinitely many exist by Minkowski's theorem), $\alpha_L^{\ln \alpha_L / \ln \beta}$ is not a co-Pisot or co-Salem integer in $\Q(\alpha_L)$.
+\end{enumerate}
+\end{corollary}
+
+For general (non-Pisot) algebraic integers $p_1, p_2, a_1, a_2 \in \OO_K$, define the \emph{excess conjugate Mahler measure}
+\[
+  \delta_K(b) \;:=\; \sum_{k=2}^{d_K} \ln^+ |\sigma_k(b)| \;\ge\; 0, \qquad \kappa \;:=\; 1 + \frac{1}{2} \sum_{b \in \{p_1, p_2, a_1, a_2\}} \frac{\delta_K(b)}{\ln b} \;\ge\; 1.
+\]
+Define the tilted-ellipse functionals with analytic scale $S$ and arithmetic scale $S_{\mathrm{arith}} = \kappa S$:
+\begin{align}
+  g_{\mathrm{VN}}(S, S_{\mathrm{arith}}, w) &\;:=\; \frac{1}{2}\ln\!\left(\frac{S}{2\pi}\right) + \frac{1}{2} - \frac{1}{2}\ln w + \frac{S_{\mathrm{arith}}\, w + (S_{\mathrm{arith}} + S)/w}{2\pi}, \label{eq:g-vn}\\
+  g_{\mathrm{HCIZ}}(S, S_{\mathrm{arith}}, w) &\;:=\; \frac{1}{2}\ln\!\left(\frac{S}{2\pi}\right) + \frac{1}{2} - \frac{1}{2}\ln w + F_{\mathrm{HCIZ}}\!\left(\frac{S}{2\pi w}\right) + \frac{S_{\mathrm{arith}}\,(w + w^{-1})}{2\pi}, \label{eq:g-hciz}
+\end{align}
+where $w = \tau^2 > 0$ and the exact semicircle HCIZ free energy is
+\begin{equation}\label{eq:F-hciz}
+  F_{\mathrm{HCIZ}}(\beta) \;:=\; \frac{1}{2}\big(\sqrt{1 + 4\beta^2} - 1\big) - \frac{1}{2}\ln\!\left(\frac{1 + \sqrt{1 + 4\beta^2}}{2}\right).
+\end{equation}
+
+\begin{theorem}[Generalized Excess-Mahler Norm Threshold]\label{thm:mahler}
+Let $K \subset \R$ have degree $d_K \ge 1$, and let $p_1, p_2, a_1, a_2 \in \OO_K$ satisfy $p_1, p_2, a_1, a_2 > 1$, $\ln p_1 / \ln p_2 \notin \Q$, and $p_1^\lambda = a_1$, $p_2^\lambda = a_2$ for $\lambda \in \R_{>0} \setminus \Q$. Then $\inf_{w > 0} g_{\mathrm{VN}}(S, \kappa S, w) \ge 0$ (elementary proof) and $\inf_{w > 0} g_{\mathrm{HCIZ}}(S, \kappa S, w) \ge 0$ (via~\cite{GuionnetZeitouni2002}). In particular, for the hybrid tuple $(p_1, p_2, a_1) = (\phi, 2, 2)$ in $\Q(\sqrt{5})$ ($\phi = \frac{1+\sqrt{5}}{2}$, $S = \ln 2$, $\kappa = 2.5$ if $a_2 \in \Z$), one certifies $g_{\mathrm{VN}}(\ln 2, 2.5\ln 2, w^*) \le -0.21714 < 0$, proving unconditionally that $2^{\ln 2 / \ln \phi} \notin \Z$ (and indeed is not a Pisot integer in $\Q(\sqrt{5})$) by the $1$-line elementary bound.
+\end{theorem}
+
+Conversely, we prove that \emph{no} rearrangement of $2$D lattice subsets $\Omega_A, \Omega_Z \subset \Z^2$---however non-convex, disconnected, asymmetric, or variable-density---can push this interpolation-determinant architecture to arbitrarily large $S$:
+
+\begin{theorem}[Unconditional Universal Ceiling Across All Hard-Core Densities on $\R^2$]\label{thm:universal-ceiling}
+Let $\PP_{\le 1}(\R^2)$ denote the set of all compactly supported probability densities $0 \le \rho \le 1$ on $\R^2$ (with no symmetry, convexity, or connectedness assumptions), and let $\mathcal{G}_S(\rho_A, \rho_Z)$ denote the continuum log-gas + rearrangement + HCIZ functional~\eqref{eq:continuum-G} associated to $(\rho_A, \rho_Z)$. Then for every $S > 0$,
+\begin{equation}\label{eq:univ-lb}
+  \inf_{\rho_A, \rho_Z \in \PP_{\le 1}(\R^2)} \mathcal{G}_S(\rho_A, \rho_Z) \;\ge\;
+  \begin{cases}
+    \ln S + \frac{1}{4} - \frac{1}{2}\ln 2 - \ln 3, & 0 < S \le 9, \\[4pt]
+    \frac{1}{2}\ln S + \frac{S}{18} - \frac{1}{2}\ln 2 - \frac{1}{4}, & S \ge 9.
+  \end{cases}
+\end{equation}
+In particular, $\inf_{\PP_{\le 1}(\R^2)} \mathcal{G}_S > 0$ strictly for every
+\[
+  S \;>\; S_{\mathrm{univ}} \;:=\; 3\sqrt{2}\, e^{-1/4} \;\in\; [3.304171889419,\; 3.304171889420].
+\]
+Moreover, for any algebraic-integer tuple $(p_1, p_2, a_1, a_2)$ and any sequence of $N$-element lattice subsets $\Omega_A^{(N)}, \Omega_Z^{(N)} \subset \Z^2$ of diameter $O(\sqrt{N})$ whose rescaled empirical measures converge weakly to $(\rho_A, \rho_Z) \in \PP_{\le 1}(\R^2)$, Baker's theorem on linear forms in two logarithms~\cite{Baker1966} enforces exact log-energy convergence, so $\liminf_{N \to \infty} \frac{1}{N^2}\ln|\sigma_1(\Delta_N^{\mathrm{red}})| \ge \mathcal{G}_S^{\mathrm{lead}}(\rho_A, \rho_Z) > 0$ for all $S > S_{\mathrm{univ}}$.
+\end{theorem}
+
+Finally, we test whether incorporating non-archimedean ($\mathfrak{p}$-adic) divisibility of $\Delta_N^{\mathrm{red}}$ widens the window beyond $S_{\mathrm{ell,opt}} = 1.472246$:
+
+\begin{theorem}[Bivariate Rank-$2$ $p$-Adic Non-Widening Obstruction]\label{thm:padic-nogo}
+Let $(p_1, p_2, a_1, a_2) \in \OO_K^4$ be algebraic integers satisfying $p_1 \equiv p_2 \equiv a_1 \equiv a_2 \equiv 1 \pmod{\mathfrak{p}^e}$ at a prime ideal $\mathfrak{p}$ of $\OO_K$ above a rational prime $p$, with $e > e_{\mathfrak{p}}/(p-1)$. If the $\mathfrak{p}$-adic logarithms satisfy $\ln_{\mathfrak{p}} a_1 \ln_{\mathfrak{p}} p_2 - \ln_{\mathfrak{p}} a_2 \ln_{\mathfrak{p}} p_1 \neq 0$ (i.e., no independent $\mathfrak{p}$-adic Four-Exponentials rank-$1$ collapse occurs), then the natural $\mathfrak{p}$-adic Taylor lower bound on $v_{\mathfrak{p}}(\Delta_N^{\mathrm{red}})$ is governed by the bivariate monomial degree sum $\Theta_2(N) \sim \frac{(2N)^{3/2}}{3} = O(N^{3/2}) = o(N^2)$, contributing $0$ at the $\Theta(N^2)$ archimedean scale.
+\end{theorem}
+
+\section{The Polynomial-Stripping Miracle and Conjugate Bounds}
+
+Let $\Omega_A = \{(i_r, j_r)\}_{r=1}^N \subset \Z^2$ and $\Omega_Z = \{(m_{1,s}, m_{2,s})\}_{s=1}^N \subset \Z^2$ be any two $N$-element lattice subsets. Consider the indeterminate $N \times N$ Laurent-polynomial determinant in $\Z[X_1^{\pm 1}, X_2^{\pm 1}, Y_1^{\pm 1}, Y_2^{\pm 1}]$:
+\[
+  P(X_1, X_2, Y_1, Y_2) \;:=\; \det\!\left( X_1^{i_r m_{1,s}} X_2^{i_r m_{2,s}} Y_1^{j_r m_{1,s}} Y_2^{j_r m_{2,s}} \right)_{1 \le r, s \le N}.
+\]
+Expanding by Leibniz gives
+\[
+  P(X_1, X_2, Y_1, Y_2) \;=\; \sum_{\pi \in S_N} \sgn(\pi)\, X_1^{e_{i,1}(\pi)} X_2^{e_{i,2}(\pi)} Y_1^{e_{j,1}(\pi)} Y_2^{e_{j,2}(\pi)},
+\]
+where $e_{i,1}(\pi) = \sum_{r=1}^N i_r m_{1,\pi(r)}$, $e_{i,2}(\pi) = \sum_{r=1}^N i_r m_{2,\pi(r)}$, $e_{j,1}(\pi) = \sum_{r=1}^N j_r m_{1,\pi(r)}$, and $e_{j,2}(\pi) = \sum_{r=1}^N j_r m_{2,\pi(r)}$. Define the four exact minimum and maximum rearrangement exponents
+\[
+  E_{a,b}^{\min} \;:=\; \min_{\pi \in S_N} e_{a,b}(\pi), \qquad E_{a,b}^{\max} \;:=\; \max_{\pi \in S_N} e_{a,b}(\pi) \qquad (a \in \{i, j\},\ b \in \{1, 2\}),
+\]
+which by the classical rearrangement inequality are achieved by anti-comonotonic and comonotonic sorting of coordinates, respectively. Define the \emph{stripped polynomial}
+\begin{equation}\label{eq:Q-stripped}
+  Q(X_1, X_2, Y_1, Y_2) \;:=\; X_1^{-E_{i,1}^{\min}} X_2^{-E_{i,2}^{\min}} Y_1^{-E_{j,1}^{\min}} Y_2^{-E_{j,2}^{\min}} \, P(X_1, X_2, Y_1, Y_2).
+\end{equation}
+
+\begin{lemma}[Polynomial Stripping, Translation Invariance, and Conjugate Bounds]\label{lem:stripping}
+\leavevmode
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em]
+  \item Every exponent $d_{a,b}(\pi) := e_{a,b}(\pi) - E_{a,b}^{\min}$ satisfies $0 \le d_{a,b}(\pi) \le E_{a,b}^{\max} - E_{a,b}^{\min}$ simultaneously for all four pairs $(a, b)$ and every $\pi \in S_N$. Hence $Q \in \Z[X_1, X_2, Y_1, Y_2]$, and $Q$ is identically invariant under translating $\Omega_A \mapsto \Omega_A + (c_i, c_j)$ and $\Omega_Z \mapsto \Omega_Z + (c_1, c_2)$.
+  \item For any $p_1, p_2, a_1, a_2 \in \OO_K$ with $p_1^\lambda = a_1$, $p_2^\lambda = a_2$ ($\lambda \in \R_{>0} \setminus \Q$, $\ln p_1/\ln p_2 \notin \Q$), the specialization $\Delta_N^{\mathrm{red}} := Q(p_1, p_2, a_1, a_2)$ belongs to $\OO_K \setminus \{0\}$, so $|\Nnorm(\Delta_N^{\mathrm{red}})| \ge 1$.
+  \item For every embedding $\sigma_k : K \hookrightarrow \C$ ($k = 2, \dots, d_K$),
+  \begin{equation}\label{eq:conj-bound}
+    \sum_{k=2}^{d_K} \ln |\sigma_k(\Delta_N^{\mathrm{red}})| \;\le\; (d_K - 1)\ln(N!) + \sum_{(a,b)} \big(E_{a,b}^{\max} - E_{a,b}^{\min}\big)\, \delta_K(b_{a,b}),
+  \end{equation}
+  where $(b_{i,1}, b_{i,2}, b_{j,1}, b_{j,2}) = (p_1, p_2, a_1, a_2)$. In particular, if $(p_1, p_2, a_1, a_2)$ are co-Pisot or co-Salem ($\delta_K(b) = 0$ for all four bases), then $|\sigma_k(\Delta_N^{\mathrm{red}})| \le N!$ for every $k = 2, \dots, d_K$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Nonnegativity $d_{a,b}(\pi) \ge 0$ holds by definition of $E_{a,b}^{\min}$ independently for each of the four variables, even when $E_{a,b}^{\min} < 0$. Translating $(i_r, m_{1,s}) \mapsto (i_r + c_i, m_{1,s} + c_1)$ shifts $e_{i,1}(\pi)$ by the permutation-independent constant $c_i \sum m_1 + c_1 \sum i + N c_i c_1$, leaving $d_{i,1}(\pi) = e_{i,1}(\pi) - E_{i,1}^{\min}$ unchanged.
+
+(2) Since $Q \in \Z[X_1, X_2, Y_1, Y_2]$ and $p_1, p_2, a_1, a_2 \in \OO_K$, $\Delta_N^{\mathrm{red}} \in \OO_K$. At $\sigma_1 = \mathrm{id}$, setting $\alpha_r := i_r + \lambda j_r$ and $z_s := m_{1,s} \ln p_1 + m_{2,s} \ln p_2$, the irrationality of $\lambda$ and $\ln p_1/\ln p_2$ implies that $\alpha_1, \dots, \alpha_N$ are pairwise distinct real numbers and $z_1, \dots, z_N$ are pairwise distinct real numbers. By the strict total positivity of the exponential kernel $(e^{\alpha_r z_s})$ (P\'olya--Szeg\H{o}, Part~V, Problem~76), $\det(e^{\alpha_r z_s}) \neq 0$, hence $\Delta_N^{\mathrm{red}} \neq 0$ and $|\Nnorm(\Delta_N^{\mathrm{red}})| \in \Z_{\ge 1}$.
+
+(3) Since $Q$ has integer coefficients, $\sigma_k(\Delta_N^{\mathrm{red}}) = Q(\sigma_k(p_1), \sigma_k(p_2), \sigma_k(a_1), \sigma_k(a_2))$. In the Leibniz expansion of $Q$, each of the $N!$ terms has modulus at most $\prod_{(a,b)} \max(1, |\sigma_k(b_{a,b})|)^{E_{a,b}^{\max} - E_{a,b}^{\min}}$ because $0 \le d_{a,b}(\pi) \le E_{a,b}^{\max} - E_{a,b}^{\min}$. Applying the triangle inequality and summing $\ln|\sigma_k(\Delta_N^{\mathrm{red}})|$ over $k = 2, \dots, d_K$ gives~\eqref{eq:conj-bound}.
+\end{proof}
+
+\begin{remark}[Why naive unstripped positive-orthant Hadamard fails]
+Shifting $\Omega_A, \Omega_Z$ into $\Z_{\ge 0}^2$ without stripping the minimal monomial $X_1^{E_{i,1}^{\min}} \cdots Y_2^{E_{j,2}^{\min}}$ pays the full centering exponent $E_{\mathrm{cent}} = N\bar{\alpha}\bar{z}$ at $\sigma_1$, which is $\approx 3\times$ larger than $E_{\mathrm{cent}} - E^{\min}$ and causes $|\sigma_1(\Delta_N^{\mathrm{pos}})| \to +\infty$ even at tiny $S$. Stripping $E^{\min}$ simultaneously recovers the exact centered arithmetic shift $E_{\mathrm{cent}} - E^{\min}$ at $\sigma_1$ \emph{and} keeps all exponents nonnegative for~\eqref{eq:conj-bound} at $\sigma_2, \dots, \sigma_{d_K}$.
+\end{remark}
+
+\section{Tilted-Ellipse HCIZ Determinants: Proofs of Theorems~\ref{thm:copisot-4exp} and~\ref{thm:mahler}}
+
+Fix a real number field $K \subset \R$ and algebraic integers $p_1, p_2, a_1, a_2 \in \OO_K$ as in Theorem~\ref{thm:mahler}, with $\lambda \in \R_{>0} \setminus \Q$, $S = \sqrt{\lambda \ln p_1 \ln p_2}$, and aspect parameter $\tau > 0$ ($w := \tau^2$).
+
+\subsection{Step 1: \texorpdfstring{$45^\circ$}{45-Degree}-Tilted Ellipse Lattice Sets}
+Map $\Z^2 \hookrightarrow \R^2$ via the area-preserving linear transformations
+\begin{align*}
+  (i, j) &\longmapsto (x, y) = \bigl(i / \sqrt{\lambda},\; j\sqrt{\lambda}\bigr) \longmapsto (u, v) = \left(\frac{x+y}{\sqrt{2}},\; \frac{x-y}{\sqrt{2}}\right), \\
+  (m_1, m_2) &\longmapsto (x', y') = \left(m_1 \sqrt{\frac{\ln p_1}{\ln p_2}},\; m_2 \sqrt{\frac{\ln p_2}{\ln p_1}}\right) \longmapsto (u', v') = \left(\frac{x'+y'}{\sqrt{2}},\; \frac{x'-y'}{\sqrt{2}}\right).
+\end{align*}
+Both maps have determinant $1$, so the images of $\Z^2$ are unimodular lattices of covolume $1$. Moreover,
+\begin{equation}\label{eq:u-scales}
+  \alpha = i + \lambda j = \sqrt{2\lambda}\, u, \qquad z = m_1 \ln p_1 + m_2 \ln p_2 = \sqrt{2\ln p_1 \ln p_2}\, u',
+\end{equation}
+and the four base-weighted coordinate products all carry the identical scale $S$:
+\begin{equation}\label{eq:four-products}
+  i m_1 \ln p_1 = S\, x x', \quad i m_2 \ln p_2 = S\, x y', \quad j m_1 \ln a_1 = S\, y x', \quad j m_2 \ln a_2 = S\, y y'.
+\end{equation}
+
+For each $N \ge 1$, let $\Omega_A^{(N)}, \Omega_Z^{(N)} \subset \Z^2$ be the $N$ lattice points minimizing $(\tau u)^2 + (v/\tau)^2$ and $(\tau u')^2 + (v'/\tau)^2$ respectively (breaking ties symmetrically where possible). By Gauss lattice-point counting on the origin-symmetric ellipse $\mathcal{E}_{N, \tau} := \{(u, v) : (\tau u)^2 + (v/\tau)^2 \le N/\pi\}$ of area $N$, the rescaled empirical measures of $\frac{1}{\sqrt{N}}\Omega_A^{(N)}$ and $\frac{1}{\sqrt{N}}\Omega_Z^{(N)}$ both converge weakly to the uniform probability measure $\mathbf{1}_{\mathcal{E}_{1,\tau}}(u, v)\,du\,dv$ on the unit-area ellipse $\mathcal{E}_{1,\tau}$.
+
+The marginal density of $\tilde{u} = u/\sqrt{N}$ on $\mathcal{E}_{1,\tau}$ is the Wigner semicircle law on $[-a, a]$ with $a = \frac{1}{\tau\sqrt{\pi}}$:
+\[
+  p_\tau(u) \;=\; \frac{2}{\pi a^2}\sqrt{a^2 - u^2}, \qquad \Var(p_\tau) = \frac{a^2}{4} = \frac{1}{4\pi\tau^2}, \qquad I(p_\tau) = -\frac{1}{4} - \ln 2 - \ln\tau - \frac{1}{2}\ln\pi.
+\]
+(Indeed, on $[-1, 1]$ the unit semicircle $p_1(t) = \frac{2}{\pi}\sqrt{1-t^2}$ has logarithmic potential $U(t) = t^2 - \frac{1}{2} - \ln 2$, so $I(p_1) = \int_{-1}^1 U(t) p_1(t)\,dt = \frac{1}{4} - \frac{1}{2} - \ln 2 = -\frac{1}{4} - \ln 2$, and scaling by $a = (\tau\sqrt{\pi})^{-1}$ adds $\ln a$.) Similarly, $\Var(\tilde{v}) = \frac{\tau^2}{4\pi}$, and since $\tilde{u}, \tilde{v}$ are symmetric and uncorrelated, $\Var(\tilde{x}) = \Var(\tilde{y}) = \frac{1}{2}(\Var(\tilde{u}) + \Var(\tilde{v})) = \frac{\tau^2 + \tau^{-2}}{8\pi}$.
+
+\subsection{Step 2: Centering Identity and Asymptotics of Rearrangement Shifts}
+Let $\bar{\alpha} = \frac{1}{N}\sum_{r=1}^N \alpha_r$ and $\bar{z} = \frac{1}{N}\sum_{s=1}^N z_s$. Factoring $e^{\alpha_r \bar{z}}$ from row $r$ and $e^{\bar{\alpha}(z_s - \bar{z})}$ from column $s$ yields the exact identity
+\[
+  \det\!\big(e^{\alpha_r z_s}\big) \;=\; e^{N \bar{\alpha}\bar{z}}\, \Delta_N^{\mathrm{cent}}, \qquad \Delta_N^{\mathrm{cent}} \;:=\; \det\!\big(e^{(\alpha_r - \bar{\alpha})(z_s - \bar{z})}\big).
+\]
+Notice $N \bar{\alpha}\bar{z} = \sum_{(a,b)} E_{\mathrm{cent}, a, b} \ln b_{a,b}$, where $E_{\mathrm{cent}, i, 1} = N \bar{i}\,\bar{m}_1$, etc. Hence at $\sigma_1 = \mathrm{id}$,
+\begin{equation}\label{eq:sigma1-decomp}
+  \ln |\sigma_1(\Delta_N^{\mathrm{red}})| \;=\; \ln |\Delta_N^{\mathrm{cent}}| + \sum_{(a,b)} \big(E_{\mathrm{cent}, a, b} - E_{a,b}^{\min}\big) \ln b_{a,b}.
+\end{equation}
+Because $\mathcal{E}_{1,\tau}$ is origin-symmetric, $\bar{i}, \bar{j}, \bar{m}_1, \bar{m}_2 = o(\sqrt{N})$, and by~\eqref{eq:four-products} each of the four pairs $(a, b)$ has identical normalized rearrangement shift:
+\[
+  \lim_{N \to \infty} \frac{1}{N^2}\big(E_{\mathrm{cent}, a, b} - E_{a,b}^{\min}\big)\ln b_{a,b} \;=\; S \int_0^1 Q_{-\tilde{x}}(s) Q_{\tilde{x}'}(s)\,ds \;=\; S\, \Var(\tilde{x}) \;=\; S \cdot \frac{\tau^2 + \tau^{-2}}{8\pi}.
+\]
+By symmetry of $\mathcal{E}_{1,\tau}$, $E_{a,b}^{\max} - E_{a,b}^{\min} = 2(E_{\mathrm{cent}, a, b} - E_{a,b}^{\min}) + o(N^2)$ for each $(a, b)$. Summing~\eqref{eq:sigma1-decomp} and~\eqref{eq:conj-bound} across all four pairs $(a, b)$ (noting $(d_K - 1)\ln(N!)/N^2 = O((\ln N)/N) \to 0$) yields
+\begin{equation}\label{eq:arith-limit}
+  \lim_{N \to \infty} \frac{1}{N^2}\left[\sum_{(a,b)} (E_{\mathrm{cent}, a, b} - E_{a,b}^{\min})\ln b_{a,b} + \sum_{k=2}^{d_K} \ln |\sigma_k(\Delta_N^{\mathrm{red}})|\right]
+  \;\le\; \kappa S \cdot \frac{\tau^2 + \tau^{-2}}{2\pi},
+\end{equation}
+where $\kappa = 1 + \frac{1}{2}\sum_b \delta_K(b)/\ln b$ (since $2 \cdot \frac{1}{8\pi} = \frac{1}{2} \cdot \frac{1}{2\pi}$ for each of the four bases).
+
+\subsection{Step 3: Exact HCIZ Identity, Upper Semicontinuity, and Both Analytic Bounds}
+Put $x_r := \alpha_r - \bar{\alpha} = \sqrt{2\lambda N}\,\hat{u}_r$ and $y_s := z_s - \bar{z} = \sqrt{2 N \ln p_1 \ln p_2}\,\hat{u}'_s$, where $\hat{u}_r = \tilde{u}_r - \bar{\tilde{u}}$ and $\hat{u}'_s = \tilde{u}'_s - \bar{\tilde{u}}'$. Let $X = \diag(x_1,\dots,x_N)$ and $Y = \diag(y_1,\dots,y_N)$. By the Harish-Chandra--Itzykson--Zuber formula~\cite{HarishChandra1957,ItzyksonZuber1980},
+\begin{equation}\label{eq:hciz-id}
+  |\Delta_N^{\mathrm{cent}}| \;=\; \frac{|V(x)|\, |V(y)|}{\prod_{k=0}^{N-1} k!}\, I_{\mathrm{HCIZ}}(X, Y), \qquad I_{\mathrm{HCIZ}}(X, Y) \;:=\; \int_{U(N)} e^{\Tr(X U Y U^*)}\,dU,
+\end{equation}
+where $V(x) = \prod_{1 \le r < s \le N} (x_s - x_r)$ and $dU$ is normalized Haar measure on $U(N)$.
+
+\medskip
+\noindent\emph{Leading Vandermonde--Stirling term (zero Diophantine hypothesis on $\lambda$).}
+Since $(2\lambda N)(2 N \ln p_1 \ln p_2) = 4 S^2 N^2$ and Stirling's formula gives
+\[
+  \frac{1}{N^2}\sum_{k=0}^{N-1} \ln(k!) \;=\; \frac{1}{2}\ln N - \frac{3}{4} + O\!\left(\frac{\ln N}{N}\right),
+\]
+the $\frac{1}{2}\ln N$ terms cancel identically:
+\[
+  \frac{1}{N^2}\ln\frac{|V(x)|\,|V(y)|}{\prod_{k=0}^{N-1} k!} \;=\; \frac{1}{2}\ln(2S) + \frac{3}{4} + \frac{1}{N^2}\sum_{r<s} \ln|\hat{u}_s - \hat{u}_r| + \frac{1}{N^2}\sum_{r<s} \ln|\hat{u}'_s - \hat{u}'_r| + o(1).
+\]
+For any fixed $\epsilon > 0$, the truncated kernel $\ln_\epsilon|u - v| := \max(\ln|u - v|, \ln\epsilon)$ is continuous on $[-a-1, a+1]^2$ and majorizes $\ln|u - v|$ pointwise. By weak convergence of the empirical measures of $\{\hat{u}_r\}$ and $\{\hat{u}'_s\}$ to $p_\tau$,
+\[
+  \limsup_{N \to \infty} \frac{1}{N^2}\sum_{r<s} \ln|\hat{u}_s - \hat{u}_r| \;\le\; \frac{1}{2}\iint \ln_\epsilon|u - v|\, p_\tau(u) p_\tau(v)\,du\,dv.
+\]
+Letting $\epsilon \downarrow 0$ by monotone convergence gives $\limsup \le \frac{1}{2} I(p_\tau)$ (and likewise for $\hat{u}'$), with \emph{zero} Diophantine hypothesis on $\lambda$ or $\ln p_1/\ln p_2$. Substituting $I(p_\tau) = -\frac{1}{4} - \ln 2 - \ln\tau - \frac{1}{2}\ln\pi$ yields
+\begin{equation}\label{eq:lead-lim}
+  \limsup_{N \to \infty} \frac{1}{N^2}\ln\frac{|V(x)|\,|V(y)|}{\prod_{k=0}^{N-1} k!} \;\le\; \frac{1}{2}\ln\!\left(\frac{S}{2\pi}\right) + \frac{1}{2} - \ln\tau.
+\end{equation}
+
+\medskip
+\noindent\emph{Orbital integral term $I_{\mathrm{HCIZ}}(X, Y)$.}
+Rescale to standard variance-$1$ matrices $\widetilde{A}_N := \frac{2}{a}\diag(\hat{u}_r)$ and $\widetilde{B}_N := \frac{2}{a}\diag(\hat{u}'_s)$, whose empirical spectral distributions converge weakly to the standard Wigner semicircle law $\sigma_{\mathrm{sc}}(t) = \frac{1}{2\pi}\sqrt{4 - t^2}$ on $[-2, 2]$ with uniformly bounded operator norms $\|\widetilde{A}_N\|, \|\widetilde{B}_N\| \le 2 + o(1)$. Since $x_r y_s = 2 S N \cdot \frac{a^2}{4} \tilde{a}_r \tilde{b}_s = N \beta \tilde{a}_r \tilde{b}_s$ with
+\[
+  \beta \;:=\; \frac{S a^2}{2} \;=\; \frac{S}{2\pi \tau^2} \;=\; \frac{S}{2\pi w},
+\]
+we have $\Tr(X U Y U^*) = N \beta \Tr(\widetilde{A}_N U \widetilde{B}_N U^*)$.
+
+\begin{itemize}[leftmargin=1.8em]
+  \item \emph{Proof of Part~(a) (Elementary $1$-line Cauchy--Schwarz / Von Neumann bound):} For every $U \in U(N)$, Frobenius Cauchy--Schwarz gives
+  \[
+    \Tr(\widetilde{A}_N U \widetilde{B}_N U^*) \;\le\; \|\widetilde{A}_N\|_F\, \|U \widetilde{B}_N U^*\|_F \;=\; \|\widetilde{A}_N\|_F\, \|\widetilde{B}_N\|_F \;=\; N\big(1 + o(1)\big).
+  \]
+  Integrating $e^{\Tr(X U Y U^*)}$ over Haar measure $dU$ yields $\limsup_{N \to \infty} \frac{1}{N^2}\ln I_{\mathrm{HCIZ}}(X, Y) \le \beta = \frac{S}{2\pi w}$. Combining with~\eqref{eq:arith-limit} and~\eqref{eq:lead-lim} gives
+  \[
+    \limsup_{N \to \infty} \frac{1}{N^2}\ln |\Nnorm(\Delta_N^{\mathrm{red}})| \;\le\; g_{\mathrm{VN}}(S, \kappa S, w).
+  \]
+  If $g_{\mathrm{VN}}(S, \kappa S, w) < 0$ for some $w > 0$, then $|\Nnorm(\Delta_N^{\mathrm{red}})| \to 0$ as $N \to \infty$, contradicting $|\Nnorm(\Delta_N^{\mathrm{red}})| \ge 1$ (Lemma~\ref{lem:stripping}(2)). For $\kappa = 1$, minimizing~\eqref{eq:g-vn} over $w > 0$ gives $w_{\mathrm{VN}}(S) = c + \sqrt{2 + c^2}$ ($c = \frac{\pi}{2S}$); outward-rounded interval arithmetic (\texttt{verify\_S4\_iv.py}) certifies $g_{\mathrm{VN}}(1.3821026529989, w_{\mathrm{VN}}) \le -1.25 \times 10^{-14} < 0$ and $g_{\mathrm{VN}}(1.3821026529990, w_{\mathrm{VN}}) \ge +8.13 \times 10^{-14} > 0$, proving Theorem~\ref{thm:copisot-4exp}(a) and the elementary part of Theorem~\ref{thm:mahler}.
+
+  \item \emph{Proof of Part~(b) (Guionnet--Zeitouni semicircle HCIZ limit):} Since $\mu_{\widetilde{A}_N}, \mu_{\widetilde{B}_N} \Rightarrow \sigma_{\mathrm{sc}}$ with uniformly bounded operator norms, Guionnet--Zeitouni~\cite[Theorem~1.1]{GuionnetZeitouni2002} and the explicit Matytsin--Zinn-Justin semicircle solution~\cite{Matytsin1994,GuionnetMaida2005} yield
+  \[
+    \lim_{N \to \infty} \frac{1}{N^2}\ln I_{\mathrm{HCIZ}}(X, Y) \;=\; F_{\mathrm{HCIZ}}(\beta),
+  \]
+  giving $\limsup_{N\to\infty}\frac{1}{N^2}\ln|\Nnorm(\Delta_N^{\mathrm{red}})| \le g_{\mathrm{HCIZ}}(S, \kappa S, w)$. (As a sanity check, $F_{\mathrm{HCIZ}}(\beta) = \frac{1}{2}\beta^2 - \frac{1}{4}\beta^4 + O(\beta^6)$ matches the Weingarten variance $\frac{1}{2}\beta^2$ at $\beta \to 0$, and $F_{\mathrm{HCIZ}}(\beta) = \beta - \frac{1}{2}\ln\beta - \frac{1}{2} + O(\beta^{-1})$ matches the Harish-Chandra asymptotic at $\beta \to \infty$.) Direct differentiation shows $\frac{\partial^2}{\partial w^2} g_{\mathrm{HCIZ}}(S, \kappa S, w) > 0$ on $(0, \infty)$; bracketing the unique root $w^* = (\tau^*_{\mathrm{opt}})^2$ of $\partial_w g_{\mathrm{HCIZ}} = 0$ in \texttt{mpmath.iv} certifies $S_{\mathrm{ell,opt}} \in [1.4722457151016, 1.4722457151017]$ ($\tau^*_{\mathrm{opt}} = 1.5999899329\dots$), proving Theorem~\ref{thm:copisot-4exp}(b) and Theorem~\ref{thm:mahler}. \qed
+\end{itemize}
+
+\begin{proof}[Proof of Corollary~\ref{cor:all-degree}]
+In~(a), $\alpha_d$ is a Pisot unit ($|\Nnorm(\alpha_d)| = 1$, $\ln\alpha_d < \ln 2$ since $\alpha_d^{d+1} - 2\alpha_d^d + 1 = 0 \implies \alpha_d < 2$). For $p_1 = m \alpha_d^k$, $|\Nnorm(p_1)| = m^d > 1$, so $p_1$ and $p_2 = \alpha_d$ are multiplicatively independent and $\lambda = \frac{\ln \alpha_d}{\ln m + k \ln \alpha_d} \in (0, 1) \setminus \Q$. Since $m \max_{j \ge 2}|\sigma_j(\alpha_d)|^k \le 1$, $p_1$ is co-Pisot, and $a_1 = p_2 = \alpha_d$ gives $S = \sqrt{\ln a_1 \ln p_2} = \ln\alpha_d < \ln 2 < S_{\mathrm{ell,VN}}$, so Theorem~\ref{thm:copisot-4exp}(a) excludes $a_2 = p_2^\lambda$ from being co-Pisot/co-Salem in $\Q(\alpha_d)$. Parts~(b) and~(c) follow identically by setting $(p_1, p_2, a_1) = (u_2, u_1, u_1)$ (resp.\ $(u_1, u_2, u_2)$ in $\Q(\cos 2\pi/7)$, and $(\beta, \alpha_L, \alpha_L)$ in $\Q(\alpha_L)$).
+\end{proof}
+
+\section{Universal Ceiling Across All Hard-Core Densities on \texorpdfstring{$\mathbb{R}^2$}{R2}}
+
+For arbitrary centered probability densities $\rho_A, \rho_Z \in \PP_{\le 1}(\R^2)$ with $u$-marginals $p_A(u) = \int \rho_A(u, v)\,dv$, $p_Z(u') = \int \rho_Z(u', v')\,dv'$, and rotated coordinates $(x, y) = \frac{1}{\sqrt{2}}(u+v, u-v)$, the continuum determinant functional is
+\begin{equation}\label{eq:continuum-G}
+  \mathcal{G}_S(\rho_A, \rho_Z) \;:=\; \frac{1}{2}\ln(2S) + \frac{3}{4} + \frac{1}{2} I(p_A) + \frac{1}{2} I(p_Z) + \mathcal{F}_{\mathrm{HCIZ}}(\rho_A, \rho_Z) + S \cdot A_{\mathrm{tot}}(\rho_A, \rho_Z),
+\end{equation}
+where $A_{\mathrm{tot}}(\rho_A, \rho_Z) := \int_0^1 \big(Q_{-x_A}(s) + Q_{-y_A}(s)\big)\big(Q_{x_Z}(s) + Q_{y_Z}(s)\big)\,ds$ is the exact quantile-rearrangement sum of~\eqref{eq:four-products} ($Q_X$ denoting the nondecreasing quantile function of $X$). We assemble Theorem~\ref{thm:universal-ceiling} from four completely elementary lemmas.
+
+\begin{lemma}[HCIZ--Jensen]\label{lem:hciz-jensen}
+For centered real diagonal matrices $X, Y$ ($\Tr X = \Tr Y = 0$), $\int_{U(N)} \Tr(X U Y U^*)\,dU = \frac{1}{N}\Tr(X)\Tr(Y) = 0$, so by Jensen's inequality $I_{\mathrm{HCIZ}}(X, Y) \ge 1$ and hence $\mathcal{F}_{\mathrm{HCIZ}}(\rho_A, \rho_Z) \ge 0$.
+\end{lemma}
+
+\begin{lemma}[Gini Chebyshev-Covariance Inequality]\label{lem:gini}
+For any two nondecreasing mean-zero functions $F, G \in L^2(0, 1)$,
+\[
+  \int_0^1 F(s) G(s)\,ds \;\ge\; \left(\int_0^1 (2s - 1) F(s)\,ds\right)\left(\int_0^1 (2s - 1) G(s)\,ds\right).
+\]
+\end{lemma}
+
+\begin{proof}
+Represent $F(s) = \int_0^1 f_a(s)\,d\mu_F(a)$ and $G(s) = \int_0^1 f_b(s)\,d\mu_G(b)$ via the nonnegative Stieltjes measures $d\mu_F = dF$, $d\mu_G = dG$, where $f_a(s) := \mathbf{1}_{s > a} - (1 - a)$ has mean $0$. Direct integration gives $\int_0^1 f_a(s) f_b(s)\,ds = \min(a,b)(1 - \max(a,b))$ and $\int_0^1 (2s-1) f_a(s)\,ds = a(1-a)$. For $0 \le a \le b \le 1$,
+\[
+  a(1-b) - a(1-a)b(1-b) \;=\; a(1-b)\big(1 - b(1-a)\big) \;\ge\; 0.
+\]
+Integrating against $d\mu_F(a)\,d\mu_G(b) \ge 0$ completes the proof.
+\end{proof}
+
+\begin{lemma}[$\ell^\infty$-Packing and Steiner Vertical-Slice Lower Bound]\label{lem:slice}
+For any $\rho \in \PP_{\le 1}(\R^2)$ with $u$-marginal $p(u) = \int \rho(u, v)\,dv$ and $J := \int_\R p(u)^2\,du$, set $M(\rho) := \mathbb{E}_\rho[\max(|u_1 - u_2|, |v_1 - v_2|)]$, where $(u_1, v_1), (u_2, v_2)$ are i.i.d.\ draws from $\rho$. Then
+\[
+  M(\rho) \;\ge\; \max\!\left(\frac{1}{3},\; \frac{J}{3}\right).
+\]
+\end{lemma}
+
+\begin{proof}
+First, for each $r > 0$, since $0 \le \rho \le 1$, any square $[u_1 - r, u_1 + r] \times [v_1 - r, v_1 + r]$ has $\rho$-mass at most $4r^2$, so $\mathbb{P}_\rho(\max(|u_1 - u_2|, |v_1 - v_2|) \le r) \le \min(1, 4r^2)$. Layer-cake integration gives $M(\rho) \ge \int_0^{1/2}(1 - 4r^2)\,dr = \frac{1}{3}$.
+
+Second, $M(\rho) \ge \mathbb{E}_\rho[|v_1 - v_2|]$. For each fixed pair $(u_1, u_2)$, Steiner symmetrization in $v$ replaces $\rho(u_i, \cdot)$ (which has mass $p(u_i)$ and height $\le 1$) by $\mathbf{1}_{|v| \le p(u_i)/2}$; by the Hardy--Littlewood / Riesz rearrangement inequality for the convex kernel $|v_1 - v_2|$,
+\[
+  \iint_{\R^2} |v_1 - v_2|\,\rho(u_1, v_1)\rho(u_2, v_2)\,dv_1\,dv_2 \;\ge\; \int_{-p_1/2}^{p_1/2}\int_{-p_2/2}^{p_2/2} |v_1 - v_2|\,dv_2\,dv_1,
+\]
+where $p_i = p(u_i)$. Assuming $0 \le p_1 \le p_2$, direct evaluation yields the exact identity
+\begin{align*}
+  \int_{-p_1/2}^{p_1/2}\int_{-p_2/2}^{p_2/2} |v_1 - v_2|\,dv_2\,dv_1
+  &\;=\; \frac{1}{4}p_1 p_2^2 + \frac{1}{12}p_1^3 \\
+  &\;=\; \frac{1}{6}p_1 p_2 (p_1 + p_2) + \frac{1}{12}p_1 (p_2 - p_1)^2 \;\ge\; \frac{1}{6}p_1 p_2 (p_1 + p_2).
+\end{align*}
+Integrating over $(u_1, u_2) \in \R^2$ and using $\int p(u)\,du = 1$ gives $\mathbb{E}_\rho[|v_1 - v_2|] \ge \frac{1}{3}\int p(u)^2\,du = \frac{J}{3}$.
+\end{proof}
+
+\begin{lemma}[$4$-Line Log-Energy vs.\ $L^2$ Lower Bound]\label{lem:log-L2}
+For every probability density $p \in \PP(\R) \cap L^2(\R)$ with $J = \int p(u)^2\,du > 0$,
+\[
+  I(p) \;=\; \iint_{\R^2} \ln|u - v|\, p(u) p(v)\,du\,dv \;\ge\; -\ln J - \ln 2 - 1.
+\]
+\end{lemma}
+
+\begin{proof}
+For any $R > 0$, writing $\ln|u - v| \ge \ln R - \mathbf{1}_{|u-v| < R}\ln\frac{R}{|u-v|}$ and applying Cauchy--Schwarz $\int p(u)p(u+h)\,du \le J$ gives
+\[
+  I(p) \;\ge\; \ln R - \int_{-R}^R \ln\!\left(\frac{R}{|h|}\right)\!\left(\int_\R p(u)p(u+h)\,du\right)dh \;\ge\; \ln R - 2 J \int_0^R \ln\!\left(\frac{R}{h}\right)dh \;=\; \ln R - 2 R J.
+\]
+Setting $R = \frac{1}{2J}$ gives $I(p) \ge -\ln J - \ln 2 - 1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:universal-ceiling}]
+Recall the Gini mean-difference identity $\int_0^1 (2s-1) Q_X(s)\,ds = \frac{1}{2}\mathbb{E}[|X_1 - X_2|]$ and the pointwise rotation identity $|x_1 - x_2| + |y_1 - y_2| = \sqrt{2}\max(|u_1 - u_2|, |v_1 - v_2|)$. Applying Lemma~\ref{lem:gini} to $F = Q_{-x_A} + Q_{-y_A}$ and $G = Q_{x_Z} + Q_{y_Z}$, and then Lemma~\ref{lem:slice}, gives
+\begin{align*}
+  A_{\mathrm{tot}}(\rho_A, \rho_Z) &\;\ge\; \frac{1}{4}\big(\sqrt{2} M(\rho_A)\big)\big(\sqrt{2} M(\rho_Z)\big) \;=\; \frac{1}{2} M(\rho_A) M(\rho_Z) \\
+  &\;\ge\; \frac{1}{18}\max(1, J_A)\max(1, J_Z) \;\ge\; \frac{1}{18}\max(1, X^2),
+\end{align*}
+where $X := \sqrt{J_A J_Z} > 0$. Combining this with Lemmas~\ref{lem:hciz-jensen} and~\ref{lem:log-L2} yields
+\[
+  \mathcal{G}_S(\rho_A, \rho_Z) \;\ge\; \frac{1}{2}\ln S - \frac{1}{2}\ln 2 - \frac{1}{4} - \ln X + \frac{S}{18}\max(1, X^2).
+\]
+Minimizing $h(X) := -\ln X + \frac{S}{18}\max(1, X^2)$ over $X > 0$ attains its unique minimum at $X_* = 3/\sqrt{S} \ge 1$ when $S \le 9$ (giving $h(X_*) = \frac{1}{2}\ln S - \ln 3 + \frac{1}{2}$) and at $X_* = 1$ when $S \ge 9$ (giving $h(1) = \frac{S}{18}$), establishing~\eqref{eq:univ-lb} and $S_{\mathrm{univ}} = 3\sqrt{2}\,e^{-1/4}$.
+
+\emph{Discrete-to-continuum convergence via Baker's theorem:} Let $\Omega_A^{(N)}, \Omega_Z^{(N)} \subset \Z^2$ have diameter $\le B\sqrt{N}$ and weak limits $\rho_A, \rho_Z \in \PP_{\le 1}(\R^2)$. Since $\lambda = \ln a_1 / \ln p_1$ and $\ln p_2 / \ln p_1$ are ratios of logarithms of algebraic numbers, Baker's theorem on linear forms in two logarithms~\cite{Baker1966} guarantees $|(i_s - i_r) + \lambda (j_s - j_r)| \ge N^{-C_0}$ for all $r \neq s$ (with $C_0 = C_0(p_1, a_1) > 0$), and likewise $|(m_{1,s} - m_{1,r})\ln p_1 + (m_{2,s} - m_{2,r})\ln p_2| \ge N^{-C_1}$. For each fixed $r$: (i) the number of lattice points $s \neq r$ in $\Omega_A^{(N)}$ with $|(i_s - i_r) + \lambda(j_s - j_r)| < 1$ is at most $O(\sqrt{N})$ (at most $2$ choices of $i_s$ per $j_s$), so across all $r, s$ there are at most $O(N^{3/2})$ pairs with $|\hat{u}_s - \hat{u}_r| < N^{-1/2}$, contributing at most $O(N^{3/2} \cdot C_0 \ln N)/N^2 = O((\ln N)/\sqrt{N}) \to 0$; (ii) for any $\epsilon > 0$, pairs with $N^{-1/2} \le |\hat{u}_s - \hat{u}_r| < \epsilon$ contribute $O(\epsilon |\ln\epsilon|)$ uniformly in $N$. Hence $\frac{1}{N^2}\sum_{r<s}\ln|\hat{u}_s - \hat{u}_r| \to \frac{1}{2} I(p_A)$ (and likewise for $\hat{u}'$), completing the proof of Theorem~\ref{thm:universal-ceiling}.
+\end{proof}
+
+\section{The \texorpdfstring{$p$}{p}-Adic / Adelic Non-Widening Obstruction}
+
+A natural question is whether incorporating non-archimedean divisibility $v_{\mathfrak{p}}(\Delta_N^{\mathrm{red}})$ in the product formula $\prod_{v} |\Delta_N^{\mathrm{red}}|_v = 1$ can widen the threshold beyond $S_{\mathrm{ell,opt}} = 1.472246$ when all four bases lie close to $1$ at a finite prime $\mathfrak{p}$ of $\OO_K$. Theorem~\ref{thm:padic-nogo} explains why the answer is negative at order $N^2$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:padic-nogo}]
+Write $b \equiv 1 \pmod{\mathfrak{p}^e}$ for $b \in \{p_1, p_2, a_1, a_2\}$ with $e > e_{\mathfrak{p}}/(p-1)$. In the completion $K_{\mathfrak{p}}$, the $\mathfrak{p}$-adic logarithm $\ln_{\mathfrak{p}} b$ converges with $v_{\mathfrak{p}}(\ln_{\mathfrak{p}} b) = v_{\mathfrak{p}}(b - 1) \ge e$, and the $(r, s)$ entry of the unstripped determinant is $\exp_{\mathfrak{p}}(E_{r,s})$, where
+\[
+  E_{r,s} \;=\; i_r y_s^{(1)} + j_r y_s^{(2)}, \qquad y_s^{(1)} = m_{1,s}\ln_{\mathfrak{p}} p_1 + m_{2,s}\ln_{\mathfrak{p}} p_2, \quad y_s^{(2)} = m_{1,s}\ln_{\mathfrak{p}} a_1 + m_{2,s}\ln_{\mathfrak{p}} a_2.
+\]
+Crucially, the archimedean relation $p_1^\lambda = a_1, p_2^\lambda = a_2$ does \emph{not} force $y_s^{(2)} / y_s^{(1)}$ to be constant at $\mathfrak{p}$. When $\ln_{\mathfrak{p}} a_1 \ln_{\mathfrak{p}} p_2 \neq \ln_{\mathfrak{p}} a_2 \ln_{\mathfrak{p}} p_1$, the matrix $(E_{r,s})$ has rank $2$. In the Taylor expansion $\exp_{\mathfrak{p}}(E_{r,s}) = \sum_{k=0}^\infty \frac{1}{k!} E_{r,s}^k$, the $k$-th term
+\[
+  E_{r,s}^k \;=\; \sum_{t=0}^k \binom{k}{t} i_r^t j_r^{k-t} (y_s^{(1)})^t (y_s^{(2)})^{k-t}
+\]
+has rank $k + 1$ (spanned by the $k+1$ bivariate monomials of total degree $k$) rather than rank $1$. By multilinearity of the determinant, any non-vanishing term selects at most $k+1$ rows from degree $k$, so the minimum total degree sum is
+\[
+  \Theta_2(N) \;:=\; \min_{\sum (k+1) \ge N} \sum_{r=1}^N k_r \;=\; \frac{(2N)^{3/2}}{3} + O(N),
+\]
+yielding the $\mathfrak{p}$-adic valuation lower bound $v_{\mathfrak{p}}(\Delta_N^{\mathrm{red}}) \ge \Theta_2(N)\big(e - \frac{e_{\mathfrak{p}}}{p-1}\big) = \Theta(N^{3/2}) = o(N^2)$.
+\end{proof}
+
+Exact fraction-free $p$-adic Gaussian elimination (\texttt{test\_S4\_padic\_widening.py}) on $45^\circ$-tilted ellipses ($N = 9, 16, \dots, 81$) confirms that $v_p(\Delta_N^{\mathrm{red}})/\Theta_2(N)$ stays flat $O(1)$ while $v_p(\Delta_N^{\mathrm{red}})/N^2$ decays to $0$ across every congruence family: e.g., $(5, 9, 13, 17) \equiv 1 \pmod 4$ ($v_2/\Theta_2 \in [2.96, 3.57]$, $v_2/N^2 : 0.630 \to 0.323$); $(4, 7, 10, 13) \equiv 1 \pmod 3$ ($v_3/\Theta_2 \in [1.06, 1.42]$, $v_3/N^2 : 0.222 \to 0.129$); $(6, 11, 16, 21) \equiv 1 \pmod 5$ ($v_5/\Theta_2 \in [1.02, 1.28]$, $v_5/N^2 : 0.222 \to 0.116$); and $(26, 51, 76, 101) \equiv 1 \pmod{25}$ ($v_5/\Theta_2 \in [2.04, 2.48]$, $v_5/N^2 : 0.444 \to 0.223$). By contrast, when an independent $5$-adic rank-$1$ relation $a_i = p_i^{\lambda_5}$ ($\lambda_5 \in \Z_5 \setminus \Q$) is imposed, $v_5(\Delta_N^{\mathrm{red}})/N^2$ immediately jumps to $\Theta(1)$ ($0.583 \to \frac{1}{2}(e + \frac{1}{p-1}) = 0.625$). Furthermore, for canonical Pisot units such as $u_1, u_2 \in \Q(\cos(2\pi/7))$, $|\Nnorm(u_1 - 1)| = 1$ has \emph{no} prime ideal divisors at all.
+
+\section{Interval-Certified Summary Table}
+
+All critical thresholds and concrete number-field instances below are certified with outward-rounded interval arithmetic (\texttt{mpmath.iv}, $50$ dps) in \texttt{verify\_S4\_iv.py}, alongside $260$-dps live norm audits on $\Q(\cos(2\pi/7))$ ($|\Nnorm(\Delta_{16}^{\mathrm{red}}) - \mathrm{nint}| < 10^{-228}$ and $|\sigma_k(\Delta_{16}^{\mathrm{red}})| / 16! \le 3 \times 10^{-30} \le 1$).
+
+\begin{table}[ht]
+\centering
+\caption{Certified thresholds and all-degree co-Pisot / co-Salem / hybrid instances.}
+\label{tab:s4-summary}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lccl@{}}
+\toprule
+Quantity / Number Field Tuple & $d_K$ & Certified $S$ (or Threshold) & Status / Mechanism \\
+\midrule
+Box HCIZ--Jensen $S_{\mathrm{box,lead}}$ & --- & $[1.0934308,\; 1.0934309]$ & $< \ln 3$ (fails all $\Z^4$) \\
+Euclidean disk $S_{\mathrm{disk}}$ & --- & $[1.1075691038,\; 1.1075691040]$ & Only $(2,3,3)$ in $\Z$ \\
+$45^\circ$-ellipse VN $S_{\mathrm{ell,VN}}$ & all & $[1.3821026529989,\; 1.3821026529990]$ & $1$-line Cauchy--Schwarz \\
+$45^\circ$-ellipse HCIZ $S_{\mathrm{ell,opt}}$ & all & $[1.4722457151016,\; 1.4722457151017]$ & Guionnet--Zeitouni ($\tau^* \approx 1.60$) \\
+$45^\circ$-ellipse Lead $S_{\mathrm{ell,lead}}$ & --- & $[1.477496240711,\; 1.477496240713]$ & Ceiling if $F_{\mathrm{HCIZ}} = 0$ \\
+Universal ceiling $S_{\mathrm{univ}}$ & all & $[3.304171889419,\; 3.304171889420]$ & $3\sqrt{2}\,e^{-1/4}$ (all $\rho \le 1$) \\
+\midrule
+$\Q(\sqrt{2})$: $(1+\sqrt{2}, 2+\sqrt{2}, 2+\sqrt{2})$ & $2$ & $1.227947177$ & Proved (Elem.\ VN) \\
+$\Q(\rho)$: $(\beta, \rho, \rho)$ (plastic) & $3$ & $0.281199574$ & Proved (Elem.\ VN) \\
+$\Q(\cos\frac{2\pi}{7})$: $(u_2, u_1, u_1)$ (units) & $3$ & $0.809586916$ & Proved (Elem.\ VN) \\
+$\Q(\cos\frac{2\pi}{7})$: $(u_1, u_2, u_2)$ (units) & $3$ & $1.398449522$ & Proved (HCIZ; box/disk fail) \\
+$d$-bonacci $(2\alpha_d^k, \alpha_d, \alpha_d)$ & $\ge 2$ & $\ln\alpha_d < \ln 2 = 0.693147$ & Proved (Elem.\ VN, all $d$) \\
+Lehmer Salem $(\beta, \alpha_L, \alpha_L)$ & $10$ & $0.162357612$ & Proved (Elem.\ VN) \\
+Hybrid $\Q(\sqrt{5})$: $(\phi, 2, 2;\, a_2 \in \Z)$ & $2$ & $0.693147$ ($\kappa = 2.5$) & Proved (VN, $g_{\mathrm{VN}} \le -0.217$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reproducibility and acknowledgments.}
+The companion interval-arithmetic certificate \texttt{verify\_S4\_iv.py}, the $p$-adic valuation diagnostic \texttt{test\_S4\_padic\_widening.py}, and the pure-\texttt{Init} Lean~4.16.0 algebraic core \texttt{PiPlusEDeliverables.S4\_CoPisotFourExpCore} are included in the accompanying repository. Generative AI tools assisted with the derivations, software, and preparation of the manuscript.
+
+\begin{thebibliography}{99}
+
+\bibitem{Baker1966}
+A.~Baker, \emph{Linear forms in the logarithms of algebraic numbers}, Mathematika \textbf{13} (1966), 204--216.
+
+\bibitem{CCH2017}
+V.~Calvez, J.~A.~Carrillo, and F.~Hoffmann, \emph{Equilibria of homogeneous functionals in the fair-competition regime}, Nonlinear Anal.\ \textbf{159} (2017), 85--128.
+
+\bibitem{GuionnetMaida2005}
+A.~Guionnet and M.~Ma\"ida, \emph{A Fourier view on the $R$-transform and related asymptotics of spherical integrals}, J.\ Funct.\ Anal.\ \textbf{222} (2005), no.~2, 435--490.
+
+\bibitem{GuionnetZeitouni2002}
+A.~Guionnet and O.~Zeitouni, \emph{Large deviations asymptotics for spherical integrals}, J.\ Funct.\ Anal.\ \textbf{188} (2002), no.~2, 461--515.
+
+\bibitem{HarishChandra1957}
+Harish-Chandra, \emph{Differential operators on a semisimple Lie algebra}, Amer.\ J.\ Math.\ \textbf{79} (1957), 87--120.
+
+\bibitem{ItzyksonZuber1980}
+C.~Itzykson and J.-B.~Zuber, \emph{The planar approximation. II}, J.\ Math.\ Phys.\ \textbf{21} (1980), no.~3, 411--421.
+
+\bibitem{Laurent1991}
+M.~Laurent, \emph{Sur quelques r\'esultats r\'ecents de transcendance}, Ast\'erisque \textbf{198--199--200} (1991), 209--230.
+
+\bibitem{Matytsin1994}
+A.~Matytsin, \emph{On the large-$N$ limit of the Itzykson--Zuber integral}, Nuclear Phys.\ B \textbf{411} (1994), no.~2--3, 805--820.
+
+\bibitem{Waldschmidt2000}
+M.~Waldschmidt, \emph{Diophantine Approximation on Linear Algebraic Groups: Transcendence Properties of the Exponential Function in Several Variables}, Grundlehren Math.\ Wiss.\ \textbf{326}, Springer, Berlin, 2000.
+
+\end{thebibliography}
+
+\end{document}

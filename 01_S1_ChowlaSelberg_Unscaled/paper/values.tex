@@ -1,0 +1,22 @@
+\section{Bounds at the selected discriminants}\label{sec:values}
+At each order let $K=\Q(j)$. Suppose \eqref{eq:evaluation} has the form $G(x_i)=r^{(i)}+s^{(i)}/\CS(d)$ for $i\in S$ and a single pair $r,s\in K$ with $s\ne0$. Using the integral numerator and denominator $P,Q$ constructed in Section~\ref{sec:den}, clear a fixed denominator in $P-rQ,sQ$. Their consecutive determinant remains nonzero. Lemma~\ref{lem:norm} bounds $\mu(1/\CS(d))=\mu(\CS(d))$, by invariance under reciprocation. Table~\ref{tab:values} lists the resulting upper bounds. Forms $(a,b,c)$ are the reduced primitive forms in lexicographic order, with $-a<b\le a$ and $b\ge0$ when $a=c$. Embedding indices start at one.
+
+\begin{table}[H]
+\centering
+\caption{Strict upper bounds for the unscaled gamma quotients. The order discriminant specifies the integral singular modulus.}\label{tab:values}
+\begin{tabular}{rrcl@{\hskip 22pt}rrcl}\toprule
+$d$&Order&$S$&Upper bound&$d$&Order&$S$&Upper bound\\\midrule
+$-4$&$-64$&$1,2$&11.9177&$-88$&$-352$&$1,2$&12.9335\\
+$-8$&$-288$&$1,2$&13.9626&$-115$&$-115$&$1$&8.0720\\
+$-11$&$-99$&$1$&8.3461&$-235$&$-235$&$1$&6.6279\\
+$-40$&$-40$&$1,2$&12.1489&$-427$&$-427$&$1,2$&4.8091\\
+$-51$&$-51$&$1,2$&13.8448&&&&\\\bottomrule
+\end{tabular}
+\end{table}
+
+For example, the four conjugates at order $-288$ give $g\in(27.07027,27.07029)$ and $4M/g\in(13.96252223,13.96252224)$. Only the first two embeddings require a period evaluation. At $-51$ both embeddings contribute a remainder estimate, even though the second remainder is allowed to grow. Theorem~6.2 of \cite{CZ} gives $2598.6$ for this same unscaled quotient and $12.607$ for $-40$. Among the remaining entries in the reproducibility scripts, several known bounds are smaller than the corresponding transfer constants.
+
+The companion programs compute the Hilbert class polynomials, isolate their roots, and match each root to its quadratic form using complex ball arithmetic \cite{Arb}. They check the polynomial identities of Section~\ref{sec:period} over rational quotient rings, test signs by disjoint intervals, and enclose $hM/g$ before rounding upwards. The file \texttt{quadratic\_periods.py} constructs $\Phi_p$ from its symmetry, degree $p+1$, and the Fourier relation $\Phi_p(j(p\tau),j(\tau))=0$. After the two monic terms, the symmetric monomials with exponents $0\le b\le a\le p$ have distinct pole orders $pa+b$. Successive cancellation therefore recovers the coefficients of the classical modular polynomial uniquely. Numeric rational reconstruction proposes trial polynomials $t$; the derivative, norm and sign tests prove each accepted identity. The independent Lean development covers the residue inequalities, quadratic arithmetic at $-64$, and the nonvanishing determinant there. A second Lean module verifies the modular equation and the cleared period product and ratio at $-51$. The analytic estimates and the general field-norm argument are given in the text.
+
+\paragraph{Reproducibility and acknowledgments.}
+Code and build instructions are available in the companion repository \cite{repo}. Generative AI tools assisted with the derivations, software, and preparation of the manuscript.

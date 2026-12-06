@@ -1,0 +1,30 @@
+\begin{abstract}
+Cohen and Zudilin bounded the irrationality exponents of several Chowla--Selberg gamma quotients using continued fractions at rational modular values. For some quotients their bounds apply only after multiplication by irrational algebraic factors. We use a Gauss continued fraction at algebraic values of the modular invariant $j$. Identifying a common unscaled quotient at selected conjugates allows us to combine the error estimates by a field norm. This gives upper bounds of $11.9177$, $13.9626$, $8.3461$, and $12.9335$ for the unscaled quotients of discriminants $-4$, $-8$, $-11$, and $-88$, respectively. For discriminant $-51$, the bound for the same unscaled quotient falls from $2598.6$ to $13.8448$.
+\end{abstract}
+
+\section{Introduction}
+The Chowla--Selberg formula relates values of the Dedekind eta function at imaginary quadratic points to quotients of gamma values at rational arguments \cite{CS}. Transcendence of these quotients is known \cite[Section~1]{CZ}. Here we ask how closely rational numbers can approximate them. For an irrational real number $x$, its irrationality exponent $\mu(x)$ is the supremum of the real numbers $\nu$ for which $|x-u/v|<v^{-\nu}$ holds for infinitely many reduced fractions $u/v$ with $v>0$.
+
+For a negative fundamental discriminant $d$, write $h(d)$ for the ideal class number of $\Q(\sqrt d)$ and $w(d)$ for its number of roots of unity. In the normalization of Cohen and Zudilin, the Chowla--Selberg quotient is
+\[
+ \CS(d)=\left(\prod_{r=1}^{|d|}\Gamma(r/|d|)^{(\frac d r)}\right)^{w(d)/(2h(d))},
+\]
+where the exponent inside the product is the Kronecker symbol. We call this quotient unscaled when it is taken without an extra algebraic factor.
+
+Cohen and Zudilin construct continued fractions at rational values of modular functions and derive explicit upper bounds for the irrationality exponents of their limits \cite[Theorem~6.2]{CZ}. As they note in Remarks~6.3, the bounds involving $\CS(-4)$, $\CS(-8)$, and $\CS(-88)$ apply to those quotients multiplied by irrational algebraic factors. For example, dividing a rational approximation to $\sqrt6\,\CS(-8)$ by $\sqrt6$ generally gives an irrational number, so it does not provide a rational approximation to $\CS(-8)$. Their continued fraction for $\CS(-11)$ converges too slowly to yield an upper bound by their method. This leaves a concrete question. Can continued fractions evaluated at algebraic modular values give explicit bounds for the unscaled quotients in these four cases?
+
+\begin{theorem}\label{thm:main}
+The four unscaled quotients satisfy
+\[
+\begin{aligned}
+ \mu(\CS(-4))&<11.9177,& \mu(\CS(-8))&<13.9626,\\
+ \mu(\CS(-11))&<8.3461,& \mu(\CS(-88))&<12.9335 .
+\end{aligned}
+\]
+\end{theorem}
+
+The approach also gives $\mu(\CS(-51))<13.8448$ for a quotient that Cohen and Zudilin already treat without an extra factor. Their bound for the same number is $2598.6$. The new bound implies that only finitely many reduced fractions with denominator $v$ approximate $\CS(-51)$ with error smaller than $v^{-14}$. This comparison shows what can be gained by using algebraic evaluations even when a rational evaluation already gives a bound.
+
+We use the classical Gauss continued fraction for a ratio of two hypergeometric functions. The parameters used here correspond to the modular argument $1728/j$, where $j$ is the classical modular invariant. At the selected conjugates of $j$, the limits are an algebraic constant plus a nonzero algebraic multiple of the reciprocal of the same gamma quotient. The constants and multipliers must be conjugates of a single pair of field elements. We identify the multipliers by differentiating modular equations to relate the relevant period values and fixing their scale by a known value or the Chowla--Selberg product.
+
+We subtract the algebraic constant, divide by the multiplier, and clear denominators to obtain approximants to the reciprocal quotient. If $u/v$ is too close to it, we choose the approximation index so that the norm of the difference between $u$ times the approximant's denominator and $v$ times its numerator has absolute value less than one. This norm is the product of the differences over all conjugates. For at least one of two consecutive indices the difference is nonzero, so its norm is a nonzero integer. This contradiction bounds the irrationality exponent of the reciprocal and hence of the quotient itself, since reciprocation preserves irrationality exponents. Section~\ref{sec:norm} gives the norm inequality. Sections~\ref{sec:den} and~\ref{sec:period} establish the denominator and evaluation estimates used in Section~\ref{sec:values}.

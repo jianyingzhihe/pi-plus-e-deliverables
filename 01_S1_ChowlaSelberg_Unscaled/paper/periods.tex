@@ -1,0 +1,36 @@
+\section{Identifying the period coefficient}\label{sec:period}
+Write $E_k$ for the normalized Eisenstein series of weight $k$, $\Delta=\eta^{24}=(E_4^3-E_6^2)/1728$, and $j=E_4^3/\Delta$. For a point $\tau$ in the upper half-plane put $y=\im\tau$, $Z=E_4/E_6$, and $E_2^*=E_2-3/(\pi y)$. For a fixed fundamental $d$ define $T(\tau)=\CS(d)Z(\tau)/(\pi y)$. We use points on the lines $\Re\tau=0,-1/2$ above the boundary of the standard fundamental domain. Along each such ray $Z$ is positive, by the locations of the zeros of $E_4,E_6$ and their constant terms. The identity $F_0(1728/j)=E_4^{1/4}$ holds there by continuation from the cusp \cite{CZ}. Differentiating it with the Ramanujan identities gives $12xF_0'/F_0=E_2Z-1$, where $x=1728/j$. The contiguous identity for $F_1$ from Section~\ref{sec:den} gives
+\begin{equation}\label{eq:evaluation}
+G(x)=\frac{12}{11}\left(1-\frac{1-x}{5x}(E_2^*Z-1)\right)
+       -\frac{36(1-x)}{55x}\frac{T(\tau)}{\CS(d)}.
+\end{equation}
+At imaginary quadratic points of a fixed order, $E_2^* Z$ belongs to $\Q(j)$ and transforms by the same conjugations as $j$. Indeed $E_2^* Z(j-1728)=E_2^*E_4E_6/\Delta$, so this is Masser's CM value theorem and its Galois equivariance \cite[Section~5]{Spence}. It remains to identify $T$ as a single polynomial in $j$ at the embeddings in $S$.
+
+\paragraph{Moving along an isogeny.}
+Let $\tau_x=(a\tau_y+b)/c$ with positive integers $a,c$, integral $b$, and $\gcd(a,b,c)=1$. Put $X=j(\tau_x)$, $Y=j(\tau_y)$. We use prime degrees $\ell=ac$, and write $\Phi_\ell(X,Y)=0$ for the classical modular equation. On differentiating and using $j'=-2\pi i j/Z$, the scaling of the imaginary parts cancels the factor $a/c$. At the simple branches used below,
+\begin{equation}\label{eq:transport}
+  \frac{T(\tau_x)}{T(\tau_y)}
+     =-\frac{X(\partial_X\Phi_\ell)(X,Y)}{Y(\partial_Y\Phi_\ell)(X,Y)}.
+\end{equation}
+Each denominator is checked for invertibility in its stated number field.
+
+\paragraph{Fixing the scale in class number two.}
+Let $\tau_i=(-b_i+\sqrt d)/(2a_i)$ represent the two reduced primitive forms of a fundamental $d$, with $a_1=1$. Assume both points are on the open rays above and $p=a_2$ is prime. Then $\tau_1=p\tau_2+(b_2-b_1)/2$. Write $H$ for the monic Hilbert class polynomial and $J_i=j(\tau_i)$. The Chowla--Selberg formula \cite{CS} gives
+\[
+  \CS(d)/\pi=4\sqrt{|d|}\big(y_1y_2|\Delta(\tau_1)\Delta(\tau_2)|^{1/6}\big)^{1/2}.
+\]
+Since $Z^6\Delta=j^2/(j-1728)^3$, it follows that
+\begin{equation}\label{eq:product}
+  (T(\tau_1)T(\tau_2))^6=(16|d|)^6\,H(0)^2/|H(1728)|^3.
+\end{equation}
+Given a rational polynomial $t$ and a sign $s\in\{1,-1\}$, test $t(J_1)>0$, $s t(J_2)>0$. Check that $t(J_1)/(s t(J_2))$ equals the right side of \eqref{eq:transport} and that $(t(J_1)t(J_2))^6$ equals \eqref{eq:product}. The product and ratio of two positive numbers determine both. Thus $T(\tau_1)=t(J_1)$ and $T(\tau_2)=s t(J_2)$ exactly. For $d=-51$, for example,
+\[
+ H(X)=X^2+5541101568X+6262062317568,\qquad
+ t(X)=\frac{X}{3947747328}+\frac{197664}{71393},\quad s=1 .
+\]
+For $d=-88$ the test gives $t(X)=X/3146766480900-1554435460/1165469067$ and $s=-1$.
+
+\paragraph{Passing to nonmaximal orders.}
+Write $\tau_0$ for the principal point of the maximal order. In class number one the Chowla--Selberg formula gives $\CS(d)=2\pi|d|\,|\Delta(\tau_0)|^{1/6}$. For $d=-8,-11$ the corresponding integers $j(\tau_0)$ are $8000,-32768$. Substitution into $Z^6\Delta=j^2/(j-1728)^3$ with the positive sign gives $T(\tau_0)=20/7,16/7$, respectively. At $d=-11$ use \eqref{eq:transport} for $\tau=3\tau_0+1$. At $d=-8$ first use it for $\xi=3\tau_0$, then use it for $2\xi$ and $(\xi-1)/2$. These last two points give the selected roots of $H_{-288}$. At $d=-88$ the same two degree-two steps from $\xi=\tau_0$ give the selected roots of $H_{-352}$, using the value $t(j(\xi))$ above. In both quartic fields the parent root $Y$ is uniquely specified by $H_{\rm parent}(Y)=\Phi_2(X,Y)=0$. Reduction of the latter equation modulo the quadratic parent polynomial is linear with invertible coefficient. The real root is identified by disjoint enclosing intervals.
+
+At $d=-4$ start at $\xi=2i$. Put $L=\theta_3(i)^4=\Gamma(1/4)^4/(4\pi^3)$, so that $\CS(-4)/\pi=2L$. The theta duplication formulas yield $E_4(2i)=33L^2/64$ and $E_6(2i)=189L^3/512$ (substitute $\theta_4(i)^4=L/2$ in the duplication formulas for the theta constants). Hence $j(\xi)=66^3$ and $T(\xi)=88/63$. Formula~\eqref{eq:transport} now applies at $2\xi$ and $(\xi-1)/2$ with the same rational parent and gives both evaluations at order discriminant $-64$.

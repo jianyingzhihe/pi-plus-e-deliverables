@@ -1,0 +1,500 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\emergencystretch=1.5em
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!45!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Gm}{\mathbb{G}_m}
+\newcommand{\Ering}{\mathbf{E}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\trdeg}{\operatorname{tr.deg}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Isom}{\operatorname{Isom}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Wr}{\operatorname{Wr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Ein}{\operatorname{Ein}}
+
+\title[Hyperbolic Affine Variety Rigidity on $\mathbf{E}$]{%
+Hyperbolic Affine Variety Rigidity $V(\mathbf{E}) = V(\overline{\mathbb{Q}})$,\\
+Rational-Function Classification, and Radical Exclusions\\
+in the Ring of $E$-Function Values}
+
+\author{Wenkang Wei}
+\email{yizhilouyi@mail.ustc.edu.cn}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Let $\mathbf{E} \subset \mathbb{C}$ denote the $\overline{\mathbb{Q}}$-algebra of values of Siegel $E$-functions at algebraic points. Following Fischler--Rivoal (2026), who proved that $\mathbf{E}$ is not a field, and Fraccaro--Lapierre (2026), who determined its unit group $\mathbf{E}^\times = \overline{\mathbb{Q}}^\times \exp(\overline{\mathbb{Q}})$, we establish an exact Zariski-closure entire-curve lifting principle for arbitrary affine varieties $V \subset \mathbb{A}^n_{\overline{\mathbb{Q}}}$: every point $x \in V(\mathbf{E})$ extends to a holomorphic map $\Phi : \mathbb{C}^\times \to V(\mathbb{C})$ with $\Phi(1) = x$, meromorphic at $0$ with Laurent series in $\overline{\mathbb{Q}}((t))$ and exponential-type growth at $\infty$, whose complex Zariski closure equals $\overline{\{x\}}^{\mathrm{Zar}/\overline{\mathbb{Q}}} \otimes_{\overline{\mathbb{Q}}} \mathbb{C}$.
+
+This yields a sweeping geometric rigidity principle: for every Brody-hyperbolic affine variety $V$ over $\overline{\mathbb{Q}}$, one has $V(\mathbf{E}) = V(\overline{\mathbb{Q}})$. We derive five families of unconditional consequences going far beyond $\mathbf{E}^\times$:
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em]
+  \item a complete classification of $\mathcal{R}(\xi) := \{R \in \overline{\mathbb{Q}}(X) : R(\xi) \in \mathbf{E}\}$ for every $\xi \in \mathbf{E} \setminus \overline{\mathbb{Q}}$ and a sharp M\"obius-puncture bound $|S(\xi)| \le 2$ for every $\xi \in \mathbb{C} \setminus \overline{\mathbb{Q}}$;
+  \item a complete classification of $C(\mathbf{E})$ on all irreducible affine curves $C \subset \mathbb{A}^n_{\overline{\mathbb{Q}}}$ (smooth or singular) by the Euler characteristic $\chi(\widetilde{C})$ of the normalization;
+  \item an exact characterization of algebraic radicals of polynomials in $e^\alpha$: for $P \in \overline{\mathbb{Q}}[X]\setminus\{0\}$, $d \ge 2$, and $\alpha \in \overline{\mathbb{Q}}^\times$, one has $(P(e^\alpha))^{1/d} \in \mathbf{E}$ if and only if $P(X) = c X^k Q(X)^d$ (in particular $\sqrt{a + b e^\alpha} \notin \mathbf{E}$ for all $a,b,\alpha \in \overline{\mathbb{Q}}^\times$);
+  \item higher-dimensional rigidity for affine abelian complements $A \setminus D$ (where $\mathcal{O}(A\setminus D)^\times = \overline{\mathbb{Q}}^\times$), affine hyperplane complements $\mathbb{A}^n \setminus \bigcup_{j=1}^{2n} H_j$, nonlinear hypersurface complements (via Ru's Second Main Theorem), semi-abelian subvarieties, and affine Fermat hypersurfaces $\sum_{i=1}^k a_i X_i^d = 1$ ($d > k(k-1)$);
+  \item an independent, cohomology-free proof of $\mathbf{E}^\times = \overline{\mathbb{Q}}^\times \exp(\overline{\mathbb{Q}})$ via Rosenlicht's unit theorem, cyclic-quotient uniqueness, and a Wronskian leading Laurent term formula.
+\end{enumerate}
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+Recall that a \emph{Siegel $E$-function} (in the strict sense) is an entire power series
+\[
+  f(z) = \sum_{n=0}^\infty \frac{a_n}{n!} z^n \in \Qbar[[z]]
+\]
+satisfying a nonzero linear differential equation over $\Qbar(z)$ such that all coefficients $a_n$ lie in a single number field $K$, the houses $\max_{\sigma: K \hookrightarrow \C} |\sigma(a_n)|$ grow at most exponentially ($O(C^n)$), and there exist positive integers $D_n = O(C^n)$ with $D_n a_k \in \OO_K$ for all $0 \le k \le n$. The set
+\[
+  \Ering := \{ f(\alpha) : f \text{ is an } E\text{-function},\ \alpha \in \Qbar \} \subset \C
+\]
+is a $\Qbar$-subalgebra of $\C$. Since $f(0) \in \Qbar$ is the value at $z=1$ of a constant $E$-function, and for $\alpha \in \Qbar^\times$ the scaled series $f(\alpha z)$ is again an $E$-function, every element of $\Ering$ is realized as $f(1)$ for some $E$-function $f$. (By Lepetit's extension~\cite{Lepetit2021} of Andr\'e's theorem to Siegel's broad sense, every theorem below holds verbatim for the broad-sense ring $\Ering_w$ as well; for concreteness we work in the strict class where Andr\'e~\cite{Andre2000I,Andre2000II} and Beukers~\cite{Beukers2006} apply directly.)
+
+In October 2026, Fischler and Rivoal~\cite{FischlerRivoal2026} proved that $\Ering$ is not a field (and is neither Noetherian nor factorial), showing that elements such as $e+1$ and $J_0(1)$ are non-units in $\Ering$, and conjectured that the unit group of $\Ering$ is precisely $\Qbar^\times \exp(\Qbar)$. In November 2026, Fraccaro and Lapierre~\cite{FraccaroLapierre2026} resolved this conjecture completely, proving
+\begin{equation}\label{eq:E-units}
+  \Ering^\times = \Qbar^\times \exp(\Qbar).
+\end{equation}
+Viewed geometrically, \eqref{eq:E-units} classifies the $\Ering$-points of the affine curve $\Gm = \{XY = 1\} \subset \A^2_{\Qbar}$, whose Euler characteristic is $\chi(\Gm) = 0$.
+
+The purpose of this paper is to lift the Tannakian--Kummer--Pianzola mechanism from $\Gm$ to \emph{arbitrary} affine algebraic varieties $V \subset \A^n_{\Qbar}$, proving a sharp Zariski-closure lifting theorem (Theorem~\ref{thm:lifting}) that converts Brody hyperbolicity and Nevanlinna algebraic degeneracy directly into Diophantine rigidity for $V(\Ering)$. In addition, we give an independent, completely cohomology-free proof of~\eqref{eq:E-units} using only Beukers' theorem, Rosenlicht's unit theorem, and a Wronskian leading Laurent term computation (Theorem~\ref{thm:independent-units}).
+
+\begin{theorem}[Exact Zariski-Closure Entire-Curve Lifting]\label{thm:lifting}
+Let $V \subset \A^n_{\Qbar}$ be an affine algebraic variety defined over $\Qbar$, and let $x = (x_1, \dots, x_n) \in V(\Ering)$. Then there exist an integer $q \ge 1$ and a holomorphic map
+\[
+  \Phi = (\tilde{f}_1, \dots, \tilde{f}_n) : \C^\times \longrightarrow V(\C)
+\]
+with the following properties:
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em]
+  \item $\Phi(1) = x$;
+  \item each coordinate $\tilde{f}_i(t)$ is meromorphic on $\C$ with poles at most at $t = 0$, has Laurent expansion at $t = 0$ lying in $\Qbar((t))$, and satisfies $|\tilde{f}_i(t)| \le C(|t|^N + |t|^{-N})\exp(C|t|^q)$ on $\C^\times$ for constants $C, N > 0$;
+  \item the complex Zariski closure of $\Phi(\C^\times)$ in $\A^n_\C$ coincides with the base change of the $\Qbar$-Zariski closure of $x$:
+  \begin{equation}\label{eq:exact-zariski}
+    \overline{\Phi(\C^\times)}^{\mathrm{Zar}} \;=\; \overline{\{x\}}^{\mathrm{Zar}/\Qbar} \times_{\Qbar} \C.
+  \end{equation}
+  In particular, $\dim \overline{\Phi(\C^\times)}^{\mathrm{Zar}} = \trdeg_{\Qbar}\Qbar(x_1,\dots,x_n)$, and $\Psi(w) := \Phi(e^w) : \C \to V(\C)$ is a non-constant entire curve whenever $x \notin V(\Qbar)$.
+\end{enumerate}
+\end{theorem}
+
+The immediate geometric consequence of Theorem~\ref{thm:lifting} is that Brody hyperbolicity forces all $\Ering$-points to be algebraic:
+
+\begin{corollary}[Brody-Hyperbolic Affine Rigidity]\label{cor:brody}
+Let $V \subset \A^n_{\Qbar}$ be an affine variety defined over $\Qbar$. If $V(\C)$ is Brody hyperbolic (i.e., every holomorphic map $\C \to V(\C)$ is constant), then $V(\Ering) = V(\Qbar)$.
+\end{corollary}
+
+Theorem~\ref{thm:lifting} and Corollary~\ref{cor:brody} yield complete classifications in dimension $1$ and new unconditional exclusions in all dimensions:
+
+\begin{theorem}[Rational Functions Preserving $\Ering$ and Sharp M\"obius Trichotomy]\label{thm:rational}
+\leavevmode
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em]
+  \item For every $\xi \in \Ering \setminus \Qbar$, the $\Qbar$-algebra $\mathcal{R}(\xi) := \{R \in \Qbar(X) : R(\xi) \in \Ering\}$ is
+  \[
+    \mathcal{R}(\xi) \;=\;
+    \begin{cases}
+      \Qbar\big[X, (X - a_0)^{-1}\big], & \text{if } \xi = a_0 + c_0 e^{\beta_0} \text{ for (unique) } a_0 \in \Qbar,\ c_0, \beta_0 \in \Qbar^\times, \\
+      \Qbar[X], & \text{otherwise.}
+    \end{cases}
+  \]
+  In particular, if $R \in \Qbar(X)$ has at least two distinct finite poles, then $R(\xi) \notin \Ering$ for every $\xi \in \Ering \setminus \Qbar$.
+  \item For every transcendental $\xi \in \C \setminus \Qbar$, set
+  \[
+    S(\xi) \;:=\; \big\{a \in \Qbar : (\xi - a)^{-1} \in \Ering\big\} \;\cup\; \big(\{\infty\} \text{ if } \xi \in \Ering\big) \;\subset\; \PP^1(\Qbar).
+  \]
+  Then $|S(\xi)| \le 2$ unconditionally, and $|S(\xi)| = 2$ if and only if $\xi \in \PGL_2(\Qbar) \cdot \exp(\Qbar^\times)$. This bound is sharp: $\xi = (1+e)^{-1} \notin \Ering$ achieves $S(\xi) = \{0, 1\}$.
+  \item Let $R_1, R_2 \in \Qbar(X)$ be non-constant, and let $\Qbar(R_1, R_2) = \Qbar(u)$ be their L\"uroth field, writing $R_i = \widetilde{R}_i(u)$. If $\big|\mathrm{Poles}_u(\widetilde{R}_1) \cup \mathrm{Poles}_u(\widetilde{R}_2)\big| \ge 3$ in $\PP^1(\Qbar)$, then for every $\xi \in \C \setminus \Qbar$ at least one of $R_1(\xi), R_2(\xi)$ fails to lie in $\Ering$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Complete Classification of $C(\Ering)$ on Irreducible Affine Curves]\label{thm:curves}
+Let $C \subset \A^n_{\Qbar}$ be an irreducible affine curve (smooth or singular) defined over $\Qbar$, with normalization $\nu : \widetilde{C} = \overline{C} \setminus S \to C$, where $\overline{C}$ has genus $g \ge 0$ and $s = |S| \ge 1$. Let $\chi(\widetilde{C}) = 2 - 2g - s$.
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em]
+  \item ($\chi(\widetilde{C}) = +1$, i.e., $\widetilde{C} \cong \A^1$): $C(\Ering)$ contains arbitrary transcendental points (every $\xi \in \Ering$ gives $\nu(\xi) \in C(\Ering)$).
+  \item ($\chi(\widetilde{C}) = 0$, i.e., $\widetilde{C} \cong \Gm$): identifying $\widetilde{C} \cong \Gm$ over $\Qbar$,
+  \[
+    C(\Ering) \;=\; \nu(\Ering^\times) \;=\; \nu\big(\Qbar^\times \exp(\Qbar)\big).
+  \]
+  \item ($\chi(\widetilde{C}) < 0$, i.e., $g \ge 2$, or $g = 1$ with $s \ge 1$, or $g = 0$ with $s \ge 3$):
+  \[
+    C(\Ering) \;=\; C(\Qbar) \qquad \text{unconditionally.}
+  \]
+\end{enumerate}
+\end{theorem}
+
+Applying Theorem~\ref{thm:curves} to cyclic covers of $\Gm$ via Riemann--Hurwitz completely characterizes all algebraic radicals of polynomials in $e^\alpha$ lying in $\Ering$:
+
+\begin{theorem}[Complete Characterization of Radicals $(P(e^\alpha))^{1/d} \in \Ering$]\label{thm:radicals}
+Let $P(X) \in \Qbar[X]$ be a nonzero polynomial, let $d \ge 2$ be an integer, and let $\alpha \in \Qbar^\times$. Then a $d$-th root $(P(e^\alpha))^{1/d}$ belongs to $\Ering$ if and only if
+\[
+  P(X) \;=\; c\, X^k\, Q(X)^d \qquad \text{for some } c \in \Qbar^\times,\ k \in \Z_{\ge 0},\ Q(X) \in \Qbar[X].
+\]
+In particular, $(a + b e^\alpha)^{1/d} \notin \Ering$ for all $a, b, \alpha \in \Qbar^\times$ and all integers $d \ge 2$; for instance, $\sqrt{1+e}$, $\sqrt{e-1}$, and $\sqrt{e^2-1}$ do not lie in $\Ering$.
+\end{theorem}
+
+In higher dimensions, Theorem~\ref{thm:lifting} pairs with classical hyperbolicity and Nevanlinna theorems to yield unconditional rigidity even when $\OO(V)^\times = \Qbar^\times$ has no non-constant units at all:
+
+\begin{theorem}[Higher-Dimensional Rigidity on $\Ering$]\label{thm:higher-dim}
+Let $V \subset \A^n_{\Qbar}$ be defined over $\Qbar$.
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em]
+  \item \emph{(Affine Abelian Complements; via Siu--Yeung~\cite{SiuYeung1996}).} If $A$ is an abelian variety over $\Qbar$ and $D \subset A$ is an ample divisor over $\Qbar$, then $V = A \setminus D$ is affine and $V(\Ering) = V(\Qbar)$.
+  \item \emph{(Hyperplane Complements; via Green~\cite{Green1972}).} If $L_1, \dots, L_{2n} \in \Qbar[X_1,\dots,X_n]$ are affine linear forms whose zero loci together with $H_\infty \subset \PP^n$ are in general position, then no $x \in \Ering^n \setminus \Qbar^n$ satisfies $L_j(x) \in \Ering^\times$ for all $j = 1, \dots, 2n$.
+  \item \emph{(Nonlinear Hypersurface Complements; via Ru~\cite{Ru2004}).} If $F_1, \dots, F_{n+1} \in \Qbar[X_1,\dots,X_n]$ define hypersurfaces whose projective closures together with $H_\infty$ are in general position in $\PP^n$, then any $x \in \Ering^n$ with $F_1(x), \dots, F_{n+1}(x) \in \Ering^\times$ has $\trdeg_{\Qbar}\Qbar(x_1,\dots,x_n) \le n-1$.
+  \item \emph{(Semi-Abelian Subvarieties; via Kawamata~\cite{Kawamata1980} / Noguchi--Winkelmann--Yamanoi~\cite{NWY2002}).} If $V \subset A$ is a closed affine subvariety of a semi-abelian variety $A$ over $\Qbar$, then for every $x \in V(\Ering)$, $\overline{\{x\}}^{\mathrm{Zar}/\Qbar}$ is a translate of a semi-abelian subvariety contained in $V$.
+  \item \emph{(Affine Fermat Hypersurfaces; via Green~\cite{Green1975}).} For $a_1,\dots,a_k \in \Qbar^\times$ and any integer $d > k(k-1)$, every point $x = (x_1,\dots,x_k) \in \Ering^k$ satisfying $\sum_{i=1}^k a_i x_i^d = 1$ admits a partition $\{1,\dots,k\} = I_0 \sqcup I_1 \sqcup \dots \sqcup I_r$ such that $x_i \in \Qbar$ for $i \in I_0$ ($\sum_{i \in I_0} a_i x_i^d = 1$), and for each $m \ge 1$, $|I_m| \ge 2$, $x_i/x_j \in \Qbar^\times$ ($i, j \in I_m$), and $\sum_{i \in I_m} a_i x_i^d = 0$.
+\end{enumerate}
+\end{theorem}
+
+\section{Proof of the Exact Zariski-Closure Entire-Curve Lifting Theorem}
+
+We prove Theorem~\ref{thm:lifting} from first principles, carefully handling a key subtlety: Beukers' Lifting Theorem~\cite[Theorem~1.3]{Beukers2006} lifts a constant polynomial relation $P(E(1)) = 0$ to a \emph{$z$-dependent} functional relation $Q(z, E(z)) \equiv 0$, NOT directly to a constant-coefficient relation $P(E(z)) \equiv 0$ (for example, $E(z) = (z\cos z, z\sin z)^T$ has singularities only at $0$ and $\infty$, satisfies $E_1(1)^2 + E_2(1)^2 = 1$, yet satisfies the $z$-dependent functional relation $E_1(z)^2 + E_2(z)^2 = z^2$). The Tannakian torsor section $H(t)$ cancels precisely this $z$-dependence.
+
+\subsection{Step 1: Desingularization and Regularity of Coordinate Vectors}
+Let $x = (x_1, \dots, x_n) \in V(\Ering)$. As noted in Section~1, there exist $E$-functions $f_1(z), \dots, f_n(z)$ with $f_i(1) = x_i$. Set $f_0(z) \equiv 1$, and let $V_{\mathrm{diff}} \subset \mathcal{O}(\C)$ be the finite-dimensional $\Qbar(z)$-vector space generated by $f_0, f_1, \dots, f_n$ and all their derivatives. Pick a $\Qbar(z)$-basis of $V_{\mathrm{diff}}$ consisting of $E$-functions. By Andr\'e~\cite{Andre2000I,Andre2000II} and Beukers' Desingularization Theorem~\cite[Theorem~1.5]{Beukers2006}, there exists a column vector $E(z) = (e_1(z), \dots, e_m(z))^T$ of $\Qbar(z)$-linearly independent $E$-functions spanning $V_{\mathrm{diff}}$ over $\Qbar(z)$ and satisfying a first-order linear differential system
+\begin{equation}\label{eq:ode-system}
+  E'(z) = A(z) E(z), \qquad A(z) \in M_m(\Qbar[z, z^{-1}]),
+\end{equation}
+whose only finite singularity is $z = 0$.
+
+\begin{lemma}\label{lem:laurent-coords}
+For every $E$-function $f(z) \in V_{\mathrm{diff}}$, the unique coordinate vector $v_f(z) \in \Qbar(z)^m$ such that $f(z) = v_f(z)^T E(z)$ lies in $\Qbar[z, z^{-1}]^m$. In particular, $v_f(1) \in \Qbar^m$ is well-defined and $f(1) = v_f(1)^T E(1)$.
+\end{lemma}
+
+\begin{proof}
+Suppose for contradiction that some coordinate of $v_f(z)$ has a pole of maximal order $k \ge 1$ at some $\xi \in \Qbar^\times$. Multiply $f(z) = v_f(z)^T E(z)$ by $(z - \xi)^k$ and evaluate at $z = \xi$. Because $f(z)$ is entire, $(z-\xi)^k f(z)\big|_{z=\xi} = 0$, giving a nontrivial $\Qbar$-linear relation $c^T E(\xi) = 0$ with $c = \lim_{z \to \xi} (z-\xi)^k v_f(z) \in \Qbar^m \setminus \{0\}$. Since $A(z) \in M_m(\Qbar[z, z^{-1}])$ is regular at $\xi \in \Qbar^\times$, Beukers' Lifting Theorem~\cite[Theorem~1.3 and Corollary~1.4]{Beukers2006} lifts $c^T E(\xi) = 0$ to a nontrivial linear relation $q(z)^T E(z) \equiv 0$ with $q(z) \in \Qbar[z]^m$ and $q(\xi) = c \neq 0$, contradicting the $\Qbar(z)$-linear independence of $e_1, \dots, e_m$.
+\end{proof}
+
+Applying Lemma~\ref{lem:laurent-coords} to $f_0 = 1$ and $f_1, \dots, f_n$, we obtain Laurent polynomial vectors $v_0, v_1, \dots, v_n \in \Qbar[z, z^{-1}]^m$ such that
+\[
+  v_0(z)^T E(z) \equiv 1, \qquad v_i(z)^T E(z) = f_i(z) \quad (1 \le i \le n),
+\]
+and at $z = 1$, $v_0(1)^T E(1) = 1$ and $v_i(1)^T E(1) = x_i$.
+
+\subsection{Step 2: Tannakian Subconnections and \texorpdfstring{$G$}{G}-Invariance of the Vanishing Ideal}
+Consider the algebraic vector bundle with connection $\mathcal{M} = (\OO_{\Gm}^m, \nabla = d - A(z)\,dz)$ on $\Gm = \Spec \Qbar[z, z^{-1}]$, and let $\langle \mathcal{M} \rangle^\otimes$ be the Tannakian subcategory of $\mathrm{Conn}(\Gm/\Qbar)$ generated by $\mathcal{M}$. Equip $\langle \mathcal{M} \rangle^\otimes$ with the fiber functor $\omega_1(\mathcal{V}, \nabla) := \mathcal{V}|_{z=1}$ to $\mathrm{Vec}_{\Qbar}$, and let
+\[
+  G \;:=\; \underline{\Aut}^\otimes(\omega_1) \;\subset\; \GL(\omega_1(\mathcal{M})) = \GL_m
+\]
+be the algebraic differential Galois group of $\mathcal{M}$ based at $z = 1$.
+
+\begin{lemma}[$G$-Invariance of $I_{E(1)}$]\label{lem:G-invariance}
+Let $I_{E(1)} := \{P \in \Qbar[Y_1,\dots,Y_m] : P(E(1)) = 0\}$. Then for every $P \in I_{E(1)}$ and every $g \in G(\C)$ (more generally, $g \in G(B)$ for any $\C$-algebra $B$), one has $P(g \cdot E(1)) = 0$.
+\end{lemma}
+
+\begin{proof}
+We first establish that $v_0(1)^T (g \cdot E(1)) = 1$ for all $g \in G(B)$. Consider the object $\mathcal{W}_1 := \mathcal{M}^\vee \oplus \OO_{\Gm} \in \langle \mathcal{M} \rangle^\otimes$, whose global sections are affine-linear polynomials $Q(z, Y) = u(z)^T Y + c(z)$ ($u \in \Qbar[z, z^{-1}]^m$, $c \in \Qbar[z, z^{-1}]$), with dual connection
+\[
+  (\nabla_{\partial_z} Q)(z, Y) \;=\; \frac{\partial Q}{\partial z}(z, Y) + \sum_{j=1}^m (A(z) Y)_j \frac{\partial Q}{\partial Y_j}(z, Y),
+\]
+satisfying $\frac{d}{dz}(Q(z, Y(z))) = (\nabla_{\partial_z} Q)(z, Y(z))$ for every solution $Y'(z) = A(z) Y(z)$. Let $\mathcal{I}_1 \subset \mathcal{W}_1$ be the submodule of sections $Q$ satisfying $Q(z, E(z)) \equiv 0$. Since $\frac{d}{dz}(Q(z, E(z))) = (\nabla_{\partial_z} Q)(z, E(z))$, $\mathcal{I}_1$ is stable under $\nabla_{\partial_z}$; since $\Qbar[z, z^{-1}]$ is a PID and $\mathcal{O}(\C)$ is an integral domain, $\mathcal{W}_1 / \mathcal{I}_1$ is torsion-free and hence locally free. Thus $\mathcal{I}_1$ is a subobject of $\mathcal{W}_1$ in $\langle \mathcal{M} \rangle^\otimes$. Consequently, its fiber $\omega_1(\mathcal{I}_1) \subset \omega_1(\mathcal{W}_1)$ is $G$-stable under the contragredient action $(g \cdot \ell)(Y) = \ell(g^{-1} Y)$ (which acts trivially on the constant summand $\OO_{\Gm}$). Because $L_0(z, Y) := v_0(z)^T Y - 1 \in \mathcal{I}_1(\Gm)$, we have $L_0(1, Y) = v_0(1)^T Y - 1 \in \omega_1(\mathcal{I}_1)$. For every $g \in G(B)$, the translate $Y \mapsto L_0(1, g Y) = v_0(1)^T (g Y) - 1$ belongs to $\omega_1(\mathcal{I}_1) \otimes_{\Qbar} B$. Every element of $\omega_1(\mathcal{I}_1)$ vanishes at $E(1)$ (as $Q(z, E(z)) \equiv 0 \Rightarrow Q(1, E(1)) = 0$), so $v_0(1)^T (g \cdot E(1)) = 1$.
+
+Now let $P = \sum_{k=0}^d P_k \in I_{E(1)}$ be an arbitrary polynomial of degree $\le d$ (with $P_k$ homogeneous of degree $k$). Homogenize $P$ via $\ell_0(Y) := v_0(1)^T Y$:
+\[
+  \widehat{P}(Y) \;:=\; \sum_{k=0}^d P_k(Y)\, (v_0(1)^T Y)^{d-k} \;\in\; \Sym^d\big((\Qbar^m)^\vee\big).
+\]
+Since $v_0(1)^T E(1) = 1$, we have $\widehat{P}(E(1)) = P(E(1)) = 0$. Because $z = 1$ is an ordinary point of~\eqref{eq:ode-system}, Beukers' Lifting Theorem~\cite[Theorem~1.3]{Beukers2006} produces a polynomial $\widehat{Q}(z, Y) \in \Qbar[z][Y_1,\dots,Y_m]_d$, homogeneous of degree $d$ in $Y$, such that $\widehat{Q}(z, E(z)) \equiv 0$ and $\widehat{Q}(1, Y) = \widehat{P}(Y)$.
+
+Let $\mathcal{J}_d \subset \Sym^d(\mathcal{M}^\vee)$ be the saturated $\OO_{\Gm}$-submodule of homogeneous degree-$d$ polynomials $Q(z, Y)$ over $\Qbar[z, z^{-1}]$ with $Q(z, E(z)) \equiv 0$. By the exact same differentiation argument as above, $\mathcal{J}_d$ is a subobject of $\Sym^d(\mathcal{M}^\vee)$ in $\langle \mathcal{M} \rangle^\otimes$, so $\omega_1(\mathcal{J}_d)$ is $G$-stable. Since $\widehat{P} = \widehat{Q}(1, \cdot) \in \omega_1(\mathcal{J}_d)$, for every $g \in G(B)$ the polynomial $Y \mapsto \widehat{P}(g Y)$ lies in $\omega_1(\mathcal{J}_d) \otimes_{\Qbar} B$ and therefore vanishes at $E(1)$:
+\[
+  0 \;=\; \widehat{P}(g \cdot E(1)) \;=\; \sum_{k=0}^d P_k(g \cdot E(1))\,\big(\underbrace{v_0(1)^T (g \cdot E(1))}_{=\,1}\big)^{d-k} \;=\; P(g \cdot E(1)). \qedhere
+\]
+\end{proof}
+
+\subsection{Step 3: Kummer Cover, Pianzola Trivialization, and Construction of \texorpdfstring{$\Phi$}{Phi}}
+Let $\omega_{\mathrm{can}} : \langle \mathcal{M} \rangle^\otimes \to \mathrm{Vect}(\Gm/\Qbar)$ be the canonical forgetful functor, and consider the sheaf of tensor isomorphisms
+\[
+  \mathcal{P} \;:=\; \underline{\Isom}^\otimes_{\Gm}(\omega_1 \otimes_{\Qbar} \OO_{\Gm},\; \omega_{\mathrm{can}}).
+\]
+By Tannakian duality, $\mathcal{P}$ is an \'etale right $G$-torsor over $\Gm = \Spec \Qbar[z, z^{-1}]$, whose fiber at $z = 1$ is canonically identified with $G = \underline{\Aut}^\otimes(\omega_1)$ (with basepoint $I_m$).
+
+\begin{lemma}[Kummer--Pianzola Trivialization]\label{lem:kummer-pianzola}
+There exist an integer $q \ge 1$ and a global section $H(t) \in (\pi_q^* \mathcal{P})(\Qbar[t, t^{-1}]) \subset \GL_m(\Qbar[t, t^{-1}])$ of the pullback of $\mathcal{P}$ along the Kummer cover $\pi_q : \Gm \to \Gm$, $t \mapsto z = t^q$, satisfying $H(1) = I_m$.
+\end{lemma}
+
+\begin{proof}
+Let $G^0$ be the identity component of $G$, and let $\Gamma := G / G^0$ be the finite constant component group over $\Qbar$. Pushing out $\mathcal{P}$ along $G \to \Gamma$ gives a finite \'etale $\Gamma$-torsor $\overline{\mathcal{P}}$ over $\Gm/\Qbar$. Since $\Qbar$ is algebraically closed of characteristic $0$, $\pi_1^{\text{\'et}}(\Gm/\Qbar, 1) \cong \widehat{\Z}$, so every connected finite \'etale cover of $\Gm$ is a Kummer cover $t \mapsto t^q$. Taking $q$ to be a multiple of the order of the monodromy image of $\overline{\mathcal{P}}$, the pullback $\pi_q^* \overline{\mathcal{P}}$ is trivial over $R_t := \Qbar[t, t^{-1}]$, with a global section $\bar{s}$ normalized (by constant $\Gamma$-translation) so that $\bar{s}(1) = 1 \in \Gamma$. Thus $\pi_q^* \mathcal{P}$ reduces to a $G^0$-torsor $\mathcal{P}_0$ over $\Spec R_t$ whose fiber at $t = 1$ is $G^0 \ni I_m$.
+
+It remains to verify $H^1_{\text{\'et}}(R_t, G^0) = \{1\}$ for every connected linear algebraic group $G^0$ over $\Qbar$ (see Pianzola~\cite[Proposition~2.1 and Corollary~2.2]{Pianzola2005}). Let $R_u = R_u(G^0)$ be the unipotent radical and $G^{\mathrm{red}} = G^0 / R_u$ the connected reductive quotient. Writing $G^{\mathrm{der}} = [G^{\mathrm{red}}, G^{\mathrm{red}}]$, the quotient $T = G^{\mathrm{red}} / G^{\mathrm{der}}$ is a torus $\Gm^r$, and $H^1_{\text{\'et}}(R_t, T) = \Pic(R_t)^r = 0$ because $R_t = \Qbar[t, t^{-1}]$ is a PID. For the semisimple group $G^{\mathrm{der}}$, let $\widetilde{G} \to G^{\mathrm{der}}$ be the simply connected cover with finite central kernel $\mu$. By Artin's vanishing theorem for the $1$-dimensional affine scheme $\Spec R_t$ over $\Qbar$, $H^2_{\text{\'et}}(R_t, \mu) = 0$; combined with $H^1_{\text{\'et}}(R_t, \widetilde{G}) = \{1\}$ (Harder~\cite{Harder1967}; Pianzola~\cite[Theorem~2.1]{Pianzola2005}), the exact sequence $H^1_{\text{\'et}}(R_t, \widetilde{G}) \to H^1_{\text{\'et}}(R_t, G^{\mathrm{der}}) \to H^2_{\text{\'et}}(R_t, \mu) = 0$ gives $H^1_{\text{\'et}}(R_t, G^{\mathrm{der}}) = \{1\}$, hence $H^1_{\text{\'et}}(R_t, G^{\mathrm{red}}) = \{1\}$. Finally, the unipotent radical $R_u$ has a normal filtration with quotients $\mathbb{G}_a$, and $H^1_{\text{\'et}}(R_t, \mathbb{G}_a) = H^1_{\mathrm{Zar}}(\Spec R_t, \OO) = 0$ since $\Spec R_t$ is affine, yielding $H^1_{\text{\'et}}(R_t, G^0) = \{1\}$.
+
+Therefore $\mathcal{P}_0$ admits a global section $H_0(t) \in \mathcal{P}_0(R_t) \subset (\pi_q^*\mathcal{P})(R_t)$. Its value $H_0(1)$ lies in $(\mathcal{P}_0)|_{t=1} = G^0(\Qbar)$. Right-translating by the constant element $H_0(1)^{-1} \in G^0(\Qbar)$ yields $H(t) := H_0(t) H_0(1)^{-1} \in (\pi_q^*\mathcal{P})(R_t)$ with $H(1) = I_m$.
+\end{proof}
+
+\subsection{Step 4: Proof of Theorem~\ref{thm:lifting} (Exact Zariski Closure)}
+Let $U(z) \in \GL_m(\mathcal{O}(\widetilde{\C^\times}))$ be the analytic fundamental solution matrix of $U'(z) = A(z) U(z)$ on the universal cover $\widetilde{\C^\times}$ normalized by $U(1) = I_m$. Parallel transport from $1$ to $z$ is compatible with tensor products and duals, so $U(z) \in \mathcal{P}(\mathcal{O}(\widetilde{\C^\times}))$, and since $E'(z) = A(z) E(z)$, we have the exact identity
+\[
+  E(z) \;=\; U(z) E(1).
+\]
+Comparing the two sections $U(t^q)$ and $H(t)$ of the right $G$-torsor $\pi_q^*\mathcal{P}$ over $\mathcal{O}(\widetilde{\C^\times})$, their ratio
+\[
+  g(t) \;:=\; H(t)^{-1} U(t^q) \;\in\; G\big(\mathcal{O}(\widetilde{\C^\times})\big)
+\]
+takes values in $G$. Define the holomorphic vector on $\C^\times$:
+\[
+  \widetilde{E}(t) \;:=\; H(t)^{-1} E(t^q) \;=\; H(t)^{-1} U(t^q) E(1) \;=\; g(t) \cdot E(1),
+\]
+and define $\Phi = (\tilde{f}_1, \dots, \tilde{f}_n) : \C^\times \to \C^n$ by
+\[
+  \tilde{f}_i(t) \;:=\; v_i(1)^T \widetilde{E}(t) \qquad (i = 1, \dots, n).
+\]
+
+We check properties (1)--(3) of Theorem~\ref{thm:lifting}:
+\begin{itemize}[leftmargin=1.8em]
+  \item \emph{Property (1):} Since $H(1) = I_m$, $\widetilde{E}(1) = E(1)$, hence $\tilde{f}_i(1) = v_i(1)^T E(1) = x_i$ and $\Phi(1) = x$.
+  \item \emph{Property (2):} Every $e_j(z)$ is an entire $E$-function, hence single-valued on $\C$ with Taylor series in $\Qbar[[z]]$ and growth $|e_j(z)| \le C_0 e^{C_0 |z|}$. Therefore $E(t^q)$ is entire with Taylor series in $\Qbar[[t]]^m$ and growth $O(e^{C_0 |t|^q})$. Because $H(t)^{-1} \in \GL_m(\Qbar[t, t^{-1}])$ and $v_i(1) \in \Qbar^m$, each $\tilde{f}_i(t)$ is single-valued holomorphic on $\C^\times$, meromorphic at $t=0$ with Laurent series in $\Qbar((t))$, and satisfies $|\tilde{f}_i(t)| \le C(|t|^N + |t|^{-N}) e^{C |t|^q}$.
+  \item \emph{Landing in $V$ and Property (3):} Let $I_{\Qbar}(x) := \{F \in \Qbar[X_1,\dots,X_n] : F(x) = 0\}$ and $I_\C(\Phi) := \{F \in \C[X_1,\dots,X_n] : F(\Phi(t)) \equiv 0\}$. For any $F \in I_{\Qbar}(x)$, the polynomial $P(Y) := F(v_1(1)^T Y, \dots, v_n(1)^T Y) \in \Qbar[Y_1,\dots,Y_m]$ satisfies $P(E(1)) = F(x) = 0$. By Lemma~\ref{lem:G-invariance} applied to $g(t) \in G(\mathcal{O}(\widetilde{\C^\times}))$,
+  \[
+    F(\Phi(t)) \;=\; P(\widetilde{E}(t)) \;=\; P(g(t) \cdot E(1)) \;\equiv\; 0 \qquad \forall\, t \in \C^\times.
+  \]
+  In particular, taking $F$ among the defining equations of $V$, $\Phi(\C^\times) \subset V(\C)$, and $I_{\Qbar}(x) \otimes_{\Qbar} \C \subseteq I_\C(\Phi)$. Conversely, since every coordinate $\tilde{f}_i(t)$ has Laurent expansion at $t=0$ in $\Qbar((t))$, the homogeneous linear system determining which polynomials $F \in \C[X_1,\dots,X_n]_{\le D}$ satisfy $F(\tilde{f}_1(t),\dots,\tilde{f}_n(t)) \equiv 0$ has all its matrix entries in $\Qbar$. Thus $I_\C(\Phi)$ is generated by $I_{\Qbar}(\Phi) := I_\C(\Phi) \cap \Qbar[X_1,\dots,X_n]$. Every $F \in I_{\Qbar}(\Phi)$ satisfies $F(x) = F(\Phi(1)) = 0$, so $I_{\Qbar}(\Phi) \subseteq I_{\Qbar}(x)$. Hence $I_\C(\Phi) = I_{\Qbar}(x) \otimes_{\Qbar} \C$, which is precisely~\eqref{eq:exact-zariski}. \qed
+\end{itemize}
+
+\begin{example}[Stress test with a $z$-dependent functional relation]
+For $E(z) = (z\cos z, z\sin z)^T$, one has $A(z) = \bigl(\begin{smallmatrix} 1/z & -1 \\ 1 & 1/z \end{smallmatrix}\bigr) \in M_2(\Q[z,z^{-1}])$ (no finite singularities on $\C^\times$), $E(1) = (\cos 1, \sin 1)^T$ satisfies $Y_1^2 + Y_2^2 = 1$, whereas $E(z)$ satisfies $e_1(z)^2 + e_2(z)^2 = z^2$. Here $z^{-2}(Y_1^2 + Y_2^2)$ is horizontal in $\Sym^2(\mathcal{M}^\vee)$, so $G = \SO_2$, $H(z) = z I_2 \in \mathcal{P}(\Q[z,z^{-1}])$, $g(z) = H(z)^{-1} U(z) \in \SO_2$, and $\widetilde{E}(z) = H(z)^{-1} E(z) = (\cos z, \sin z)^T$ automatically strips the factor $z$ and lands on $Y_1^2 + Y_2^2 = 1$.
+\end{example}
+
+\section{Independent Cohomology-Free Proof of \texorpdfstring{$\mathbf{E}^\times = \overline{\mathbb{Q}}^\times \exp(\overline{\mathbb{Q}})$}{E* = Qbar* exp(Qbar)}}
+
+Before deriving our geometric applications of Theorem~\ref{thm:lifting}, we record a self-contained proof of~\eqref{eq:E-units} that uses \emph{neither} Pianzola's $H^1 = 1$ vanishing theorem \emph{nor} Hadamard factorization / growth estimates.
+
+\begin{theorem}[Independent Proof of Fraccaro--Lapierre~\cite{FraccaroLapierre2026}]\label{thm:independent-units}
+$\Ering^\times = \Qbar^\times \exp(\Qbar)$.
+\end{theorem}
+
+\begin{proof}
+The inclusion $\Qbar^\times \exp(\Qbar) \subseteq \Ering^\times$ is immediate since $c e^{\pm \beta}$ are values of $c e^{\pm \beta z}$ at $z=1$. Conversely, let $f(1) g(1) = 1$ for $E$-functions $f, g$. Form the desingularized system $E'(z) = A(z) E(z)$ with $A(z) \in M_m(\Qbar[z, z^{-1}])$ for $\{1, f, g\}$ as in Section~2.1, so $f(z) = v_f(z)^T E(z)$ and $g(z) = v_g(z)^T E(z)$ with $v_f, v_g \in \Qbar[z, z^{-1}]^m$.
+
+Let $L / \C(z)$ be the Picard--Vessiot field of $Y' = A(z) Y$ generated by the fundamental matrix $U(z)$ ($U(1) = I_m$), with differential Galois group $G_\C = G \times_{\Qbar} \C$ acting by $\sigma(U(z)) = U(z)\sigma$. Since $E(z) = U(z) E(1)$, evaluating $\sigma(E(z)) = U(z)\sigma E(1)$ at $z=1$ yields $\sigma(f)(1) = v_f(1)^T (\sigma \cdot E(1))$ and $\sigma(g)(1) = v_g(1)^T (\sigma \cdot E(1))$. Applying Lemma~\ref{lem:G-invariance} to $P(Y) = (v_f(1)^T Y)(v_g(1)^T Y) - 1$ gives
+\[
+  \sigma(f)(1) \cdot \sigma(g)(1) \;=\; 1 \qquad \forall\, \sigma \in G(\C).
+\]
+Restrict to the connected identity component $G^0$. Since $A(z)$ has no singularities on $\C^\times$, the finite Galois extension $L^{G^0} / \C(z)$ is unramified outside $\{0, \infty\}$, so $L^{G^0} = \C(t)$ with $t^d = z$ for some $d \ge 1$ (choosing the branch with $t=1$ at $z=1$). The map $\sigma \mapsto \sigma(f)(1)$ is an invertible regular function on the connected algebraic group $G^0_\C$; by Rosenlicht's Unit Theorem~\cite{Rosenlicht1961}, there exists an algebraic character $\chi : G^0_\C \to \Gm$ such that
+\[
+  \sigma(f)(1) \;=\; \chi(\sigma)\, f(1) \qquad \forall\, \sigma \in G^0(\C).
+\]
+
+Let $L_f \in \C(t)[\partial_t]$ be the unique monic differential operator of minimal order $r$ annihilating $f(t^d)$. Since $f(t^d) \in \Qbar[[t]]$, every $\tau \in \Aut(\C/\Qbar)$ fixes $L_f$ by minimality, so $L_f \in \Qbar(t)[\partial_t]$. By Picard--Vessiot theory over $\C(t) = L^{G^0}$, the solution space $W := \ker_\C(L_f) \subset L$ coincides with the cyclic $G^0$-module $\mathrm{span}_\C(G^0 \cdot f(t^d))$. Set
+\[
+  K_0 \;:=\; \{w \in W : w(1) = 0\}.
+\]
+Because every solution of $Y' = A(z)Y$ is holomorphic near the ordinary point $z=1$ (hence $t=1$), $K_0$ is well-defined, has codimension $1$ in $W$ (as $f(1) \neq 0$), and is $G^0$-invariant: if $w = \sum c_i \tau_i(f) \in K_0$, then $(\sigma w)(1) = \chi(\sigma) w(1) = 0$. Let $P_t \in \C(t)[\partial_t]$ be the monic Wronskian operator of order $r-1$ with kernel $K_0$:
+\[
+  P_t(y) \;:=\; \frac{\Wr_t(w_1, \dots, w_{r-1}, y)}{\Wr_t(w_1, \dots, w_{r-1})},
+\]
+where $w_1,\dots,w_{r-1}$ is a $\C$-basis of $K_0$. Because $K_0$ is $G^0$-invariant, $P_t$ is $G^0$-invariant, so $P_t \in L^{G^0}[\partial_t] = \C(t)[\partial_t]$. Moreover, $h(t) := P_t(f(t^d)) \neq 0$ satisfies $\sigma(h) = \chi(\sigma) h$ for all $\sigma \in G^0$, so $u(t) := h'(t)/h(t) \in L^{G^0} = \C(t)$, giving a monic factorization $L_f = (\partial_t - u(t)) \circ P_t$ in $\C(t)[\partial_t]$.
+
+\emph{Cyclic-Quotient Uniqueness ($\implies P_t, u \in \Qbar(t)$).} Every monic factorization $L_f = L_1 \circ P$ in $\C(t)[\partial_t]$ with $\ord(L_1) = 1$ yields a $G^0$-invariant hyperplane $K = \ker(P) \subset W$ with $1$-dimensional quotient $W/K \cong \C_\psi$ for some character $\psi$ of $G^0$. Because $W$ is cyclic as a $G^0$-module (generated by $f(t^d)$), any surjective $G^0$-map $W \to \C_\psi$ is uniquely determined up to scalar by its value on $f(t^d)$, so $K$ is uniquely determined by $\psi$; moreover, at most $r = \dim W$ distinct characters can occur as quotients of $W$. Hence $L_f \in \Qbar(t)[\partial_t]$ admits at most $r$ monic factorizations $L_f = (\partial_t - u) \circ P$ over $\C(t)$. Since $\Aut(\C/\Qbar)$ permutes this finite set, every such factor has coefficients in $\Qbar(t)$; in particular, $P_t \in \Qbar(t)[\partial_t]$ and $u(t) \in \Qbar(t)$.
+
+Since $f(t^d)$ is entire with Taylor series in $\Qbar[[t]]$ and $P_t \in \Qbar(t)[\partial_t]$, the nonzero function $h(t) = P_t(f(t^d))$ is single-valued meromorphic on $\C$ with Laurent series at $t=0$ in $\Qbar((t))$. As $h'(t)/h(t) = u(t) \in \Qbar(t)$, all finite poles of $u(t)$ are simple with integer residues, so $u(t) = Q'(t) + \sum_j n_j/(t - \alpha_j)$ for $Q \in \Qbar[t]$ ($Q(0) = 0$), $n_j \in \Z$, $\alpha_j \in \Qbar$. Integrating gives $h(t) = C_0 R(t) e^{Q(t)}$ with $R(t) = \prod_j (t-\alpha_j)^{n_j} \in \Qbar(t)^\times$ and $C_0 \in \C^\times$. Comparing leading Laurent coefficients at $t=0$ in $\Qbar((t))$ forces $C_0 \in \Qbar^\times$.
+
+Finally, choose a basis $\tilde{w}_1, \dots, \tilde{w}_{r-1}$ of $K_0$ with strictly increasing vanishing orders $1 \le d_1 < \dots < d_{r-1}$ at $t=1$, normalized by $\tilde{w}_i(t) = (t-1)^{d_i} + O((t-1)^{d_i+1})$. Since $f(t^d) = f(1) + O(t-1)$ has order $0$, the Vandermonde leading-term formula for Wronskians yields
+\[
+  \Wr_t(\tilde{w}_1,\dots,\tilde{w}_{r-1}) = \Bigl(\prod_{1 \le i < j \le r-1} (d_j - d_i)\Bigr) (t-1)^{\sum d_i - \binom{r-1}{2}} \big(1 + O(t-1)\big),
+\]
+\[
+  \Wr_t(\tilde{w}_1,\dots,\tilde{w}_{r-1}, f(t^d)) = f(1)\Bigl(\prod_{i<j}(d_j-d_i)\Bigr)\Bigl(\prod_{i=1}^{r-1}(-d_i)\Bigr)(t-1)^{\sum d_i - \binom{r}{2}}\big(1 + O(t-1)\big).
+\]
+Dividing cancels the Vandermonde factor and gives $\ord_{t=1} h(t) = -(r-1)$ with leading Laurent coefficient
+\[
+  \lim_{t \to 1} (t-1)^{r-1} h(t) \;=\; (-1)^{r-1}\Bigl(\prod_{i=1}^{r-1} d_i\Bigr) f(1).
+\]
+On the other hand, $h(t) = C_0 R(t) e^{Q(t)}$ has leading Laurent coefficient at $t=1$ equal to $C_0 \cdot \lim_{t\to 1}((t-1)^{r-1} R(t)) \cdot e^{Q(1)} \in \Qbar^\times e^{Q(1)}$. Hence $f(1) \in \Qbar^\times e^{Q(1)} \subset \Qbar^\times \exp(\Qbar)$.
+\end{proof}
+
+\section{Rational Functions Preserving \texorpdfstring{$\mathbf{E}$}{E} and Sharp M\"obius Trichotomy}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rational}]
+\emph{(a)} Let $\xi \in \Ering \setminus \Qbar$ and $R(X) = P(X)/Q(X) \in \Qbar(X)$ with $\gcd(P, Q) = 1$, $Q$ monic, $\deg Q \ge 1$. Choose B\'ezout polynomials $U, V \in \Qbar[X]$ with $U P + V Q = 1$. If $R(\xi) \in \Ering$, then $Q(\xi)^{-1} = U(\xi) R(\xi) + V(\xi) \in \Ering$. Factoring $Q(X) = \prod_{j=1}^r (X - a_j)^{m_j}$ with distinct $a_j \in \Qbar$ and $m_j \ge 1$, multiplying $Q(\xi)^{-1}$ by $(X-a_j)^{m_j - 1} \prod_{i \neq j} (X-a_i)^{m_i}$ evaluated at $\xi \in \Ering$ gives $(\xi - a_j)^{-1} \in \Ering$ for every $j = 1, \dots, r$. Hence $\xi - a_j \in \Ering^\times = \Qbar^\times \exp(\Qbar)$, so $\xi = a_j + c_j e^{\beta_j}$ with $c_j, \beta_j \in \Qbar^\times$ (since $\xi \notin \Qbar$). If there existed two distinct finite poles $a_1 \neq a_2$, then $c_1 e^{\beta_1} - c_2 e^{\beta_2} = a_2 - a_1 \neq 0$, contradicting the Lindemann--Weierstrass theorem (whether $\beta_1 = \beta_2$ or $\beta_1 \neq \beta_2$). Thus at most one finite pole $a_0$ can occur, and it occurs if and only if $\xi = a_0 + c_0 e^{\beta_0}$ (which uniquely determines $a_0$ by the same Lindemann--Weierstrass check). Conversely, if $\xi = a_0 + c_0 e^{\beta_0}$, then $(\xi - a_0)^{-1} = c_0^{-1} e^{-\beta_0} \in \Ering$, so $\Qbar[X, (X-a_0)^{-1}] \subseteq \mathcal{R}(\xi)$.
+
+\emph{(b)} Let $\xi \in \C \setminus \Qbar$. If $\infty \in S(\xi)$, then $\xi \in \Ering \setminus \Qbar$ and part~(a) implies $|S(\xi) \cap \Qbar| \le 1$, so $|S(\xi)| \le 2$, with equality if and only if $\xi = a_0 + c_0 e^{\beta_0} \in \PGL_2(\Qbar)\cdot\exp(\Qbar^\times)$. Now suppose $a_1, a_2 \in S(\xi) \cap \Qbar$ are distinct, and set $u_i := (\xi - a_i)^{-1} \in \Ering$. From $u_1 - u_2 = (a_1 - a_2) u_1 u_2$ we obtain the exact identity
+\[
+  \big((a_1 - a_2) u_1 + 1\big)\big((a_1 - a_2) u_2 - 1\big) \;=\; -1,
+\]
+where $(a_1 - a_2) u_1 + 1 = (\xi - a_2)/(\xi - a_1) \in \Ering$ and $(a_1 - a_2) u_2 - 1 = -(\xi - a_1)/(\xi - a_2) \in \Ering$. Thus $(\xi - a_2)/(\xi - a_1) \in \Ering^\times$, so $(\xi - a_2)/(\xi - a_1) = c e^\beta$ ($c, \beta \in \Qbar^\times$ as $\xi \notin \Qbar$), giving $\xi = (a_2 - a_1 c e^\beta)/(1 - c e^\beta) \in \PGL_2(\Qbar)\cdot\exp(\Qbar^\times)$. Conversely, any $\xi = (a_2 - a_1 c e^\beta)/(1 - c e^\beta)$ with $a_1 \neq a_2 \in \Qbar$ and $c, \beta \in \Qbar^\times$ satisfies $(\xi - a_1)^{-1} = (1 - c e^\beta)/(a_2 - a_1) \in \Ering$ and $(\xi - a_2)^{-1} = (1 - c^{-1} e^{-\beta})/(a_1 - a_2) \in \Ering$. Finally, if three distinct finite $a_1, a_2, a_3$ lay in $S(\xi)$, then $r_1 := (\xi - a_2)/(\xi - a_1) = c_1 e^{\beta_1}$ and $r_2 := (\xi - a_3)/(\xi - a_1) = c_2 e^{\beta_2}$ ($\beta_1, \beta_2 \in \Qbar^\times$) would satisfy the identity
+\[
+  (a_2 - a_3) + (a_3 - a_1) r_1 + (a_1 - a_2) r_2 \;=\; 0,
+\]
+contradicting Lindemann--Weierstrass since all three coefficients are nonzero algebraic numbers. For sharpness, $\xi = (1+e)^{-1} \notin \Ering$ (as $1+e \notin \Ering^\times$) achieves $\xi^{-1} = 1+e \in \Ering$ and $(\xi - 1)^{-1} = -1 - e^{-1} \in \Ering$.
+
+\emph{(c)} Let $u \in \Qbar(X)$ generate $\Qbar(R_1, R_2) = \Qbar(u)$, and let $S_u := \mathrm{Poles}_u(\widetilde{R}_1) \cup \mathrm{Poles}_u(\widetilde{R}_2) \subset \PP^1(\Qbar)$. The image $C \subset \A^2_{\Qbar}$ of $(\widetilde{R}_1, \widetilde{R}_2) : \PP^1 \setminus S_u \to \A^2$ is an irreducible affine curve whose normalization is $\widetilde{C} = \PP^1 \setminus S_u$, with $\chi(\widetilde{C}) = 2 - |S_u| \le -1 < 0$. By Theorem~\ref{thm:curves}(3) below, $C(\Ering) = C(\Qbar)$. If $R_1(\xi), R_2(\xi) \in \Ering$, then $(R_1(\xi), R_2(\xi)) \in C(\Qbar)$, forcing $\xi \in \Qbar$.
+\end{proof}
+
+\begin{remark}[Sharpness of the L\"uroth-field condition]
+Counting poles in the original variable $X$ rather than the L\"uroth coordinate $u$ fails: $R_1(X) = X^2$ and $R_2(X) = (X^2 - 1)^{-1}$ have three $X$-poles $\{\infty, +1, -1\}$, yet at $\xi = \sqrt{1+e} \notin \Ering$ both $R_1(\xi) = 1+e \in \Ering$ and $R_2(\xi) = e^{-1} \in \Ering$, because $\Qbar(R_1, R_2) = \Qbar(X^2)$ has only two $u$-poles $\{\infty, 1\}$.
+\end{remark}
+
+\section{Classification of \texorpdfstring{$\mathbf{E}$}{E}-Points on Affine Curves and Radical Exclusions}
+
+\begin{proof}[Proof of Theorem~\ref{thm:curves}]
+Part~(1) is immediate because $\nu : \A^1 \to C$ is polynomial over $\Qbar$, so $\nu(\Ering) \subseteq C(\Ering)$.
+
+Now assume $\chi(\widetilde{C}) \le 0$, and let $x \in C(\Ering) \setminus C(\Qbar)$. By Theorem~\ref{thm:lifting}, there is a non-constant holomorphic map $\Phi : \C^\times \to C(\C)$ with $\Phi(1) = x$, meromorphic at $0$ with Laurent series in $\Qbar((t))$ and growth $|\Phi(t)| \le C(|t|^N + |t|^{-N}) e^{C |t|^q}$. Because $C$ is an irreducible curve, its singular locus $C_{\mathrm{sing}}$ is finite, so $\Phi^{-1}(C_{\mathrm{sing}})$ is discrete in $\C^\times$. Since the normalization $\nu : \widetilde{C} \to C$ is finite (hence proper) and an isomorphism outside $C_{\mathrm{sing}}$, $\Phi$ lifts to a holomorphic map $\widetilde{\Phi} : \C^\times \setminus \Phi^{-1}(C_{\mathrm{sing}}) \to \widetilde{C}(\C)$ which stays in compact subsets near every point of $\Phi^{-1}(C_{\mathrm{sing}})$ and hence extends by Riemann's removable singularity theorem to a non-constant holomorphic map $\widetilde{\Phi} : \C^\times \to \widetilde{C}(\C)$ with $\nu(\widetilde{\Phi}(1)) = x$.
+
+\emph{Case~(3): $\chi(\widetilde{C}) < 0$.} The Riemann surface $\widetilde{C}(\C)$ has hyperbolic universal cover (the unit disk $\mathbb{D}$), by Picard's Little Theorem when $g=0, s \ge 3$ and the Uniformization Theorem when $g \ge 1, s \ge 1$. Hence the entire curve $\widetilde{\Psi}(w) := \widetilde{\Phi}(e^w) : \C \to \widetilde{C}(\C)$ lifts to $\mathbb{D}$ and must be constant by Liouville's theorem, contradicting non-constancy of $\Phi$. Thus $C(\Ering) = C(\Qbar)$.
+
+\emph{Case~(2): $\chi(\widetilde{C}) = 0$.} Here $g = 0$ and $s = 2$, so $\widetilde{C} \cong \Gm$ over $\Qbar$ with coordinate $u : \widetilde{C} \xrightarrow{\sim} \Gm$. Since $\nu$ is given by Laurent polynomials in $\Qbar[u, u^{-1}]$, we have $\nu(\Ering^\times) \subseteq C(\Ering)$, and since $\nu : \widetilde{C} \to C$ is finite and dominant, $\nu(\Qbar^\times) = C(\Qbar) \subseteq \nu(\Ering^\times)$. Conversely, take any $x \in C(\Ering) \setminus C(\Qbar)$ and lift $\Phi$ to $\widetilde{\Phi}$ as above, setting $\phi(t) := u(\widetilde{\Phi}(t)) : \C^\times \to \C^\times$. Because $\nu$ is birational over $\Qbar$, $u = A(X)/B(X)$ for polynomials $A, B \in \Qbar[X_1,\dots,X_n]$ with $B|_C \not\equiv 0$. Since $\Phi(\C^\times)$ is Zariski-dense in $C$, $B(\Phi(t)) \not\equiv 0$, so $\phi(t) = A(\Phi(t))/B(\Phi(t))$ is meromorphic at $t=0$ with Laurent series in $\Qbar((t))^\times$ (of some finite order $k \in \Z$). Moreover, both $A(\Phi(t))$ and $B(\Phi(t))$ have Nevanlinna characteristic $T(r, \cdot) = O(r^q)$, hence $T(r, \phi) = O(r^q)$.
+
+Setting $\psi(t) := t^{-k} \phi(t)$, we obtain an entire, nowhere-vanishing function $\psi(t) = e^{P(t)}$ with $\psi \in \Qbar[[t]]^\times$ and $T(r, \psi) = O(r^q)$. By the Poisson--Jensen inequality $\ln M(R, \psi) \le 3\, T(2R, \psi) = O(R^q)$ and the Borel--Carath\'eodory inequality applied to $P(t)$ (with $\operatorname{Re} P(t) = \ln|\psi(t)|$), we get $M(r, P) = O(r^q)$, so $P(t)$ is a polynomial of degree $\le q$. Since $\psi \in \Qbar[[t]]^\times$, both $c := \psi(0) \in \Qbar^\times$ and $P'(t) = \psi'(t)/\psi(t) \in \Qbar[[t]] \cap \C[t] = \Qbar[t]$ have algebraic coefficients. Writing $\tilde{P}(t) = P(t) - P(0) \in \Qbar[t]$, we obtain $\phi(t) = c\, t^k e^{\tilde{P}(t)}$ and therefore $u(\widetilde{\Phi}(1)) = \phi(1) = c e^{\tilde{P}(1)} \in \Qbar^\times \exp(\Qbar) = \Ering^\times$, whence $x = \nu(\phi(1)) \in \nu(\Ering^\times)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:radicals}]
+If $P(X) = c X^k Q(X)^d$, then any $d$-th root of $P(e^\alpha)$ equals $\zeta c^{1/d} e^{(k/d)\alpha} Q(e^\alpha)$ ($\zeta^d = 1$), which lies in $\Ering$. Conversely, suppose $P(X) = c X^k \prod_{i=1}^r (X - a_i)^{m_i}$ ($a_i \in \Qbar^\times$ pairwise distinct, $m_i \ge 1$) is not of the form $c X^k Q(X)^d$, so $d \nmid m_1$ for some $a_1 \in \Qbar^\times$, and suppose $y = (P(e^\alpha))^{1/d} \in \Ering$. Put $g_0 := \gcd(d, k, m_1, \dots, m_r)$, $d_1 := d / g_0 \ge 2$, $k_1 := k/g_0$, and $m'_i := m_i / g_0$. Note that $d_1 \nmid m'_1$ and $\gcd(d_1, k_1, m'_1, \dots, m'_r) = 1$, so for a suitable $g_0$-th root
+\[
+  P_1(X) \;=\; c_1 X^{k_1} \prod_{i=1}^r (X - a_i)^{m'_i}
+\]
+of $P(X)$ we have $y^{d_1} = P_1(e^\alpha)$. By Kummer theory, $Y^{d_1} - P_1(X)$ is irreducible over $\Qbar(X)$ since $P_1(X)$ is not an $\ell$-th power in $\Qbar(X)$ for any prime $\ell \mid d_1$.
+
+Let $C := \{Y^{d_1} = P_1(X),\; X Z = 1\} \subset \A^3_{\Qbar}$. Then $C$ is an irreducible affine curve containing the point $(e^\alpha, y, e^{-\alpha}) \in C(\Ering)$. Its normalization $\widetilde{C}$ is the preimage $\overline{\pi}^{-1}(\Gm)$ under the degree-$d_1$ morphism $\overline{\pi} : \overline{C} \to \PP^1$ from the smooth projective model $\overline{C}$. Setting $s := |\overline{\pi}^{-1}(\{0, \infty\})|$ and noting $\sum_{p \in \{0,\infty\}} \sum_{x \in \overline{\pi}^{-1}(p)} (e_x - 1) = 2 d_1 - s$, the compact Riemann--Hurwitz formula gives
+\[
+  \chi(\widetilde{C}) \;=\; 2 - 2g(\overline{C}) - s \;=\; -\sum_{a \in \C^\times} \sum_{x \in \overline{\pi}^{-1}(a)} (e_x - 1).
+\]
+Above $a_1 \in \C^\times$, every preimage has ramification index $e_{a_1} = d_1 / \gcd(d_1, m'_1) \ge 2$, so
+\[
+  \chi(\widetilde{C}) \;\le\; -d_1\Bigl(1 - \frac{1}{e_{a_1}}\Bigr) \;\le\; -\frac{d_1}{2} \;\le\; -1 \;<\; 0.
+\]
+By Theorem~\ref{thm:curves}(3), $C(\Ering) = C(\Qbar)$, forcing $e^\alpha \in \Qbar$, contradicting Lindemann--Weierstrass since $\alpha \in \Qbar^\times$.
+\end{proof}
+
+\begin{corollary}[Unconditional Exclusions Around $J_0(1), I_0(1), \Ein(1), \cosh(1), \pi$, and $\ln 2$]\label{cor:curve-exclusions}
+\leavevmode
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em]
+  \item For every $\xi \in \{J_0(1), I_0(1), \Ein(1)\}$, one has $\mathcal{R}(\xi) = \Qbar[X]$, and moreover $\sqrt{1 \pm \xi^2} \notin \Ering$, $\sqrt{\xi^3 - \xi} \notin \Ering$, and $(1 - \xi^d)^{1/d} \notin \Ering$ for all $d \ge 3$. For $\xi = \cosh(1)$, one has $\mathcal{R}(\cosh(1)) = \Qbar[X]$, $\sqrt{1 + \cosh^2(1)} \notin \Ering$, $\sqrt{\cosh^3(1) - \cosh(1)} \notin \Ering$, and $(1 - \cosh^d(1))^{1/d} \notin \Ering$ for all $d \ge 3$ (whereas $\sqrt{\cosh^2(1) - 1} = \sinh(1) \in \Ering$).
+  \item For $\xi \in \{\pi, \ln 2\}$, at least one of $\{\xi, R(\xi)\}$ fails to lie in $\Ering$ for every $R \in \Qbar(X)$ with $\ge 2$ distinct finite poles, and at least one of $\{\xi, \sqrt{\xi^3 - \xi}\}$ or $\{\xi, (1 - \xi^d)^{1/d}\}$ ($d \ge 3$) fails to lie in $\Ering$.
+  \item \emph{(Strictly stronger than~\eqref{eq:E-units} on $\pi e$):} Neither $\pi + e \in \Qbar$ nor $\pi e \in \Qbar^\times$ can coexist with $\sqrt{1 \pm \pi^2} \in \Ering$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Parts~(a)--(b) follow from Theorems~\ref{thm:rational} and~\ref{thm:curves}: the Fermat curve $C_d : X^d + Y^d = 1$ ($d \ge 3$) has $g = (d-1)(d-2)/2$, $s = d$, and $\chi(\widetilde{C}_d) = -d(d-2) < 0$, while the affine elliptic curve $Y^2 = X^3 - X$ has $g = 1$, $s = 1$, and $\chi = -1 < 0$. On the $\chi = 0$ curves $X^2 \pm Y^2 = 1$, Theorem~\ref{thm:curves}(2) forces $X = (c e^\beta \pm c^{-1} e^{-\beta})/2$ with $c, \beta \in \Qbar^\times$. For $\xi \in \{J_0(1), I_0(1), \Ein(1)\}$, $\xi$ is algebraically independent of $e^\beta$ for every $\beta \in \Qbar^\times$ by the Siegel--Shidlovskii theorem (since the differential Galois group of $J_0, I_0$ is $\SL_2$, non-solvable, while $\Ein(z) = \int_0^z (e^w - 1)/w\,dw$ is non-elementary over $\Qbar(z, e^{\beta z})$), whence $\mathcal{R}(\xi) = \Qbar[X]$ and $\sqrt{1 \pm \xi^2} \notin \Ering$. For $\xi = \cosh(1) = (e + e^{-1})/2$, Lindemann--Weierstrass rules out $\cosh(1) = a_0 + c_0 e^{\beta_0}$, giving $\mathcal{R}(\cosh(1)) = \Qbar[X]$; on $Y^2 - X^2 = 1$, $(Y + X, Y - X) = (c e^\beta, c^{-1} e^{-\beta})$ yields $e + e^{-1} = 2\cosh(1) = c e^\beta - c^{-1} e^{-\beta}$, which is impossible by Lindemann--Weierstrass since matching exponents $\{\beta, -\beta\} = \{1, -1\}$ forces $c = 1$ and $-c^{-1} = 1$ simultaneously. Thus $\sqrt{1 + \cosh^2(1)} \notin \Ering$.
+
+For~(c), if either $\pi + e \in \Qbar$ or $\pi e \in \Qbar^\times$, then $\pi \in \Ering$. If also $\sqrt{1 \pm \pi^2} \in \Ering$, then Theorem~\ref{thm:curves}(2) on $X^2 \pm Y^2 = 1$ gives $\pi = (c e^\beta \pm c^{-1} e^{-\beta})/2$ with $c, \beta \in \Qbar^\times$. Substituting into $\pi + e = r \in \Qbar$ gives $c e^\beta \pm c^{-1} e^{-\beta} + 2e - 2r = 0$, while substituting into $\pi e = r \in \Qbar^\times$ gives $c e^\beta \pm c^{-1} e^{-\beta} - 2r e^{-1} = 0$. Since $\beta \neq -\beta$ and $\beta \neq 0$, in both equations at least one of the exponents $\beta, -\beta$ differs from all remaining exponents ($0, 1$ or $-1$) and retains a nonzero algebraic coefficient, contradicting Lindemann--Weierstrass.
+\end{proof}
+
+\section{Higher-Dimensional Rigidity and Concrete Certificates}
+
+\begin{proof}[Proof of Theorem~\ref{thm:higher-dim}]
+\emph{(a)} The complement $V = A \setminus D$ of an ample divisor in a projective variety is affine. By Siu--Yeung~\cite[Theorem~2]{SiuYeung1996}, $V(\C)$ is Brody hyperbolic, so Corollary~\ref{cor:brody} gives $V(\Ering) = V(\Qbar)$. Note that when $\dim A \ge 2$ and $D$ is irreducible, $\OO(A\setminus D)^\times = \Qbar^\times$, so~\eqref{eq:E-units} yields no obstruction at all.
+
+\emph{(b)} Realize $V = \A^n \setminus \bigcup_{j=1}^{2n} \{L_j = 0\}$ as the affine variety $\{L_j(X) Y_j = 1 : 1 \le j \le 2n\} \subset \A^{3n}_{\Qbar}$. By Green~\cite[Theorem~1]{Green1972}, $\PP^n(\C) \setminus (H_\infty \cup \bigcup_{j=1}^{2n} \overline{\{L_j = 0\}})$ is Brody hyperbolic, so Corollary~\ref{cor:brody} yields $V(\Ering) = V(\Qbar)$.
+
+\emph{(c)} Realize $V = \A^n \setminus \bigcup_{j=1}^{n+1} \{F_j = 0\}$ as $\{F_j(X) Y_j = 1 : 1 \le j \le n+1\} \subset \A^{2n+1}_{\Qbar}$. Applying Theorem~\ref{thm:lifting} to $(x, F_1(x)^{-1}, \dots, F_{n+1}(x)^{-1}) \in V(\Ering)$ and projecting to $\A^n \subset \PP^n$ produces an entire curve $\Psi : \C \to \PP^n(\C)$ omitting $n+2$ hypersurfaces $H_\infty, \overline{D}_1, \dots, \overline{D}_{n+1}$ in general position. By Ru's Second Main Theorem~\cite[Theorem~1.1]{Ru2004}, $\Psi$ must be algebraically degenerate in $\PP^n(\C)$. By~\eqref{eq:exact-zariski}, $\trdeg_{\Qbar}\Qbar(x_1,\dots,x_n) = \dim \overline{\Psi(\C)}^{\mathrm{Zar}} \le n-1$.
+
+\emph{(d)} For any $x \in V(\Ering)$, Theorem~\ref{thm:lifting} yields an entire curve $\Psi : \C \to V(\C) \subset A(\C)$ with $\overline{\Psi(\C)}^{\mathrm{Zar}} = \overline{\{x\}}^{\mathrm{Zar}/\Qbar} \otimes_{\Qbar} \C$. By the logarithmic Bloch--Ochiai theorem (Kawamata~\cite{Kawamata1980}; Noguchi--Winkelmann--Yamanoi~\cite{NWY2002}), $\overline{\Psi(\C)}^{\mathrm{Zar}}$ is a translate of a semi-abelian subvariety contained in $V$.
+
+\emph{(e)} Let $x = (x_1,\dots,x_k) \in \Ering^k$ satisfy $\sum_{i=1}^k a_i x_i^d = 1$ with $d > k(k-1)$, and let $\Phi = (\tilde{f}_1, \dots, \tilde{f}_k) : \C^\times \to V_{k,d}(\C)$ be the lifting map from Theorem~\ref{thm:lifting}. The entire curve $\Psi(w) = (\tilde{f}_1(e^w), \dots, \tilde{f}_k(e^w)) : \C \to \C^k$ satisfies $\sum_{i=1}^k a_i \tilde{f}_i(e^w)^d \equiv 1$. By Green's Fermat theorem~\cite[p.~69]{Green1975} (Cartan's truncated Second Main Theorem), there exists a partition $\{1,\dots,k\} = I_0 \sqcup I_1 \sqcup \dots \sqcup I_r$ such that $\tilde{f}_i$ is constant for $i \in I_0$ ($\sum_{i \in I_0} a_i \tilde{f}_i^d = 1$), and for each $m \ge 1$, $|I_m| \ge 2$, the ratios $\tilde{f}_i / \tilde{f}_j$ ($i, j \in I_m$) are constant, and $\sum_{i \in I_m} a_i \tilde{f}_i^d \equiv 0$. Because every $\tilde{f}_i(t)$ has Laurent expansion at $t=0$ in $\Qbar((t))$, any constant function $\tilde{f}_i(t) \equiv c_i$ has $c_i \in \Qbar((t)) \cap \C = \Qbar$, and any constant ratio $\tilde{f}_i(t)/\tilde{f}_j(t) \equiv c_{ij}$ has $c_{ij} \in \Qbar((t)) \cap \C = \Qbar^\times$. Evaluating at $t = 1$ yields the stated partition for $x = \Phi(1)$.
+\end{proof}
+
+\begin{example}[Certified concrete instances of Theorem~\ref{thm:higher-dim}]
+\leavevmode
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em]
+  \item \emph{Green~(b) in $\A^2$:} All $\binom{5}{3} = 10$ projective $3\times 3$ determinants of $\{H_\infty, X, Y, X+Y-1, X+2Y-3\}$ are nonzero, so no $(x,y) \in \Ering^2 \setminus \Qbar^2$ has $x, y, x+y-1, x+2y-3 \in \Ering^\times$. With only $3$ affine lines, $(e, 1) \in \Ering^2$ witnesses sharpness ($e, 1, e \in \Ering^\times$).
+  \item \emph{Ru~(c) in $\A^2$:} The quadrics $F_1 = X^2+Y^2-1$, $F_2 = X^2+2Y^2-3$, $F_3 = 2X^2+Y^2-5$ together with $H_\infty$ have only the trivial common zero $(0,0,0)$ for every triple in $\PP^2$, so for any algebraically independent pair $(x,y) \in \Ering^2$ (e.g., $(e, J_0(1))$ or $(J_0(1), J_1(1))$), at least one of $F_1(x,y), F_2(x,y), F_3(x,y)$ is not in $\Ering^\times$.
+  \item \emph{Fermat~(e) for $k=3, d \ge 7$:} Since $|\pi|^d > |e|^d$ and $\pi, e \notin \Qbar$, no partition $\{1,2,3\} = I_0 \sqcup \dots$ can accommodate $(\pi, e, x_3)$ on $\epsilon_1 X_1^d + \epsilon_2 X_2^d + \epsilon_3 X_3^d = 1$ ($\epsilon_i \in \{\pm 1\}$): neither $1$ nor $2$ lies in $I_0$, $I_1 = \{1,2\}$ forces $|\pi| = |e|$, and $I_1 = \{1,2,3\}$ leaves $I_0 = \emptyset$ contradicting $\sum_{I_0} = 1$. Hence for every $d \ge 7$ and all signs $\epsilon_i \in \{\pm 1\}$, at least one of $\pi$ and $(\epsilon_3(1 - \epsilon_1 \pi^d - \epsilon_2 e^d))^{1/d}$ does not lie in $\Ering$---using zero unproved algebraic independence of $\pi$ and $e$. Likewise $(1 - e^d - J_0(1)^d)^{1/d} \notin \Ering$ and $(1 - e^d - e^{2d})^{1/d} \notin \Ering$ unconditionally for all $d \ge 7$.
+  \item \emph{Brody--Green surfaces:} Any affine chart $V = S_\epsilon \setminus H_\infty$ of a Brody--Green smooth hyperbolic surface of even degree $d \ge 50$ in $\PP^3_{\Qbar}$~\cite{BrodyGreen1977} satisfies $\OO(V)^\times = \Qbar^\times$ and $V(\Ering) = V(\Qbar)$.
+\end{enumerate}
+\end{example}
+
+\section{Concluding Remarks on the Transcendental Boundary}
+
+Two natural boundaries delimit the reach of Theorem~\ref{thm:lifting}.
+
+\medskip
+\noindent\textbf{1. Coordinate-Projection Obstruction for $\pi, \ln 2 \notin \Ering$.}
+While Theorems~\ref{thm:rational}--\ref{thm:higher-dim} establish rich tuple exclusions around $\pi$ and $\ln 2$, no hyperbolic rigidity theorem $V(\Ering) = V(\Qbar)$ can by itself isolate a single transcendental coordinate $\xi \notin \Ering$ (such as Fischler--Rivoal's Conjecture~2 that $\pi, \ln 2 \notin \Ering$): by Chevalley's theorem, the projection $\pi_1(V) \subset \A^1_{\Qbar}$ of any affine variety $V$ is constructible, hence either finite (excluding only algebraic values) or cofinite (containing every transcendental number). Isolating $\pi \notin \Ering$ or $\ln 2 \notin \Ering$ therefore requires an obstruction distinguishing ordinary (slope-$0$) periods from values of $E$-functions at $z=1$ inside $\A^1$ ($\chi = +1$).
+
+\medskip
+\noindent\textbf{2. Differential-Galois Reduction of Jossen's Conjecture.}
+Jossen's conjecture asserts that if $f, g$ are nonzero $E$-functions whose quotient $h = f/g$ is entire, then $h$ is an $E$-function (see~\cite{FischlerRivoal2025}). Working in the joint Picard--Vessiot ring $R_0 = \Qbar(z)[U, (\det U)^{-1}]$ with differential Galois group $G$, one sees directly that $h$ is $D$-finite over $\Qbar(z)$ if and only if $\dim_\C \mathrm{span}_\C(G \cdot h) < \infty$, if and only if $h \in R_0$ (i.e., $g \mid f$ in $R_0$, since a polar divisor on the torsor $\Spec R_0$ has infinite $G^0$-orbit), and by Andr\'e's Tannakian closure of $E$-operators~\cite[Theorem~4.3]{Andre2000I} this is equivalent to $h$ being an $E$-function. Because Theorem~\ref{thm:lifting} operates at algebraic points $z = \alpha \in \Qbar^\times$ whereas functional divisibility $g \mid f$ is governed by infinitely many transcendental zeros (e.g., of $J_0(z)$), Jossen's conjecture reduces equivalently to a non-abelian Ritt theorem for Picard--Vessiot rings of $E$-operators.
+
+\begin{remark}[Verification and acknowledgments]
+All symbolic and numerical certificates in this paper (including the $z$-dependent stress test, Wronskian leading Laurent terms for torus/unipotent/Kummer examples, B\'ezout and M\"obius identities, Riemann--Hurwitz Euler characteristics, and projective general-position determinants for Green and Ru) are independently verified in the companion Python script \texttt{verify\_S3\_examples.py}, and the combinatorial/algebraic pole-dichotomy core is machine-checked in the pure-\texttt{Init} Lean~4.16.0 module \texttt{PiPlusEDeliverables.S3\_HyperbolicERigidityCore}. Generative AI tools assisted with the derivations, software, and preparation of the manuscript.
+\end{remark}
+
+\begin{thebibliography}{99}
+
+\bibitem{Andre2000I}
+Y.~Andr\'e, \emph{S\'eries Gevrey de type arithm\'etique, I. Th\'eor\`emes de puret\'e et de dualit\'e}, Ann.\ of Math.\ (2) \textbf{151} (2000), no.~2, 705--740.
+
+\bibitem{Andre2000II}
+Y.~Andr\'e, \emph{S\'eries Gevrey de type arithm\'etique, II. Transcendance sans transcendance}, Ann.\ of Math.\ (2) \textbf{151} (2000), no.~2, 741--756.
+
+\bibitem{Beukers2006}
+F.~Beukers, \emph{A refined version of the Siegel--Shidlovskii theorem}, Ann.\ of Math.\ (2) \textbf{163} (2006), no.~1, 369--379.
+
+\bibitem{BrodyGreen1977}
+R.~Brody and M.~Green, \emph{A family of smooth hyperbolic hypersurfaces in $\mathbb{P}^3$}, Duke Math.\ J.\ \textbf{44} (1977), no.~4, 873--874.
+
+\bibitem{FischlerRivoal2025}
+S.~Fischler and T.~Rivoal, \emph{Zeros of $E$-functions and of exponential polynomials defined over $\overline{\mathbb{Q}}$}, preprint, \texttt{arXiv:2503.20345} (2025).
+
+\bibitem{FischlerRivoal2026}
+S.~Fischler and T.~Rivoal, \emph{The ring of values of $E$-functions is not a field}, preprint, \texttt{arXiv:2610.16603} (2026).
+
+\bibitem{FraccaroLapierre2026}
+N.~Fraccaro and D.~C.~Lapierre, \emph{Units in the ring of values of Siegel $E$-functions in the broad sense}, preprint, \texttt{hexagon:2611.01208v1} (2026).
+
+\bibitem{Green1972}
+M.~L.~Green, \emph{Holomorphic maps into complex projective space omitting hyperplanes}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{169} (1972), 89--103.
+
+\bibitem{Green1975}
+M.~L.~Green, \emph{Some Picard theorems for holomorphic maps to algebraic varieties}, Amer.\ J.\ Math.\ \textbf{97} (1975), no.~1, 43--75.
+
+\bibitem{Harder1967}
+G.~Harder, \emph{Halbeinfache Gruppenschemata \"uber Dedekindringen}, Invent.\ Math.\ \textbf{4} (1967), 165--191.
+
+\bibitem{Kawamata1980}
+Y.~Kawamata, \emph{On Bloch's conjecture}, Invent.\ Math.\ \textbf{57} (1980), 97--100.
+
+\bibitem{Lepetit2021}
+G.~Lepetit, \emph{Le th\'eor\`eme d'Andr\'e--Chudnovsky--Katz au sens large}, North-West.\ Eur.\ J.\ Math.\ \textbf{7} (2021), 81--149.
+
+\bibitem{NWY2002}
+J.~Noguchi, J.~Winkelmann, and K.~Yamanoi, \emph{The second main theorem for holomorphic curves into semi-Abelian varieties}, Acta Math.\ \textbf{188} (2002), no.~1, 129--161.
+
+\bibitem{Pianzola2005}
+A.~Pianzola, \emph{Vanishing of $H^1$ for Dedekind rings and applications to loop algebras}, C.\ R.\ Math.\ Acad.\ Sci.\ Paris \textbf{340} (2005), no.~9, 633--638.
+
+\bibitem{Rosenlicht1961}
+M.~Rosenlicht, \emph{Toroidal algebraic groups}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{12} (1961), 984--988.
+
+\bibitem{Ru2004}
+M.~Ru, \emph{A defect relation for holomorphic curves intersecting hypersurfaces}, Amer.\ J.\ Math.\ \textbf{126} (2004), no.~1, 215--226.
+
+\bibitem{SiuYeung1996}
+Y.-T.~Siu and S.-K.~Yeung, \emph{A generalized Bloch's theorem and the hyperbolicity of the complement of an ample divisor in an Abelian variety}, Math.\ Ann.\ \textbf{306} (1996), no.~4, 743--758.
+
+\end{thebibliography}
+
+\end{document}

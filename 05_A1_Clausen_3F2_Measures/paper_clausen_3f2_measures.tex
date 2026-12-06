@@ -1,0 +1,767 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\CS}{\operatorname{CS}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\disc}{\operatorname{Disc}}
+\newcommand{\hyp}[5]{{}_{#1}F_{#2}\!\left(\begin{matrix}#3\\#4\end{matrix};#5\right)}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\title[Four-Level Ramanujan--Clausen ${}_3F_2$ Measures]{Universal Four-Level Ramanujan--Clausen ${}_3F_2$ Irrationality and Explicit Quadratic Transcendence Measures for Unscaled Chowla--Selberg Gamma Quotients}
+
+\author{Wenkang Wei}
+\email{yizhilouyi@mail.ustc.edu.cn}
+
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+We construct a unified Type~I and Type~II Hermite--Pad\'e approximation theory for all four self-adjoint Ramanujan--Clausen hypergeometric families $y_N(u) = {}_3F_2(a,\tfrac12,1-a;1,1;C_N u)$ ($N\in\{1,2,3,4\}$, $a\in\{\tfrac16,\tfrac14,\tfrac13,\tfrac12\}$, $C_N\in\{1728,256,108,64\}$) and establish unconditional irrationality measures $\mu_1$ and explicit quadratic transcendence measures $\omega_2$ for unscaled Chowla--Selberg gamma quotients $\CS(D_0)$ across both class numbers $h(D_0)=1$ and $h(D_0)=2$ purely over~$\Q$.
+
+Five structural results close every analytic and arithmetic step unconditionally: (i)~a zero-truncation Type~II scalar factorization with $(1-C_N u)^{3/2}\in 1+u\Z[[u]]$; (ii)~complete all-$n$ denominator bounds covering bad primes $p\mid C_N$ (via Legendre digit-sum identities and Kummer carries), small primes $p\le\sqrt{6m+9}$, and large primes via a single one-line universal Legendre--Wilson law with zero residue-class splitting; (iii)~machine-checked all-$n$ polynomial positivity certificates proving Casoratian nonvanishing $\Delta_n^{(N)}(u)\ne 0$ for all $n\ge 1$ and $0<|u|\le 1/C_N$, together with the Type~II determinant factorization $\det(W_m,W_{m+1},W_{m+2})=\Delta_m\Delta_{m+1}$; (iv)~both an elementary recurrence-free binomial height bound and a spectral-radius proof of the universal Poincar\'e characteristic cubic $P_{\mathrm{char}}(\Lambda;x)$ via a nonsingular $9\times 9$ Cramer limit matrix; and (v)~uniform classical proofs of all fifteen CM period evaluations across $h=1,2$.
+
+Among our flagship consequences purely over~$\Q$: for unscaled $\CS(-4)=\Gamma(1/4)^4/(2\pi^2)$ at Level~$4$ ($u=-1/512$), we obtain $\mu_1(\CS(-4))<11.6362$ (Poincar\'e) and $<11.9322$ (elementary), improving our previous $\Q(\sqrt{2})$ bound $11.9177$; at Level~$1$ we sharpen Cohen--Zudilin's $14.2806$ to $\mu_1(\CS(-19))<13.2035$; and for unscaled $h=2$ quotients we prove $\mu_1(\CS(-51))<8.3084$, $\mu_1(\CS(-40))<9.1414$, together with explicit quadratic transcendence measures $\omega_2(\CS(-163))<4.0377$, $\omega_2(\CS(-67))<8.7768$, $\omega_2(\CS(-43))<41.0210$ ($h=1$) and $\omega_2(\CS(-232))<4.8145$, $\omega_2(\CS(-267))<5.3280$, $\omega_2(\CS(-148))<7.2121$, $\omega_2(\CS(-123))<19.3952$ ($h=2$). All numerical bounds are certified to $50+$ decimal digits via outward-rounded interval arithmetic (\texttt{mpmath.iv}), and all core algebraic, Casoratian, CM prefactor, and rational transfer theorems are formalized in pure-\texttt{Init} Lean~4.16.0 with zero forbidden axioms.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+For a negative fundamental discriminant $D_0 < 0$ of an imaginary quadratic field $K = \Q(\sqrt{D_0})$ with class number $h = h(D_0)$, root-of-unity count $w = w(D_0)$, and Kronecker character $\chi_{D_0}(a) = \left(\frac{D_0}{a}\right)$, the \emph{unscaled Chowla--Selberg gamma quotient} is defined in the normalization of Cohen and Zudilin~\cite{CZ25} by
+\begin{equation}\label{eq:CS-def}
+  \CS(D_0) := \prod_{a=1}^{|D_0|-1} \Gamma\!\left(\frac{a}{|D_0|}\right)^{\frac{w\,\chi_{D_0}(a)}{2h}}.
+\end{equation}
+For example, $\CS(-4) = (\Gamma(1/4)/\Gamma(3/4))^2 = \Gamma(1/4)^4/(2\pi^2)$ ($h=1$, $w=4$), while $\CS(-7) = \prod_{a\in\{1,2,4\}}\Gamma(a/7)\big/\prod_{b\in\{3,5,6\}}\Gamma(b/7)$ ($h=1$, $w=2$). For $h=2$ and $w=2$, one has $\CS(D_0) = \prod_{a=1}^{|D_0|-1}\Gamma(a/|D_0|)^{\chi_{D_0}(a)/2}$ with neither a $\pi$ factor nor an algebraic $\sqrt{|D_0|}$ prefactor. By the theorem of Chowla and Selberg~\cite{CS67} together with Nesterenko's algebraic independence theorem~\cite{Nes96}, $\CS(D_0)$ is transcendental for every $D_0 < 0$; however, quantitative Diophantine approximation bounds for $\CS(D_0)$ without extraneous algebraic multipliers have remained sparse.
+
+Cohen and Zudilin~\cite{CZ25} recently established the first explicit irrationality exponents $\mu_1$ for twenty Chowla--Selberg quotients via Gauss ${}_2F_1$ continued fractions evaluated at rational modular points. As they observe, at several prominent discriminants (including $D_0 = -4, -8, -88$) their rational continued fractions yield bounds only for scaled products such as $12^{1/4}\CS(-4)$ or $\sqrt{6}\CS(-8)$; moreover, second-order ${}_2F_1$ continued fractions produce only linear (degree-$1$) approximations and cannot establish quadratic transcendence measures. In companion work~\cite{WeiS1}, evaluating the Gauss ${}_2F_1$ continued fraction at algebraic singular moduli over quadratic number fields and taking a field norm yielded unscaled bounds $\mu_1(\CS(-4)) < 11.9177$, $\mu_1(\CS(-51)) < 13.8448$, and $\mu_1(\CS(-40)) < 12.1489$.
+
+In this paper, we replace second-order ${}_2F_1$ continued fractions by third-order self-adjoint Ramanujan--Clausen ${}_3F_2$ Hermite--Pad\'e approximants across all four modular levels $N \in \{1,2,3,4\}$:
+\begin{equation}\label{eq:four-levels}
+  y_N(u) := \hyp{3}{2}{a,\,\tfrac12,\,1-a}{1,\,1}{C_N u} = \sum_{k=0}^{\infty} y_k^{(N)} u^k = \hyp{2}{1}{\frac{a}{2},\,\frac{1-a}{2}}{1}{C_N u}^{\!2},
+\end{equation}
+where $(N, a, C_N) \in \{(1,\frac16,1728),\, (2,\frac14,256),\, (3,\frac13,108),\, (4,\frac12,64)\}$. This shift from order~$2$ to order~$3$ unlocks two simultaneous advances purely over~$\Q$:
+\begin{enumerate}
+  \item \emph{Sharper unscaled irrationality measures $\mu_1$ purely over $\Q$}: because $y_N(u) = F_0(C_N u)^2$ obeys an exact self-adjoint quadratic differential invariant, Type~I Pad\'e linear forms in $(y_N, \theta y_N, \theta^2 y_N)$ collapse to quadratic forms in $\alpha = \theta y_N / y_N$, with drastically reduced prime denominators and zero residue-class splitting across all primes. At Level~$4$ ($u=-1/512$), where classical ${}_2F_1(\frac14,\frac14;1;-\frac18)$ diverges, our Level-$4$ Clausen ${}_3F_2$ converges strongly and cancels both $\sqrt{2}$ and $\pi$ simultaneously.
+  \item \emph{Explicit quadratic transcendence measures $\omega_2$ across $h=1$ and $h=2$}: taking the cross product of consecutive Type~I Pad\'e vectors produces simultaneous Type~II rational approximations to $(\alpha, \alpha^2)$ with \emph{zero truncation error} and massive Wilson-congruence prime cancellation, yielding explicit lower bounds on $|a_2\CS(D_0)^2 + a_1\CS(D_0) + a_0|$ for both Heegner ($h=1$) and class-number-$2$ ($h=2$) unscaled gamma quotients.
+\end{enumerate}
+
+To state our main theorems unambiguously, recall the two standard Diophantine exponents for $\alpha \in \R \setminus \Q$:
+\begin{itemize}
+  \item The \emph{irrationality exponent} $\mu_1(\alpha)$ is the infimum of all $\mu > 0$ such that $|\alpha - p/q| \ge q^{-\mu}$ for all sufficiently large $q \in \Z_{\ge 1}$ and all $p \in \Z$.
+  \item The \emph{polynomial quadratic transcendence exponent} $\omega_2(\alpha)$ is the infimum of all $\omega > 0$ such that
+  \begin{equation}\label{eq:omega2-def}
+    |a_2 \alpha^2 + a_1 \alpha + a_0| \ge c(\omega)\, H^{-\omega}
+  \end{equation}
+  for all $(a_0,a_1,a_2) \in \Z^3 \setminus \{0\}$ with height $H = \max(|a_0|,|a_1|,|a_2|)$ (Dirichlet's box principle gives $\omega_2(\alpha) \ge 2$). By the mean value theorem,~\eqref{eq:omega2-def} implies the quadratic algebraic approximation bound $|\alpha - \beta| \ge c'(\omega)\, H(\beta)^{-(\omega + 1)}$ for every quadratic algebraic number $\beta$ of naive height $H(\beta)$ (so $\omega_2^*(\alpha) + 1 \le \omega_2(\alpha) + 1$).
+\end{itemize}
+
+\begin{theorem}[Unconditional Irrationality Measures Purely over $\Q$]\label{thm:main-mu1}
+For the unscaled Chowla--Selberg gamma quotients $\CS(D_0)$ of class numbers $h=1$ and $h=2$, the four-level Ramanujan--Clausen Type~I construction purely over~$\Q$ yields:
+\begin{align*}
+  \mu_1(\CS(-4))  &< 11.6362 \quad (\text{Poincar\'e}), & \mu_1(\CS(-4))  &< 11.9322 \quad (\text{elementary}), \\
+  \mu_1(\CS(-19)) &< 13.2035 \quad (\text{Poincar\'e}), & \mu_1(\CS(-19)) &< 13.2301 \quad (\text{elementary}), \\
+  \mu_1(\CS(-51)) &< 8.3084  \quad (\text{Poincar\'e}), & \mu_1(\CS(-51)) &< 8.4478  \quad (\text{elementary}), \\
+  \mu_1(\CS(-40)) &< 9.1414  \quad (\text{both}),       & \mu_1(\CS(-52)) &< 6.6417  \quad (\text{Poincar\'e}),
+\end{align*}
+together with all fourteen certified upper bounds listed in Table~\ref{tab:mu1}. In particular:
+\begin{itemize}
+  \item $\mu_1(\CS(-4)) < 11.6362$ is proved purely over $\Q$ and improves our quadratic-field bound $11.9177$ from~\cite{WeiS1};
+  \item $\mu_1(\CS(-19)) < 13.2035$ improves Cohen--Zudilin's $14.2806$~\cite[Theorem~6.2]{CZ25} by more than $1.077$;
+  \item $\mu_1(\CS(-51)) < 8.3084$ improves both Cohen--Zudilin's $2598.6$ and~\cite{WeiS1}'s $13.8448$; likewise $\mu_1(\CS(-40)) < 9.1414$ improves both $12.607$ and $12.1489$.
+\end{itemize}
+\end{theorem}
+
+\begin{theorem}[Explicit Quadratic Transcendence Measures Across $h=1$ and $h=2$]\label{thm:main-omega2}
+None of the following unscaled Chowla--Selberg gamma quotients is a rational or quadratic irrational number; more precisely, their polynomial quadratic transcendence exponents $\omega_2$ satisfy the unconditional upper bounds:
+\begin{align*}
+  h&=1: &
+  \omega_2(\CS(-163)) &< 4.0377, &
+  \omega_2(\CS(-67))  &< 8.7768, &
+  \omega_2(\CS(-43))  &< 41.0210; \\
+  h&=2: &
+  \omega_2(\CS(-232)) &< 4.8145, &
+  \omega_2(\CS(-267)) &< 5.3280, &
+  \omega_2(\CS(-148)) &< 7.2121, \\
+  &&
+  \omega_2(\CS(-123)) &< 19.3952,
+\end{align*}
+and at the scaled Level-$2$ point $D_0 = -88$, $\omega_2(\sqrt{2}\,\CS(-88)) < 25.2909$ (which implies in particular $\CS(-88) \notin \Q$ purely over~$\Q$). Complete elementary-height and Poincar\'e-height certified bounds (along with $\omega_2+1$) appear in Table~\ref{tab:omega2}.
+\end{theorem}
+
+\begin{remark}[Transparency on elementary vs.\ Poincar\'e heights]
+Both columns in Tables~\ref{tab:mu1} and~\ref{tab:omega2} are proved unconditionally with zero unverified hypotheses. The elementary column uses a three-line recurrence-free binomial bound $H_{\mathrm{arch}}(|x|)$ (Proposition~\ref{prop:elem-height}), whereas the Poincar\'e column uses our rigorous spectral-radius bound $H_{\mathrm{Poincare}}(x)$ (Theorem~\ref{thm:poincare-spectral}), proved without requiring distinct dominant moduli. Surprisingly, we prove that $H_{\mathrm{Poincare}}(x) = H_{\mathrm{arch}}(x)$ identically for all $0 < x < 1$, while for $x < 0$ alternating cancellation strictly lowers the spectral radius to $H_{\mathrm{Poincare}}(x) = -\frac12 g_{{}_3F_2}(x) < H_{\mathrm{arch}}(|x|)$.
+\end{remark}
+
+\section{Universal Four-Level Ramanujan--Clausen \texorpdfstring{${}_3F_2$}{3F2} Structure}\label{sec:universal}
+
+Fix one of the four Ramanujan--Clausen signatures $(N, a, C_N)$:
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Level $N$ & $a$ & $C_N$ & Integer Taylor coefficient $y_k^{(N)}$ & Bad primes $p\mid C_N$ \\
+\midrule
+$1$ & $1/6$ & $1728 = 2^6 3^3$ & $\dfrac{(6k)!}{(3k)!(k!)^3}$ & $2,3$ \\[6pt]
+$2$ & $1/4$ & $256 = 2^8$ & $\dfrac{(4k)!}{(k!)^4}$ & $2$ \\[6pt]
+$3$ & $1/3$ & $108 = 2^2 3^3$ & $\dfrac{(3k)!(2k)!}{(k!)^5}$ & $2,3$ \\[6pt]
+$4$ & $1/2$ & $64 = 2^6$ & $\binom{2k}{k}^3$ & $2$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Set $x := C_N u$ and $\theta := u \frac{d}{du} = x \frac{d}{dx}$. Let $F_0(x) := {}_2F_1(\frac{a}{2}, \frac{1-a}{2}; 1; x)$. By Clausen's identity~\cite{BB87}, $y_N(u) = F_0(C_N u)^2 = \sum_{k\ge 0} y_k^{(N)} u^k \in 1 + u\Z[[u]]$.
+
+\begin{proposition}[Universal Self-Adjoint Quadratic Invariant and Bilinear Pairing]\label{prop:quad-inv}
+Write $a(1-a) = \frac{p}{4q}$ with $(p,q) = (5,9), (3,4), (8,9), (1,1)$ for $N = 1,2,3,4$. Every solution $F$ of the Gauss differential equation
+\begin{equation}\label{eq:gauss-ode}
+  (1-x)\theta^2 F = \tfrac12 x\,\theta F + \frac{p}{4q} x F
+\end{equation}
+satisfies, for $y = F^2$, the exact quadratic invariant
+\begin{equation}\label{eq:quad-inv}
+  2q(1-x)\big(2y\,\theta^2 y - (\theta y)^2\big) - 2qx\, y\,\theta y - 2px\, y^2 = 0.
+\end{equation}
+Equivalently, setting $\beta_1 := \theta y / y$ and $\beta_2 := \theta^2 y / y$,
+\begin{equation}\label{eq:beta2-quad}
+  \beta_2 = \frac{1}{2}\beta_1^2 + \frac{x}{2(1-x)}\beta_1 + \frac{a(1-a)x}{1-x}.
+\end{equation}
+More generally, for any two solutions $F, G$ of~\eqref{eq:gauss-ode} and $u_1 = F^2$, $u_2 = G^2$, the symmetric bilinear pairing
+\begin{equation}\label{eq:bilinear-J}
+  \langle u_1, u_2 \rangle_J := (1-x)(u_1 \theta^2 u_2 - \theta u_1 \theta u_2 + u_2 \theta^2 u_1) - \tfrac12 x(u_1\theta u_2 + u_2\theta u_1) - a(1-a)x\, u_1 u_2
+\end{equation}
+satisfies $\langle F^2, G^2 \rangle_J = 2(1-x)\big(F\theta G - G\theta F\big)^2$.
+\end{proposition}
+
+\begin{proof}
+Substitute $\theta(F^2) = 2F\theta F$ and $\theta^2(F^2) = 2(\theta F)^2 + 2F\theta^2 F$ into~\eqref{eq:quad-inv} and~\eqref{eq:bilinear-J}, then eliminate $4q(1-x)\theta^2 F$ and $4q(1-x)\theta^2 G$ via~\eqref{eq:gauss-ode}. Both cleared-denominator identities are verified over~$\Z$ in Lean~4 (\texttt{clausen\_universal\_\allowbreak quadratic\_invariant} and \texttt{clausen\_universal\_\allowbreak bilinear\_wronskian}).
+\end{proof}
+
+By~\eqref{eq:gauss-ode}, the third-order Picard--Fuchs operator $\mathcal{L}_3^{(N)} = \theta^3 - x(\theta + a)(\theta + \frac12)(\theta + 1-a)$ annihilating $y_N = F_0^2$ is self-adjoint with respect to the symmetric matrix
+\[
+  J(x) = \begin{pmatrix} -a(1-a)x & -\tfrac12 x & 1-x \\ -\tfrac12 x & -(1-x) & 0 \\ 1-x & 0 & 0 \end{pmatrix} \in M_3(\Z[u]),
+\]
+since $a(1-a)C_N \in \{240,48,24,16\} \subset \Z$ and $\frac12 C_N \in \{864,128,54,32\} \subset \Z$. Let $(y_N, y_{\log})$ be the canonical Frobenius solutions at $u=0$ of $\mathcal{L}_3^{(N)} w = 0$, where $y_{\log}(u) = y_N(u)\ln u + g_{1,N}(u)$ with $g_{1,N}(u) = \sum_{k=1}^\infty g_k^{(N)} u^k$ given explicitly by
+\begin{equation}\label{eq:g1-formula}
+  g_k^{(N)} = y_k^{(N)} \sum_{j=1}^{k} \left(\frac{1}{j-1+a} + \frac{1}{j-\tfrac12} + \frac{1}{j-a} - \frac{3}{j}\right).
+\end{equation}
+
+\subsection{Type I Hermite--Pad\'e Approximants and Exact Closed Form}
+
+For each $n \ge 1$, the Type~I Hermite--Pad\'e approximant $(A_n, B_n, C_n) \in \Q[u]^3$ of degree~$\le n$ is uniquely determined (up to scalar multiple) by the vanishing condition
+\begin{equation}\label{eq:typeI-def}
+  R_n(u) := A_n(u) y_N(u) + B_n(u)\theta y_N(u) + C_n(u)\theta^2 y_N(u) = O(u^{3n+2}).
+\end{equation}
+Its Mellin--Barnes / hypergeometric remainder is canonically normalized by
+\begin{equation}\label{eq:Rn-exact}
+  R_n(u) = \sum_{k=3n+2}^{\infty} r(n,k) (C_N u)^k, \qquad
+  r(n,k) := \frac{(n!)^3\,(a)_{k-n}(\tfrac12)_{k-n}(1-a)_{k-n}}{(3n+2)!\,(k!)^2\,(k-3n-2)!}.
+\end{equation}
+Equivalently, setting $x = C_N u$ and $k = 3n+2+j$,
+\begin{equation}\label{eq:Rn-3F2}
+  R_n(u) = r(n,3n+2)\,x^{3n+2}\,\hyp{3}{2}{2n+2+a,\;2n+\tfrac52,\;2n+3-a}{3n+3,\;3n+3}{x}.
+\end{equation}
+Indeed, the rational function $W_n(k) := \binom{k}{3n+2}\frac{(n!)^3}{\prod_{s=1}^n (k-s+a)(k-s+\frac12)(k-s+1-a)}$ vanishes for $0 \le k \le 3n+1$, satisfies $W_n(k) y_k^{(N)} = r(n,k) C_N^k$, and has partial-fraction expansion in $k$ yielding polynomial combinations of $y_N, \theta y_N, \theta^2 y_N$ of degree~$\le n$.
+
+Because $R_n(u)$ satisfies the shifted third-order differential equation whose adjoint operator $\mathcal{M}_n$ at $u=0$ has double root~$0$ and single root~$3n+2$, self-adjointness with respect to $J(C_N u)$ gives the exact $u=0$ Frobenius--Wronskian formula for $(A_n, B_n, C_n)$:
+
+\begin{proposition}[Exact $u=0$ Frobenius Representation and Closed-Form $t_k^{(n)}$]\label{prop:u0-frob}
+Let $T_n(u) = \sum_{k\ge 0} t_k^{(n)} u^k$ and $S_n(u) = \sum_{k\ge 0} s_k^{(n)} u^k$ be the Frobenius basis of $\mathcal{M}_n$ at $u=0$ defined by $t_0^{(n)} = 1$, $s_0^{(n)} = 0$, and for $k \ge 1$:
+\begin{equation}\label{eq:tn-sn-rec}
+  \frac{t_k^{(n)}}{t_{k-1}^{(n)}} = \frac{C_N (k-1-n+a)(k-1-n+\tfrac12)(k-1-n+1-a)}{k^2 (k - 3n - 2)}, \qquad
+  s_k^{(n)} = t_k^{(n)} \Sigma_k^{(n)},
+\end{equation}
+where
+\begin{equation}\label{eq:Sigma-def}
+  \Sigma_k^{(n)} := \sum_{j=1}^{k} \left(\frac{1}{j-1-n+a} + \frac{1}{j-1-n+\tfrac12} + \frac{1}{j-1-n+1-a} - \frac{2}{j} - \frac{1}{j-3n-2}\right).
+\end{equation}
+Set
+\begin{equation}\label{eq:b0-Hn-def}
+  b_0^{(n)} := -\frac{C_N^n}{(3n+2)\,y_n^{(N)}}, \qquad
+  H_n := \sum_{j=0}^{n-1}\!\left(\frac{1}{j+a} + \frac{1}{j+\tfrac12} + \frac{1}{j+1-a}\right) - \sum_{j=1}^{3n+1} \frac{1}{j}, \qquad
+  c_0^{(n)} := b_0^{(n)} H_n.
+\end{equation}
+Then:
+\begin{enumerate}
+  \item Setting $Y_0(u) := (y_N, \theta y_N, \theta^2 y_N)$ and $G_1(u) := (g_{1,N}, y_N + \theta g_{1,N}, 2\theta y_N + \theta^2 g_{1,N})$, the Type~I Pad\'e vector $V_n(u) := (A_n(u), B_n(u), C_n(u))$ satisfies the exact congruence
+  \begin{equation}\label{eq:Vn-frob}
+    V_n(u) \equiv \Big[b_0^{(n)}\big((S_n(u) + H_n T_n(u)) Y_0(u) - T_n(u) G_1(u)\big)\Big]\, J(C_N u) \pmod{u^{3n+2}}.
+  \end{equation}
+  In particular, $A_n(0)=0$, $B_n(0)=b_0^{(n)}$, and $C_n(0)=c_0^{(n)}$.
+  \item For every $n \ge 1$ and every $0 \le k \le 2n+1$, the coefficients $t_k^{(n)}$ admit the exact closed forms
+  \begin{equation}\label{eq:tk-closed}
+    t_k^{(n)} = \frac{y_n^{(N)}}{y_{n-k}^{(N)}} \cdot \frac{\binom{n}{k}^3}{\binom{3n+1}{k}} \quad (0 \le k \le n),
+    \qquad
+    t_{n+r}^{(n)} = (-1)^r\, y_n^{(N)} y_r^{(N)} \cdot \frac{1}{\binom{3n+1}{n+r}\binom{n+r}{r}^3} \quad (1 \le r \le n+1).
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(1), the bilinear pairing $V_n(u) \cdot Y_0(u)^T = R_n(u) = O(u^{3n+2})$ implies that $V_n(u) J(C_N u)^{-1}$ is a solution of the adjoint equation $\mathcal{M}_n$ up to $O(u^{3n+2})$ when projected onto the two logarithmic-free Frobenius combinations $Y_0$ and $G_1$; matching the leading coefficient $R_n(u) = r(n,3n+2)(C_N u)^{3n+2} + \dots$ fixes $B_n(0) = b_0^{(n)}$ and $C_n(0)/B_n(0) = H_n$ uniquely via the residue at $k = 0$ of $W_n(k)$.
+For~(2), since $\{a,\frac12,1-a\}$ is invariant under $z \mapsto 1-z$, substituting $r = n - 1 - j$ for $0 \le j \le n-1$ gives
+\[
+  (j-n+a)(j-n+\tfrac12)(j-n+1-a) = -(r+1-a)(r+\tfrac12)(r+a).
+\]
+Multiplying~\eqref{eq:tn-sn-rec} over $j=1,\dots,k$ cancels the factors $C_N^k$ against $y_n^{(N)}/y_{n-k}^{(N)}$ for $k\le n$, and against $y_n^{(N)} y_r^{(N)}$ for $k=n+r$ ($1\le r\le n+1$), yielding~\eqref{eq:tk-closed} directly.
+\end{proof}
+
+\subsection{Zero-Truncation Type II Scalar Factorization}
+
+For each $m \ge 1$, define the Type~II simultaneous Pad\'e vector $W_m(u) = (Q_{2m+1}(u), P_{2m+1}(u), S_{2m+1}(u)) \in \Q[u]^3$ of degree $\le 2m+1$ as the cross product of consecutive Type~I vectors:
+\begin{equation}\label{eq:typeII-cross}
+  W_m(u) := V_m(u) \times V_{m+1}(u) = \big(B_m C_{m+1} - C_m B_{m+1},\; C_m A_{m+1} - A_m C_{m+1},\; A_m B_{m+1} - B_m A_{m+1}\big).
+\end{equation}
+Eliminating $\theta^2 y_N$ and $\theta y_N$ from $R_m$ and $R_{m+1}$ immediately yields the simultaneous approximation identities
+\begin{equation}\label{eq:typeII-rem}
+\begin{aligned}
+  Q_{2m+1}\theta y_N - P_{2m+1} y_N &= C_{m+1} R_m - C_m R_{m+1} = O(u^{3m+2}), \\
+  S_{2m+1} y_N - Q_{2m+1}\theta^2 y_N &= B_{m+1} R_m - B_m R_{m+1} = O(u^{3m+2}).
+\end{aligned}
+\end{equation}
+Crucially, because $\deg W_m \le 2m+1 < 3m+2$, taking the cross product of~\eqref{eq:Vn-frob} modulo $u^{2m+2}$ incurs \emph{zero truncation error} and collapses the entire vector $W_m(u)$ into a single scalar polynomial!
+
+\begin{theorem}[Universal Zero-Truncation Type~II Scalar Factorization]\label{thm:typeII-factor}
+For every level $N \in \{1,2,3,4\}$ and every $m \ge 1$, define the scalar polynomial
+\begin{equation}\label{eq:Fscal-def}
+  F_{\mathrm{scal}}^{(N)}(u) := b_0^{(m)} b_0^{(m+1)} \Big[(H_m - H_{m+1}) T_m(u) T_{m+1}(u) + \big(S_m T_{m+1} - T_m S_{m+1}\big)(u)\Big] \bmod u^{2m+2}.
+\end{equation}
+Then:
+\begin{enumerate}
+  \item One has the exact polynomial congruence
+  \begin{equation}\label{eq:W-factor}
+    \big(Q_{2m+1},\, P_{2m+1},\, S_{2m+1}\big)(u) \equiv -F_{\mathrm{scal}}^{(N)}(u)\,(1 - C_N u)^{3/2}\,\big(y_N,\, \theta y_N,\, \theta^2 y_N\big)(u) \pmod{u^{2m+2}}.
+  \end{equation}
+  \item The series $(1 - C_N u)^{3/2}$ lies in $1 + u\Z[[u]]$ (hence is an invertible unit in $\Z_p[[u]]$ for \emph{every} prime $p \ge 2$). Consequently, for every prime $p \ge 2$,
+  \begin{equation}\label{eq:vp-QPS-eq-Fscal}
+    \min_{0 \le k \le 2m+1} v_p\big(Q_{2m+1}[k], P_{2m+1}[k], S_{2m+1}[k]\big) = \min_{0 \le k \le 2m+1} v_p\big(F_{\mathrm{scal}}^{(N)}[k]\big).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $V_m \equiv \big(\alpha_m Y_0 - \beta_m G_1\big) J(C_N u) \pmod{u^{3m+2}}$ with $\alpha_m = b_0^{(m)}(S_m + H_m T_m)$ and $\beta_m = b_0^{(m)} T_m$. By multilinearity of the cross product and $\deg W_m \le 2m+1 < 3m+2$,
+\[
+  V_m \times V_{m+1} \equiv (\alpha_m \beta_{m+1} - \beta_m \alpha_{m+1}) \cdot \big((G_1 J) \times (Y_0 J)\big) \pmod{u^{2m+2}}.
+\]
+Direct expansion gives $\alpha_m\beta_{m+1} - \beta_m\alpha_{m+1} = F_{\mathrm{scal}}^{(N)}(u)$. Meanwhile, for the $m$-independent vector $(G_1 J)\times(Y_0 J)$, the Wronskian of the canonical Frobenius basis $(y_N, y_{\log}, y_{\log^2})$ of $\mathcal{L}_3^{(N)}$ satisfies $\det W(u) = 2(1 - C_N u)^{-3/2}$, while $\det J(C_N u) = (1 - C_N u)^3$; by Cramer's rule and self-adjointness, $(G_1 J)\times(Y_0 J) = -(1 - C_N u)^{3/2} Y_0(u)$ identically, giving~\eqref{eq:W-factor}.
+
+For~(2), recall the classical Catalan expansion
+\[
+  (1 - 4z)^{1/2} = 1 - 2\sum_{k=1}^{\infty} \frac{1}{k}\binom{2k-2}{k-1} z^k = 1 - 2\sum_{k=1}^{\infty} C_{k-1} z^k \in 1 + z\Z[[z]],
+\]
+where $C_{k-1} \in \Z$ is the $(k-1)$-th Catalan number. Because $4 \mid C_N$ for every $N \in \{1,2,3,4\}$ ($C_N/4 \in \{432, 64, 27, 16\}$), setting $z = (C_N/4) u$ gives $(1 - C_N u)^{1/2} \in 1 + u\Z[[u]]$, so its cube $(1 - C_N u)^{3/2}$ lies in $1 + u\Z[[u]]$. Since $y_N(u) \in 1 + u\Z[[u]]$ and $\theta y_N, \theta^2 y_N \in u\Z[[u]]$, the leading entry $(1 - C_N u)^{3/2} y_N(u)$ is a unit in $\Z_p[[u]]$ for every prime $p \ge 2$, which implies~\eqref{eq:vp-QPS-eq-Fscal} immediately.
+\end{proof}
+
+\section{Unconditional All-Prime Denominator Bounds}\label{sec:primes}
+
+We now determine, with complete all-$n$ and all-$m$ rigor, the exact minimal positive rational scaling factors $D_n^{(\mathrm{I})}$ and $D_m^{(\mathrm{II})}$ clearing denominators (and extracting common prime-power factors at bad primes $p \mid C_N$) so that $D_n^{(\mathrm{I})}(A_n, B_n, C_n) \in \Z[u]^3$ and $D_m^{(\mathrm{II})}(Q_{2m+1}, P_{2m+1}, S_{2m+1}) \in \Z[u]^3$.
+
+\subsection{All-\texorpdfstring{$n$}{n} Bad-Prime (\texorpdfstring{$p \mid C_N$}{p | C\_N}) and Small-Prime (\texorpdfstring{$p \le \sqrt{6m+9}$}{p <= sqrt(6m+9)}) Theorems}
+
+\begin{lemma}[Universal $p$-adic Bounds on $y_m^{(N)}$]\label{lem:vp-ym}
+Let $s_p(m)$ denote the sum of base-$p$ digits of $m \ge 0$. For every level $N \in \{1,2,3,4\}$ and every $m \ge 1$:
+\begin{enumerate}
+  \item For every bad prime $p \mid C_N$, one has $0 \le v_p(y_m^{(N)}) \le 4 s_p(m) \le 4(p-1)(\lfloor \log_p m \rfloor + 1)$.
+  \item For every prime $p \ge 2$, one has $0 \le v_p(y_m^{(N)}) \le 3\lfloor \log_p(6m) \rfloor$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By Legendre's formula $v_p(M!) = \frac{M - s_p(M)}{p-1}$ and the invariance $s_p(pM) = s_p(M)$:
+\begin{itemize}
+  \item $N=1$: $v_2(y_m^{(1)}) = 3s_2(m) + s_2(3m) - s_2(6m) = 3s_2(m)$; $v_3(y_m^{(1)}) = \frac{4s_3(m) - s_3(2m)}{2} \le 2s_3(m)$.
+  \item $N=2$: $v_2(y_m^{(2)}) = 4s_2(m) - s_2(4m) = 3s_2(m)$.
+  \item $N=3$: $v_2(y_m^{(3)}) = 4s_2(m) - s_2(3m) \le 4s_2(m)$; $v_3(y_m^{(3)}) = \frac{4s_3(m) - s_3(2m)}{2} \le 2s_3(m)$.
+  \item $N=4$: $v_2(y_m^{(4)}) = 3s_2(m)$.
+\end{itemize}
+This proves~(1). For~(2), writing $m/p^r = q + f$ with $f \in [0,1)$, each $p^r$-layer in $v_p(y_m^{(N)})$ equals $\lfloor 6f\rfloor - \lfloor 3f\rfloor$ ($N=1$), $\lfloor 4f\rfloor$ ($N=2$), $\lfloor 3f\rfloor + \lfloor 2f\rfloor$ ($N=3$), or $3\lfloor 2f\rfloor$ ($N=4$), every one of which lies in $\{0,1,2,3\}$. Summing over $1 \le r \le \lfloor \log_p(6m)\rfloor$ yields~(2).
+\end{proof}
+
+\begin{theorem}[All-$n$ Bad-Prime Theorem for $p \mid C_N$]\label{thm:bad-primes}
+For every level $N \in \{1,2,3,4\}$, every bad prime $p \mid C_N$, and every $n, m \ge 1$:
+\begin{align}
+  \min_{0 \le k \le n} v_p\big(A_n[k], B_n[k], C_n[k]\big) &\ge n\,v_p(C_N) - \big(8(p-1)+4\big)(\lfloor\log_p(6n+9)\rfloor + 1), \label{eq:bad-I} \\
+  \min_{0 \le k \le 2m+1} v_p\big(Q_{2m+1}[k], P_{2m+1}[k], S_{2m+1}[k]\big) &\ge 2m\,v_p(C_N) - \big(16(p-1)+8\big)(\lfloor\log_p(6m+9)\rfloor + 1). \label{eq:bad-II}
+\end{align}
+Consequently, the bad primes $p \mid C_N$ contribute $-\ln C_N + o(1)$ to $\frac{1}{n}\ln D_n^{(\mathrm{I})}$ and $-2\ln C_N + o(1)$ to $\frac{1}{m}\ln D_m^{(\mathrm{II})}$.
+\end{theorem}
+
+\begin{proof}
+By Kummer's theorem, for every prime $p$ and $0 \le j \le M$, $v_p\binom{M}{j} \le \lfloor\log_p M\rfloor$. Applying this together with Lemma~\ref{lem:vp-ym}(1) to the exact closed forms~\eqref{eq:tk-closed} yields, for all $0 \le k \le 2n+1$,
+\[
+  v_p(t_k^{(n)}) \ge -4(p-1)(\lfloor\log_p n\rfloor + 1) - 4\lfloor\log_p(3n+1)\rfloor.
+\]
+In the harmonic sums $\Sigma_k^{(n)}$~\eqref{eq:Sigma-def}, $H_n$~\eqref{eq:b0-Hn-def}, and $g_k^{(N)}$~\eqref{eq:g1-formula}, every summand has denominator an integer of absolute value at most $6n+6$ (since clearing $a = 1/d_N$ puts $d_N \le 6$ in the numerator and $d_N(j-1-n)+m_i$ in the denominator), so by the ultrametric inequality $v_p(\Sigma_k^{(n)}), v_p(H_n), v_p(g_k^{(N)}) \ge -\lfloor\log_p(6n+6)\rfloor$. Meanwhile,
+\[
+  v_p(b_0^{(n)}) = n\,v_p(C_N) - v_p(3n+2) - v_p(y_n^{(N)}) \ge n\,v_p(C_N) - \lfloor\log_p(3n+2)\rfloor - 4(p-1)(\lfloor\log_p n\rfloor+1).
+\]
+Since $y_N \in \Z[[u]]$ and $J(C_N u) \in M_3(\Z[u])$, applying the ultrametric inequality to~\eqref{eq:Vn-frob} gives~\eqref{eq:bad-I}, and applying it to~\eqref{eq:Fscal-def} and Theorem~\ref{thm:typeII-factor}(2) gives~\eqref{eq:bad-II}.
+\end{proof}
+
+\begin{corollary}[Small Good Primes Contribute $o(m)$]\label{cor:small-primes}
+For every prime $p \nmid C_N$ and every $n, m \ge 1$, the same Kummer, Lemma~\ref{lem:vp-ym}(2), and harmonic ultrametric bounds yield
+\[
+  -\min v_p(A_n, B_n, C_n) \le 9\lfloor\log_p(6n+6)\rfloor, \qquad
+  -\min v_p(F_{\mathrm{scal}}^{(N)}) \le 16\lfloor\log_p(6m+9)\rfloor.
+\]
+Summing over all $p \le \sqrt{6m+9}$ gives $\sum_{p \le \sqrt{6m+9}} 16\lfloor\log_p(6m+9)\rfloor \ln p \le 16\pi(\sqrt{6m+9})\ln(6m+9) = O(\sqrt{m}) = o(m)$.
+\end{corollary}
+
+\subsection{Universal Large-Prime Legendre--Wilson Law (\texorpdfstring{$p > \sqrt{6m+9}$}{p > sqrt(6m+9)}, \texorpdfstring{$p \nmid C_N$}{p nmid C\_N})}
+
+Fix a level $N \in \{1,2,3,4\}$ with $a = 1/d_N \in \{\frac16,\frac14,\frac13,\frac12\}$ and a good prime $p \nmid C_N$ with $p > \sqrt{6n+6}$ (Type~I) or $p > \sqrt{6m+9}$ (Type~II). Write $x := n/p = K + \xi$ (or $m/p = K + \xi$) with $K = \lfloor x\rfloor \ge 0$ and $\xi = \{x\} \in [0,1)$.
+
+Because $p \nmid C_N$, we have $\gcd(p, 2d_N) = 1$. Let $r_1 \le r_2 \le r_3 \in \{1,\dots,p-1\}$ be the unique solutions modulo $p$ of $r + a_i \equiv 0 \pmod p$ for $a_i \in \{a, \frac12, 1-a\}$. Crucially, since $a + (1-a) = 1$, changing the residue class of $p \bmod d_N$ merely \emph{swaps} the roots corresponding to $a$ and $1-a$, leaving the unordered set $\{r_1/p, r_2/p, r_3/p\} = \{a + O(1/p),\, \frac12 + O(1/p),\, 1-a + O(1/p)\}$ \textbf{completely independent of $p \bmod d_N$} (zero residue-class splitting for all four levels!).
+
+Define for $\xi \in (0,1)$ the single-period valuation of $y_n^{(N)}$ and the numerator-before-$k_B$ hit counter:
+\begin{equation}\label{eq:vy-M-def}
+  v_y^{(N)}(\xi) := \mathbf{1}_{[\xi > a]} + \mathbf{1}_{[\xi > \frac12]} + \mathbf{1}_{[\xi > 1-a]}, \qquad
+  M_N(\xi) := \#\big\{a_i \in \{a,\tfrac12,1-a\} : \{\xi - a_i\} < \{3\xi\}\big\}.
+\end{equation}
+
+\begin{theorem}[Universal All-Prime Valuation Theorem for Type~I and Type~II]\label{thm:universal-phi}
+Let $N \in \{1,2,3,4\}$ and define the piecewise-constant functions $\Phi_{\mathrm{I}}^{(N)}, \Phi_{\mathrm{II}}^{(N)} : (0,\infty) \to \Z_{\ge 0}$ in terms of $x = K + \xi$ by
+\begin{align}
+  \Phi_{\mathrm{I}}^{(N)}(x) &:= \begin{cases}
+    0, & x < \min(a, \tfrac13), \\
+    1, & N=4 \text{ and } x \in [\tfrac13, \tfrac12), \\
+    v_y^{(N)}(\xi) + 1 + \mathbf{1}_{[M_N(\xi)=0 \text{ and } (x \ge 1 \text{ or } x\in[\frac13,\frac12)\cup[\frac23,1))]}, & \text{otherwise},
+  \end{cases} \label{eq:PhiI-master} \\[4pt]
+  \Phi_{\mathrm{II}}^{(N)}(x) &:= 2\,v_y^{(N)}(\xi) + \mathbf{1}_{[x \ge \frac13]}\cdot \max\!\big(0,\, 2 - M_N(\xi)\big). \label{eq:PhiII-master}
+\end{align}
+Then for every good prime $p > \sqrt{6n+6}$ (resp.\ $p > \sqrt{6m+9}$) outside a finite boundary set of primes lying within distance $O(1/p)$ of the breakpoints in $\frac{1}{12}\Z$ or dividing $(3n+2)$ (resp.\ $\prod_{r=2}^5(3m+r)\prod_{r=1,3,5}(6m+r)\prod_{r=1,3}(4m+r)$), one has
+\begin{equation}\label{eq:vp-Phi-bounds}
+  -\min_{0 \le k \le n} v_p(A_n[k], B_n[k], C_n[k]) \le \Phi_{\mathrm{I}}^{(N)}\!\left(\frac{n}{p}\right), \qquad
+  -\min_{0 \le k \le 2m+1} v_p(F_{\mathrm{scal}}^{(N)}[k]) \le \Phi_{\mathrm{II}}^{(N)}\!\left(\frac{m}{p}\right),
+\end{equation}
+while the excluded boundary primes contribute at most $O(\log m) = o(m)$ to $\ln D_n^{(\mathrm{I})}$ and $\ln D_m^{(\mathrm{II})}$. Consequently, by the Prime Number Theorem and Theorem~\ref{thm:bad-primes},
+\begin{equation}\label{eq:Ceff-PNT}
+\begin{aligned}
+  \limsup_{n\to\infty} \frac{\ln D_n^{(\mathrm{I})}}{n} &\le C_{\mathrm{eff}}^{(\mathrm{I})}(N) := \int_0^\infty \Phi_{\mathrm{I}}^{(N)}(x)\,\frac{dx}{x^2} - \ln C_N, \\
+  \limsup_{m\to\infty} \frac{\ln D_m^{(\mathrm{II})}}{m} &\le C_{\mathrm{eff}}^{(\mathrm{II})}(N) := \int_0^\infty \Phi_{\mathrm{II}}^{(N)}(x)\,\frac{dx}{x^2} - 2\ln C_N.
+\end{aligned}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Since $p > \sqrt{6m+9}$, no linear factor in $y_m^{(N)}$, $t_k^{(m)}$, $\Sigma_k^{(m)}$, $H_m$, or $g_k^{(N)}$ is divisible by $p^2$.
+\medskip\noindent\emph{Step~1: Valuation profile of $T_m$ and $S_m$.}
+In $y_m^{(N)}$, every complete block of $p$ indices contributes $3-3=0$ to $v_p(y_m^{(N)})$, and the trailing block of length $m \bmod p = \xi p$ hits $r_i$ iff $\xi > a_i$, giving $-v_p(b_0^{(m)}) = v_p(y_m^{(N)}) = v_y^{(N)}(\xi)$.
+In the step ratio~\eqref{eq:tn-sn-rec} for $t_k^{(m)}/t_{k-1}^{(m)}$, as $k$ traverses any period $(rp, (r+1)p]$, the three numerator factors hit $0 \pmod p$ at $k \equiv (\xi + a_i)p \equiv (\xi - (1-a_i))p \pmod p$ (the same unordered set $\{\{\xi-a_i\}p\}$ by $a \leftrightarrow 1-a$ symmetry), the linear denominator $(k-3m-2)$ hits $0 \pmod p$ at $k_B \equiv \{3\xi\}p \pmod p$, and $k^2$ hits $p^2$ at $k = (r+1)p$. Hence $v_p(t_{rp}^{(m)}) = 0$ for every $r \ge 0$, and within each period $(rp, (r+1)p]$ the valuation $v_p(t_k^{(m)})$ rises $+1$ at each of the $M_N(\xi)$ numerator hits preceding $k_B$, drops $-1$ at $k_B$ to $M_N(\xi) - 1$, rises to $+2$ before $(r+1)p$, and returns to $0$ at $(r+1)p$. Since $v_p(\Sigma_k^{(m)}) \ge -1$ everywhere, we have at $k = rp + k_B$:
+\[
+  v_p(t_{rp+k_B}^{(m)}) = M_N(\xi) - 1, \qquad v_p(s_{rp+k_B}^{(m)}) \ge M_N(\xi) - 2,
+\]
+and at every $k = rp$ ($r \ge 1$): $v_p(t_{rp}^{(m)}) = 0$, $v_p(s_{rp}^{(m)}) \ge -1$.
+
+\medskip\noindent\emph{Step~2: Proof of Type~I bound~\eqref{eq:PhiI-master}.}
+From~\eqref{eq:Vn-frob}, $-\min v_p(A_n,B_n,C_n) \le v_y^{(N)}(\xi) + \max\big(-\min_{k\le n} v_p(S_n[k]+H_n T_n[k]),\, -\min_{k\le n} v_p(T_n[k]) - \min_{k\le n} v_p(g_{1,N}[k])\big)$.
+For $x < 1$, we have $k \le n < p$, so $v_p(g_k^{(N)}) \ge 0$ (any pole $p \mid (j-1+a_i)$ is cancelled by $p \mid y_k^{(N)}$). Moreover, $H_n$ has a pole iff $x > \min(a, \frac13)$, and $k_B$ occurs inside $[1, n]$ iff $x \in [\frac13, \frac12) \cup [\frac23, 1)$. For $x \ge 1$, $k$ reaches $p$ so $-\min_{k\le n} v_p(g_{1,N}[k]) = 1$ and $k_B$ always occurs. When $M_N(\xi) \ge 1$, $v_p(T_n) \ge 0$ and $v_p(S_n + H_n T_n) \ge -1$, giving $v_y^{(N)}(\xi) + 1$. When $M_N(\xi) = 0$ and $k_B \le n$, $v_p(T_n) = -1$ and $v_p(S_n + H_n T_n) \ge -2$, giving $v_y^{(N)}(\xi) + 2$---with one exact exception: for $N=4$ ($a=\frac12$) on $x \in [\frac13, \frac12)$, $2n < p$ so $H_n$ receives no numerator hit and only the single harmonic hit $j=p$, giving $H_n \equiv -1/p \pmod{\Z_p}$, whereas at $k_B = 3n+2-p$ we have $-\frac{1}{k_B-3n-2} = +\frac{1}{p}$, so $\Sigma_{k_B}^{(n)} + H_n \in \Z_p$ (Lean~4: \texttt{level4\_third\_to\_half\_pole\_cancel}), reducing $-v_p(S_n + H_n T_n)$ from $2$ to $1$. This proves~\eqref{eq:PhiI-master}.
+
+\medskip\noindent\emph{Step~3: Proof of Type~II bound~\eqref{eq:PhiII-master} via All-Period Wilson Cancellation.}
+For non-boundary $p$, $v_p(H_m - H_{m+1}) \ge 0$ and $-v_p(b_0^{(m)} b_0^{(m+1)}) = 2 v_y^{(N)}(\xi)$. For $x < \frac13$, $k_B = 3m+2 > 2m+1$ never occurs and $p > 2m+1$, so $T_m, S_m, T_{m+1}, S_{m+1}$ are $p$-integral, giving $2 v_y^{(N)}(\xi)$. Now suppose $x \ge \frac13$:
+\begin{itemize}
+  \item \emph{Case $M_N(\xi) = 1$}: Here $v_p(t_k) \ge 0$ and $v_p(s_k) \ge -1$ for all $k \le 2m+1$, so by the ultrametric inequality $v_p(S_m T_{m+1} - T_m S_{m+1}) \ge -1 = -(2 - M_N(\xi))$.
+  \item \emph{Case $M_N(\xi) \ge 2$}: Here $k_B$ produces no pole ($v_p(t_{rp+k_B}) \ge 1$, $v_p(s_{rp+k_B}) \ge 0$), and $v_p(t_k) = 0$ occurs \emph{only} on $[rp, rp + \nu_1 p)$ (where $\nu_1 = \min_i \{\xi - a_i\}$). Over any full period $j \in \{(r-1)p+1,\dots,rp\}$, each of the six linear factors in~\eqref{eq:tn-sn-rec} traverses a complete residue system modulo~$p$; by Wilson's theorem $(p-1)! \equiv -1 \pmod p$, the extracted $p$-multiples $q_1, q_2, q_3, q_B$ shift $j$ by $+1$ (or $+3$) when $m \mapsto m+1$ and hence hit the \emph{exact same} multiples of $p$ (outside boundary primes). Therefore both $\rho_r := t_{rp}^{(m)} \bmod p$ and the $p^{-1}$-residue $c_r := p\,\Sigma_{rp}^{(m)} \bmod p$ are \emph{identical} for $m$ and $m+1$. Moreover, for $0 \le i < \nu_1 p$, we have $t_{rp+i}^{(m)} \equiv \rho_r t_i^{(m)} \pmod p$ and $s_{rp+i}^{(m)} \equiv \frac{c_r}{p}\rho_r t_i^{(m)} \pmod{\Z_p}$. Substituting into $[u^{Rp+j}](S_m T_{m+1} - T_m S_{m+1})$ yields the $p^{-1}$-coefficient
+  \[
+    \frac{1}{p}\sum_{r_1+r_2=R} \rho_{r_1}\rho_{r_2}(c_{r_1} - c_{r_2}) \sum_{i_1+i_2=j} t_{i_1}^{(m)} t_{i_2}^{(m+1)} = 0,
+  \]
+  because $\rho_{r_1}\rho_{r_2}(c_{r_1}-c_{r_2})$ is antisymmetric under $r_1 \leftrightarrow r_2$ while the inner sum is independent of $(r_1,r_2)$ (Lean~4: \texttt{typeII\_wilson\_congruence\_cancel}). Hence $v_p(S_m T_{m+1} - T_m S_{m+1}) \ge 0$.
+  \item \emph{Case $M_N(\xi) = 0$}: Here $v_p(t_k) \ge -1$ and $v_p(s_k) \ge -2$, attained only on $[rp+k_B, rp+\nu_1 p)$. A potential $p^{-3}$ pole in $S_m T_{m+1} - T_m S_{m+1}$ arises only from pairing $k_1 = r_1 p + i_1$ and $k_2 = r_2 p + i_2$ with both $i_1, i_2 \in [k_B, \nu_1 p)$. Writing $q_0 = \lfloor(3m+2)/p\rfloor$, the single pole factor at $j = rp + k_B$ is $(r - q_0)p$, so
+  \[
+    p\,t_{rp+i}^{(m)} \equiv \tilde{\rho}_r\,(p\,t_i^{(m)}) \pmod p, \qquad
+    p\,\Sigma_{rp+i}^{(m)} \equiv \tilde{c}_r := c_r - \frac{1}{r - q_0} \pmod p,
+  \]
+  where $\tilde{\rho}_r := \frac{-q_0}{r-q_0}\rho_r \pmod p$ and $\tilde{c}_r$ are both independent of $m \mapsto m+1$ and of $i$. Pairing $(r_1, r_2)$ with $(r_2, r_1)$ cancels the $p^{-3}$ coefficient pairwise via $\tilde{\rho}_{r_1}\tilde{\rho}_{r_2}(\tilde{c}_{r_1}-\tilde{c}_{r_2}) + \tilde{\rho}_{r_2}\tilde{\rho}_{r_1}(\tilde{c}_{r_2}-\tilde{c}_{r_1}) = 0$, leaving $v_p(S_m T_{m+1} - T_m S_{m+1}) \ge -2 = -(2 - M_N(\xi))$.
+\end{itemize}
+Combining Theorem~\ref{thm:bad-primes}, Corollary~\ref{cor:small-primes}, and the Prime Number Theorem $\sum_{p \in (\alpha m, \beta m]} \ln p = (\beta-\alpha)m + o(m)$ yields~\eqref{eq:Ceff-PNT}.
+\end{proof}
+
+Evaluating the integrals $\int_0^1 \Phi(x)\,\frac{dx}{x^2} + \int_1^\infty \Phi(x)\,\frac{dx}{x^2}$ reduces to finite rational combinations of $1/a - 1/b$ and digamma differences $\psi(1+b) - \psi(1+a)$ over breakpoints in $\frac{1}{24}\Z$. Using Stieltjes--Binet's alternating Euler--Maclaurin remainder theorem for $\psi(z)$ inside $80$-digit outward-rounded \texttt{mpmath.iv} (\texttt{certify\_A1\_clausen\_iv.py}), we obtain the 70-digit certified constants in Table~\ref{tab:Ceff}.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact piecewise step laws on $(0,1)$ from Theorem~\ref{thm:universal-phi} and certified $C_{\mathrm{eff}}^{(\mathrm{I})}(N)$, $C_{\mathrm{eff}}^{(\mathrm{II})}(N)$ (interval widths $< 10^{-72}$ in \texttt{certify\_A1\_clausen\_iv.py}).}\label{tab:Ceff}
+\footnotesize
+\begin{tabular}{@{}cclr@{}}
+\toprule
+$N$ & Type & Piecewise values of $\Phi^{(N)}(x)$ on $x \in (0,1)$ & Certified $C_{\mathrm{eff}}(N)$ \\
+\midrule
+$1$ & I  & $[0,\frac16)\!:\!0,\;[\frac16,\frac13)\!:\!2,\;[\frac13,\frac{5}{12})\!:\!3,\;[\frac{5}{12},\frac12)\!:\!2,\;[\frac12,\frac23)\!:\!3,\;[\frac23,\frac34)\!:\!4,\;[\frac34,\frac56)\!:\!3,\;[\frac56,1)\!:\!4$ & $7.049286394575802$ \\
+$1$ & II & $[0,\frac16)\!:\!0,\;[\frac16,\frac13)\!:\!2,\;[\frac13,\frac{5}{12})\!:\!4,\;[\frac{5}{12},\frac12)\!:\!3,\;[\frac12,\frac23)\!:\!4,\;[\frac23,\frac34)\!:\!6,\;[\frac34,\frac56)\!:\!5,\;[\frac56,1)\!:\!6$ & $2.890403311216131$ \\[3pt]
+$2$ & I  & $[0,\frac14)\!:\!0,\;[\frac14,\frac13)\!:\!2,\;[\frac13,\frac38)\!:\!3,\;[\frac38,\frac12)\!:\!2,\;[\frac12,\frac23)\!:\!3,\;[\frac23,1)\!:\!4$ & $4.799131268481461$ \\
+$2$ & II & $[0,\frac14)\!:\!0,\;[\frac14,\frac13)\!:\!2,\;[\frac13,\frac38)\!:\!4,\;[\frac38,\frac12)\!:\!3,\;[\frac12,\frac23)\!:\!4,\;[\frac23,1)\!:\!6$ & $2.549790690006228$ \\[3pt]
+$3$ & I  & $[0,\frac13)\!:\!0,\;[\frac13,\frac12)\!:\!2,\;[\frac12,\frac23)\!:\!3,\;[\frac23,1)\!:\!4$ & $3.245088159526618$ \\
+$3$ & II & $[0,\frac13)\!:\!0,\;[\frac13,\frac12)\!:\!3,\;[\frac12,\frac23)\!:\!4,\;[\frac23,\frac34)\!:\!7,\;[\frac34,1)\!:\!6$ & $1.995747581051385$ \\[3pt]
+$4$ & I  & $[0,\frac13)\!:\!0,\;[\frac13,\frac12)\!:\!1,\;[\frac12,\frac23)\!:\!4,\;[\frac23,\frac34)\!:\!5,\;[\frac34,1)\!:\!4$ & $3.750659421524767$ \\
+$4$ & II & $[0,\frac13)\!:\!0,\;[\frac13,\frac12)\!:\!2,\;[\frac12,\frac23)\!:\!6,\;[\frac23,\frac34)\!:\!8,\;[\frac34,1)\!:\!6$ & $3.501318843049533$ \\
+\bottomrule
+\end{tabular}
+\smallskip
+
+\footnotesize For $x = K + \xi \ge 1$ ($K \in \Z_{\ge 1}$, $\xi \in [0,1)$), $\Phi_{\mathrm{I}}^{(N)}$ replaces $[0,a)$ by $[0,a/2)\!:\!2$, $[a/2,a)\!:\!1$ (for $N=4$: $[0,\frac14)\!:\!2$, $[\frac14,\frac13)\!:\!1$, $[\frac13,\frac12)\!:\!2$), and $\Phi_{\mathrm{II}}^{(N)}$ replaces $[0,\frac13)$ by $[0,a/2)\!:\!2$, $[a/2,\min(a,\frac14))\!:\!1$, $[\min(a,\frac14),\frac13)\!:\!0$ (for $N=1,2$: $[0,\frac{a}{2})\!:\!2$, $[\frac{a}{2},a)\!:\!1$, $[a,\frac13)\!:\!2$). Note the exact identity $C_{\mathrm{eff}}^{(\mathrm{II})}(4) = 2C_{\mathrm{eff}}^{(\mathrm{I})}(4) - 4$.
+\end{table}
+
+\section{Casoratian Nonvanishing and Archimedean Height \& Remainder Bounds}\label{sec:arch}
+
+\subsection{All-\texorpdfstring{$n$}{n} Casoratian Positivity and Type~II Determinant Factorization}
+
+\begin{theorem}[Universal All-$n$ Type~I and Type~II Nonvanishing]\label{thm:casoratian}
+For every level $N \in \{1,2,3,4\}$ and every $n \ge 1$, the $3\times 3$ Type~I Casoratian $\Delta_n^{(N)}(u) := \det(V_n(u), V_{n+1}(u), V_{n+2}(u))$ factors as
+\begin{equation}\label{eq:Delta-factor}
+  \Delta_n^{(N)}(u) = \alpha_n^{(N)}\, u^{3n+2}\,\big(1 - \lambda_n^{(N)} u\big),
+\end{equation}
+where $\alpha_n^{(N)} = r(n,3n+2) C_N^{3n+2} b_0^{(n+1)} b_0^{(n+2)} (H_{n+2}-H_{n+1}) \ne 0$ and $\lambda_n^{(N)} = P_N(n)/Q_N(n)$ is an explicit rational function of degree~$15$ ($N=1,2,3$) or degree~$9$ ($N=4$) satisfying
+\begin{equation}\label{eq:lambda-bound}
+  0 < \lambda_n^{(N)} < \frac{32}{81}\,C_N < C_N \qquad \forall\, n \ge 1, \qquad \lim_{n\to\infty}\lambda_n^{(N)} = \frac{32}{81}\,C_N.
+\end{equation}
+Consequently, $\Delta_n^{(N)}(u) \ne 0$ for every $n \ge 1$ and every $0 < |u| \le 1/C_N$. Moreover, the $3\times 3$ Type~II determinant $\det(W_m(u), W_{m+1}(u), W_{m+2}(u))$ satisfies identically
+\begin{equation}\label{eq:detW-factor}
+  \det\!\big(W_m(u), W_{m+1}(u), W_{m+2}(u)\big) = \Delta_m^{(N)}(u)\,\Delta_{m+1}^{(N)}(u) \ne 0 \qquad \forall\, m \ge 1,\; 0 < |u| \le 1/C_N.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Replacing the first column of $\Delta_n^{(N)}(u)$ by $R_{n+r}(u)$ multiplies $\Delta_n^{(N)}(u)$ by $y_N(u) = 1 + O(u)$ and shows $\ord_{u=0} \Delta_n^{(N)}(u) = 3n+2$ with leading coefficient $\alpha_n^{(N)} \ne 0$ (since $H_{n+2} - H_{n+1} > 0$). Meanwhile $\deg \Delta_n^{(N)}(u) \le n + (n+1) + (n+2) = 3n+3$, yielding~\eqref{eq:Delta-factor}. Computing the top-degree determinant $\beta_n^{(N)} = \det([u^{n+r}] V_{n+r})$ from the residues at $k = n+r-a_i$ (or the triple pole at $k=n+r-\frac12$ for $N=4$) expresses $\lambda_n^{(N)} = -\beta_n^{(N)}/\alpha_n^{(N)} = P_N(n)/Q_N(n)$ explicitly. Shifting $n = t + 1$ ($t \in \Z_{\ge 0}$), every coefficient of $P_N(t+1)$, $Q_N(t+1)$, and $a_{\lim} Q_N(t+1) - b_{\lim} P_N(t+1)$ (where $\frac{a_{\lim}}{b_{\lim}} = \frac{32}{81} C_N$) is nonnegative with strictly positive constant term; all four certificates are machine-checked in Lean~4 (\texttt{level1\_casoratian\_lambda\_all\_n} through \texttt{level4\_casoratian\_lambda\_all\_n}). Finally, by the vector triple-product identity $(V_m \times V_{m+1}) \times (V_{m+1} \times V_{m+2}) = \Delta_m^{(N)} V_{m+1}$, dotting with $W_{m+2} = V_{m+2} \times V_{m+3}$ proves~\eqref{eq:detW-factor} (Lean~4: \texttt{typeII\_casoratian\_eq\_prod\_typeI}).
+\end{proof}
+
+\subsection{Elementary Binomial Height Bound and 2D Euler Remainder Bound}
+
+\begin{proposition}[Recurrence-Free Elementary Height and 2D Euler Remainder Bounds]\label{prop:elem-height}
+Let $N \in \{1,2,3,4\}$ and $x = C_N u \in (-\infty, 1) \setminus \{0\}$.
+\begin{enumerate}
+  \item \emph{Elementary binomial height bound:} Let $\alpha_* = \alpha_*(|x|) \in (0,1)$ be the unique root of $\frac{\alpha^2(3-\alpha)}{(1-\alpha)^3} = |x|$, and set
+  \begin{equation}\label{eq:H-arch-def}
+    H_{\mathrm{arch}}(|x|) := 3\ln\!\left(\frac{3 - \alpha_*}{3(1 - \alpha_*)}\right)
+    = \max_{\alpha \in (0,1)} \Big[\alpha\ln|x| - 2\alpha\ln\alpha - 3(1-\alpha)\ln(1-\alpha) + (3-\alpha)\ln(3-\alpha) - 3\ln 3\Big].
+  \end{equation}
+  Then for all $n \ge 1$ and $|x| < 1$, $\max\big(|A_n(u)|, |B_n(u)|, |C_n(u)|\big) \le P_1(n)\,\exp\!\big(n\,H_{\mathrm{arch}}(|x|)\big)$ for an explicit polynomial $P_1(n)$.
+  \item \emph{Exact 2D Euler remainder upper bound:} Let $u_1 = u_1(x) \in (0,1)$ be the unique real root in $(0,1)$ of $x u^3 - 3u + 2 = 0$, and set
+  \begin{equation}\label{eq:g32-def}
+    g_{{}_3F_2}(x) := 2\ln\!\left(\frac{u_1^2(1-u_1)/(1 - x u_1^2)}{4/27}\right) = 2\ln\!\left(\frac{27}{8}\,u_1^3\right).
+  \end{equation}
+  Then for all $n \ge 1$ and $x < 1$,
+  \begin{equation}\label{eq:Rn-bound}
+    |R_n(u)| \le C(x, N)\, n^{3/2}\, \exp\!\Big(n\big(3\ln|x| + 3\ln\tfrac{4}{27} + g_{{}_3F_2}(x)\big)\Big).
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) From $y_m^{(N)} = C_N^m \frac{(a)_m(\frac12)_m(1-a)_m}{(m!)^3}$ we have the elementary two-sided bound $\frac{5}{72(m+1)^3} C_N^m \le y_m^{(N)} \le C_N^m$ for all $m \ge 0$. Inserting this into~\eqref{eq:tk-closed} gives $|b_0^{(n)} t_k^{(n)}| \le \frac{72(n+1)^3}{5(3n+2)} C_N^k \frac{\binom{n}{k}^3}{\binom{3n+1}{k}}$ for $0 \le k \le n$. Multiplying~\eqref{eq:Vn-frob} by $|u|^m$ and using $|y_{m-k}^{(N)} u^{m-k}| \le |x|^{m-k} \le 1$ (since $|x| < 1$) and polynomial bounds on $|\Sigma_k^{(n)}|, |H_n|, |g_k^{(N)}|$ bounds $|A_n(u)|, |B_n(u)|, |C_n(u)|$ by $\mathrm{poly}(n)\max_{0\le k\le n} \frac{\binom{n}{k}^3}{\binom{3n+1}{k}}|x|^k$. Maximizing via Stirling's formula gives~\eqref{eq:H-arch-def}, whose strictly concave objective has unique maximum at $\frac{\alpha_*^2(3-\alpha_*)}{(1-\alpha_*)^3} = |x|$; substituting $|x|$ simplifies the maximum value identically to $3\ln\frac{3-\alpha_*}{3(1-\alpha_*)}$.
+
+(2) In~\eqref{eq:Rn-3F2}, apply the classical 2D Euler integral for ${}_3F_2(\alpha_1,\alpha_2,\alpha_3;\beta_1,\beta_2;x)$ with $\alpha_1=2n+2+a$, $\alpha_2=2n+3-a$, $\alpha_3=2n+\frac52$, $\beta_1=\beta_2=3n+3$:
+\[
+  \hyp{3}{2}{\alpha_1,\alpha_2,\alpha_3}{\beta_1,\beta_2}{x} = \frac{1}{B(\alpha_1,\beta_1-\alpha_1)B(\alpha_2,\beta_2-\alpha_2)} \int_0^1\!\int_0^1 \Phi_x(s,t)^n\, w(s,t)\,ds\,dt,
+\]
+where $\Phi_x(s,t) := \frac{s^2(1-s)t^2(1-t)}{(1-xst)^2} > 0$ on $(0,1)^2$ and $w(s,t) := s^{1+a}(1-s)^{-a}t^{2-a}(1-t)^{a-1}(1-xst)^{-5/2} \in L^1([0,1]^2)$ is strictly positive and independent of~$n$ (since $0 < a \le \frac12$). Hence the integral is bounded above by $(\max_{[0,1]^2}\Phi_x)^n \|w\|_{L^1}$. At any interior critical point $(s,t)\in(0,1)^2$ of $\ln\Phi_x$, the partial derivatives give
+\[
+  \frac{2-3s}{1-s} = -\frac{2xst}{1-xst} = \frac{2-3t}{1-t} \implies (2-3s)(1-t) = (2-3t)(1-s) \implies s = t.
+\]
+On the diagonal $s=t=u$, $\frac{d}{du}\ln\Phi_x(u,u) = 0$ is $x u^3 - 3u + 2 = 0$, which has a unique root $u_1 \in (0,1)$ because $\frac{d}{du}(xu^3-3u+2) = 3(xu^2-1) < 0$ on $[0,1]$ for all $x < 1$. Using $u_1(1-xu_1^2) = 2(1-u_1)$ simplifies $\frac{u_1^2(1-u_1)}{1-xu_1^2} = \frac{u_1^3}{2}$ (Lean~4: \texttt{poincare\_saddle\_lambda\_reduction}), and combining Stirling's formula on $r(n,3n+2)$ and $B(\alpha_1,\beta_1-\alpha_1)B(\alpha_2,\beta_2-\alpha_2)$ proves~\eqref{eq:Rn-bound}.
+\end{proof}
+
+\subsection{Universal Poincar\'e Characteristic Cubic and Spectral-Radius Height Bound}
+
+For $x < 0$, the elementary bound $H_{\mathrm{arch}}(|x|)$ ignores alternating cancellation in $A_n(u)$, $B_n(u)$, $C_n(u)$. We now prove a sharp spectral-radius height bound directly from the exact third-order recurrence, requiring \emph{neither} Zeilberger's algorithm \emph{nor} Poincar\'e's distinct-moduli hypothesis.
+
+\begin{theorem}[Universal Poincar\'e Characteristic Cubic and Spectral-Radius Bound]\label{thm:poincare-spectral}
+For every level $N \in \{1,2,3,4\}$ and every $x = C_N u \in (-\infty, 1) \setminus \{0\}$:
+\begin{enumerate}
+  \item The Type~I vectors $V_n(u) = (A_n(u), B_n(u), C_n(u))$ and remainders $R_n(u)$ satisfy a unique normalized third-order linear recurrence
+  \begin{equation}\label{eq:3rd-rec}
+    V_{n+3}(u) + \gamma_2(n,x) V_{n+2}(u) + \gamma_1(n,x) V_{n+1}(u) + \gamma_0(n,x) V_n(u) = 0 \qquad (n \ge 1),
+  \end{equation}
+  whose coefficients converge as $n \to \infty$ (independently of $N$) to the coefficients of the universal characteristic cubic
+  \begin{equation}\label{eq:Pchar}
+    P_{\mathrm{char}}(\Lambda; x) := \Lambda^3 - \left(2 + \frac{4}{9}x\right)\Lambda^2 + \left(1 - \frac{8}{9}x + \frac{16}{243}x^2\right)\Lambda - \left(\frac{4}{27}\right)^3 x^3.
+  \end{equation}
+  \item The three roots of $P_{\mathrm{char}}(\Lambda; x) = 0$ are $\Lambda_i(x) = \frac{1}{27} x (3 u_i - 2)^2 = \frac{4}{27} x^3 \big(\frac{u_i^2(1-u_i)}{1-x u_i^2}\big)^2$ ($i=1,2,3$), where $u_1,u_2,u_3$ are the three roots of $x u^3 - 3u + 2 = 0$. Its discriminant is
+  \begin{equation}\label{eq:disc-Pchar}
+    \disc_\Lambda\big(P_{\mathrm{char}}(\Lambda; x)\big) = -\frac{16}{19683}\,x(x-1)(32x - 81)^2 \ne 0 \qquad \forall\, x \in (-\infty,1)\setminus\{0\}.
+  \end{equation}
+  \item Setting $H_{\mathrm{Poincare}}(x) := \max_{i=1,2,3} \ln|\Lambda_i(x)|$, one has unconditionally
+  \begin{equation}\label{eq:H-poincare-ub}
+    \limsup_{n\to\infty} \frac{1}{n}\ln\max\big(|A_n(u)|, |B_n(u)|, |C_n(u)|\big) \le H_{\mathrm{Poincare}}(x).
+  \end{equation}
+  Moreover:
+  \begin{itemize}
+    \item For every $x < 0$, $\disc_\Lambda < 0$ so $\Lambda_2 = \overline{\Lambda_3} \notin \R$, and Vieta's identity $\Lambda_1\Lambda_2\Lambda_3 = (\frac{4}{27})^3 x^3$ yields $H_{\mathrm{Poincare}}(x) = \ln|\Lambda_2(x)| = -\frac12 g_{{}_3F_2}(x) < H_{\mathrm{arch}}(|x|)$.
+    \item For every $0 < x < 1$, $\disc_\Lambda > 0$ and $H_{\mathrm{Poincare}}(x) = H_{\mathrm{arch}}(x)$ identically.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) By Cramer's rule on the four vectors $V_n, V_{n+1}, V_{n+2}, V_{n+3} \in \Q[u]^3$, we have $\tilde{c}_3 V_{n+3} + \tilde{c}_2 V_{n+2} + \tilde{c}_1 V_{n+1} + \tilde{c}_0 V_n = 0$, where $\tilde{c}_3 = \Delta_n^{(N)}$, $\tilde{c}_0 = -\Delta_{n+1}^{(N)}$, $\tilde{c}_2 = -\det(V_n,V_{n+1},V_{n+3})$, and $\tilde{c}_1 = \det(V_n,V_{n+2},V_{n+3})$. Replacing the first column by $R_{n+r}$ shows $\ord_{x=0}\tilde{c}_j \ge 3n+2$ (and $\ge 3n+5$ for $\tilde{c}_0$), while degree counting gives $\deg \tilde{c}_j \le 3n+6-j$ (and $\le 3n+6$ for $\tilde{c}_0$). Dividing by $\alpha_n^{(N)} C_N^{-(3n+2)} x^{3n+2} \ne 0$ yields the exact polynomial recurrence
+\begin{multline*}
+  \big(1 + q_1(n)x\big)R_{n+3} + \big(a_0(n)+a_1(n)x+a_2(n)x^2\big)R_{n+2} \\
+  + \big(b_0(n)+b_1(n)x+b_2(n)x^2+b_3(n)x^3\big)R_{n+1} + \big(d_3(n)x^3+d_4(n)x^4\big)R_n = 0,
+\end{multline*}
+with $q_1(n) = -\lambda_n^{(N)}/C_N \to -\frac{32}{81}$ already proved in Theorem~\ref{thm:casoratian}. For each integer $t \in \{4,5,\dots,12\}$ and $n \ge 11$, extract the coefficient of $x^{tn}$ and divide by $r(n,tn) > 0$. By~\eqref{eq:Rn-exact}, for every $(s,r)$ the ratio satisfies the exact $a$-independent limit
+\[
+  \lim_{n\to\infty} \frac{r(n+s, tn - r)}{r(n, tn)} = \left(\frac{(t-3)^3}{27(t-1)^3}\right)^{\!s} \left(\frac{t^2(t-3)}{(t-1)^3}\right)^{\!r} =: Y(t)^s X(t)^r.
+\]
+Thus the nine-vector $\mathbf{w}(n) = (a_0,a_1,a_2,b_0,b_1,b_2,b_3,d_3,d_4)^T$ solves the $9\times 9$ linear system $M_n \mathbf{w}(n) = \mathbf{v}(n) + q_1(n)\mathbf{u}(n)$ whose limiting matrix $M_\infty$ has entries $Y(t)^s X(t)^r$ ($t = 4,\dots,12$). Exact rational Gaussian elimination (\texttt{certify\_A1\_clausen\_iv.py}) verifies
+\[
+  \det(M_\infty) = \frac{2929511}{15353803813494010391096627834686745978513817600000000000000000} \ne 0.
+\]
+By continuity of matrix inversion, $\lim_{n\to\infty}\mathbf{w}(n) = M_\infty^{-1}(\mathbf{v}_\infty - \frac{32}{81}\mathbf{u}_\infty)$ exists and equals the exact coefficients of $(1 - \frac{32}{81}x) P_{\mathrm{char}}(\Lambda; x)$. (Indeed, $u = \frac{t-1}{t}$ is an exact root of $X(t)u^3 - 3u + 2 = 0$ with $\Lambda(u) = Y(t)$, so $P_{\mathrm{char}}(Y(t);X(t)) \equiv 0$ for all $t$.) Since $1 + q_1(n)x \to 1 - \frac{32}{81}x \ne 0$ for all $x < 1 < \frac{81}{32}$, dividing by $1 + q_1(n)x$ yields~\eqref{eq:3rd-rec} and~\eqref{eq:Pchar}.
+
+(2) Eliminating $u$ between $xu^3 - 3u + 2 = 0$ and $\Lambda = \frac{1}{27}x(3u-2)^2$ produces~\eqref{eq:Pchar}, whose discriminant in $\Lambda$ factors directly as~\eqref{eq:disc-Pchar}.
+
+(3) Because $\disc_\Lambda(P_{\mathrm{char}}(\Lambda; x)) \ne 0$ on $(-\infty, 1)\setminus\{0\}$, the three eigenvalues $\Lambda_1, \Lambda_2, \Lambda_3$ of the limiting $3\times 3$ companion matrix $M_\infty(x)$ of~\eqref{eq:3rd-rec} are pairwise distinct. Hence $M_\infty(x)$ is diagonalizable over $\C$: $S^{-1} M_\infty(x) S = \operatorname{diag}(\Lambda_1,\Lambda_2,\Lambda_3)$. In the induced vector norm $\|v\|_S := \|S^{-1}v\|_\infty$, the operator norm satisfies $\|M_\infty(x)\|_S = \max_i |\Lambda_i(x)| = e^{H_{\mathrm{Poincare}}(x)}$ exactly. Since $M_n(x) \to M_\infty(x)$, for every $\varepsilon > 0$ there exists $n_0(\varepsilon)$ such that $\|M_n(x)\|_S \le e^{H_{\mathrm{Poincare}}(x)} + \varepsilon$ for all $n \ge n_0$. Submultiplicativity immediately gives $\|W_n\|_S \le (e^{H_{\mathrm{Poincare}}(x)}+\varepsilon)^{n-n_0}\|W_{n_0}\|_S$, proving~\eqref{eq:H-poincare-ub}.
+When $x < 0$, $\disc_\Lambda < 0$ gives one real root $\Lambda_1$ and a conjugate pair $\Lambda_2 = \overline{\Lambda_3}$; our Lean-verified Vieta product $\Lambda_1\Lambda_2\Lambda_3 = (\frac{4}{27})^3 x^3$ (\texttt{poincare\_saddle\_cubic\_vieta}) together with $|\Lambda_1| = (\frac{4}{27})^3|x|^3 e^{g_{{}_3F_2}(x)}$ yields $|\Lambda_2|^2 = e^{-g_{{}_3F_2}(x)}$, i.e.\ $H_{\mathrm{Poincare}}(x) = -\frac12 g_{{}_3F_2}(x)$. When $0 < x < 1$, substituting $t = \alpha_* \in (0,1)$ into $X(t), Y(t)$ gives $X(\alpha_*) = \frac{\alpha_*^2(3-\alpha_*)}{(1-\alpha_*)^3} = x$ and $Y(\alpha_*) = \big(\frac{3-\alpha_*}{3(1-\alpha_*)}\big)^3 = e^{H_{\mathrm{arch}}(x)}$, so $e^{H_{\mathrm{arch}}(x)}$ is the largest real root of $P_{\mathrm{char}}(\Lambda;x)=0$.
+\end{proof}
+
+\section{Classical Proofs of All Direct-Gamma CM Period Identities}\label{sec:cm}
+
+Write $L_N(u) := \frac{\theta y_N}{y_N}(u)$. We establish exact rational affine identities $L_N(u_N) - a_N = \frac{b_N \sqrt{d_N}}{\CS(D_0)}$ ($a_N, b_N \in \Q$, $d_N \in \{1,2\}$) at fifteen CM points across all four levels.
+
+\begin{proposition}[Level~4 Over $\Q$: $\CS(-4)$ and $\CS(-7)$]\label{prop:cm-L4}
+For $y_4(u) = \sum_{k=0}^\infty \binom{2k}{k}^3 u^k$, one has
+\begin{equation}\label{eq:L4-identities}
+  1 + 6 L_4\!\left(-\frac{1}{512}\right) = \frac{8}{\CS(-4)}, \qquad
+  5 + 42 L_4\!\left(\frac{1}{4096}\right) = \frac{56}{\CS(-7)}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+At $\tau = 2i$, the elliptic modular lambda value is $\lambda(2i) = k_4^2 = (\sqrt{2}-1)^4 = 17 - 12\sqrt{2}$~\cite[Ch.~5]{BB87}. In $\Z[\sqrt{2}]$ (Lean~4: \texttt{level4\_singular\_modulus\_identities}), $(1-\lambda)^2 = 32\lambda$ and $(1-\lambda)(\sqrt{2}+1)^2 = 4\sqrt{2}$, so $\frac{-4\lambda}{(1-\lambda)^2} = -\frac18$. By Clausen's formula, Gauss's quadratic transformation, and Landen's transformation $K(k_4) = \frac{\sqrt{2}+1}{2\sqrt{2}} K(1/\sqrt{2}) = \frac{\sqrt{2}+1}{2\sqrt{2}}\frac{\Gamma(1/4)^2}{4\sqrt{\pi}}$,
+\[
+  y_4\!\left(-\frac{1}{512}\right) = (1-\lambda)\left(\frac{2}{\pi}K(k_4)\right)^{\!2}
+  = (1-\lambda)\frac{4}{\pi^2}\frac{(\sqrt{2}+1)^2}{8}\frac{\Gamma(1/4)^4}{16\pi}
+  = \frac{\sqrt{2}}{4\pi}\,\CS(-4).
+\]
+Dividing Ramanujan's classical series~\cite[Eq.~(35)]{Ram14} (proved in~\cite[\S5.5]{BB87}) $\sum_{k=0}^\infty \binom{2k}{k}^3(6k+1)(-512)^{-k} = \frac{2\sqrt{2}}{\pi}$ by $y_4(-1/512)$ cancels both $\sqrt{2}$ and $\pi$, giving the first identity in~\eqref{eq:L4-identities}. Similarly, at $\tau = \frac{1+i\sqrt{7}}{2}$ ($u_4 = 1/4096$), $y_4(1/4096) = \frac{2}{7\pi}\CS(-7)$~\cite{BB87,Coo17}, and dividing Ramanujan's series~\cite[Eq.~(36)]{Ram14} $\sum_{k=0}^\infty \binom{2k}{k}^3(42k+5)4096^{-k} = \frac{16}{\pi}$ by $y_4(1/4096)$ gives $5 + 42 L_4(1/4096) = 56/\CS(-7)$.
+\end{proof}
+
+\begin{proposition}[Level~1 Heegner Discriminants $D_0 \in \{-19,-43,-67,-163\}$]\label{prop:cm-L1}
+For each $D_0 \in \{-19,-43,-67,-163\}$, let $\tau_0 = \frac{1+i\sqrt{|D_0|}}{2}$, so $j(\tau_0) = -c^3$ and $1728 - j(\tau_0) = |D_0| s^2$ with $(c,s)$ given in Table~\ref{tab:cm}. Then
+\begin{equation}\label{eq:L1-identity}
+  L_1\!\left(-\frac{1}{c^3}\right) - a_1(D_0) = \frac{2c}{s\,\CS(D_0)}, \qquad a_1(D_0) \in \Q.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Since $y_1(1/j(\tau)) = E_4(\tau)^{1/2}$, Ramanujan's differential equations $\theta_q E_4 = \frac{E_2 E_4 - E_6}{3}$ and $\theta_q j = -\frac{E_6}{E_4} j$ give $L_1(1/j) = \frac{1}{6}\big(\frac{E_2 E_4}{E_6} - 1\big)$. Splitting $E_2(\tau_0) = E_2^*(\tau_0) + \frac{3}{\pi \im(\tau_0)}$ gives $a_1(D_0) = \frac{1}{6}(\frac{E_2^*(\tau_0)E_4(\tau_0)}{E_6(\tau_0)}-1)$, which lies in $\Q$ by complex multiplication since $h(D_0)=1$ and $q = -e^{-\pi\sqrt{|D_0|}} \in \R$ (with explicit rational values matching Chudnovsky--Chudnovsky~\cite{CC88}). For the transcendental term $\frac{E_4(\tau_0)}{2\pi \im(\tau_0) E_6(\tau_0)}$, using $E_4(\tau_0) = c|\eta(\tau_0)|^8$, $E_6(\tau_0) = s\sqrt{|D_0|}|\eta(\tau_0)|^{12}$ (from $1728 + c^3 = |D_0|s^2$, Lean~4: \texttt{level1\_heegner\_cm\_discriminant\_identities}), and the Chowla--Selberg formula $4\pi\im(\tau_0)|\eta(\tau_0)|^4 = |D_0|^{-1/2}\CS(D_0)$~\cite[Eq.~(7)]{CS67} cancels $\sqrt{|D_0|}$ identically and yields~\eqref{eq:L1-identity}.
+\end{proof}
+
+\begin{theorem}[Uniform Ramified-Fricke Class-Number-$2$ Period Theorem for Levels~$2$ and~$3$]\label{thm:cm-h2}
+Let $N \in \{2,3\}$, set $\nu_2 = 4$ and $\nu_3 = 3$, and let $D_0 < 0$ be a fundamental discriminant with $h(D_0) = 2$ and $N \mid D_0$. Let $\tau_1$ be the CM point of the non-principal reduced quadratic form of discriminant $D_0$ with leading coefficient $N$, so that $\{\tau_1, N\tau_1\}$ represents the full class group $\operatorname{Cl}(D_0) \cong \Z/2\Z$. Then the Fricke-invariant Hauptmodul $u_N(\tau_1)$ lies in $\Q$, and
+\begin{equation}\label{eq:L23-h2-master}
+  L_N\big(u_N(\tau_1)\big) - a_N(D_0) = \frac{2\sqrt{N|D_0|}\,|u_N(\tau_1)|^{1/\nu_N}}{\sqrt{1 - C_N u_N(\tau_1)}} \cdot \frac{1}{\CS(D_0)}, \qquad a_N(D_0) \in \Q.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $A_2(\tau) = 64(\eta(2\tau)/\eta(\tau))^{24}$ and $A_3(\tau) = 27(\eta(3\tau)/\eta(\tau))^{12}$, so $C_N u_N = \frac{4A_N}{(1+A_N)^2}$. By the classical modular parameterizations of Levels~$2$ and~$3$~\cite{BB87,BC01,Coo17},
+\begin{align*}
+  y_N(u_N(\tau)) &= \theta_q(\log A_N) = \frac{N E_2(N\tau) - E_2(\tau)}{N-1}, \\
+  \theta_q(\log u_N) &= \frac{1-A_N}{1+A_N}\,y_N(u_N) = \sqrt{1 - C_N u_N}\,y_N(u_N),
+\end{align*}
+and the weight-$2$ eta-quotient identities hold identically on the upper half-plane:
+\begin{equation}\label{eq:eta-yN}
+  y_2(u_2(\tau))^4 = \frac{\eta(\tau)^8\eta(2\tau)^8}{u_2(\tau)}, \qquad
+  y_3(u_3(\tau))^3 = \frac{\eta(\tau)^6\eta(3\tau)^6}{u_3(\tau)},
+\end{equation}
+hence $|\eta(\tau_1)\eta(N\tau_1)|^2 = |u_N(\tau_1)|^{1/\nu_N}\,y_N(u_N(\tau_1))$. Since $y_N(u_N(\tau))$ has weight~$2$, splitting $E_2(\tau) = E_2^*(\tau) + \frac{3}{\pi\im(\tau)}$ in $\theta_q(\log y_N) = \frac16 E_2(\tau) + H_{\mathrm{hol}}(\tau)$ yields $L_N(u_N) = \theta_q(\log y_N)/\theta_q(\log u_N) = a_N(D_0) + \big(2\pi\im(\tau_1)\sqrt{1-C_N u_N}\,y_N(u_N)\big)^{-1}$, where $a_N(D_0)\in\Q$ by Fricke invariance over the genus field (matching Ramanujan~\cite{Ram14}, Borwein--Borwein~\cite{BB87}, Berndt--Chan~\cite{BC01}, and Cooper~\cite[Ch.~14]{Coo17}). Finally, since $\{\tau_1, N\tau_1\}$ are the two ideal classes of $\operatorname{Cl}(D_0)$ ($h=2, w=2$), taking the positive square root of the Chowla--Selberg product~\cite[Eq.~(7)]{CS67} gives
+\[
+  4\pi\sqrt{N}\im(\tau_1)\,|\eta(\tau_1)\eta(N\tau_1)|^2 = \frac{\CS(D_0)}{\sqrt{|D_0|}}.
+\]
+Inserting $|\eta(\tau_1)\eta(N\tau_1)|^2 = |u_N|^{1/\nu_N} y_N(u_N)$ into the transcendental term gives~\eqref{eq:L23-h2-master}.
+\end{proof}
+
+Table~\ref{tab:cm} records all fifteen CM identities; every prefactor identity in~\eqref{eq:L23-h2-master} is machine-checked as an exact integer equality in Lean~4 (\texttt{levels23\_h2\_cm\_prefactor\_identities}) and independently verified to $< 10^{-213}$ directly from~\eqref{eq:CS-def} via \texttt{mpmath.loggamma}.
+
+\begin{table}[htbp]
+\centering
+\caption{All fifteen direct-Gamma CM period identities $L_N(u_N) - a_N = \frac{b_N\sqrt{d_N}}{\CS(D_0)}$ across Levels $N=1,2,3,4$ ($h=1$ and $h=2$), with independent $220$-digit direct-$\Gamma$ oracle errors.}\label{tab:cm}
+\footnotesize
+\begin{tabular}{@{}cccrrrl@{}}
+\toprule
+$N$ & $D_0$ ($h$) & $u_N$ & $a_N$ & $b_N\sqrt{d_N}$ & $\Gamma$-oracle err & Source \\
+\midrule
+$4$ & $-4$ (1)   & $-1/512$             & $-1/6$                & $4/3$              & $6.3\times 10^{-215}$ & \cite{Ram14,BB87} \\
+$4$ & $-7$ (1)   & $+1/4096$            & $-5/42$               & $4/3$              & $1.2\times 10^{-215}$ & \cite{Ram14,BB87} \\
+$1$ & $-19$ (1)  & $-1/96^3$            & $-25/342$             & $8/9$              & $9.3\times 10^{-217}$ & \cite{CC88} \\
+$1$ & $-43$ (1)  & $-1/960^3$           & $-263/5418$           & $80/189$           & $2.1\times 10^{-222}$ & \cite{CC88} \\
+$1$ & $-67$ (1)  & $-1/5280^3$          & $-10177/261702$       & $440/1953$         & $6.9\times 10^{-223}$ & \cite{CC88} \\
+$1$ & $-163$ (1) & $-1/640320^3$        & $-13591409/545140134$ & $53360/1672209$    & $2.4\times 10^{-222}$ & \cite{CC88} \\
+\midrule
+$2$ & $-232$ (2) & $+1/396^4$           & $-1103/26390$         & $99/910$           & $1.1\times 10^{-221}$ & \cite{Ram14,BB87} \\
+$2$ & $-148$ (2) & $-1/(2^8\!\cdot\!882^2)$ & $-1123/21460$     & $42/145$           & $2.2\times 10^{-220}$ & \cite{Ram14,BB87} \\
+$2$ & $-88$ (2)  & $+1/(2^8\!\cdot\!99^2)$  & $-19/280$         & $(33/70)\sqrt{2}$  & $5.1\times 10^{-218}$ & \cite{Ram14,BB87} \\
+$2$ & $-52$ (2)  & $-1/82944$           & $-23/260$             & $6/5$              & $1.7\times 10^{-218}$ & \cite{BB87,Coo17} \\
+$2$ & $-40$ (2)  & $+1/20736$           & $-1/10$               & $3/2$              & $2.2\times 10^{-216}$ & \cite{BB87,Coo17} \\
+$2$ & $-20$ (2)  & $-1/1024$            & $-3/20$               & $2$                & $2.6\times 10^{-214}$ & \cite{BB87,Coo17} \\
+$3$ & $-267$ (2) & $-1/300^3$           & $-827/14151$          & $10/53$            & $2.1\times 10^{-222}$ & \cite{BB87,BC01,Coo17} \\
+$3$ & $-123$ (2) & $-1/110592$          & $-53/615$             & $4/5$              & $3.3\times 10^{-219}$ & \cite{BC01,Coo17} \\
+$3$ & $-51$ (2)  & $-1/1728$            & $-7/51$               & $2$                & $8.2\times 10^{-216}$ & \cite{BC01,Coo17} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Transfer Theorems, Certified Tables, and Formal Verification}\label{sec:transfer}
+
+\subsection{Transfer from Type~I and Type~II Approximations to \texorpdfstring{$\mu_1$}{mu\_1} and \texorpdfstring{$\omega_2$}{omega\_2}}
+
+Suppose $u = \pm 1/M$ ($M \in \Z_{\ge 1}$, $x = C_N u \in (-\infty, 1)\setminus\{0\}$) satisfies $L_N(u) = r_0 + r_1\gamma$ with $r_0, r_1 \in \Q$, $r_1 \ne 0$, and $\gamma = 1/\alpha$ (where $\alpha = \CS(D_0)$ or $\sqrt{2}\CS(-88)$). By the quadratic invariant~\eqref{eq:beta2-quad},
+\[
+  \begin{pmatrix} 1 \\ \beta_1 \\ \beta_2 \end{pmatrix} = T \begin{pmatrix} 1 \\ \gamma \\ \gamma^2 \end{pmatrix}, \qquad T \in \mathrm{GL}_3(\Q), \quad \det(T) = \tfrac12 r_1^3 \ne 0.
+\]
+Let $H \in \{H_{\mathrm{arch}}(|x|), H_{\mathrm{Poincare}}(x)\}$ be either of our two proved height bounds (Proposition~\ref{prop:elem-height}(1) or Theorem~\ref{thm:poincare-spectral}(3)), and set $S_N := 3\ln C_N + 3\ln\frac{4}{27}$.
+
+\begin{proposition}[Type~I $\mu_1$ Transfer and Type~II $\omega_2$ Transfer]\label{prop:transfer}
+Define
+\begin{align*}
+  A_{\mathrm{I}}  &:= \ln M + H + C_{\mathrm{eff}}^{(\mathrm{I})}(N), &
+  E_{\mathrm{I}}  &:= 2\ln M - \big(S_N + C_{\mathrm{eff}}^{(\mathrm{I})}(N) + g_{{}_3F_2}(x)\big), \\
+  A_{\mathrm{II}} &:= 2\ln M + 2H + C_{\mathrm{eff}}^{(\mathrm{II})}(N), &
+  E_{\mathrm{II}} &:= \ln M - \big(S_N + C_{\mathrm{eff}}^{(\mathrm{II})}(N) + H + g_{{}_3F_2}(x)\big).
+\end{align*}
+\begin{enumerate}
+  \item If $E_{\mathrm{I}} > 0$, then $\alpha \notin \Q$ and $\mu_1(\alpha) = \mu_1(\gamma) \le 2 + \dfrac{2 A_{\mathrm{I}}}{E_{\mathrm{I}}}$.
+  \item If $E_{\mathrm{II}} > 0$, then $\alpha$ is neither rational nor quadratic irrational, and $\omega_2(\alpha) = \omega_2(\gamma) \le \dfrac{A_{\mathrm{II}}}{E_{\mathrm{II}}}$ (hence $|\alpha - \beta| \ge c(\varepsilon) H(\beta)^{-(\omega_2+1)-\varepsilon}$ for all quadratic algebraic $\beta$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Multiply $V_n(u) = (A_n(u), B_n(u), C_n(u))$ by $D_n^{(\mathrm{I})} M^n$ and apply the fixed integer matrix clearing denominators of $T^T$ to obtain integer triples $(\tilde{a}_n, \tilde{b}_n, \tilde{c}_n) \in \Z^3$ satisfying $\max(|\tilde{a}_n|,|\tilde{b}_n|,|\tilde{c}_n|) \le e^{(A_{\mathrm{I}}+o(1))n}$ and $|\tilde{a}_n + \tilde{b}_n\gamma + \tilde{c}_n\gamma^2| \le e^{(-E_{\mathrm{I}}+o(1))n}$ by Theorems~\ref{thm:universal-phi}, \ref{thm:poincare-spectral}, and Proposition~\ref{prop:elem-height}. By Theorem~\ref{thm:casoratian}, for every $n \ge 1$ the $3\times 3$ matrix of rows $k \in \{n,n+1,n+2\}$ has determinant $\ne 0$. Hence for any $p/q \in \Q$ ($q \ge 1$), there exists $k \in \{n,n+1,n+2\}$ such that $M_k := \tilde{a}_k q^2 + \tilde{b}_k pq + \tilde{c}_k p^2 \in \Z \setminus \{0\}$, so
+\[
+  1 \le |M_k| \le q^2 e^{-(E_{\mathrm{I}}-\varepsilon)n} + C q^2 e^{(A_{\mathrm{I}}+\varepsilon)n}|\gamma - p/q|.
+\]
+Choosing $n$ so that $q^2 e^{-(E_{\mathrm{I}}-\varepsilon)n} \le \frac12$ (i.e.\ $n = \frac{2\ln q}{E_{\mathrm{I}}-\varepsilon} + O(1)$) yields $|\gamma - p/q| \ge c(\varepsilon) q^{-(2 + 2(A_{\mathrm{I}}+\varepsilon)/(E_{\mathrm{I}}-\varepsilon))}$. Since reciprocation preserves $\mu_1$, this proves~(1).
+
+(2) Multiply $W_m(u) = (Q_{2m+1}(u), P_{2m+1}(u), S_{2m+1}(u))$ by $D_m^{(\mathrm{II})} M^{2m+1}$ and apply the fixed integer matrix clearing denominators of $T^{-1}$ to obtain integer triples $\tilde{W}_m = (\tilde{q}_m, \tilde{p}_m, \tilde{s}_m) \in \Z^3$. By~\eqref{eq:typeII-cross}--\eqref{eq:typeII-rem}, Theorem~\ref{thm:universal-phi}, Proposition~\ref{prop:elem-height}, and Theorem~\ref{thm:poincare-spectral},
+\[
+  \max(|\tilde{q}_m|,|\tilde{p}_m|,|\tilde{s}_m|) \le e^{(A_{\mathrm{II}}+o(1))m}, \qquad
+  \max(|\tilde{q}_m\gamma - \tilde{p}_m|, |\tilde{q}_m\gamma^2 - \tilde{s}_m|) \le e^{(-E_{\mathrm{II}}+o(1))m}.
+\]
+By~\eqref{eq:detW-factor}, $\det(\tilde{W}_m, \tilde{W}_{m+1}, \tilde{W}_{m+2}) \ne 0$ for every $m \ge 1$. Hence for any $(a_0,a_1,a_2) \in \Z^3 \setminus \{0\}$ of height $H = \max|a_i|$, there exists $k \in \{m, m+1, m+2\}$ such that $N_k := a_0\tilde{q}_k + a_1\tilde{p}_k + a_2\tilde{s}_k \in \Z \setminus \{0\}$. Writing $N_k = \tilde{q}_k(a_0 + a_1\gamma + a_2\gamma^2) - a_1(\tilde{q}_k\gamma - \tilde{p}_k) - a_2(\tilde{q}_k\gamma^2 - \tilde{s}_k)$ gives
+\[
+  1 \le |N_k| \le e^{(A_{\mathrm{II}}+\varepsilon)m} |a_0 + a_1\gamma + a_2\gamma^2| + 2H\,e^{-(E_{\mathrm{II}}-\varepsilon)m}.
+\]
+Choosing $m$ so that $2H e^{-(E_{\mathrm{II}}-\varepsilon)m} \le \frac12$ (i.e.\ $m = \frac{\ln(4H)}{E_{\mathrm{II}}-\varepsilon} + O(1)$) gives $|a_0 + a_1\gamma + a_2\gamma^2| \ge c(\varepsilon) H^{-\frac{A_{\mathrm{II}}+\varepsilon}{E_{\mathrm{II}}-\varepsilon}}$. Since $|a_2\alpha^2 + a_1\alpha + a_0| = \alpha^2 |a_0\gamma^2 + a_1\gamma + a_2|$ preserves height $H$, this proves $\omega_2(\alpha) \le A_{\mathrm{II}}/E_{\mathrm{II}}$.
+\end{proof}
+
+\subsection{Certified Outward-Rounded Tables and Scope Boundaries}
+
+Using $80$-digit outward-rounded interval arithmetic (\texttt{mpmath.iv}), the script \texttt{certify\_A1\_clausen\_iv.py} yields Tables~\ref{tab:mu1} and~\ref{tab:omega2} (every interval has width $< 10^{-48}$, and every entry reported below is strictly rounded \emph{upwards} from the interval upper endpoint).
+
+\begin{table}[htbp]
+\centering
+\caption{Certified unconditional irrationality measures $\mu_1$ purely over $\Q$ (from Proposition~\ref{prop:transfer}(1), outward-rounded in \texttt{mpmath.iv}).}\label{tab:mu1}
+\small
+\begin{tabular}{@{}lccrrrl@{}}
+\toprule
+Constant & $N$ & $h$ & $E_{\mathrm{I}}$ (lower) & $\mu_1$ (elem.) & $\mu_1$ (Poinc.) & Prior best \\
+\midrule
+$\CS(-4)$   & $4$ & $1$ & $+2.084264$  & $11.9322$ & $\mathbf{11.6362}$ & $11.9177$ ($\Q(\sqrt{2})$, \cite{WeiS1}) \\
+$\CS(-7)$   & $4$ & $1$ & $+6.122881$  & $5.9871$  & $5.9871$           & $5.2821$ (\cite{CZ25}) \\
+$\CS(-19)$  & $1$ & $1$ & $+3.703005$  & $13.2301$ & $\mathbf{13.2035}$ & $14.2806$ (\cite{CZ25}) \\
+$\CS(-43)$  & $1$ & $1$ & $+17.516782$ & $5.1572$  & $\mathbf{5.1570}$  & $6.34$ (\cite{CZ25}) \\
+$\CS(-67)$  & $1$ & $1$ & $+27.745269$ & $4.3619$  & $\mathbf{4.3618}$  & $4.76$ (\cite{CZ25}) \\
+$\CS(-163)$ & $1$ & $1$ & $+56.533521$ & $3.6684$  & $3.6684$           & $3.54$ (\cite{CZ25}) \\
+\midrule
+$\CS(-232)$ & $2$ & $2$ & $+32.145277$ & $\mathbf{3.7872}$ & $\mathbf{3.7872}$ & --- \\
+$\CS(-267)$ & $3$ & $2$ & $+22.659844$ & $3.7970$  & $\mathbf{3.7967}$  & --- \\
+$\CS(-148)$ & $2$ & $2$ & $+22.513088$ & $4.1241$  & $\mathbf{4.1240}$  & --- \\
+$\CS(-123)$ & $3$ & $2$ & $+11.665219$ & $4.5537$  & $\mathbf{4.5476}$  & --- \\
+$\sqrt{2}\CS(-88)$ & $2$ & $2$ & $+13.764707$ & $4.8401$ & $4.8401$ & (scaled) \\
+$\CS(-52)$  & $2$ & $2$ & $+6.948546$  & $6.6594$  & $\mathbf{6.6417}$  & --- \\
+$\CS(-51)$  & $3$ & $2$ & $+3.400897$  & $8.4478$  & $\mathbf{8.3084}$  & $13.8448$ (\cite{WeiS1}), $2598.6$ (\cite{CZ25}) \\
+$\CS(-40)$  & $2$ & $2$ & $+4.162192$  & $\mathbf{9.1414}$ & $\mathbf{9.1414}$ & $12.1489$ (\cite{WeiS1}), $12.607$ (\cite{CZ25}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Certified unconditional quadratic transcendence measures $\omega_2$ and algebraic approximation exponents $\omega_2+1$ purely over $\Q$ (from Proposition~\ref{prop:transfer}(2), outward-rounded in \texttt{mpmath.iv}).}\label{tab:omega2}
+\small
+\begin{tabular}{@{}lccrrrr@{}}
+\toprule
+Constant & $N$ & $h$ & $E_{\mathrm{II}}$ (Poinc.) & $\omega_2$ (elem.) & $\omega_2$ (Poinc.) & $\omega_2+1$ (Poinc.) \\
+\midrule
+$\CS(-163)$ & $1$ & $1$ & $+20.583234$ & $4.0377$  & $\mathbf{4.0377}$  & $5.0377$ \\
+$\CS(-67)$  & $1$ & $1$ & $+6.189108$  & $8.7771$  & $\mathbf{8.7768}$  & $9.7768$ \\
+$\CS(-43)$  & $1$ & $1$ & $+1.074865$  & $41.0856$ & $\mathbf{41.0210}$ & $42.0210$ \\
+\midrule
+$\CS(-232)$ & $2$ & $2$ & $+10.468843$ & $\mathbf{4.8145}$ & $\mathbf{4.8145}$ & $5.8145$ \\
+$\CS(-267)$ & $3$ & $2$ & $+6.797835$  & $5.3305$  & $\mathbf{5.3280}$  & $6.3280$ \\
+$\CS(-148)$ & $2$ & $2$ & $+5.652866$  & $7.2143$  & $\mathbf{7.2121}$  & $8.2121$ \\
+$\CS(-123)$ & $3$ & $2$ & $+1.300523$  & $19.9908$ & $\mathbf{19.3952}$ & $20.3952$ \\
+$\sqrt{2}\CS(-88)$ & $2$ & $2$ & $+1.267012$ & $25.2909$ & $25.2909$ & $26.2909$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Honest scope boundaries]
+At the non-fundamental Level-$2$ discriminant $D = -100$ ($u_2 = -1/6635520$), $L_2(u_2) + \frac{41}{644} = \frac{60\cdot 5^{1/4}}{161\,\CS(-4)}$ involves a quartic algebraic factor $5^{1/4}$, so Type~II approximation does not directly transfer to unscaled $\omega_2(\CS(-4))$. Likewise, for fourth-order cubic symmetric powers $y_3 = F_0(1728u)^3$, direct Type~II Pad\'e develops large non-smooth prime cofactors and diverges even at $D_0=-163$; by contrast, genuinely hypergeometric Calabi--Yau ${}_4F_3(\frac12^4;1^3;256u)$ and Guillera ${}_5F_4(\frac12^5;1^4;1024u)$ series exhibit zero random prime cofactors ($p \le 4n+2$ and $p \le 5n+4$ respectively), though isolating $1/\pi^2$ alone requires eliminating higher derivatives beyond Guillera's single linear relation.
+\end{remark}
+
+\subsection{Independent Certification and Pure-\texttt{Init} Lean~4 Formalization}
+
+Two independent machine-verified artifacts accompany this paper:
+\begin{enumerate}
+  \item \texttt{certify\_A1\_clausen\_iv.py} (Python + \texttt{mpmath.iv}, executed with \texttt{python -W error}): certifies all bad-prime bounds and universal $\Phi_{\mathrm{I}}^{(N)}, \Phi_{\mathrm{II}}^{(N)}$ laws across all four levels with $0$ violations, verifies $\det(M_\infty) \ne 0$ and~\eqref{eq:detW-factor} in exact \texttt{Fraction} arithmetic, computes $70$-digit Stieltjes--Binet digamma enclosures for $C_{\mathrm{eff}}$ and $50+$-digit enclosures for all bounds in Tables~\ref{tab:mu1} and~\ref{tab:omega2}, and checks all fifteen CM identities to $< 10^{-213}$ directly from $\Gamma(a/|D_0|)$.
+  \item The standalone pure-\texttt{Init} Lean~4.16.0 module \texttt{A1\_Clausen3F2Cert} (in \texttt{PiPlusEDeliverables}, zero Mathlib): mechanically checks Propositions~\ref{prop:quad-inv} and~\ref{prop:cm-L4} ($\Z[\sqrt{2}]$ singular-modulus algebra), all four all-$n$ Casoratian positivity certificates ($0 < \lambda_n^{(N)} < \frac{32}{81}C_N$), the Type~II determinant identity~\eqref{eq:detW-factor}, the Poincar\'e Vieta and eigenvalue reduction identities, all thirteen exact integer CM prefactor factorizations for Levels~$1,2,3$, the pole-cancellation and Wilson congruence identities, and exact cleared-denominator rational transfer theorems for our flagship $\mu_1$ and $\omega_2$ bounds. Kernel axiom auditing via \texttt{VerifyAllAxioms.lean} confirms \texttt{FORBIDDEN\_HITS = 0} (zero \texttt{sorryAx}, \texttt{Classical.choice}, \texttt{Lean.ofReduceBool}, or \texttt{Lean.trustCompiler}).
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Acknowledgments.} Generative AI tools assisted with the derivations, software, and preparation of the manuscript.
+
+\begin{thebibliography}{10}
+
+\bibitem{BC01}
+B.~C.~Berndt and H.~H.~Chan, \emph{Eisenstein series and approximations to $\pi$}, Illinois J.\ Math.\ \textbf{45} (2001), no.~1, 75--90.
+
+\bibitem{BB87}
+J.~M.~Borwein and P.~B.~Borwein, \emph{Pi and the AGM: A Study in Analytic Number Theory and Computational Complexity}, Wiley-Interscience, New York, 1987.
+
+\bibitem{CS67}
+S.~Chowla and A.~Selberg, \emph{On Epstein's zeta-function}, J.\ Reine Angew.\ Math.\ \textbf{227} (1967), 86--110.
+
+\bibitem{CC88}
+D.~V.~Chudnovsky and G.~V.~Chudnovsky, \emph{Approximations and complex multiplication according to Ramanujan}, in \emph{Ramanujan Revisited} (Urbana-Champaign, IL, 1987), Academic Press, Boston, 1988, pp.~375--472.
+
+\bibitem{CZ25}
+H.~Cohen and W.~Zudilin, \emph{Continued fractions and irrationality measures for Chowla--Selberg gamma quotients}, arXiv:2510.00215 (2025).
+
+\bibitem{Coo17}
+S.~Cooper, \emph{Ramanujan's Theta Functions}, Springer, Cham, 2017.
+
+\bibitem{Nes96}
+Yu.~V.~Nesterenko, \emph{Modular functions and transcendence questions}, Sb.\ Math.\ \textbf{187} (1996), no.~9, 1319--1348.
+
+\bibitem{Ram14}
+S.~Ramanujan, \emph{Modular equations and approximations to $\pi$}, Quart.\ J.\ Pure Appl.\ Math.\ \textbf{45} (1914), 350--372.
+
+\bibitem{WeiS1}
+W.~Wei, \emph{Irrationality measures for unscaled Chowla--Selberg gamma quotients at algebraic singular moduli}, preprint (2026).
+
+\bibitem{Zud08}
+W.~Zudilin, \emph{Ramanujan-type formulae for $1/\pi$: A second wind?}, in \emph{Modular Forms and String Duality}, Fields Inst.\ Commun.\ \textbf{54}, Amer.\ Math.\ Soc., Providence, RI, 2008, pp.~179--188.
+
+\end{thebibliography}
+
+\end{document}

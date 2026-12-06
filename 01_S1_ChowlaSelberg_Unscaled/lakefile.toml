@@ -1,0 +1,15 @@
+name = "gammaMeasures"
+version = "0.1.0"
+defaultTargets = ["CS4Measure", "QuadraticPeriod51", "QuarticPeriod8", "VerifiedExtensions"]
+
+[[lean_lib]]
+name = "CS4Measure"
+
+[[lean_lib]]
+name = "QuadraticPeriod51"
+
+[[lean_lib]]
+name = "QuarticPeriod8"
+
+[[lean_lib]]
+name = "VerifiedExtensions"

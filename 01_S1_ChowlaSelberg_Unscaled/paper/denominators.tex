@@ -1,0 +1,53 @@
+\section{A common denominator for the Gauss convergents}\label{sec:den}
+Set $a=1/12$, $b=5/12$, and $F(\alpha,\beta;c;x)={}_2F_1(\alpha,\beta;c;x)$. The Gauss continued fraction used in the introduction has limit $G=F_1/F_0$, where $F_0=F(a,b;1;x)$ and $F_1=F(a,b+1;2;x)$. Start the numerator and denominator of the Gauss fraction with $(A_0,B_0)=(0,1)$ and $(A_1,B_1)=(1,1)$. Each follows $Y_m=Y_{m-1}-c_m xY_{m-2}$, with
+\[
+ c_{2k}=\frac{(a+k-1)(k-b)}{(2k-1)2k},\qquad
+ c_{2k+1}=\frac{(b+k)(k+1-a)}{2k(2k+1)}\quad(k\ge1).
+\]
+The even pair has degrees at most $n-1,n$. Its determinant with the next even pair is nonzero for $x\ne0$, by successive use of the recurrence.
+
+\begin{lemma}\label{lem:den}
+There are common positive integers $D_n$ such that $D_n A_{2n}(1728u),D_n B_{2n}(1728u)\in\Z[u]$ and $\log D_n\le(C+o(1))n$, where
+\[
+ C=12-\pi\sqrt3-4\log2-3\log3 .
+\]
+\end{lemma}
+\begin{proof}
+Write $(z)_k=z(z+1)\cdots(z+k-1)$, with $(z)_0=1$. Define
+\[
+ T_n(x)=\sum_{k=0}^n \frac{(a-1-n)_k(b-n)_k}{(-2n)_k\,k!}x^k.
+\]
+For a series $H$ write $[H]_m$ for truncation after degree $m$. The two polynomials are
+\begin{align}
+ B_{2n}&=[F(1-a,1-b;1;x)T_n]_n,\nonumber\\
+ A_{2n}&=[F(2-a,1-b;2;x)T_n]_{n-1}.\label{eq:trunc}
+\end{align}
+Here are details of the truncation. Temporarily replace the initial lower parameter $1$ by a generic $c$. Besides the regular solution $F$ use the contiguous second solution
+\[
+ g(\alpha,\beta;c;x)=
+ \frac{\Gamma(c)\Gamma(c-1)x^{1-c}}{\Gamma(\alpha)\Gamma(\beta)\Gamma(c-\alpha)\Gamma(c-\beta)}
+ F(1+\alpha-c,1+\beta-c;2-c;x).
+\]
+Apply the Gauss contiguous relations \cite[Sec.~15.5]{DLMF} successively to the pairs with parameters $(a,b;c)$ and $(a,b+1;c+1)$. In particular, the differences between successive series in the chain $F_{2k}=F(a+k,b+k;c+2k;x)$, $F_{2k+1}=F(a+k,b+k+1;c+2k+1;x)$ are multiples of $xF_{m+2}$, as is seen by subtracting their coefficients. The same identities hold for $g_m$ on substituting its gamma prefactor and using $\Gamma(z+1)=z\Gamma(z)$. Thus $B_{2n}F_1-A_{2n}F_0$ and $B_{2n}g_1-A_{2n}g_0$ are the same constant multiple of $x^{2n}F_{2n+1}$ and $x^{2n}g_{2n+1}$, respectively. The constant at $c=1$ is $\prod_{m=2}^{2n+1}c_m$.
+For either solution pair one has $F_1=c(F_0-(1-x)F'_0/b)/(c-a)$ and the identical derivative relation for $g$. The differential equation therefore gives $F_0g_1-F_1g_0=N x^{-c}(1-x)^{c-a-b}$, with $N$ the leading coefficient of $g_1$. Solving these two linear equations, the terms containing $F_{2n+1}g_0$ and $F_{2n+1}g_1$ start in degrees $2n+1$ and $2n$. In the remaining terms the factor $(1-x)^{a+b-c}$ transforms $F_0,F_1$ by Euler's identity. The unit-constant factor from $g_{2n+1}$ is $F(a-c-n,1+b-c-n;1-c-2n;x)$. Take coefficients only through the required degrees before setting $c=1$, so all the retained denominators are regular. This gives \eqref{eq:trunc}.
+
+The two fixed series in \eqref{eq:trunc} have integral coefficients after $x=1728u$. At $p=2,3$ the powers $1728^j$ clear the denominators of both rising factorials and of $j!(j+1)!$, by Legendre's formula. For $p\ge5$ and $\lambda\in\Z_p$, $(\lambda)_j/j!$ is $p$-integral. In the second series one must also divide by $j+1$. For each $p^s\mid j+1$, the last incomplete block of $p^s-1$ factors in $(\lambda)_j$ contains a multiple of $p^s$ unless $\lambda\equiv1\bmod p^s$. At least one of $23/12,7/12$ differs from $1$ modulo $p$, since $11,5$ are coprime. This supplies the extra valuation at every such power.
+
+Take $D_n$ as the common denominator of $T_n(1728u)$. Its $k$th coefficient is $(-1728)^k\binom{2n}{k}^{-1}\,(a-1-n)_k(b-n)_k/(k!)^2$. Removing the inverse binomial leaves a $p$-integer for every prime, by the preceding factorial estimates. Kummer's carry formula gives $v_p(D_n)\le\lfloor\log_p(2n)\rfloor$. For $p>\sqrt{2n}$, a deficit requires a carry in $\binom{2n}{k}$ and no surplus in either rising-factorial quotient. Write $r=n\bmod p$ and $\ell=k\bmod p$. Counting the first multiple of $p$ in each incomplete block yields
+\[
+ (2r\bmod p)<\ell\le\min((r+u)\bmod p,(r+v)\bmod p),
+ \qquad 12u\equiv11,\quad12(v+1)\equiv7\pmod p .
+\]
+For $p=12q+1,12q+5,12q+7,12q+11$ one may take $(u,v)=(q+1,5q),(5q+3,q),(7q+5,11q+6),(11q+11,7q+6)$, respectively. Splitting $0\le r<p$ at $p/2$, $p-u$, and $p-v$ in the displayed inequality gives $12r<p$ or $p\le2r,\ 12r<7p$ in all four cases. These finite residue inequalities are also proved in the accompanying Lean source.
+
+Primes up to $\sqrt{2n}$ contribute $o(n)$ to $\log D_n$. Apply the prime number theorem to the remaining windows for $\{n/p\}$. Truncating at $\lfloor n/p\rfloor<L$ first is valid since the discarded primes contribute $O(n/L)$. After division by $n$ the resulting upper bound is
+\[
+ \sum_{k\ge1}\left(\frac1k-\frac1{k+1/12}\right)
+ +\sum_{k\ge0}\left(\frac1{k+1/2}-\frac1{k+7/12}\right).
+\]
+Combining the sums gives $2(\psi(7/6)-\psi(1))$, where $\psi=\Gamma'/\Gamma$. Its reflection, duplication and recurrence formulas give $C$.
+\end{proof}
+
+For each nonzero real conjugate $j_i$ set $x_i=1728/j_i$ and $t_\pm=(1\pm\sqrt{1-x_i})/2$, choosing the principal square root. The characteristic roots of the limiting recurrence are $t_\pm$. A matrix norm in an eigenbasis, or a rescaling of a Jordan basis for a repeated root, shows that the upper exponential growth per $2n$ steps is $\max|t_\pm|^{2n}\exp(o(n))$. For $x_i<1$ the Euler integral for the remainder $B_{2n}F_1-A_{2n}F_0$ has beta normalization $\exp(n\log4+o(n))$. Its integrand is a fixed integrable weight times $[t(1-t)/(1-x_it)]^n$, whose maximum base is $(1+\sqrt{1-x_i})^{-2}$. Since $\prod_{m=2}^{2n+1}c_m=\exp(-n\log16+o(n))$, division by the positive $F_0(x_i)$ bounds $|B_{2n}G-A_{2n}|$ by $|t_-|^{2n}\exp(o(n))$.
+
+In particular $D_n j^n A_{2n}(1728/j)$ and its denominator counterpart are algebraic integers for an integral singular modulus $j$. The growth rate for Lemma~\ref{lem:norm} is $A_i=C+\log|j_i|+2\log\max|t_\pm|$. When $x_i<1$ the remainder rate is $R_i=C+\log|j_i|+2\log|t_-|$. Fixed field coefficients and a fixed integer clearing their denominators preserve both estimates.

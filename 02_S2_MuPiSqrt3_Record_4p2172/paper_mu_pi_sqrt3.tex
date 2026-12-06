@@ -1,0 +1,621 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
+\usepackage{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\toprule}{\noalign{\hrule height 0.85pt}\noalign{\vskip 3pt}}
+\newcommand{\midrule}{\noalign{\vskip 2pt}\noalign{\hrule height 0.45pt}\noalign{\vskip 3pt}}
+\newcommand{\bottomrule}{\noalign{\vskip 3pt}\noalign{\hrule height 0.85pt}}
+
+\geometry{margin=2.5cm}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ImPart}{\operatorname{Im}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\hull}{\operatorname{hull}}
+\newcommand{\IAS}{I_{\mathrm{AS}}}
+
+\title[An Improved Irrationality Measure for \texorpdfstring{$\pi/\sqrt{3}$}{pi/sqrt(3)}]{An Improved Irrationality Measure for \texorpdfstring{$\pi/\sqrt{3}$}{pi/sqrt(3)} Certified by Outward-Rounded Interval Arithmetic}
+
+\author{Wenkang Wei}
+\email{yizhilouyi@mail.ustc.edu.cn}
+\date{December 2026}
+
+\subjclass[2020]{Primary 11J82; Secondary 11J72, 33C60, 65G20}
+\keywords{Irrationality measure, $\pi/\sqrt{3}$, Marcovecchio integral, Rhin--Viola permutation group, saddle-point method, interval arithmetic}
+
+\begin{document}
+
+\begin{abstract}
+We establish an unconditional improvement to the upper bound for the irrationality measure of $\pi/\sqrt{3}$:
+\[
+\mu\!\left(\frac{\pi}{\sqrt{3}}\right) \;\le\; 4.21720351335841769016\ldots \;<\; 4.21720352,
+\]
+sharpening the standing record $\mu(\pi/\sqrt{3}) \le 4.23046485794735646476\ldots$ of V.~A.~Androsenko (2015) by more than $0.01326134$. The improvement is obtained within the quadratically symmetrized Marcovecchio contour integral framework by breaking the degenerate boundary $x_1 = x_3 = 0$ of Androsenko's parameter tuple and optimizing into the non-degenerate five-dimensional cone $x_3 < x_1 < x_2$ at $X = (0, 32, -1)$, $Y = (50, 66, 98)$, where all twelve group-orbit parameter entries remain strictly positive ($\min_{i,j}(x_i + y_j) = 49$). We give a completely self-contained, elementary proof of the $S_2 \times S_3$ symmetry group without appealing to hypergeometric transformation tables, establish a full all-primes denominator and common-factor cancellation theorem with explicit rational scaling $D_n = \tilde{D}_n/\Omega_n \in \Q_{>0}$, and certify every analytical and numerical estimate---saddle-point existence via the interval Krawczyk operator, digamma asymptotics via Binet's exact alternating remainder bound, and global contour bounds via interval-Hessian Sylvester certification plus a $2{,}629$-box adaptive centered-form cover---entirely in genuine outward-rounded arbitrary-precision interval arithmetic (\texttt{mpmath.iv}).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Result}
+
+For an irrational real number $\xi$, its \emph{irrationality measure} (or irrationality exponent) $\mu(\xi)$ is defined as the infimum of all real numbers $\mu$ for which the inequality
+\[
+\left|\xi - \frac{p}{q}\right| < \frac{1}{q^{\mu}}
+\]
+admits only finitely many solutions $(p, q) \in \Z \times \N$. By Dirichlet's theorem $\mu(\xi) \ge 2$ for every irrational $\xi$, and $\mu(\xi) = 2$ for almost all real numbers; nevertheless, proving sharp upper bounds for specific classical periods such as $\pi$, $\pi/\sqrt{3}$, $\log 2$, and $\zeta(3)$ remains a central problem in Diophantine approximation.
+
+For $\xi = \pi/\sqrt{3} = \int_0^1 \frac{3\,dx}{2(x^2 - x + 1)}$, Hata~\cite{Hata1993} established $\mu(\pi/\sqrt{3}) \le 4.6016$ using Legendre-type rational approximations. Following the permutation-group method introduced by Rhin and Viola~\cite{RhinViola1996,RhinViola2001} (see also Zudilin~\cite{Zudilin2004,Zudilin2014}), Salikhov's quadratic symmetry mechanism for complex integrals~\cite{Salikhov2007,Salikhov2008,Salikhov2010} (later optimized for $\pi$ by Zeilberger and Zudilin~\cite{ZeilbergerZudilin2020}), and Marcovecchio's double contour integral for $\log 2$~\cite{Marcovecchio2009}, Androsenko~\cite{Androsenko2015} and Androsenko--Salikhov~\cite{AndrosenkoSalikhov2015} introduced a quadratically symmetrized Marcovecchio integral with an $S_2 \times S_3$ symmetry group of order $12$ and proved
+\[
+\mu\!\left(\frac{\pi}{\sqrt{3}}\right) \;\le\; 4.23046485794735646476\ldots
+\]
+using the parameter tuple $X = (0, 2, 0)$, $Y = (3, 4, 6)$.
+
+In this paper we show that stepping off the degenerate face $x_1 = x_3 = 0$ into the strictly ordered cone $x_3 < x_1 < x_2$ along the hyperplane $a = f$ (equivalently $y_3 = x_2 + y_2$) unlocks substantial additional prime cancellation across the $12$-element orbit while keeping every orbit exponent strictly positive. Our main result is the following unconditional theorem.
+
+\begin{theorem}[Main Theorem]\label{thm:main}
+The irrationality measure of $\pi/\sqrt{3}$ satisfies
+\[
+\mu\!\left(\frac{\pi}{\sqrt{3}}\right) \;\le\; 4.2172035133584176901632017931420946318537 \;<\; 4.21720352.
+\]
+More precisely, with the constants $M_{\mathrm{in}}$, $M_{\mathrm{out}}$, and $\log D$ defined in Theorems~\ref{thm:denom} and~\ref{thm:asymptotic}, $\mu(\pi/\sqrt{3}) \le 1 + (M_{\mathrm{out}} + \log D)/(M_{\mathrm{in}} - \log D)$, where the right-hand side is rigorously enclosed by outward-rounded interval arithmetic inside
+\begin{align*}
+1 + \frac{M_{\mathrm{out}} + \log D}{M_{\mathrm{in}} - \log D} \;\in\; \bigl[&4.21720351335841769016320179314209463185366,\\
+&4.21720351335841769016320179314209463185367\bigr].
+\end{align*}
+\end{theorem}
+
+The net improvement over Androsenko~\cite{Androsenko2015} is strictly greater than $0.01326134$. Every arithmetic identity, saddle-point root enclosure, digamma asymptotic sum, and two-dimensional continuum contour bound is verified without floating-point approximations by the standalone script \texttt{certify\_mu\_pi\_sqrt3\_iv.py}, using exact rational arithmetic (\texttt{fractions.Fraction}) and outward-rounded interval arithmetic (\texttt{mpmath.iv}~\cite{mpmath}).
+
+\section{Integral Construction, Rational Decomposition, and Contour Representations}
+
+For integer triples $X = (x_1, x_2, x_3)$ and $Y = (y_1, y_2, y_3)$ satisfying $\min_{1\le i,j\le 3}(x_i + y_j) \ge 0$, form the additive matrix $M_{ij} = x_i + y_j$ and extract the seven nonnegative integer parameters
+\begin{equation}\label{eq:params}
+\begin{aligned}
+a &= x_1 + y_3, & b &= x_3 + y_1, & c &= x_2 + y_1, & d &= x_1 + y_2,\\
+e &= x_1 + y_1, & f &= x_2 + y_2, & g &= x_3 + y_3,
+\end{aligned}
+\end{equation}
+which automatically satisfy the two linear relations
+\begin{equation}\label{eq:relations}
+c + d = e + f, \qquad a + b - e = g.
+\end{equation}
+Setting $U = x(1 - x) \in [0, \tfrac{1}{4}]$ (so that $1 - 4U = (2x - 1)^2$ and $W := 1 - U = x^2 - x + 1$), we define the \emph{quadratically symmetrized Marcovecchio integral}
+\begin{equation}\label{eq:IAS}
+\begin{aligned}
+\IAS(X, Y) &:= \frac{1}{2\pi i}\int_0^1 \oint_{V = U} \frac{U^a(1 - 4U)^b V^c(1 - 4V)^d}{(V - U)^{e+1}(1 - V)^{f+1}}\,dV\,dx \\
+&= \int_0^1 U^a(1 - 4U)^b \cdot \frac{1}{e!}\frac{d^e}{dU^e}\!\left[\frac{U^c(1 - 4U)^d}{(1 - U)^{f+1}}\right]dx,
+\end{aligned}
+\end{equation}
+where the inner contour winds once positively around $V = U$ while excluding $V = 1$.
+
+For our record bound we fix the non-degenerate parameter tuple
+\begin{equation}\label{eq:champion}
+X = (0, 32, -1), \qquad Y = (50, 66, 98),
+\end{equation}
+and for each integer $n \ge 1$ we set $X_n = nX$, $Y_n = nY$, yielding
+\[
+(a_n, b_n, c_n, d_n, e_n, f_n) = (98n, 49n, 82n, 66n, 50n, 98n), \qquad g_n = 97n,
+\]
+and write $I_n := \IAS(X_n, Y_n)$. Although $x_3 = -1 < 0$, every sum $x_i + y_j$ satisfies $x_i + y_j \ge (-1) + 50 = 49 > 0$, so all seven parameters remain strictly positive across the entire $S_2 \times S_3$ orbit.
+
+\begin{lemma}[Rational decomposition and exact recurrences]\label{lem:rational}
+With $W = 1 - U = x^2 - x + 1$, define
+\[
+I_k := \int_0^1 W^k\,dx \quad (k \ge 0), \qquad J_m := \int_0^1 \frac{dx}{W^m} \quad (m \ge 1).
+\]
+Then:
+\begin{enumerate}
+\item For every $k \ge 0$, $I_k \in \Q$ satisfies $d_{2k+1} I_k \in \Z$, where $d_N := \lcm(1, 2, \ldots, N)$, and obeys the recurrence $(4k + 2)I_k = 3k I_{k-1} + 2$ for $k \ge 1$ with $I_0 = 1$.
+\item For every $m \ge 1$, $J_m = A_m^{(0)}\frac{\pi}{\sqrt{3}} + B_m^{(0)}$, where
+\begin{equation}\label{eq:A0B0}
+A_m^{(0)} = \frac{2}{3^m}\binom{2m - 2}{m - 1}, \qquad B_m^{(0)} = \frac{2}{3^m}\sum_{t = 1}^{m - 1} \frac{3^t \binom{2m - 2}{m - 1}}{t\binom{2t}{t}}.
+\end{equation}
+\item Expanding $P_1(W) := (1 - W)^a(4W - 3)^b = \sum_{r=0}^{a+b} p_r W^r$ and $P_2(W) := (1 - W)^c(4W - 3)^d = \sum_{k=0}^{e+f} q_k W^k$ (with $p_r, q_k \in \Z$), for any $g \ge 1$ we have
+\begin{equation}\label{eq:linearform}
+\IAS(X, Y) = \sum_{j = 0}^{e + f} c_j J_{e + f + 1 - j} + \sum_{r = 0}^{g - 1} c_{e + f + 1 + r} I_r = A(X, Y)\frac{\pi}{\sqrt{3}} + B(X, Y),
+\end{equation}
+where $A(X, Y), B(X, Y) \in \Q$ and
+\begin{equation}\label{eq:cj}
+c_j := \sum_{\substack{r + k = j\\ 0 \le r \le a + b,\, 0 \le k \le f}} p_r q_k \binom{e + f - k}{e} \in \Z.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Since $W^k \in \Z[x]$ has degree $2k$, integrating term-by-term shows $d_{2k+1} I_k \in \Z$. Differentiating $(2x - 1)W^k$ and using $(2x - 1)^2 = 4W - 3$ gives $\frac{d}{dx}[(2x - 1)W^k] = (4k + 2)W^k - 3k W^{k-1}$; integrating over $[0, 1]$ yields $(4k + 2)I_k - 3k I_{k-1} = 2$.
+
+(2) Direct differentiation using $W' = 2x - 1$ and $(2x - 1)^2 = 4W - 3$ gives, for every $k \ge 1$,
+\[
+\frac{d}{dx}\!\left(\frac{2x - 1}{W^k}\right) = \frac{2}{W^k} - \frac{k(4W - 3)}{W^{k+1}} = \frac{3k}{W^{k+1}} - \frac{4k - 2}{W^k}.
+\]
+Integrating over $[0, 1]$ yields $3k J_{k+1} = (4k - 2)J_k + 2$. Since $J_1 = \int_0^1 \frac{dx}{(x - 1/2)^2 + 3/4} = \frac{2}{3}\frac{\pi}{\sqrt{3}}$, dividing the recurrence by $\frac{3k}{3^{k+1}}\binom{2k}{k} = \frac{4k - 2}{3^k}\binom{2k - 2}{k - 1}$ telescopes immediately to~\eqref{eq:A0B0}.
+
+(3) Since $U = 1 - W$, we have $\frac{d}{dU} = -\frac{d}{dW}$ and
+\[
+\frac{1}{e!}\frac{d^e}{dU^e}\!\left[W^{k - f - 1}\right] = (-1)^e \binom{k - f - 1}{e} W^{k - f - 1 - e}.
+\]
+For $f + 1 \le k \le e + f$, we have $0 \le k - f - 1 \le e - 1$, so $\binom{k - f - 1}{e} = 0$. For $0 \le k \le f$, the identity $(-1)^e \binom{-(f + 1 - k)}{e} = \binom{e + f - k}{e}$ gives
+\[
+P_1(W)\,\frac{1}{e!}\frac{d^e}{dU^e}\!\left[\frac{P_2(W)}{W^{f+1}}\right] = \sum_{j = 0}^{a + b + f} c_j W^{j - (e + f + 1)},
+\]
+with $c_j$ as in~\eqref{eq:cj}. Since $(a + b + f) - (e + f + 1) = a + b - e - 1 = g - 1$, integrating over $x \in [0, 1]$ yields~\eqref{eq:linearform}.
+\end{proof}
+
+Define the kernel rational function associated with~\eqref{eq:champion}:
+\begin{equation}\label{eq:FUV}
+F(U, V) := \frac{U^{98}(1 - 4U)^{49} V^{82}(1 - 4V)^{66}}{(V - U)^{50}(1 - V)^{98}}.
+\end{equation}
+We write $I_n = A_n \frac{\pi}{\sqrt{3}} + B_n$ with $A_n = A(X_n, Y_n)$ and $B_n = B(X_n, Y_n)$.
+
+\begin{lemma}[Outer Cauchy integral for $A_n$ and Schwarz half-contour for $I_n$]\label{lem:contours}
+Let $n \ge 1$.
+\begin{enumerate}
+\item Let $(C_U, C_V)$ be any pair of positively oriented simple closed curves in $\{\RePart U > \tfrac{1}{4}\}$ such that $1$ lies inside $C_V$ and $C_V$ lies strictly inside $C_U$. Taking the principal branch of $\sqrt{4U - 1}$ with $\RePart\sqrt{4U - 1} > 0$, we have
+\begin{equation}\label{eq:An_outer}
+A_n = \frac{2}{\sqrt{3}}\cdot \frac{1}{(2\pi i)^2} \oint_{C_U} \frac{dU}{\sqrt{4U - 1}} \oint_{C_V} \frac{F(U, V)^n}{(V - U)(1 - V)}\,dV.
+\end{equation}
+\item Let $\gamma_U^- \subset \{\ImPart U < 0\} \cup \{0, \tfrac{1}{4}\}$ be a smooth arc from $0$ to $\tfrac{1}{4}$ meeting the real axis at non-zero angles at $0$ and $\tfrac{1}{4}$, and let $\gamma_V^+ \subset \{\ImPart V > 0\} \cup \{0, \tfrac{1}{4}\}$ be a smooth arc from $\tfrac{1}{4}$ to $0$ meeting the real axis at non-zero angles at $\tfrac{1}{4}$ and $0$ (avoiding $V = 1$). Taking the principal branch of $\sqrt{1 - 4U}$ on $\C \setminus [\tfrac{1}{4}, +\infty)$ positive on $(-\infty, \tfrac{1}{4})$, we have
+\begin{equation}\label{eq:In_inner}
+I_n = \frac{2}{\pi}\ImPart\!\left(\int_{\gamma_U^-} \frac{dU}{\sqrt{1 - 4U}} \int_{\gamma_V^+} \frac{F(U, V)^n}{(V - U)(1 - V)}\,dV\right).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) For $|W| < \tfrac{3}{4}$, the binomial series gives
+\[
+\sum_{m = 1}^{\infty} A_m^{(0)} W^{m - 1} = \frac{2}{3}\sum_{k = 0}^{\infty} \binom{2k}{k}\left(\frac{W}{3}\right)^k = \frac{2}{\sqrt{3}}(3 - 4W)^{-1/2} = \frac{2}{\sqrt{3}}(4U - 1)^{-1/2},
+\]
+where the right-hand side extends holomorphically to $\C \setminus (-\infty, \tfrac{1}{4}]$ with $\RePart\sqrt{4U - 1} > 0$. Writing $L_n(W) := \sum_{j=0}^{a_n + b_n + f_n} c_j W^{j - (e_n + f_n + 1)}$, Lemma~\ref{lem:rational}(3) shows that $A_n$ is the $W^{-1}$-coefficient of $L_n(W)\sum_{m\ge 1} A_m^{(0)} W^{m-1}$, hence for any small radius $0 < r_1 < \tfrac{3}{4}$,
+\[
+A_n = \frac{2}{\sqrt{3}}\cdot \frac{1}{2\pi i}\oint_{|W| = r_1}^+ L_n(W)(3 - 4W)^{-1/2}\,dW.
+\]
+Under $W = 1 - U$, the positively oriented circle $|W| = r_1$ maps to the positively oriented circle $|U - 1| = r_1$ with $dW = -dU$, introducing a minus sign. On the other hand, as a function of $V$ (for fixed $U \ne 1$), the integrand $\frac{F(U, V)^n}{(V - U)(1 - V)}$ has degree $c_n + d_n = e_n + f_n$ in the numerator and degree $e_n + f_n + 2$ in the denominator, so it is $O(|V|^{-2})$ as $V \to \infty$ and has zero residue at $\infty$. By the residue theorem on $\widehat{\C}$, $\Res_{V = U} = -\Res_{V = 1}$, introducing a second minus sign that cancels $dW = -dU$:
+\[
+A_n = \frac{2}{\sqrt{3}}\cdot \frac{1}{(2\pi i)^2} \oint_{|U - 1| = r_1}^+ \frac{dU}{\sqrt{4U - 1}} \oint_{|V - 1| = r_2}^+ \frac{F(U, V)^n}{(V - U)(1 - V)}\,dV \qquad (0 < r_2 < r_1 < \tfrac{3}{4}).
+\]
+For fixed $V$ on $|V - 1| = r_2$, the $U$-integrand is holomorphic on $\{\RePart U > \tfrac{1}{4}\} \setminus \{V\}$, so we may deform $|U - 1| = r_1$ to $C_U$ (keeping $C_V$ and $|V - 1| = r_2$ inside), and then for each $U \in C_U$ deform $|V - 1| = r_2$ to $C_V$ inside the interior of $C_U$ without crossing $1$ or $U$, yielding~\eqref{eq:An_outer}.
+
+(2) Since $U = x(1 - x)$ maps both $[0, \tfrac{1}{2}]$ and $[\tfrac{1}{2}, 1]$ bijectively onto $[0, \tfrac{1}{4}]$ with $dx = \frac{dU}{\sqrt{1 - 4U}}$ on $(0, \tfrac{1}{2})$, we have
+\[
+I_n = \frac{2}{2\pi i}\int_0^{1/4} \frac{dU}{\sqrt{1 - 4U}} \oint_{C_V} G_n(U, V)\,dV, \qquad G_n(U, V) := \frac{F(U, V)^n}{(V - U)(1 - V)},
+\]
+for any positively oriented simple closed curve $C_V$ enclosing $[0, \tfrac{1}{4}]$ and excluding $1$. Fix any sufficiently small $\varepsilon > 0$ and take $C_V = C_{V,\varepsilon}$ symmetric under complex conjugation ($C_{V,\varepsilon} = \overline{C_{V,\varepsilon}}$) whose upper half $C_{V,\varepsilon}^+ \subset \{\ImPart V \ge 0\}$ runs from $\tfrac{1}{4} + \varepsilon$ to $-\varepsilon$ as the concatenation of: (i) the straight segment $\alpha_\varepsilon^1$ from $\tfrac{1}{4} + \varepsilon$ to $\gamma_V^+(\tfrac{1}{4} - \varepsilon)$, (ii) the arc $\gamma_V^+$ from real part $\tfrac{1}{4} - \varepsilon$ to $\varepsilon$, and (iii) the straight segment $\alpha_\varepsilon^0$ from $\gamma_V^+(\varepsilon)$ to $-\varepsilon$. Since $G_n(U, \overline{V}) = \overline{G_n(U, V)}$ for real $U \in (0, \tfrac{1}{4})$ and the orientation of $C_{V,\varepsilon}^-$ is reversed by conjugation, $\frac{1}{2\pi i}\oint_{C_{V,\varepsilon}} G_n\,dV = \frac{1}{\pi}\ImPart\int_{C_{V,\varepsilon}^+} G_n\,dV$. Because $C_{V,\varepsilon}^+$ is strictly disjoint from the closed region bounded by $[0, \tfrac{1}{4}]$ and $\gamma_U^-$ (which lies in $\{\ImPart U \le 0, 0 \le \RePart U \le \tfrac{1}{4}\}$), Fubini's theorem and Cauchy's theorem applied to the $U$-integral (holomorphic in $U \in \C \setminus ([\tfrac{1}{4}, \infty) \cup \{V\})$ and continuous up to $U = 0, \tfrac{1}{4}$ since $49n - \tfrac{1}{2} > 0$) yield
+\[
+I_n = \frac{2}{\pi}\ImPart\!\left(\int_{\gamma_U^-} \frac{dU}{\sqrt{1 - 4U}} \int_{C_{V,\varepsilon}^+} G_n(U, V)\,dV\right)
+\]
+for every $\varepsilon > 0$. It remains to let $\varepsilon \to 0^+$. Because $\gamma_U^-$ and $\gamma_V^+$ approach $0$ and $\tfrac{1}{4}$ at non-zero angles from opposite half-planes, elementary trigonometry gives a constant $c > 0$ independent of $\varepsilon$ such that $|V - U| \ge c(x + \varepsilon)$ for all $U = \gamma_U^-(x)$ and $V \in \alpha_\varepsilon^0$, and $|V - U| \ge c(s + \varepsilon)$ (with $s = \tfrac{1}{4} - x$) for all $U = \gamma_U^-(x)$ and $V \in \alpha_\varepsilon^1$. On $\alpha_\varepsilon^0$, $|V| = O(\varepsilon)$ and $|\alpha_\varepsilon^0| = O(\varepsilon)$, while $\frac{x^{98n}}{(x + \varepsilon)^{50n + 1}} \le x^{48n - 1} \le 1$, so the $\alpha_\varepsilon^0$-contribution is $O(\varepsilon^{82n + 1}) \to 0$. On $\alpha_\varepsilon^1$, $|1 - 4V| = O(\varepsilon)$ and $|\alpha_\varepsilon^1| = O(\varepsilon)$, while $\int_0^{1/4} \frac{s^{49n - 1/2}}{(s + \varepsilon)^{50n + 1}}\,ds \le \varepsilon^{-n - 1/2}\int_0^\infty \frac{u^{49n - 1/2}}{(u + 1)^{50n + 1}}\,du = O(\varepsilon^{-n - 1/2})$, so the $\alpha_\varepsilon^1$-contribution is $O(\varepsilon^{66n + 1} \cdot \varepsilon^{-n - 1/2}) = O(\varepsilon^{65n + 1/2}) \to 0$. Finally, on $\gamma_U^- \times \gamma_V^+$ the integrand vanishes at $(0, 0)$ and $(\tfrac{1}{4}, \tfrac{1}{4})$ to total degrees $130n - 1$ and $65n - \tfrac{3}{2}$, so dominated convergence yields~\eqref{eq:In_inner}.
+\end{proof}
+
+\section{Elementary Self-Contained Proof of the \texorpdfstring{$S_2 \times S_3$}{S2 x S3} Symmetry Group}
+
+We now give a completely self-contained, elementary proof of the $12$-element invariance group of $\IAS(X, Y)$ (cf.~\cite{Androsenko2015,AndrosenkoSalikhov2015}), requiring no external hypergeometric transformation theorems.
+
+\begin{theorem}[$S_2 \times S_3$ group invariance]\label{thm:group}
+For any integer triples $X = (x_1, x_2, x_3)$ and $Y = (y_1, y_2, y_3)$ satisfying $\min_{1\le i,j\le 3}(x_i + y_j) \ge 0$, the quantity
+\begin{equation}\label{eq:HXY}
+H(X, Y) := (-3)^{-x_1}\, e!\, f!\, \frac{(2g)!}{g!}\, \IAS(X, Y)
+\end{equation}
+is invariant under all $12$ elements of the group $S_2 \times S_3$ permuting $(x_1, x_2)$ and $(y_1, y_2, y_3)$ while fixing $x_3$.
+\end{theorem}
+
+\begin{proof}
+For real $z_0 > 1$, set $\alpha := z_0 - 1 > 0$ and $B := b - \tfrac{1}{2}$, and define
+\[
+K(X, Y; z_0) := \frac{1}{2\pi i}\int_0^1 dt \oint_{s = t} \frac{t^a(1 - t)^B s^c(1 - s)^d}{(s - t)^{e+1}(z_0 - s)^{f+1}}\,ds,
+\]
+together with the one-dimensional integral
+\[
+M(a, B, c, d, e; \alpha) := \int_0^1 \frac{v^a(1 - v)^B}{(\alpha + v)^{a + B - e + 1}} \cdot \frac{1}{e!}\frac{d^e}{dv^e}\!\left[v^c(1 - v)^d\right] dv.
+\]
+Using $I_{\mathrm{AS}}(X, Y) = 2\cdot\frac{1}{2\pi i}\int_0^{1/4} \frac{dU}{\sqrt{1 - 4U}}\oint_{V = U}\cdots dV$ and substituting $t = 4U$, $s = 4V$ (so $dU\,dV = 4^{-2}\,dt\,ds$ and the net power of $4$ is $4^{(e + 1) + (f + 1) - a - c - 2} = 4^{d - a} = 4^{y_2 - y_3}$ by~\eqref{eq:relations}), we obtain at $z_0 = 4$:
+\begin{equation}\label{eq:IAS_K}
+\IAS(X, Y) = 2 \cdot 4^{y_2 - y_3}\, K(X, Y; 4).
+\end{equation}
+
+\emph{Step 1 (M\"obius reduction to $M$).} Make the $[0, 1]$-preserving M\"obius change of variables $v = \frac{\alpha t}{z_0 - t}$, $w = \frac{\alpha s}{z_0 - s}$, so $t = \frac{z_0 v}{\alpha + v}$, $1 - t = \frac{\alpha(1 - v)}{\alpha + v}$, $z_0 - s = \frac{z_0\alpha}{\alpha + w}$, $s - t = \frac{z_0\alpha(w - v)}{(\alpha + w)(\alpha + v)}$, and $ds = \frac{z_0\alpha}{(\alpha + w)^2}\,dw$. By~\eqref{eq:relations}, the total exponent of $(\alpha + w)$ is $(e + 1) + (f + 1) - c - d - 2 = 0$. Evaluating the residue at $w = v$ yields
+\begin{equation}\label{eq:K_M}
+K(X, Y; z_0) = z_0^{y_3 - y_2}\, \alpha^{x_3 - x_2 - 1/2}\, M(a, B, c, d, e; \alpha).
+\end{equation}
+Set $J(X, Y; z_0) := z_0^{y_2}(1 - z_0)^{-x_1}\,e!\,f!\,\Gamma(g + \tfrac{1}{2})\,K(X, Y; z_0)$. Substituting~\eqref{eq:K_M} and $1 - z_0 = -\alpha$ gives
+\begin{equation}\label{eq:J_M}
+J(X, Y; z_0) = (-1)^{-x_1} z_0^{y_3}\, \alpha^{x_3 - x_1 - x_2 - 1/2}\, e!\,f!\,\Gamma\!\left(g + \tfrac{1}{2}\right) M(a, B, c, d, e; \alpha).
+\end{equation}
+We verify that $J(X, Y; z_0)$ is strictly invariant under the three generators $\tau_{12} : x_1 \leftrightarrow x_2$, $\sigma_{12} : y_1 \leftrightarrow y_2$, and $\sigma_{13} : y_1 \leftrightarrow y_3$ of $S_2 \times S_3$.
+
+\emph{Step 2 (Generator $\tau_{12} : x_1 \leftrightarrow x_2$).} Since $c + d = e + f$, expanding both sides by the Leibniz rule and matching the $j$-th terms via $\frac{c!d!}{e!f!}\binom{e}{j}\binom{f}{c - j} = \binom{c}{j}\binom{d}{e - j}$ gives the pointwise polynomial identity
+\[
+\frac{1}{e!}\frac{d^e}{dv^e}\!\left[v^c(1 - v)^d\right] = (-1)^{c - e}\frac{c!\,d!}{e!\,f!}\,v^{c - e}\cdot \frac{1}{c!}\frac{d^c}{dv^c}\!\left[v^e(1 - v)^f\right].
+\]
+Substituting into $M$ yields $M(a, B, c, d, e; \alpha) = (-1)^{x_2 - x_1}\frac{c!d!}{e!f!} M(a + c - e, B, e, f, c; \alpha)$, which leaves~\eqref{eq:J_M} invariant under $\tau_{12}$.
+
+\emph{Step 3 (Generator $\sigma_{12} : y_1 \leftrightarrow y_2$).} Replacing $(c, d)$ by $(d, c)$ in Step~2 and applying the substitution $v \mapsto 1 - v$ (with sign $(-1)^{d - e}(-1)^d(-1)^{-e} = +1$) gives
+\[
+\frac{1}{e!}\frac{d^e}{dv^e}\!\left[v^c(1 - v)^d\right] = \frac{c!\,d!}{e!\,f!}\,(1 - v)^{d - e}\cdot \frac{1}{d!}\frac{d^d}{dv^d}\!\left[v^f(1 - v)^e\right],
+\]
+hence $M(a, B, c, d, e; \alpha) = \frac{c!d!}{e!f!} M(a, B + d - e, f, e, d; \alpha)$, leaving~\eqref{eq:J_M} invariant under $\sigma_{12}$.
+
+\emph{Step 4 (Generator $\sigma_{13} : y_1 \leftrightarrow y_3$).} For fixed integer $e \ge 0$, expanding $\frac{1}{e!}\frac{d^e}{dv^e}[v^c(1 - v)^d]$ by Leibniz's rule shows that $M(a, B, c, d, e; \alpha)$ defines a holomorphic function of $(a, B, c, d) \in \C^4$ on the convex (hence connected) domain
+\[
+\Omega_e := \bigl\{(a, B, c, d) \in \C^4 : \RePart(a + c) > e - 1,\; \RePart(B + d) > e - 1\bigr\}.
+\]
+On the real open cone $\{a, B, c, d > e\} \subset \Omega_e$, integrating by parts $e$ times (all boundary terms vanish), representing $\frac{1}{e!}\frac{d^e}{dv^e}$ as a small Cauchy contour around $w = v$, applying the simultaneous M\"obius change $v = \frac{\alpha u}{\alpha + 1 - u}$, $w = \frac{\alpha z}{\alpha + 1 - z}$ (in which the power of $(\alpha + 1 - z)$ cancels to $0$), and finally substituting $u = 1 - y$, $z = 1 - \zeta$ (cancelling $(-1)^e$) produces the \emph{transpose duality}
+\begin{equation}\label{eq:transpose}
+M(a, B, c, d, e; \alpha) = \alpha^{c - B}(\alpha + 1)^{d - a}\, M(d, c, B, a, e; \alpha).
+\end{equation}
+Since $\Omega_e$ is symmetric under $(a, B, c, d) \mapsto (d, c, B, a)$ and connected, \eqref{eq:transpose} holds throughout $\Omega_e$ by analytic continuation. Next, for integers $a, e \ge 0$ and $B \in \C$ with $g' := a + B - e \notin \Z_{<0}$, the same Leibniz index shift $k = a - e + j$ gives the generalized Rodrigues identity
+\begin{equation}\label{eq:rodrigues}
+\frac{1}{e!}\frac{d^e}{dy^e}\!\left[y^B(1 - y)^a\right] = \frac{\Gamma(B + 1)\,a!}{e!\,\Gamma(g' + 1)}\,(1 - y)^{a - e}\cdot \frac{1}{a!}\frac{d^a}{dy^a}\!\left[y^{g'}(1 - y)^e\right].
+\end{equation}
+For any $(X, Y)$ with $\min_{i,j}(x_i + y_j) \ge 0$, we have $a + c - e = x_2 + y_3 \ge 0 > -1$ and $B + d - e = x_3 + y_2 - \tfrac{1}{2} \ge -\tfrac{1}{2} > -1$, so $(a, B, c, d) \in \Omega_e$; after applying~\eqref{eq:transpose} and~\eqref{eq:rodrigues}, the intermediate tuple $(d, c + a - e, g', e)$ satisfies $d + g' - a = x_3 + y_2 - \tfrac{1}{2} > -1$ and $(c + a - e) + e - a = c \ge 0 > -1$, hence lies strictly in $\Omega_a$. Applying~\eqref{eq:transpose} once more cancels the total exponent of $\alpha$ to $(c - B) + (g' - c - a + e) = 0$ and gives
+\[
+M(a, B, c, d, e; \alpha) = \frac{\Gamma(b + \tfrac{1}{2})\,a!}{e!\,\Gamma(g + \tfrac{1}{2})}\, z_0^{e - a}\, M(e, g - \tfrac{1}{2}, c + a - e, d, a; \alpha).
+\]
+Since $y_3 + e - a = y_1$, this identity leaves~\eqref{eq:J_M} strictly invariant under $\sigma_{13}$.
+
+\emph{Step 5 (Specialization at $z_0 = 4$).} Substituting~\eqref{eq:IAS_K} and Legendre's duplication identity $\Gamma(g + \tfrac{1}{2}) = \frac{(2g)!\sqrt{\pi}}{g!\,4^{x_3 + y_3}}$ into $J(X, Y; 4)$ gives
+\[
+J(X, Y; 4) = 4^{y_2}(-3)^{-x_1} e!\,f!\,\frac{(2g)!\sqrt{\pi}}{g!\,4^{x_3 + y_3}}\cdot \frac{1}{2} 4^{y_3 - y_2}\IAS(X, Y) = \frac{\sqrt{\pi}}{2\cdot 4^{x_3}}\,H(X, Y).
+\]
+Because $x_3$ is fixed by $S_2 \times S_3$, $H(X, Y)$ is invariant under all $12$ group elements.
+\end{proof}
+
+\section{All-Primes Denominator Analysis and Prime Cancellation}
+
+For a prime $p$ and $r \in \Q^\times$, let $v_p(r)$ denote the $p$-adic valuation of $r$.
+
+\begin{lemma}\label{lem:vp_tC}
+For every prime $p$ and every integer $t$ with $1 \le t < p^2/2$, we have $v_p\!\left(t\binom{2t}{t}\right) \le 1$.
+\end{lemma}
+
+\begin{proof}
+Since $2t < p^2$, Legendre's formula contains only the $p^1$ term, so $v_p\!\left(\binom{2t}{t}\right) = \lfloor 2t/p\rfloor - 2\lfloor t/p\rfloor \in \{0, 1\}$. If $p \nmid t$, then $v_p(t) = 0$ and the bound is immediate. If $p \mid t$, then $1 \le t < p^2$ forces $v_p(t) = 1$ and $t/p \in \Z$, whence $\lfloor 2t/p\rfloor - 2\lfloor t/p\rfloor = 0$ and $v_p\!\left(t\binom{2t}{t}\right) = 1$.
+\end{proof}
+
+\begin{theorem}[All-primes valuation bounds and exact asymptotic $\log D$]\label{thm:denom}
+Let $(a, b, c, d, e, f, g)$ be nonnegative integer parameters arising from~\eqref{eq:params} with $g \ge 1$, and set $M := \max(e, f, 2g)$ and $N_{\max} := \max(2(e + f), 2g)$.
+\begin{enumerate}
+\item \emph{Large primes $p > \sqrt{N_{\max}}$ ($p \ge 5$).}
+If $p > M$, then $v_p(A) \ge 0$ and $v_p(B) \ge 0$.
+If $\sqrt{N_{\max}} < p \le M$, then $v_p(A) \ge 0$ and $v_p(B) \ge -1$.
+\item \emph{Small and medium primes $p = 2$ and $5 \le p \le \sqrt{N_{\max}}$.}
+For all such primes, $v_p(A) \ge 0$ and $v_p(B) \ge -2\lfloor \log_p N_{\max}\rfloor$.
+\item \emph{The prime $p = 3$.}
+We have $v_3(A) \ge (x_3 - x_2) - 1$ and $v_3(B) \ge \min(0, x_3 - x_2) - 2\lfloor \log_3 N_{\max}\rfloor$.
+\item \emph{Group prime cancellation for~\eqref{eq:champion}.}
+For $X = (0, 32, -1)$, $Y = (50, 66, 98)$ and each $\pi \in S_2 \times S_3$, let $(e_\pi, f_\pi, g_\pi)$ be the corresponding triple of $\pi(X, Y)$ and $M_\pi := \max(e_\pi, f_\pi, 2g_\pi)$ (so $M_0 = \max_\pi M_\pi = 194$, $\min_\pi M_\pi = 98$, and $\max_\pi N_{\max}(\pi) = 392$). Define on $[0, 1)$ the piecewise-constant functions
+\begin{align*}
+\Delta(\pi; x) &:= \lfloor e_\pi x\rfloor + \lfloor f_\pi x\rfloor + \lfloor 2g_\pi x\rfloor - \lfloor g_\pi x\rfloor - \bigl(\lfloor e_0 x\rfloor + \lfloor f_0 x\rfloor + \lfloor 2g_0 x\rfloor - \lfloor g_0 x\rfloor\bigr),\\
+S_{\ge 1}(x) &:= \max_{\pi \in S_2 \times S_3} \Delta(\pi; x), \qquad
+S_0(x) := \mathbf{1}_{x \ge 1/M_0} + \max_{\pi \in S_2 \times S_3}\bigl(\Delta(\pi; x) - \mathbf{1}_{x \ge 1/M_\pi}\bigr),
+\end{align*}
+and define the explicit positive rational scaling factor $D_n = \tilde{D}_n / \Omega_n \in \Q_{>0}$ by
+\begin{equation}\label{eq:Dn}
+D_n := 3^{33n + c_3(n)}\cdot 2^{c_2(n)}\cdot \prod_{5 \le p \le \sqrt{392n}} p^{c_p(n)} \cdot \prod_{\sqrt{392n} < p \le n} p^{1 - S_{\ge 1}(\{n/p\})} \cdot \prod_{n < p \le 194n} p^{1 - S_0(n/p)},
+\end{equation}
+where $c_p(n) := 2\lfloor\log_p(392n)\rfloor + 1$ (here $\tilde{D}_n \in \Z_{>0}$ collects all positive prime powers and $\Omega_n \in \Z_{>0}$ collects the reciprocals of negative prime powers arising when $S_{\ge 1} = 2$ or $S_0 = 2$). Then for every $n \ge 1$,
+\[
+p_n := D_n A_n \in \Z, \qquad q_n := D_n B_n \in \Z,
+\]
+and by the Prime Number Theorem,
+\begin{equation}\label{eq:logD}
+\lim_{n \to \infty} \frac{1}{n}\log D_n = \log D := 194 + 33\ln 3 - \int_0^1 S_{\ge 1}(x)\,\psi'(1 + x)\,dx - \int_0^1 S_0(x)\,\frac{dx}{x^2},
+\end{equation}
+where $\psi = \Gamma'/\Gamma$ is the digamma function.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) For any prime $p \ne 3$, $v_p(A_m^{(0)}) \ge 0$ by~\eqref{eq:A0B0}, so $v_p(A) \ge 0$. For the polynomial part $\sum_{r=0}^{g-1} c_{e+f+1+r} I_r$ of $B$, Lemma~\ref{lem:rational}(1) gives $d_{2g-1} I_r \in \Z$: if $p > M \ge 2g$ then $p \nmid d_{2g-1}$ so $v_p(I_r) \ge 0$, while if $\sqrt{N_{\max}} < p \le M$ then $2g - 1 < p^2$ so $v_p(I_r) \ge -1$. For the pole terms $c_j B_m^{(0)}$ ($m = e + f + 1 - j$), each summand of~\eqref{eq:cj} has $r + k = j$ with $0 \le k \le f$, so $m \le e + f + 1 - k$, and every $t$ in~\eqref{eq:A0B0} satisfies $1 \le t \le m - 1 \le e + f < p^2/2$. By Lemma~\ref{lem:vp_tC}, $v_p(t\binom{2t}{t}) \le 1$, which already gives $v_p(B_m^{(0)}) \ge -1$ for all $p > \sqrt{N_{\max}}$ ($p \ge 5$). When in addition $p > M$:
+\begin{itemize}
+\item If $m \le p$, then every $1 \le t \le m - 1 < p$ satisfies $v_p(t) = 0$; moreover $2(m - 1) < 2p < p^2$, so $v_p(\binom{2t}{t}) = 1$ implies $m - 1 \ge t \ge p/2$, whence $v_p(\binom{2m-2}{m-1}) = 1$ cancels the denominator. Thus $v_p(B_m^{(0)}) \ge 0$.
+\item If $m \ge p + 1$, then $e + (f - k) \ge m - 1 \ge p$, while $0 \le e < p$ and $0 \le f - k \le f < p$. By Kummer's theorem, $v_p\!\left(\binom{e + f - k}{e}\right) \ge 1$, which cancels $v_p(B_m^{(0)}) \ge -1$.
+\end{itemize}
+Hence $v_p(B) \ge 0$ for all $p > M$. (Note also that $p > M$ with $p \ge 5$ automatically implies $p^2 > 2(e + f)$.)
+
+(2) For any prime $p \ne 3$ and $1 \le t \le e + f$, Legendre's formula gives $v_p(t) \le \lfloor \log_p(e+f)\rfloor$ and $v_p(\binom{2t}{t}) \le \lfloor \log_p(2t)\rfloor \le \lfloor\log_p(2(e+f))\rfloor$, while $v_p(d_{2g-1}) = \lfloor \log_p(2g - 1)\rfloor \le \lfloor\log_p N_{\max}\rfloor$, giving $v_p(B) \ge -2\lfloor\log_p N_{\max}\rfloor$.
+
+(3) Expanding $(4W - 3)^b = \sum_{s=0}^b \binom{b}{s}(4W)^s(-3)^{b-s}$ and multiplying by $(1 - W)^a \in \Z[W]$ shows $v_3(p_r) \ge \max(0, b - r)$ and similarly $v_3(q_k) \ge \max(0, d - k)$, so $v_3(c_j) \ge \max(0, b + d - j)$. Since $v_3(A_m^{(0)}) \ge -m$ and $v_3(B_m^{(0)}) \ge -(m - 1) - 2\lfloor\log_3(2(e+f))\rfloor$ (as $t \ge 1$ in~\eqref{eq:A0B0}), substituting $m = e + f + 1 - j$ and $b + d - e - f = b - c = x_3 - x_2$ yields $v_3(c_j A_m^{(0)}) \ge (x_3 - x_2) - 1$ and $v_3(c_j B_m^{(0)}) \ge (x_3 - x_2) - 2\lfloor\log_3 N_{\max}\rfloor$. The polynomial terms satisfy $v_3(I_r) \ge -\lfloor\log_3(2g - 1)\rfloor \ge -2\lfloor\log_3 N_{\max}\rfloor$.
+
+(4) Since $\pi/\sqrt{3} \notin \Q$ (classically by Lambert~\cite{Lambert1761}; indeed our base integral alone already proves $\pi/\sqrt{3} \notin \Q$ without group cancellation since $M_{\mathrm{in}} > 194 + 33\ln 3$), Theorem~\ref{thm:group} applies separately to $A_n$ and $B_n$: for every $\pi \in S_2 \times S_3$,
+\[
+A_n = (-3)^{(x_1 - x_{\pi(1)})n}\,\frac{(e_\pi n)!\,(f_\pi n)!\,\frac{(2g_\pi n)!}{(g_\pi n)!}}{(e_0 n)!\,(f_0 n)!\,\frac{(2g_0 n)!}{(g_0 n)!}}\,A(\pi(X_n, Y_n)),
+\]
+and identically for $B_n$. For any prime $p > \sqrt{392n}$ ($p \ge 5$), we have $k n \le 194n < 392n < p^2$ for all $k \in \{e_\pi, f_\pi, g_\pi, 2g_\pi\}$, so Legendre's formula has no $p^2$ terms: $v_p((kn)!) = \lfloor kn/p\rfloor$. Moreover $e_\pi + f_\pi + g_\pi = 245$ is invariant under $\pi \in S_2 \times S_3$, so the integer part $q = \lfloor n/p\rfloor$ cancels identically and the $p$-adic valuation of the factorial ratio equals $\Delta(\pi; \{n/p\})$. Combining this with part~(1) gives
+\[
+v_p(A_n),\, v_p(B_n) \;\ge\; \max_{\pi \in S_2 \times S_3}\bigl(\Delta(\pi; \{n/p\}) - \mathbf{1}_{p \le M_\pi n}\bigr) \qquad (p > \sqrt{392n}).
+\]
+For $p > 194n$, every term vanishes and $v_p(A_n), v_p(B_n) \ge 0$. For $n < p \le 194n$, $\{n/p\} = n/p \in [1/194, 1)$ so the right-hand side equals $S_0(n/p) - 1$. For $\sqrt{392n} < p \le n$, we have $p \le M_\pi n$ for all $\pi$ (since $\min_\pi M_\pi = 98 \ge 1$), so the right-hand side equals $S_{\ge 1}(\{n/p\}) - 1$. Together with parts~(2)--(3) for $p \le \sqrt{392n}$ and $p = 2, 3$ (noting $x_3 - x_2 = -33$), it follows that $v_p(D_n A_n) \ge 0$ and $v_p(D_n B_n) \ge 0$ for every prime $p \ge 2$, i.e., $p_n, q_n \in \Z$.
+
+Finally, in~\eqref{eq:Dn}, the contribution of $p = 2$ and $5 \le p \le \sqrt{392n}$ is at most $\sum_{p \le \sqrt{392n}} (2\log(392n) + \log p) = O(\sqrt{n}\log n) = o(n)$; the $p = 3$ factor gives $33n\ln 3 + O(\log n)$; the unit terms over $\sqrt{392n} < p \le 194n$ yield $\vartheta(194n) - \vartheta(\sqrt{392n}) = 194n + o(n)$ by the Prime Number Theorem ($\vartheta(X) := \sum_{p \le X}\log p = X + o(X)$); and standard step-function summation over the finitely many rational breakpoints of $S_0$ (which vanishes on $[0, 1/194)$) and $S_{\ge 1}$ (using $\sum_{k=1}^\infty (\frac{1}{k+u} - \frac{1}{k+v}) = \psi(1 + v) - \psi(1 + u) = \int_u^v \psi'(1 + x)\,dx$) yields~\eqref{eq:logD}.
+\end{proof}
+
+\begin{remark}
+Unlike Androsenko's parameter tuple $X = (0, 2, 0)$, $Y = (3, 4, 6)$ where $S_{\ge 1}, S_0 \in \{0, 1\}$ (so $D_n \in \Z$), for our tuple~\eqref{eq:champion} both $S_{\ge 1}$ and $S_0$ attain the value $2$ (specifically, $S_0(x) = 2$ on the three intervals $[\tfrac{1}{65}, \tfrac{3}{194})$, $[\tfrac{1}{13}, \tfrac{15}{194})$, and $[\tfrac{9}{65}, \tfrac{27}{194})$). On primes in these intervals, $1 - S = -1$ divides out a guaranteed common prime factor $p \mid \gcd(\tilde{D}_n A_n, \tilde{D}_n B_n)$, yielding the genuine Rhin--Viola common-factor divisor $\Omega_n \in \Z_{>0}$ in $D_n = \tilde{D}_n / \Omega_n \in \Q_{>0}$.
+\end{remark}
+
+To enclose $\log D$ rigorously in outward-rounded interval arithmetic without unverified special-function implementations, we express $\int_0^1 S_{\ge 1}(x)\psi'(1+x)\,dx = \sum_{j=0}^L (s_{j-1} - s_j)\psi(1 + b_j)$ over the $603$ exact rational breakpoints $0 = b_0 < \cdots < b_L = 1$ (with $208$ non-zero jumps; $\int_0^1 S_0(x)\,\frac{dx}{x^2} \in \Q$ is exact rational) and enclose each $\psi(1 + b_j)$ via the following elementary corollary of Binet's second formula.
+
+\begin{proposition}[Rigorous Binet digamma enclosure]\label{prop:binet}
+For every real $y > 0$ and every integer $K \ge 1$,
+\[
+\psi(y) \;\in\; \ln y - \frac{1}{2y} - \sum_{k = 1}^{K} \frac{B_{2k}}{2k\,y^{2k}} + \hull\!\left(0,\; -\frac{B_{2K + 2}}{(2K + 2)\,y^{2K + 2}}\right),
+\]
+where $B_{2k}$ are the even Bernoulli numbers.
+\end{proposition}
+
+\begin{proof}
+Differentiating Binet's second formula
+\[
+\ln\Gamma(y) = \bigl(y - \tfrac{1}{2}\bigr)\ln y - y + \tfrac{1}{2}\ln(2\pi) + 2\int_0^\infty \frac{\arctan(t/y)}{e^{2\pi t} - 1}\,dt
+\]
+yields $\psi(y) = \ln y - \frac{1}{2y} - 2\int_0^\infty \frac{t}{(t^2 + y^2)(e^{2\pi t} - 1)}\,dt$. Expanding $\frac{1}{y^2 + t^2} = \sum_{k=1}^K \frac{(-1)^{k-1} t^{2k-2}}{y^{2k}} + \frac{(-1)^K t^{2K}}{y^{2K}(y^2 + t^2)}$ and using $2\int_0^\infty \frac{t^{2k-1}\,dt}{e^{2\pi t} - 1} = \frac{(-1)^{k-1}B_{2k}}{2k}$ (with $(-1)^{k-1}B_{2k} = |B_{2k}| > 0$) gives a remainder of exact sign $-(-1)^K = -\operatorname{sgn}(B_{2K+2})$ and magnitude strictly between $0$ and $\frac{2}{y^{2K+2}}\int_0^\infty \frac{t^{2K+1}\,dt}{e^{2\pi t} - 1} = \frac{|B_{2K+2}|}{(2K + 2)y^{2K+2}}$.
+\end{proof}
+
+Applying the exact shift $\psi(1 + b_j) = \psi(61 + b_j) - \sum_{m=0}^{59} \frac{1}{1 + b_j + m}$ together with Proposition~\ref{prop:binet} ($K = 24$) in \texttt{mpmath.iv} at $55$ decimal digits certifies $\log D$ to $52$ exact digits (Table~\ref{tab:constants}).
+
+\section{Saddle-Point Asymptotics and Interval-Arithmetic Continuum Certification}
+
+The critical points of $\log F(U, V)$ from~\eqref{eq:FUV} satisfy $G(U, V) = (g_1, g_2) = (0, 0)$, where
+\[
+g_1(U, V) = \frac{98}{U} - \frac{196}{1 - 4U} + \frac{50}{V - U}, \qquad
+g_2(U, V) = \frac{82}{V} - \frac{264}{1 - 4V} + \frac{98}{1 - V} - \frac{50}{V - U}.
+\]
+To prove rigorously the existence, uniqueness, and nonsingularity of both the dominant real outer saddle $(U_{\mathrm{out}}, V_{\mathrm{out}}) \in \R^2$ and the dominant complex inner saddle $(U^*, V^*) \in \C^2$ (with $\ImPart U^* < 0$, $\ImPart V^* > 0$), we apply the classical interval Krawczyk operator~\cite{Neumaier1990}: for a $C^1$ map $\mathcal{G}: \R^d \to \R^d$, a compact box $\mathcal{X} \subset \R^d$ containing a center $x_0 \in \mathcal{X}$, and a fixed real $d \times d$ matrix $Y$, if
+\[
+\mathcal{K}(\mathcal{X}) := x_0 - Y\,\mathcal{G}(x_0) + \bigl(I_d - Y\,D\mathcal{G}(\mathcal{X})\bigr)(\mathcal{X} - x_0) \;\subset\; \operatorname{int}(\mathcal{X}),
+\]
+then $\mathcal{G}$ has a unique zero $x^* \in \mathcal{X}$, $D\mathcal{G}(x^*)$ is nonsingular, and $x^* \in \mathcal{K}(\mathcal{X})$. Evaluating $\mathcal{K}(\mathcal{X})$ in \texttt{mpmath.iv} at $55$ digits ($d = 2$ for the real outer saddle and $d = 4$ for $(\RePart U^*, \ImPart U^*, \RePart V^*, \ImPart V^*)$) proves strict interior inclusion with final interval widths $\le 2.85 \times 10^{-55}$:
+\begin{align*}
+U_{\mathrm{out}} &= 2.36902284462057978066\ldots, \\
+V_{\mathrm{out}} &= 1.59372245889236548286\ldots, \\
+U^* &= 0.18146795913300907874\ldots - 0.05283425911273898221\ldots\,i, \\
+V^* &= 0.17131490928389184870\ldots + 0.04804369133928861733\ldots\,i,
+\end{align*}
+with certified asymptotic exponents, complex Hessian determinant, and phase
+\begin{align*}
+M_{\mathrm{out}} &:= \RePart\log F(U_{\mathrm{out}}, V_{\mathrm{out}}) = 402.27755817455661388007\ldots, \\
+M_{\mathrm{in}} &:= -\RePart\log F(U^*, V^*) = 289.96595607524312142521\ldots, \\
+|\det H_{\C}(U^*, V^*)| &\in [9.635737169 \times 10^7,\, 9.635737170 \times 10^7], \\
+|\sin\theta^*| &\in [0.676247195227,\, 0.676247195228],
+\end{align*}
+where $\theta^* := \ImPart\log F(U^*, V^*) \equiv \arg F(U^*, V^*) \pmod{2\pi}$.
+
+\begin{theorem}[Continuum-certified asymptotic bounds and gap-$2$ non-vanishing]\label{thm:asymptotic}
+For the sequence $I_n = A_n \frac{\pi}{\sqrt{3}} + B_n$ associated with~\eqref{eq:champion}:
+\begin{enumerate}
+\item There exists a constant $C_1 > 0$ such that $|A_n| \le C_1 e^{M_{\mathrm{out}} n}$ for all $n \ge 1$.
+\item There exists a constant $C_2 > 0$ such that $|I_n| \le C_2 e^{-M_{\mathrm{in}} n}$ for all $n \ge 1$.
+\item There exist constants $C_0 > 0$ and $\phi_0 \in \R$ such that, as $n \to \infty$,
+\begin{equation}\label{eq:laplace}
+I_n = \frac{C_0}{n}\,e^{-M_{\mathrm{in}} n}\bigl(\sin(n\theta^* + \phi_0) + O(n^{-1})\bigr).
+\end{equation}
+In particular, for every sufficiently large integer $N$, there exists $m \in \{N, N + 1\}$ satisfying $|I_m| \ge \frac{C_0}{5 m} e^{-M_{\mathrm{in}} m}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+All contour certifications below are executed in \texttt{mpmath.iv} at $30$ decimal digits, propagating the $55$-digit Krawczyk interval enclosures of $(U_{\mathrm{out}}, V_{\mathrm{out}})$ and $(U^*, V^*)$ directly into the exact algebraic contour definitions.
+
+(1) \emph{Outer torus $C_U \times C_V$.} Fix the exact rational centers $c_U = \tfrac{33}{25}$ and $c_V = \tfrac{19}{20}$, and define the exact algebraic radii $r_U := U_{\mathrm{out}} - c_U = 1.0490228446\ldots$ and $r_V := V_{\mathrm{out}} - c_V = 0.6437224588\ldots$. Interval evaluation certifies $c_U - r_U > 0.270977 > \tfrac{1}{4}$, $c_U - r_U < 1 < c_U + r_U$, $c_V - r_V < 1 < c_V + r_V$, and $|c_U - c_V| + r_V < r_U - 0.035300$, so $(C_U, C_V)$ satisfies all hypotheses of Lemma~\ref{lem:contours}(1), with $U(\theta) = c_U + r_U e^{i\theta}$ and $V(\phi) = c_V + r_V e^{i\phi}$ passing exactly through $(U_{\mathrm{out}}, V_{\mathrm{out}})$ at $(\theta, \phi) = (0, 0)$. Hence $\Phi_{\mathrm{out}}(\theta, \phi) := \RePart\log F(U(\theta), V(\phi))$ satisfies $\nabla\Phi_{\mathrm{out}}(0, 0) = (0, 0)$.
+\begin{itemize}
+\item On the convex saddle square $S_{\mathrm{out}} := [-\tfrac{\pi}{32}, \tfrac{\pi}{32}]^2$, we partition $S_{\mathrm{out}}$ into $8 \times 8 = 64$ sub-boxes and evaluate the exact $2 \times 2$ real interval Hessian $H_{\mathrm{out}}$ (including both $h_{ij} U' V'$ and $g_i U''$ terms). On every sub-box, Sylvester's criterion $H_{11} < 0$ and $\det H_{\mathrm{out}} > 0$ holds strictly with $\lambda_{\max}(H_{\mathrm{out}}) \le -14.283 < 0$. By Taylor's theorem along the straight segment from $(0, 0)$ to any $(\theta, \phi) \in S_{\mathrm{out}} \setminus \{(0, 0)\}$, $\Phi_{\mathrm{out}}(\theta, \phi) < \Phi_{\mathrm{out}}(0, 0) = M_{\mathrm{out}}$.
+\item On the entire complement $[-\pi, \pi]^2 \setminus S_{\mathrm{out}}$, an adaptive quadtree cover of $1{,}272$ dyadic-$\pi$ boxes (maximum depth $3$; $1{,}050$ cleared by direct interval evaluation and $222$ by the first-order centered form $\Phi(c) + \nabla\Phi(B)\cdot(B - c)$) certifies $\Phi_{\mathrm{out}}(\theta, \phi) \le M_{\mathrm{out}} - 0.0081478 < M_{\mathrm{out}}$.
+\end{itemize}
+Since $C_U \times C_V$ is compact and disjoint from all singularities of $\frac{1}{\sqrt{4U - 1}(V - U)(1 - V)}$, Lemma~\ref{lem:contours}(1) yields $|A_n| \le C_1 e^{M_{\mathrm{out}} n}$.
+
+(2)--(3) \emph{Inner cubic Hermite contour $\gamma_U^- \times \gamma_V^+$.} Fix the exact rational leading coefficients $c_{1,U} = -\tfrac{1853}{100}$ and $c_{1,V} = \tfrac{461}{100}$, and set $x^* := \RePart U^*$, $y^* := \RePart V^*$, and
+\begin{align*}
+c_{0,U} &:= \frac{\ImPart U^*}{x^*(\tfrac{1}{4} - x^*)} - c_{1,U} x^* = -0.8857654712\ldots, \\
+c_{0,V} &:= \frac{\ImPart V^*}{y^*(\tfrac{1}{4} - y^*)} - c_{1,V} y^* = 2.7743290512\ldots.
+\end{align*}
+Define for $x, y \in [0, \tfrac{1}{4}]$ the smooth cubic arcs
+\[
+\gamma_U^-(x) = x + i\,x(\tfrac{1}{4} - x)(c_{0,U} + c_{1,U} x), \qquad
+\gamma_V^+(y) = y + i\,y(\tfrac{1}{4} - y)(c_{0,V} + c_{1,V} y),
+\]
+oriented $0 \to \tfrac{1}{4}$ for $\gamma_U^-$ and $\tfrac{1}{4} \to 0$ for $\gamma_V^+$. Interval checks confirm $c_{0,U} < -0.5$, $c_{0,U} + \tfrac{1}{4}c_{1,U} < -0.5$ and $c_{0,V} > 0.5$, $c_{0,V} + \tfrac{1}{4}c_{1,V} > 0.5$, so $\ImPart\gamma_U^- < 0$ and $\ImPart\gamma_V^+ > 0$ strictly on $(0, \tfrac{1}{4})$ with non-zero endpoint slopes; moreover $\gamma_U^-(x^*) = U^*$ and $\gamma_V^+(y^*) = V^*$ hold identically, so $\Phi_{\mathrm{in}}(x, y) := \RePart\log F(\gamma_U^-(x), \gamma_V^+(y))$ satisfies $\nabla\Phi_{\mathrm{in}}(x^*, y^*) = (0, 0)$. Note that the exact derivatives of the imaginary parts are $\frac{d}{dx}[x(\tfrac{1}{4} - x)(c_0 + c_1 x)] = \tfrac{1}{4}c_0 + (\tfrac{1}{2}c_1 - 2c_0)x - 3c_1 x^2$ and $\frac{d^2}{dx^2}[\cdots] = (\tfrac{1}{2}c_1 - 2c_0) - 6c_1 x$.
+\begin{itemize}
+\item \emph{Saddle square.} On the dyadic-aligned convex square $S_{\mathrm{in}} := [\tfrac{45}{256}, \tfrac{48}{256}] \times [\tfrac{42}{256}, \tfrac{45}{256}]$, which contains $(x^*, y^*)$ strictly in its interior, $8 \times 8 = 64$ interval-Hessian boxes certify $H_{11} < 0$, $\det H_{\mathrm{in}} > 0$, and $\lambda_{\max}(H_{\mathrm{in}}) \le -2304.186 < 0$ on all of $S_{\mathrm{in}}$ (at the saddle, $\lambda_{\max} \approx -6508.5515$). Hence $\Phi_{\mathrm{in}}(x, y) < \Phi_{\mathrm{in}}(x^*, y^*) = -M_{\mathrm{in}}$ for every $(x, y) \in S_{\mathrm{in}} \setminus \{(x^*, y^*)\}$.
+\item \emph{Analytic endpoint corners.} On $C_0 := [0, \tfrac{1}{64}]^2$, write $\gamma_U^-(x) = x(1 - i p(x))$ and $\gamma_V^+(y) = y(1 + i q(y))$ with certified bounds $0 < p_{0,\min} \le p(x) \le p_{0,\max}$ and $0 < q_{0,\min} \le q(y) \le q_{0,\max}$. By AM--GM, $|V(y) - U(x)| \ge y q_{0,\min} + x p_{0,\min} \ge 2\sqrt{p_{0,\min} q_{0,\min}\, xy}$, whence $|U|^{98}|V|^{82}|V - U|^{-50} \le (\text{const})\cdot x^{73} y^{57} \le (\text{const})\cdot (\tfrac{1}{64})^{130}$. Evaluating the remaining factors in \texttt{mpmath.iv} certifies $\Phi_{\mathrm{in}} \le -494.525 < -M_{\mathrm{in}} - 204.5$ throughout $C_0$. Similarly, on $C_1 := [\tfrac{31}{128}, \tfrac{32}{128}]^2$, writing $s = \tfrac{1}{4} - x$, $t = \tfrac{1}{4} - y$, $\tfrac{1}{4} - \gamma_U^-(x) = s(1 + i P(x))$, and $\tfrac{1}{4} - \gamma_V^+(y) = t(1 - i Q(y))$, AM--GM gives $|V - U| \ge 2\sqrt{P_{1,\min} Q_{1,\min}\, st}$, $|1 - V| \ge \RePart(1 - V) \ge \tfrac{3}{4}$, and \texttt{mpmath.iv} certifies $\Phi_{\mathrm{in}} \le -362.059 < -M_{\mathrm{in}} - 72.0$ throughout $C_1$.
+\item \emph{Complement cover.} An adaptive quadtree cover of $1{,}229$ dyadic boxes covering $[0, \tfrac{1}{4}]^2 \setminus (S_{\mathrm{in}} \cup C_0 \cup C_1)$ (maximum depth $3$; $856$ direct and $373$ centered-form) certifies $\Phi_{\mathrm{in}}(x, y) \le -M_{\mathrm{in}} - 0.016934 < -M_{\mathrm{in}}$.
+\end{itemize}
+To deduce $|I_n| \le C_2 e^{-M_{\mathrm{in}} n}$, write the integrand of~\eqref{eq:In_inner} as $F(U, V)^{n-1} \cdot \frac{F(U, V)}{\sqrt{1 - 4U}(V - U)(1 - V)}$. By the AM--GM estimates above, the second ($n$-independent) factor vanishes like $x^{72.5} y^{56.5}$ near $(0, 0)$ and like $s^{23} t^{40.5}$ near $(\tfrac{1}{4}, \tfrac{1}{4})$, hence extends continuously and boundedly to the entire compact square $[0, \tfrac{1}{4}]^2$, giving $|I_n| \le C_2 e^{-M_{\mathrm{in}} n}$.
+
+For the exact asymptotic~\eqref{eq:laplace}, outside a small disk $B_\delta \subset S_{\mathrm{in}}$ around $(x^*, y^*)$ the integral is $O(e^{-(M_{\mathrm{in}} + \eta)n})$ with $\eta > 0$. Inside $B_\delta$, let $\Phi_{\C}(x, y) := \log F(\gamma_U^-(x), \gamma_V^+(y))$ and $M := -D^2\Phi_{\C}(x^*, y^*)$. Since $M$ is complex-symmetric with strictly positive-definite real part $\RePart M = -H_{\mathrm{in}}(x^*, y^*) \succ 0$, for every non-zero $v = u + iw \in \C^2$ and every $t \in [0, 1]$ we have $\RePart\bigl(v^*((1 - t)I_2 + tM)v\bigr) = u^T((1 - t)I_2 + t\RePart M)u + w^T((1 - t)I_2 + t\RePart M)w > 0$, so $\det((1 - t)I_2 + tM) \ne 0$ for all $t \in [0, 1]$ and $\sqrt{\det M}$ is unambiguously defined by analytic continuation from $t = 0$. The two-dimensional complex Laplace method (e.g.~\cite[Theorem~7.7.5]{Hormander1990}) therefore gives
+\[
+\iint_{B_\delta} A_0(x, y) e^{n\Phi_{\C}(x, y)}\,dx\,dy = \frac{2\pi}{n\sqrt{\det M}}\,A_0(x^*, y^*)\,e^{n(-M_{\mathrm{in}} + i\theta^*)}\bigl(1 + O(n^{-1})\bigr),
+\]
+where
+\[
+A_0(x, y) := -\frac{(\gamma_U^-)'(x)(\gamma_V^+)'(y)}{\sqrt{1 - 4\gamma_U^-(x)}\bigl(\gamma_V^+(y) - \gamma_U^-(x)\bigr)\bigl(1 - \gamma_V^+(y)\bigr)}
+\]
+satisfies $A_0(x^*, y^*) \ne 0$. Taking $\frac{2}{\pi}\ImPart$ yields~\eqref{eq:laplace} with $C_0 := \bigl|\frac{4 A_0(x^*, y^*)}{\sqrt{\det M}}\bigr| > 0$. Finally, for any $\alpha \in \R$, the identity $\sin\theta^* = \sin(\alpha + \theta^*)\cos\alpha - \cos(\alpha + \theta^*)\sin\alpha$ gives
+\[
+\max\bigl(|\sin\alpha|,\; |\sin(\alpha + \theta^*)|\bigr) \;\ge\; \frac{1}{2}|\sin\theta^*| \;>\; 0.3381.
+\]
+Setting $\alpha = N\theta^* + \phi_0$ guarantees $m \in \{N, N + 1\}$ with $|\sin(m\theta^* + \phi_0)| > 0.3381$, whence $|I_m| \ge \frac{C_0}{5m} e^{-M_{\mathrm{in}} m}$ for all sufficiently large $N$.
+\end{proof}
+
+\section{Proof of the Main Theorem and Summary of Certified Bounds}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Set $\xi := \pi/\sqrt{3}$, $\alpha := M_{\mathrm{in}} - \log D > 0$, and $\beta := M_{\mathrm{out}} + \log D > 0$. By Theorems~\ref{thm:denom} and~\ref{thm:asymptotic}, the integer linear forms $r_n := D_n I_n = p_n \xi + q_n$ ($p_n, q_n \in \Z$) satisfy, for every $\varepsilon \in (0, \alpha/2)$ and all $n \ge N_0(\varepsilon)$,
+\[
+|p_n| \le e^{(\beta + \varepsilon)n}, \qquad |r_n| \le e^{-(\alpha - \varepsilon)n},
+\]
+and for every $N \ge N_0(\varepsilon)$ there exists $m \in \{N, N + 1\}$ such that $|r_m| \ge e^{-(\alpha + \varepsilon)m}$.
+
+Let $p/q \in \Q$ with $q \in \N$ sufficiently large that the minimal integer $N$ satisfying $q e^{-(\alpha - \varepsilon)N} \le \tfrac{1}{2}$ obeys $N \ge N_0(\varepsilon)$. Then $2q \le e^{(\alpha - \varepsilon)N} < 2q e^{\alpha - \varepsilon}$. Choose $m \in \{N, N + 1\}$ with $|r_m| \ge e^{-(\alpha + \varepsilon)m}$, so that $q|r_m| \le q e^{-(\alpha - \varepsilon)N} \le \tfrac{1}{2}$, and form the integer
+\[
+L := q q_m + p p_m = q r_m - p_m(q\xi - p) \in \Z.
+\]
+\begin{itemize}
+\item If $L \ne 0$, then $1 \le |L| \le \tfrac{1}{2} + |p_m||q\xi - p|$, so $|p_m| \ne 0$ and
+\[
+|q\xi - p| \ge \frac{1}{2|p_m|} \ge \frac{1}{2} e^{-(\beta + \varepsilon)(N + 1)} \ge c_1(\varepsilon)\, q^{-\frac{\beta + \varepsilon}{\alpha - \varepsilon}}.
+\]
+\item If $L = 0$, then $p_m(q\xi - p) = q r_m \ne 0$ (as $r_m \ne 0$), and using $q > \tfrac{1}{2} e^{(\alpha - \varepsilon)(N - 1)} \ge c'(\varepsilon) e^{(\alpha - \varepsilon)m}$ we obtain
+\[
+|q\xi - p| = \frac{q |r_m|}{|p_m|} \ge c'(\varepsilon) e^{(\alpha - \varepsilon)m - (\alpha + \varepsilon)m - (\beta + \varepsilon)m} = c'(\varepsilon) e^{-(\beta + 3\varepsilon)m} \ge c_2(\varepsilon)\, q^{-\frac{\beta + 3\varepsilon}{\alpha - \varepsilon}}.
+\]
+\end{itemize}
+In both cases $|\xi - p/q| \ge c_3(\varepsilon) q^{-(1 + (\beta + 3\varepsilon)/(\alpha - \varepsilon))}$ for all sufficiently large $q$. Letting $\varepsilon \to 0^+$ yields $\mu(\pi/\sqrt{3}) \le 1 + \beta/\alpha$, and substituting the certified $55$-digit \texttt{mpmath.iv} enclosures from Table~\ref{tab:constants} completes the proof.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\caption{Certified $55$-digit \texttt{mpmath.iv} comparison between Androsenko~(2015) and our 2026 record (all printed digits agree between lower and upper interval endpoints; upper bound on $\mu$ rounded outward in the last displayed digit).}\label{tab:constants}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Quantity & Androsenko (2015) & This work (2026) \\
+\midrule
+$(X;\, Y)$ & $(0, 2, 0;\; 3, 4, 6)$ & $(0, 32, -1;\; 50, 66, 98)$ \\
+$(a, b, c, d, e, f;\, g)$ & $(6n, 3n, 5n, 4n, 3n, 6n;\; 6n)$ & $(98n, 49n, 82n, 66n, 50n, 98n;\; 97n)$ \\
+$M_{\mathrm{in}}$ & $17.817460628868755807\ldots$ & $289.965956075243121425\ldots$ \\
+$M_{\mathrm{out}}$ & $24.534569769924614917\ldots$ & $402.277558174556613880\ldots$ \\
+$\log D$ (bps / jumps) & $7.806260483988508301\ldots$ ($21/10$) & $125.818432234610685965\ldots$ ($603/208$) \\
+$\alpha = M_{\mathrm{in}} - \log D$ & $10.011200144880247506\ldots$ & $164.147523840632435460\ldots$ \\
+$\beta = M_{\mathrm{out}} + \log D$ & $32.340830253913123219\ldots$ & $528.095990409167299845\ldots$ \\
+\midrule
+$\mu(\pi/\sqrt{3}) \le 1 + \beta/\alpha$ & $4.23046485794735646477$ & $\mathbf{4.21720351335841769017}$ \\
+Certified gain $\Delta\mu$ & \multicolumn{2}{l}{$[0.01326134458893877460,\, 0.01326134458893877461]$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Summary of the 100\% outward-rounded \texttt{mpmath.iv} certification (\texttt{python -W error certify\_mu\_pi\_sqrt3\_iv.py}, wall-clock time $4.19\,\mathrm{s}$, exit code $0$).}\label{tab:cert}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Component & Certified Result & Boxes / Checks \\
+\midrule
+Orbit \& prime audit & $12/12$ \texttt{Fraction} orbit; $n=1,2,3$ ($p_n, q_n \in \Z$, $\mathrm{FP}=0$) & $12$ / $213$ primes \\
+Krawczyk (\texttt{dps=55}) & $\mathcal{K}(\mathcal{X}) \subset \operatorname{int}(\mathcal{X})$, widths $\le 2.85 \times 10^{-55}$ & $2\mathrm{D} + 4\mathrm{D}$ real \\
+Binet $\psi$ (\texttt{dps=55}) & Shift $M=60$, $K=24$, remainder $\le 6.5 \times 10^{-54}$ & $208$ jumps \\
+Outer $S_{\mathrm{out}}$ & $[-\tfrac{\pi}{32}, \tfrac{\pi}{32}]^2$, Sylvester $\lambda_{\max} \le -14.283 < 0$ & $64$ Hessian \\
+Outer comp.\ (\texttt{dps=30}) & $[-\pi, \pi]^2 \setminus S_{\mathrm{out}}$, gap $\le -8.147 \times 10^{-3}$ (depth $\le 3$) & $1{,}272$ boxes \\
+Inner $S_{\mathrm{in}}$ & $[\tfrac{45}{256}, \tfrac{48}{256}] \times [\tfrac{42}{256}, \tfrac{45}{256}]$, $\lambda_{\max} \le -2304.186 < 0$ & $64$ Hessian \\
+Corners $C_0, C_1$ & $[0, \tfrac{1}{64}]^2 \le -494.525$; $[\tfrac{31}{128}, \tfrac{32}{128}]^2 \le -362.059$ & Analytic AM--GM \\
+Inner comp.\ (\texttt{dps=30}) & $[0, \tfrac{1}{4}]^2 \setminus (S_{\mathrm{in}} \cup C_0 \cup C_1)$, gap $\le -1.693 \times 10^{-2}$ & $1{,}229$ boxes \\
+\midrule
+Total continuum cover & Zero float64 steps in proof; runtime $4.19\,\mathrm{s}$ & $2{,}629$ boxes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reproducibility and acknowledgments.}
+The companion outward-rounded interval-arithmetic certificate \texttt{certify\_mu\_pi\_sqrt3\_iv.py} and the pure-\texttt{Init} Lean~4.16.0 algebraic orbit and rational-transfer module \texttt{PiPlusEDeliverables.S2\_MuPiSqrt3Cert} are included in the accompanying repository. Generative AI tools assisted with the derivations, software, and preparation of the manuscript.
+
+\begin{thebibliography}{99}
+
+\bibitem{Androsenko2015}
+V.~A.~Androsenko,
+\emph{Irrationality measure of the number $\pi/\sqrt{3}$},
+Izv.\ Math.\ \textbf{79} (2015), no.~1, 1--17 (Russian original: Izv.\ Ross.\ Akad.\ Nauk Ser.\ Mat.\ \textbf{79} (2015), no.~1, 3--20).
+
+\bibitem{AndrosenkoSalikhov2015}
+V.~A.~Androsenko and V.~Kh.~Salikhov,
+\emph{Symmetrized version of the Marcovecchio integral in the theory of Diophantine approximations},
+Math.\ Notes \textbf{97} (2015), no.~4, 493--501 (Russian original: Mat.\ Zametki \textbf{97} (2015), no.~4, 483--492).
+
+\bibitem{Hata1993}
+M.~Hata,
+\emph{Rational approximations to $\pi$ and some other numbers},
+Acta Arith.\ \textbf{63} (1993), no.~4, 335--349.
+
+\bibitem{Hormander1990}
+L.~H\"ormander,
+\emph{The Analysis of Linear Partial Differential Operators I}, 2nd ed.,
+Grundlehren der mathematischen Wissenschaften, vol.~256, Springer, Berlin, 1990.
+
+\bibitem{Lambert1761}
+J.~H.~Lambert,
+\emph{M\'emoire sur quelques propri\'et\'es remarquables des quantit\'es transcendentes circulaires et logarithmiques},
+Hist.\ Acad.\ Roy.\ Sci.\ Belles-Lettres Berlin \textbf{17} (1761), 265--322.
+
+\bibitem{Marcovecchio2009}
+R.~Marcovecchio,
+\emph{The Rhin--Viola method for $\log 2$},
+Acta Arith.\ \textbf{139} (2009), no.~2, 147--184.
+
+\bibitem{mpmath}
+F.~Johansson et al.,
+\emph{mpmath: a Python library for arbitrary-precision floating-point arithmetic (version 1.3.0)},
+\url{http://mpmath.org/}, 2023.
+
+\bibitem{Neumaier1990}
+A.~Neumaier,
+\emph{Interval Methods for Systems of Equations},
+Encyclopedia of Mathematics and its Applications, vol.~37, Cambridge University Press, Cambridge, 1990.
+
+\bibitem{RhinViola1996}
+G.~Rhin and C.~Viola,
+\emph{On a permutation group related to $\zeta(2)$},
+Acta Arith.\ \textbf{77} (1996), no.~1, 23--56.
+
+\bibitem{RhinViola2001}
+G.~Rhin and C.~Viola,
+\emph{The group structure for $\zeta(3)$},
+Acta Arith.\ \textbf{97} (2001), no.~3, 269--293.
+
+\bibitem{Salikhov2007}
+V.~Kh.~Salikhov,
+\emph{On the irrationality measure of $\ln 3$},
+Dokl.\ Math.\ \textbf{76} (2007), no.~3, 955--957.
+
+\bibitem{Salikhov2008}
+V.~Kh.~Salikhov,
+\emph{On the irrationality measure of $\pi$},
+Russian Math.\ Surveys \textbf{63} (2008), no.~3, 570--572.
+
+\bibitem{Salikhov2010}
+V.~Kh.~Salikhov,
+\emph{On the measure of irrationality of $\pi$},
+Math.\ Notes \textbf{88} (2010), no.~4, 563--573.
+
+\bibitem{ZeilbergerZudilin2020}
+D.~Zeilberger and W.~Zudilin,
+\emph{The irrationality measure of $\pi$ is at most $7.103205334137\ldots$},
+Moscow J.\ Combin.\ Number Theory \textbf{9} (2020), no.~4, 407--419.
+
+\bibitem{Zudilin2004}
+W.~Zudilin,
+\emph{Arithmetic of linear forms involving odd zeta values},
+J.\ Th\'eor.\ Nombres Bordeaux \textbf{16} (2004), no.~1, 251--291.
+
+\bibitem{Zudilin2014}
+W.~Zudilin,
+\emph{Two hypergeometric tales and a new irrationality measure of $\zeta(2)$},
+Ann.\ Math.\ Qu\'ebec \textbf{38} (2014), no.~1, 101--117.
+
+\end{thebibliography}
+
+\end{document}
