@@ -24,9 +24,11 @@ Formalizes:
        (b) Affine Rational-Pole Dichotomy (`|S(xi)| <= 1` for `xi in E`): ANY transcendental
            `xi in E` has at most ONE algebraic pole (any two algebraic poles coincide, yielding
            either `R(xi) = Qbar[X]` or `R(xi) = Qbar[X, (X - a0)^{-1}]`);
-       (c) Square-Root Exclusion: for transcendental `xi` with `xi, xi^{-1} in E` (such as
-           `xi = exp(alpha)`) and nonzero algebraic `a, b` with algebraic square root `s^2 = a`,
-           no `y in E` satisfies `y^2 = a + b * xi` (via direct reduction to 3-punctured `P^1`).
+       (c) Square-Root Exclusion: for transcendental `xi` with `xi, xi^{-1} in E` and nonzero
+           algebraic `a, b` with algebraic square root `s^2 = a`, no `y in E` satisfies
+           `y^2 = a + b * xi` (proved here via direct abstract reduction to 3-punctured `P^1`,
+           without unit classification; note that for `xi = exp(alpha)` the same exclusion also
+           follows directly from Fraccaro-Lapierre (2026) + Lindemann-Weierstrass).
 -/
 
 namespace PiPlusEDeliverables.S3_HyperbolicERigidityCore
@@ -522,9 +524,11 @@ theorem no_three_distinct_poles_general
   exact htr hxi_alg
 
 /-- Theorem 12 (Square-Root Exclusion `sqrt(a + b * xi) not in E` via 3-Punctured `P^1` Reduction):
-Suppose `xi` is transcendental with `xi, xi^{-1} in E` (for example `xi = exp(alpha)`), and
-`a, b` are nonzero algebraic elements with an algebraic square root `s` (`s * s = a`).
-Then NO element `y in E` can satisfy `y * y = a + b * xi`! -/
+Suppose `xi` is transcendental with `xi, xi^{-1} in E`, and `a, b` are nonzero algebraic elements
+with an algebraic square root `s` (`s * s = a`). Then NO element `y in E` can satisfy
+`y * y = a + b * xi`. Note: for the specialization `xi = exp(alpha)`, this conclusion also follows
+directly from the unit classification of Fraccaro--Lapierre (2026) and Lindemann--Weierstrass;
+the abstract theorem here proves it solely from the 3-punctured `P^1` Brody-rigidity oracle. -/
 theorem sqrt_affine_unit_not_inE
     (xi xiInv a b s y : R)
     (htr : B.IsTranscendental xi)

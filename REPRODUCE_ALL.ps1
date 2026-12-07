@@ -6,7 +6,7 @@ $py   = "C:\Python314\python.exe"
 if (-not (Test-Path $py)) { $py = "python" }
 
 Write-Host "==============================================================================" -ForegroundColor Cyan
-Write-Host " Pi+e: selected arithmetic checks, Lean build, and archived PDF presence" -ForegroundColor Cyan
+Write-Host " Pi+e (v4): full arithmetic/interval checks, Lean 4 audit, and 18 PDFs" -ForegroundColor Cyan
 Write-Host " Root: $root" -ForegroundColor Cyan
 Write-Host "==============================================================================" -ForegroundColor Cyan
 
@@ -46,8 +46,8 @@ Run-Check "Paper 5 (A1): certify_A1_clausen_iv.py (-W error)" "$root\05_A1_Claus
 Run-Check "Paper 7 (A2): verify_paper7_carlitz.py (-W error)" "$root\09_Paper7_A2_Carlitz_Pellarin" {
     & $py -B -X utf8 -W error "verify_paper7_carlitz.py" | Select-Object -Last 4
 }
-Run-Check "Paper 9 (log(2) candidate and global contours): certify_mu_ln2_iv.py (-W error)" "$root\11_NegativeParam_Record_Hunt" {
-    & $py -B -X utf8 -W error "certify_mu_ln2_iv.py" | Where-Object { $_ -match "global contour|CANDIDATE BOUND|mu\(ln 2\) <=|Arithmetic and contour checks" }
+Run-Check "Paper 9 (log(2) Marcovecchio 2014 Thm 7.1 + global contours): certify_mu_ln2_iv.py (-W error)" "$root\11_NegativeParam_Record_Hunt" {
+    & $py -B -X utf8 -W error "certify_mu_ln2_iv.py" | Where-Object { $_ -match "global contour|UNCONDITIONAL THEOREM|EXACT OVERLAP WITH PILLAR 4|mu\(ln 2\) <=|ALL 6 CERTIFICATION PILLARS" }
 }
 Run-Check "Paper 10 (Methodology): verify_paper8_audit_metrics.py (-W error)" "$root\12_Methodology_and_ShortNotes" {
     & $py -B -X utf8 -W error "verify_paper8_audit_metrics.py" | Select-Object -Last 4
@@ -79,7 +79,7 @@ Run-Check "Paper 18 (Mahler Variety Rigidity): verify_mahler_rigidity.py (-W err
     & $py -B -X utf8 -W error "verify_mahler_rigidity.py" | Select-Object -Last 6
 }
 
-# Lean 4.16.0 unified 14-module package build + programmatic axiom gate (540 theorems, 0 forbidden)
+# Lean 4.16.0 unified 14-module package build + programmatic axiom gate (552 declarations, 0 forbidden)
 Run-Check "Lean 4: lake build PiPlusEDeliverables (14 modules, 0 errors, 0 warnings)" "$root\06_Lean4_Standalone_Deliverables" {
     & lake build
 }

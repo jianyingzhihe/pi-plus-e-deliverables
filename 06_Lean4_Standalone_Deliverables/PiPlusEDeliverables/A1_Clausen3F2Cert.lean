@@ -135,6 +135,43 @@ theorem clausen_universal_bilinear_wronskian
   rw [k5]
   omega
 
+/-- Corrected change-of-basis row and determinant for Paper 5:
+    With `a*(1-a) = p / q`, `L = x / (2*(1-x))`, and `beta1 = r0 + r1 * gamma`,
+    the corrected quadratic invariant reads
+      `beta2 = (1/2) * beta1^2 + L * beta1 + (p/q) * L`.
+    Clearing the denominator `2*q` gives the third row of `T_int`:
+      `t30 = q*r0^2 + 2*q*L*r0 + 2*p*L`, `t31 = 2*q*r1*(r0 + L)`, `t32 = q*r1^2`,
+    which satisfies `t30 + t31*gamma + t32*gamma^2 = q*(r0 + r1*gamma)^2 + 2*q*L*(r0 + r1*gamma) + 2*p*L`
+    and lower-triangular determinant `1 * r1 * (q * r1^2) = q * r1^3` (hence `det T = r1^3 / 2`). -/
+theorem clausen_change_of_basis_row_and_det (p q L r0 r1 g : Int) :
+    let t30 := q * r0 * r0 + 2 * q * L * r0 + 2 * p * L
+    let t31 := 2 * q * r1 * (r0 + L)
+    let t32 := q * r1 * r1
+    (t30 + t31 * g + t32 * (g * g) =
+      q * ((r0 + r1 * g) * (r0 + r1 * g)) + 2 * q * L * (r0 + r1 * g) + 2 * p * L) ∧
+    (1 * r1 * t32 = q * (r1 * r1 * r1)) := by
+  dsimp only
+  constructor
+  · have hsq : (r0 + r1 * g) * (r0 + r1 * g) =
+        r0 * r0 + 2 * (r0 * r1 * g) + r1 * r1 * (g * g) := by
+      rw [Int.add_mul, Int.mul_add, Int.mul_add]
+      have m1 : r0 * (r1 * g) = r0 * r1 * g := by simp only [Int.mul_assoc]
+      have m2 : r1 * g * r0 = r0 * r1 * g := by simp only [Int.mul_assoc, Int.mul_comm, Int.mul_left_comm]
+      have m3 : r1 * g * (r1 * g) = r1 * r1 * (g * g) := by simp only [Int.mul_assoc, Int.mul_comm, Int.mul_left_comm]
+      rw [m1, m2, m3]
+      omega
+    rw [hsq, Int.mul_add, Int.mul_add, Int.mul_add, Int.mul_add, Int.add_mul]
+    have e1 : q * (r0 * r0) = q * r0 * r0 := by simp only [Int.mul_assoc]
+    have e2 : q * (2 * (r0 * r1 * g)) = 2 * q * r1 * r0 * g := by
+      simp only [Int.mul_assoc, Int.mul_comm, Int.mul_left_comm]
+    have e3 : q * (r1 * r1 * (g * g)) = q * r1 * r1 * (g * g) := by
+      simp only [Int.mul_assoc]
+    have e4 : 2 * q * L * (r1 * g) = 2 * q * r1 * L * g := by
+      simp only [Int.mul_assoc, Int.mul_comm, Int.mul_left_comm]
+    rw [e1, e2, e3, e4]
+    omega
+  · simp only [Int.mul_assoc, Int.mul_comm, Int.mul_left_comm, Int.one_mul, Int.mul_one]
+
 -- ============================================================================
 -- SECTION 2: TYPE II 3x3 DETERMINANT IDENTITY (det(W_0, W_1, W_2) = Delta_0 * Delta_1)
 -- ============================================================================

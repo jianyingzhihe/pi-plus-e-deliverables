@@ -56,12 +56,13 @@ with Whipple dual parameters
 \]
 the irrationality measure of $\zeta(2)$ satisfies
 \[
-\mu(\zeta(2)) \le 5.019370027902 < 5.01937003.
+\mu(\zeta(2)) \le B_{\mathrm{new}} := \frac{C_0 + C_1}{C_0 - \widetilde{C}_2} < 5.019370027902 < 5.01937003.
 \]
-More precisely, our $50$-digit outward-rounded \texttt{mpmath.iv} enclosure certifies
+More precisely, our $50$-digit outward-rounded \texttt{mpmath.iv} enclosure certifies that the coupled two-tale upper bound $B_{\mathrm{new}}$ itself lies inside
 \[
-\mu(\zeta(2)) \in [5.01937002790170051212,\, 5.01937002790170051213] < 5.01937003 < \mu_{\mathrm{Gir}} < \mu_{\mathrm{Zud14}}.
+B_{\mathrm{new}} \in [5.0193700279017005110,\, 5.0193700279017005111] < 5.01937003 < B_{\mathrm{Gir}} < B_{\mathrm{Zud14}}
 \]
+(the true irrationality exponent $\mu(\zeta(2))$ may of course be strictly smaller than $B_{\mathrm{new}}$).
 \end{theorem}
 
 \section{Directional-Derivative Discovery and Equal-Spacing Optimization}
@@ -99,7 +100,11 @@ Giraudin main~\cite{GiraudinZeta2} & $(146, 123, 100, 169)$ & $292$ & $4.347826$
 
 To make Theorem~\ref{thm:zeta2} completely unconditional without invoking creative telescoping, we must establish both: (i)~the exact coupled prime-elimination saving $\tilde\varphi = \max(\varphi, \hat\varphi)$ together with the saddle constants $C_0, C_1, \widetilde{C}_2$, and (ii)~the identity $r_n + \hat r_n = 0$ for all sufficiently large $n$ via the analytic contour-coincidence method~\cite[Lemmas~2--4]{GiraudinZeta2}.
 
-Since $q_n + \hat q_n = 0$ holds identically by Whipple's transformation, $r_n + \hat r_n = -(p_n + \hat p_n)$ is a rational number whose denominator divides $D_n^{(K)} = \prod_{p} p^{\nu_p}$ with $\frac{1}{n}\ln D_n^{(K)} \to K$, where $K = \max(\gamma_1, \hat c_1) + \max(\gamma_2, \hat c_2) - \int_0^1 u_2(x)\,\psi'(x)\,dx$ is obtained from the refined common denominator step function $u_2(x)$ of~\cite[Lemma~2]{GiraudinZeta2}. If simultaneously
+Since $q_n + \hat q_n = 0$ holds identically by Whipple's transformation~\cite[Lemma~1]{GiraudinZeta2}, $r_n + \hat r_n = -(p_n + \hat p_n)$ is a rational number whose denominator divides $D_n^{(K)} = \prod_{p} p^{\nu_p}$ with $\limsup_{n\to\infty}\frac{1}{n}\ln D_n^{(K)} \le K$, where by~\cite[Lemmas~2--3]{GiraudinZeta2}
+\[
+K = \int_0^1 \max\bigl\{u_1(x),\, u_2(x)\bigr\}\,\frac{dx}{x^2} + 2 - \int_0^1 \min\bigl\{\varphi(\theta),\, \hat\varphi(\theta)\bigr\}\,d\psi(1 + \theta),
+\]
+combining the large-prime denominator bounds $u_1(x), u_2(x)$ with the small-prime saving $\min(\varphi, \hat\varphi)$. If simultaneously
 \begin{equation}\label{eq:coinc}
 \limsup_{n \to \infty} \frac{1}{n}\ln |r_n| \le -C_0 < -K \qquad \text{and} \qquad
 \limsup_{n \to \infty} \frac{1}{n}\ln |\hat r_n| < -K,
@@ -109,16 +114,16 @@ then $D_n^{(K)} |r_n + \hat r_n| \to 0$ as $n \to \infty$, forcing the integer $
 \begin{proposition}[Pure \texttt{mpmath.iv} Certificate (\texttt{certify\_zeta2\_twotale\_iv.py}, \texttt{iv.dps = 50})]\label{prop:cert_z2}
 At $\alpha = (400, 337, 274, 463)$, $\beta = (0, 63, 126, 800)$, with denominator parameters $(\gamma_1, \gamma_2) = (485, 463)$ and $(\hat c_1, \hat c_2) = (800, 674)$, outward-rounded $50$-digit interval arithmetic unconditionally verifies all four pillars:
 \begin{enumerate}
-\item \textbf{Exact Whipple \& Small-$n$ Coincidence:} Direct exact rational evaluation verifies $q_n + \hat q_n = 0$ for $n \in \{0, 1, 2\}$ and $p_n + \hat p_n = 0$ for $n \in \{0, 1\}$.
+\item \textbf{Exact Whipple \& Small-$n$ Coincidence:} Direct exact rational evaluation verifies $q_n + \hat q_n = 0$ for $n \in \{0, 1, 2\}$ on the record parameters and exact rational coincidence $p_n + \hat p_n = 0$ (at $n = 0$ on the record parameters, $n \in \{0, 1\}$ on Zudilin's $(7,6,5,8)$, and $n \in \{0, 1, 2\}$ on $(5,4,3,6)$).
 \item \textbf{Exact Merged Tables \& Saddle Krawczyk:} Merging all breakpoints of $\varphi$, $\hat\varphi$, and $u_2$ produces $8\,924$ exact rational cells ($8\,925$ exact cuts, zero discrepancies). Krawczyk certification of the real saddle $\tau_1$ and complex conjugate saddle $\tau_0$ yields:
 \begin{align*}
-C_0 &\in [891.6747914838162,\, 891.6747914838163], \\
-C_1 &\in [1281.4663322129843,\, 1281.4663322129844], \\
-\widetilde{C}_2 &\in [458.7238212192752,\, 458.7238212192753], \\
-K &\in [805.5029590371313,\, 805.5029590371314],
+C_0 &\in [891.6747914838163,\, 891.6747914838165], \\
+C_1 &\in [1281.4663322129839,\, 1281.4663322129841], \\
+\widetilde{C}_2 &\in [458.7238212192748,\, 458.7238212192749], \\
+K &\in [805.5029590371309,\, 805.5029590371311],
 \end{align*}
-giving a massive coincidence margin $C_0 - K = 86.171832446685\dots > 0$ and $\mu = (C_0 + C_1)/(C_0 - \widetilde{C}_2)$ enclosed to interval width $7.76 \times 10^{-48}$.
-\item \textbf{Global Lemma~4 Contour Bound for $\hat r_n$:} Along the vertical Barnes line $\mathrm{Re}(\tau) = \sigma_0 = -\frac{882367}{10000} = -88.2367$, all eight Gamma-factor real parts remain strictly positive. An adaptive $47$-box outward-rounded interval cover proves $\sup_{|y| \le 2000} \widehat{H}(y) \le -829.91696 < -K - 1 = -806.50296$, while the rigorous Stirling tail bound for $|y| \ge 2000$ gives $\widehat{H}(y) \le -31\,158.33 < -K - 1$. Hence~\eqref{eq:coinc} holds unconditionally, proving $r_n + \hat r_n = 0$ for all sufficiently large $n$ and completing the proof of Theorem~\ref{thm:zeta2}.
+giving a massive coincidence margin $C_0 - K = 86.171832446685\dots > 0$ and $B_{\mathrm{new}} = (C_0 + C_1)/(C_0 - \widetilde{C}_2)$ enclosed to interval width $7.76 \times 10^{-48}$.
+\item \textbf{Global Lemma~4 Contour Bound for $\hat r_n$:} Along the vertical Barnes line $\mathrm{Re}(\tau) = \sigma_0 = -\frac{882367}{10000} = -88.2367$, all eight Gamma-factor real parts remain strictly positive. An adaptive $47$-box outward-rounded interval cover proves $\sup_{|y| \le 5000} \widehat{H}(y) \le -829.91696 < -K - 1 = -806.50296$, while the rigorous Stirling tail bound for $|y| \ge 5000$ gives $\widehat{H}(y) \le -31\,158.33 < -K - 1$. Hence~\eqref{eq:coinc} holds unconditionally, proving $r_n + \hat r_n = 0$ for all sufficiently large $n$ and completing the proof of Theorem~\ref{thm:zeta2}.
 \end{enumerate}
 \end{proposition}
 

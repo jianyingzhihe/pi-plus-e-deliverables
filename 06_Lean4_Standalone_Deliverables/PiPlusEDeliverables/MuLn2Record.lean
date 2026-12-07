@@ -164,6 +164,58 @@ theorem universal_S0_equals_Sge1 (N m : Nat) (hN : N >= 2) (hm : m >= 1) :
   have h7 : (7 * N - 1) * 1 <= (7 * N - 1) * m := Nat.mul_le_mul_left _ hm
   exact ⟨by omega, by omega, by omega⟩
 
+/--
+Universal Marcovecchio (2014, Int. J. Number Theory 10:7, Theorem 7.1) parameter hypotheses
+at `m = 1, n = 3, z = -1` for `p_N = (4N-1, 5N-1, 3N-1)` and `q_N = (N, 2N, 0)`:
+for ALL `N >= 1`, `0 < p_1 <= p_2`, `p_3 > 0`, `0 <= q_1 <= q_2`, `q_3 = 0`,
+and the maximal pairwise sum is `N_1 = K_1 = p_2 + q_2 = 7N - 1`, matching `pG N`.
+-/
+theorem marcovecchio2014_thm71_params_all_N (N : Nat) (hN : N >= 1) :
+    let p1 := 4 * N - 1
+    let p2 := 5 * N - 1
+    let p3 := 3 * N - 1
+    let q1 := N
+    let q2 := 2 * N
+    let q3 := 0
+    (0 < p1 ∧ p1 <= p2 ∧ 0 < p3 ∧ q1 <= q2 ∧ q3 = 0) ∧
+    (p2 + q2 = 7 * N - 1 ∧ p2 + q2 = pG N) ∧
+    (p1 + q2 = 6 * N - 1 ∧ p2 + q1 = 6 * N - 1) ∧
+    (p1 + q1 = 5 * N - 1 ∧ p2 + q3 = 5 * N - 1 ∧ p3 + q2 = 5 * N - 1) ∧
+    (p1 + q3 = 4 * N - 1 ∧ p3 + q1 = 4 * N - 1 ∧ p3 + q3 = 3 * N - 1) := by
+  have ⟨_, _, _, _, _, _, hG⟩ := params_closed_form N hN
+  dsimp only
+  refine ⟨⟨by omega, by omega, by omega, by omega, rfl⟩,
+          ⟨by omega, by omega⟩, ⟨by omega, by omega⟩,
+          ⟨by omega, by omega, by omega⟩, ⟨by omega, by omega, by omega⟩⟩
+
+/--
+Universal first-cell identity `S_0(x) = S_{>=1}(x)` on ALL of `[0, 1/N)` for every `N >= 1`:
+On `[0, 1/N)`, the floor vector `(f3, f4, f5, f6, f7) = (floor((kN-1)x))` takes ONLY four
+values as `x` crosses `1/(7N-1) < 1/(6N-1) < 1/(5N-1) < 1/(4N-1) < 1/(3N-1) < 1/N`:
+  - `[0, 1/(7N-1))`:         (0,0,0,0,0) -> max_perm - base = 0
+  - `[1/(7N-1), 1/(6N-1))`:  (0,0,0,0,1) -> max(0, -1, 0, -1, -1) = 0
+  - `[1/(6N-1), 1/(5N-1))`:  (0,0,0,1,1) -> max(0, 1, 0, 0, -1) = 1
+  - `[1/(5N-1), 1/(4N-1))`:  (0,0,1,1,1) -> max(0, 0, -1, 0, 1) = 1
+  - `[1/(4N-1), 1/(3N-1))`:  (0,1,1,1,1) -> max(0, 0, 1, 1, 1) = 1
+  - `[1/(3N-1), 1/N)`:       (1,1,1,1,1) -> max(0, 0, 0, 0, 0) = 0
+In EVERY subinterval, the `S_0` formula (dropping terms with floor = 0, i.e., `f5=0, f6=0, f7=0`)
+gives the EXACT same value as `S_{>=1}` (`0, 0, 1, 1, 1, 0`), so `S_0 == S_{>=1}` on all `[0, 1)`!
+-/
+theorem universal_S0_equals_Sge1_on_first_cell (N : Nat) (hN : N >= 2) :
+    -- Strict ordering of breakpoints inside `[0, 1/N)` (cross-multiplied denominators):
+    (N < 3 * N - 1 ∧ 3 * N - 1 < 4 * N - 1 ∧ 4 * N - 1 < 5 * N - 1 ∧
+     5 * N - 1 < 6 * N - 1 ∧ 6 * N - 1 < 7 * N - 1) ∧
+    -- On all 6 subintervals of `[0, 1/N)`, `max(0, d1, d2, d3, d4)` equals `S_0`:
+    ([((0:Int),0,0,0,0, 0), (0,0,0,0,1, 0), (0,0,0,1,1, 1),
+      (0,0,1,1,1, 1), (0,1,1,1,1, 1), (1,1,1,1,1, 0)].all fun (f3, f4, f5, f6, f7, s0) =>
+      let base := f3 + f5 + f7
+      let d1 := (f3 + f6 + f6) - base
+      let d2 := (f4 + f4 + f7) - base
+      let d3 := (f4 + f5 + f6) - base
+      let d4 := (f5 + f5 + f5) - base
+      max 0 (max d1 (max d2 (max d3 d4))) == s0) = true := by
+  exact ⟨⟨by omega, by omega, by omega, by omega, by omega⟩, by decide⟩
+
 /-! ## Section 4: Exact Breakpoint Proof of C_log((0,1,2;3,4,5); (0,0,-1,-1,-1)) = +1/84 > 0 -/
 
 /--

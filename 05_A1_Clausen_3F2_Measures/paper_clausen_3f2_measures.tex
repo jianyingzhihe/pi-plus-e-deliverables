@@ -132,9 +132,9 @@ $4$ & $1/2$ & $64 = 2^6$ & $\binom{2k}{k}^3$ & $2$ \\
 Set $x := C_N u$ and $\theta := u \frac{d}{du} = x \frac{d}{dx}$. Let $F_0(x) := {}_2F_1(\frac{a}{2}, \frac{1-a}{2}; 1; x)$. By Clausen's identity~\cite{BB87}, $y_N(u) = F_0(C_N u)^2 = \sum_{k\ge 0} y_k^{(N)} u^k \in 1 + u\Z[[u]]$.
 
 \begin{proposition}[Universal Self-Adjoint Quadratic Invariant and Bilinear Pairing]\label{prop:quad-inv}
-Write $a(1-a) = \frac{p}{4q}$ with $(p,q) = (5,9), (3,4), (8,9), (1,1)$ for $N = 1,2,3,4$. Every solution $F$ of the Gauss differential equation
+Write $a(1-a) = \frac{p}{q}$ with $(p,q) = (5,36), (3,16), (2,9), (1,4)$ for $N = 1,2,3,4$ (so the Gauss parameter product is $\frac{a}{2}\cdot\frac{1-a}{2} = \frac{a(1-a)}{4} = \frac{p}{4q}$). Every solution $F$ of the Gauss differential equation
 \begin{equation}\label{eq:gauss-ode}
-  (1-x)\theta^2 F = \tfrac12 x\,\theta F + \frac{p}{4q} x F
+  (1-x)\theta^2 F = \tfrac12 x\,\theta F + \frac{a(1-a)}{4} x F = \tfrac12 x\,\theta F + \frac{p}{4q} x F
 \end{equation}
 satisfies, for $y = F^2$, the exact quadratic invariant
 \begin{equation}\label{eq:quad-inv}
@@ -142,7 +142,7 @@ satisfies, for $y = F^2$, the exact quadratic invariant
 \end{equation}
 Equivalently, setting $\beta_1 := \theta y / y$ and $\beta_2 := \theta^2 y / y$,
 \begin{equation}\label{eq:beta2-quad}
-  \beta_2 = \frac{1}{2}\beta_1^2 + \frac{x}{2(1-x)}\beta_1 + \frac{a(1-a)x}{1-x}.
+  \beta_2 = \frac{1}{2}\beta_1^2 + \frac{x}{2(1-x)}\beta_1 + \frac{a(1-a)x}{2(1-x)}.
 \end{equation}
 More generally, for any two solutions $F, G$ of~\eqref{eq:gauss-ode} and $u_1 = F^2$, $u_2 = G^2$, the symmetric bilinear pairing
 \begin{equation}\label{eq:bilinear-J}
@@ -152,7 +152,7 @@ satisfies $\langle F^2, G^2 \rangle_J = 2(1-x)\big(F\theta G - G\theta F\big)^2$
 \end{proposition}
 
 \begin{proof}
-Substitute $\theta(F^2) = 2F\theta F$ and $\theta^2(F^2) = 2(\theta F)^2 + 2F\theta^2 F$ into~\eqref{eq:quad-inv} and~\eqref{eq:bilinear-J}, then eliminate $4q(1-x)\theta^2 F$ and $4q(1-x)\theta^2 G$ via~\eqref{eq:gauss-ode}. Both cleared-denominator identities are verified over~$\Z$ in Lean~4 (\texttt{clausen\_universal\_\allowbreak quadratic\_invariant} and \texttt{clausen\_universal\_\allowbreak bilinear\_wronskian}).
+Substitute $\theta(F^2) = 2F\theta F$ and $\theta^2(F^2) = 2(\theta F)^2 + 2F\theta^2 F$ into~\eqref{eq:quad-inv} and~\eqref{eq:bilinear-J}, then eliminate $4q(1-x)\theta^2 F$ and $4q(1-x)\theta^2 G$ via~\eqref{eq:gauss-ode}. Notice that in~\eqref{eq:quad-inv} dividing by $4q(1-x)y^2$ gives $\beta_2 - \frac12 \beta_1^2 - \frac{x}{2(1-x)}\beta_1 - \frac{p}{2q}\frac{x}{1-x} = 0$, matching~\eqref{eq:beta2-quad}, while in the polarized pairing~\eqref{eq:bilinear-J} summing $F^2\theta^2(G^2)$ and $G^2\theta^2(F^2)$ multiplies $\frac{a(1-a)}{4}$ by~$4$ to recover $-a(1-a)x\,u_1 u_2$. Both cleared-denominator identities are verified over~$\Z$ in Lean~4 (\texttt{clausen\_universal\_\allowbreak quadratic\_invariant} and \texttt{clausen\_universal\_\allowbreak bilinear\_wronskian}).
 \end{proof}
 
 By~\eqref{eq:gauss-ode}, the third-order Picard--Fuchs operator $\mathcal{L}_3^{(N)} = \theta^3 - x(\theta + a)(\theta + \frac12)(\theta + 1-a)$ annihilating $y_N = F_0^2$ is self-adjoint with respect to the symmetric matrix
@@ -624,10 +624,12 @@ $3$ & $-51$ (2)  & $-1/1728$            & $-7/51$               & $2$           
 
 \subsection{Transfer from Type~I and Type~II Approximations to \texorpdfstring{$\mu_1$}{mu\_1} and \texorpdfstring{$\omega_2$}{omega\_2}}
 
-Suppose $u = \pm 1/M$ ($M \in \Z_{\ge 1}$, $x = C_N u \in (-\infty, 1)\setminus\{0\}$) satisfies $L_N(u) = r_0 + r_1\gamma$ with $r_0, r_1 \in \Q$, $r_1 \ne 0$, and $\gamma = 1/\alpha$ (where $\alpha = \CS(D_0)$ or $\sqrt{2}\CS(-88)$). By the quadratic invariant~\eqref{eq:beta2-quad},
+Suppose $u = \pm 1/M$ ($M \in \Z_{\ge 1}$, $x = C_N u \in (-\infty, 1)\setminus\{0\}$) satisfies $L_N(u) = r_0 + r_1\gamma$ with $r_0, r_1 \in \Q$, $r_1 \ne 0$, and $\gamma = 1/\alpha$ (where $\alpha = \CS(D_0)$, or $\alpha = \sqrt{2}\,\CS(-88)$ at $D_0 = -88$ so that $r_1 = \frac{33}{70}\cdot 2$ or equivalently $r_1 = \frac{33}{70}$ with $\gamma = 1/(\sqrt{2}\,\CS(-88))$ keeps $T \in \mathrm{GL}_3(\Q)$). Setting $L := \frac{x}{2(1-x)} \in \Q$, substituting $\beta_1 = r_0 + r_1 \gamma$ into the quadratic invariant~\eqref{eq:beta2-quad} gives
 \[
-  \begin{pmatrix} 1 \\ \beta_1 \\ \beta_2 \end{pmatrix} = T \begin{pmatrix} 1 \\ \gamma \\ \gamma^2 \end{pmatrix}, \qquad T \in \mathrm{GL}_3(\Q), \quad \det(T) = \tfrac12 r_1^3 \ne 0.
+  \begin{pmatrix} 1 \\ \beta_1 \\ \beta_2 \end{pmatrix} = T \begin{pmatrix} 1 \\ \gamma \\ \gamma^2 \end{pmatrix}, \qquad
+  T = \begin{pmatrix} 1 & 0 & 0 \\ r_0 & r_1 & 0 \\ \tfrac12 r_0^2 + L r_0 + a(1-a)L & r_1(r_0 + L) & \tfrac12 r_1^2 \end{pmatrix} \in \mathrm{GL}_3(\Q), \quad \det(T) = \tfrac12 r_1^3 \ne 0
 \]
+(verified over $\Z$ in Lean~4 as \texttt{clausen\_change\_of\_basis\_row\_and\_det} and numerically across all $15$ CM points against independent second-derivative series evaluations in \texttt{certify\_A1\_clausen\_iv.py}). Because $T$ and $T^{-1}$ depend only on the fixed rational point $u$, applying them changes heights and remainders only by fixed constant factors and leaves all asymptotic exponents $A_{\mathrm{I}}, E_{\mathrm{I}}, A_{\mathrm{II}}, E_{\mathrm{II}}$ unchanged.
 Let $H \in \{H_{\mathrm{arch}}(|x|), H_{\mathrm{Poincare}}(x)\}$ be either of our two proved height bounds (Proposition~\ref{prop:elem-height}(1) or Theorem~\ref{thm:poincare-spectral}(3)), and set $S_N := 3\ln C_N + 3\ln\frac{4}{27}$.
 
 \begin{proposition}[Type~I $\mu_1$ Transfer and Type~II $\omega_2$ Transfer]\label{prop:transfer}

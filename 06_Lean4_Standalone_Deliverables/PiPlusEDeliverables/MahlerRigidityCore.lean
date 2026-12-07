@@ -294,5 +294,87 @@ theorem fermat_k3_partition_obstruction
   rw [hif1, hif2, hif3] at hblk
   omega
 
+-- =============================================================================
+-- SECTION 5: COMPOSITE-q FACTORIZATION & CYCLOTOMIC TWIST KILL (LEMMA 4.1 FIXES)
+-- =============================================================================
+
+/-- Lemma 4.1 fix (part 1, composite `q`):
+    Every positive integer `D >= 1` factors as `D = D_q * d` with `Nat.gcd d q = 1`
+    and `D_q ∣ q ^ k` for some `k : Nat` (so `u^{1/D_q} in K_infty` even for composite `q`,
+    e.g., `q = 6, D = 2`). Proved constructively without `Classical.choice`. -/
+theorem composite_q_factorization_coprime (q : Nat) :
+    ∀ D : Nat, 1 ≤ D → ∃ Dq d k : Nat, D = Dq * d ∧ Nat.gcd d q = 1 ∧ Dq ∣ q ^ k := by
+  intro D
+  induction D using Nat.strongRecOn with
+  | ind D ih =>
+    intro hD
+    let g := Nat.gcd D q
+    by_cases hg : g = 1
+    · exact ⟨1, D, 0, by simp, hg, by simp⟩
+    · have hg_dvd_D : g ∣ D := Nat.gcd_dvd_left D q
+      have hg_dvd_q : g ∣ q := Nat.gcd_dvd_right D q
+      have hg_pos : 0 < g := Nat.gcd_pos_of_pos_left q (by omega)
+      have hg_ge2 : 2 ≤ g := by omega
+      rcases hg_dvd_D with ⟨D', hD'⟩
+      have hD'_pos : 1 ≤ D' := by
+        cases D' with
+        | zero => simp at hD'; omega
+        | succ _ => omega
+      have hD'_lt : D' < D := by
+        have h2 : 2 * D' ≤ g * D' := Nat.mul_le_mul_right D' hg_ge2
+        omega
+      rcases ih D' hD'_lt hD'_pos with ⟨Dq', d, k', hfac, hcop, hdvd⟩
+      refine ⟨g * Dq', d, k' + 1, ?_, hcop, ?_⟩
+      · rw [hD', hfac, Nat.mul_assoc]
+      · rw [Nat.pow_succ, Nat.mul_comm (q ^ k') q]
+        exact Nat.mul_dvd_mul hg_dvd_q hdvd
+
+/-- Geometric sum `sum_{j=0}^{n-1} a^j` over `Nat`. -/
+def geomSum (a : Nat) : Nat → Nat
+  | 0 => 0
+  | n + 1 => geomSum a n + a ^ n
+
+private theorem geomSum_add_mod (a d m n : Nat) (hm : a ^ m % d = 1 % d) :
+    geomSum a (m + n) % d = (geomSum a m + geomSum a n) % d := by
+  induction n with
+  | zero => simp [geomSum]
+  | succ n ih =>
+    have hpow : a ^ (m + n) % d = a ^ n % d := by
+      rw [Nat.pow_add, Nat.mul_mod, hm, ← Nat.mul_mod, Nat.one_mul]
+    calc geomSum a (m + (n + 1)) % d
+        = (geomSum a (m + n) + a ^ (m + n)) % d := rfl
+      _ = (geomSum a (m + n) % d + a ^ (m + n) % d) % d := Nat.add_mod _ _ _
+      _ = ((geomSum a m + geomSum a n) % d + a ^ n % d) % d := by rw [ih, hpow]
+      _ = (geomSum a m + geomSum a n + a ^ n) % d := by rw [← Nat.add_mod]
+      _ = (geomSum a m + (geomSum a n + a ^ n)) % d := by rw [Nat.add_assoc]
+      _ = (geomSum a m + geomSum a (n + 1)) % d := rfl
+
+private theorem geomSum_mul_mod (a d e : Nat) (he : a ^ e % d = 1 % d) :
+    ∀ c : Nat, geomSum a (c * e) % d = (c * geomSum a e) % d
+  | 0 => by simp [geomSum]
+  | c + 1 => by
+    have hmul : (c + 1) * e = e + c * e := by
+      rw [Nat.add_mul, Nat.one_mul, Nat.add_comm]
+    rw [hmul, geomSum_add_mod a d e (c * e) he, Nat.add_mod, geomSum_mul_mod a d e he c,
+        ← Nat.add_mod, Nat.add_mul, Nat.one_mul, Nat.add_comm]
+
+private theorem pow_mod_one_of_mod_one (a d : Nat) (ha : a % d = 1 % d) :
+    ∀ t : Nat, a ^ t % d = 1 % d
+  | 0 => by simp
+  | t + 1 => by
+    rw [Nat.pow_succ, Nat.mul_mod, pow_mod_one_of_mod_one a d ha t, ha, ← Nat.mul_mod, Nat.one_mul]
+
+/-- Lemma 4.1 fix (part 2, killing the `d`-th root-of-unity twist `sigma_{q^t}(w) = zeta * w^{q^t}`):
+    Whenever `q^e ≡ 1 (mod d)` (e.g., `e = phi(d)` by Euler's theorem since `gcd(d, q) = 1`),
+    replacing `t` by `t' = t * (d * e)` makes `sum_{j=0}^{d*e - 1} (q^t)^j ≡ 0 (mod d)`,
+    so the accumulated root-of-unity factor `zeta^{sum_{j=0}^{de-1} q^{jt}} = 1` identically! -/
+theorem cyclotomic_twist_kill_mod_d (q t d e : Nat) (he : q ^ e % d = 1 % d) :
+    geomSum (q ^ t) (d * e) % d = 0 := by
+  have hae : (q ^ t) ^ e % d = 1 % d := by
+    rw [← Nat.pow_mul, Nat.mul_comm t e, Nat.pow_mul]
+    exact pow_mod_one_of_mod_one (q ^ e) d he t
+  rw [geomSum_mul_mod (q ^ t) d e hae d]
+  exact Nat.mul_mod_right d (geomSum (q ^ t) e)
+
 end MahlerRigidityCore
 

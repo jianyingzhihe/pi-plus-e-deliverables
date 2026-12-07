@@ -49,7 +49,7 @@
 \begin{document}
 
 \begin{abstract}
-We establish three structural barrier theorems governing modular elimination, irregular connections, and $E$-function zeros in attacks on the rationality of $\pi+e$ and $\pi/e$. First, analyzing derivative-free multipoint elimination across all genera $g \ge 1$ for the full Bertrand--Zudilin quasi-Siegel differential ring on $\HH_g$ ($\dim_{\C}\HH_g = g(g+1)/2$, $\trdeg = \dim\Sp_{2g} = g(2g+1)$), we prove via exact primal--dual linear programming that the elimination exponent equals $\beta_{\mathrm{multipoint}}^{\mathrm{BZ}}(g) = 1 + 1/g > 1$ for every finite genus~$g$, while the Hadamard determinant-cancellation threshold collapses as $\rho_{\mathrm{crit}}^{\mathrm{BZ}}(g) = \frac{1}{(g+1)(2g+1)} \to 0$. The root cause is an exact Lie-algebra dimension-ratio barrier: breaking $\beta < 1$ against Popken--Mahler's quadratic degree penalty requires $\dim G / \dim_{\C} D > 4$, whereas $\dim\Sp_{2g}/\dim_{\C}\HH_g = 4 - \frac{2}{g+1} < 4$ for all $g \ge 1$; by contrast, non-symplectic Hermitian symmetric domains $\SO_0(2,m)$ ($m \ge 5$), $\SU(p,1)$ ($p \ge 3$), and $\SO^*(2r)$ ($r \ge 4$) strictly clear this threshold. Second, for the minimal order-$5$ $E$-operator $L_5[\Phi_r] = 0$ coupling $e$ and $\pi$ through the Borel--Bessel--Struve section $\Phi_r(y) = B_E(y) + (r - e^y)I_0(2y)$, we compute the exact $5 \times 5$ Ramis--Sibuya Stokes matrices $S_0, S_\pi$, prove universal unipotency and global conjugacy over $\Z[i][\sqrt{\pi}]$, and show exact $3\times 3 \oplus 2\times 2$ zero cross-block Stokes coupling. Third, for the divided $E$-function $h_\alpha(z) = \sin(z)/(z-\alpha)$, we prove that its Borel transform $B_\pi(t)$ satisfies a Katz slope-$1$ irregular ODE annihilated by no Fuchsian operator of any order (hence is not a $G$-function), and construct explicit Lambert-$W$ scaled countermodels $\mathcal{E}_\lambda = \{f(\lambda z)\}$ ($\lambda_* = W_0(\pi)$ and $\lambda_+ = 1.24754186\ldots$) proving unconditionally that Jossen's entire-quotient and common-zero hypotheses~\textup{(J1)--(J2)}, together with Ritt's theorem and differential Galois group $\mathbb{G}_m^2$, do not imply $\pi+e \notin \Q$ or $\pi/e \notin \Q$.
+We establish three structural barrier theorems governing modular elimination, irregular connections, and $E$-function zeros in attacks on the rationality of $\pi+e$ and $\pi/e$. First, analyzing derivative-free multipoint elimination across all genera $g \ge 1$ for the full Bertrand--Zudilin quasi-Siegel differential ring on $\HH_g$ ($\dim_{\C}\HH_g = g(g+1)/2$, $\trdeg = \dim\Sp_{2g} = g(2g+1)$), we prove via exact primal--dual linear programming that the elimination exponent equals $\beta_{\mathrm{multipoint}}^{\mathrm{BZ}}(g) = 1 + 1/g > 1$ for every finite genus~$g$, while the Hadamard determinant-cancellation threshold collapses as $\rho_{\mathrm{crit}}^{\mathrm{BZ}}(g) = \frac{1}{(g+1)(2g+1)} \to 0$. The root cause is an exact Lie-algebra dimension-ratio barrier: breaking $\beta < 1$ against Popken--Mahler's quadratic degree penalty requires $\dim G / \dim_{\C} D > 4$, whereas $\dim\Sp_{2g}/\dim_{\C}\HH_g = 4 - \frac{2}{g+1} < 4$ for all $g \ge 1$; by contrast, non-symplectic Hermitian symmetric domains $\SO_0(2,m)$ ($m \ge 5$), $\SU(p,1)$ ($p \ge 3$), and $\SO^*(2r)$ ($r \ge 4$) strictly clear this threshold. Second, for the Borel--Bessel--Struve section $\Phi_r(y) := H_{\mathrm{borel}}(y) - \pi I_0(2y) + (r - e^y)I_0(2y)$ (where $H_{\mathrm{borel}}(y) = \int_0^\infty e^{-2yt}/\sqrt{1+t^2}\,dt$ satisfies $y H_{\mathrm{borel}}'' + H_{\mathrm{borel}}' + 4y H_{\mathrm{borel}} = 2$, so $\Phi_r(1) = H_{\mathrm{borel}}(1) \iff \pi + e = r$), we prove that the difference section $\Psi_r = ((r-\pi)-e^y)I_0(2y)$ satisfies a minimal order-$4$ operator $\mathcal{D}_4$ (slopes $\pm 2, -1, +3$), while the full system containing $H_{\mathrm{borel}}$ is annihilated by a minimal order-$7$ differential operator $L_7$ with irregular slopes $\{0, \pm 2i, \pm 2, -1, +3\}$ (correcting an earlier $5$-slope submodel that omitted $\pm 2i$); we record separately the exact algebraic unipotency and block-decoupling identities of the $5\times 5$ Ramis--Sibuya model matrices over $\Z[i][\sqrt{\pi}]$, while leaving the analytic connection/Stokes matrices of the full order-$7$ system open. Third, for the divided $E$-function $h_\alpha(z) = \sin(z)/(z-\alpha)$, we prove that its Borel transform $B_\pi(t)$ satisfies a Katz slope-$1$ irregular ODE annihilated by no Fuchsian operator of any order (hence is not a $G$-function), and construct explicit Lambert-$W$ scaled countermodels $\mathcal{E}_\lambda = \{f(\lambda z)\}$ ($\lambda_* = W_0(\pi)$ and $\lambda_+ = 1.24754186\ldots$) proving unconditionally that Jossen's entire-quotient and common-zero hypotheses~\textup{(J1)--(J2)}, together with Ritt's theorem and differential Galois group $\mathbb{G}_m^2$ (for pure division and zero-set statements; noting explicitly the chain-rule scaling $d/dz \mapsto \lambda^{-1} d/dz$), do not imply $\pi+e \notin \Q$ or $\pi/e \notin \Q$.
 \end{abstract}
 
 \maketitle
@@ -90,25 +90,24 @@ Let $n \ge 1$ and $K > n$ be positive integers, and consider the scaled exponent
 \end{enumerate}
 \end{theorem}
 
-Second, we record the exact global irregular monodromy and Stokes structure of the minimal order-$5$ $E$-operator $L_5[\Phi_r] = 0$ arising from the Borel--Bessel--Struve section
+Second, we analyze the Borel--Bessel--Struve auxiliary section
 \[
   \Phi_r(y) := B_E(y) + (r - e^y) I_0(2y), \qquad
-  B_E(y) := \pi I_0(2y) + H_{\mathrm{borel}}(y),
+  B_E(y) := H_{\mathrm{borel}}(y) - \pi I_0(2y),
 \]
-where $H_{\mathrm{borel}}(y) = \int_0^\infty e^{-2yt}/\sqrt{1+t^2}\,dt$ is the rapidly decaying Betti integral (so $\Phi_r(1) = H_{\mathrm{borel}}(1)$ whenever $\pi + e = r \in \Q$).
+where $H_{\mathrm{borel}}(y) := \int_0^\infty e^{-2yt}/\sqrt{1+t^2}\,dt$ ($y > 0$) is the rapidly decaying Betti integral, so that $\Phi_r(y) - H_{\mathrm{borel}}(y) = ((r-\pi)-e^y)I_0(2y)$ and hence $\Phi_r(1) = H_{\mathrm{borel}}(1)$ if and only if $\pi + e = r$. (An earlier draft inadvertently wrote $+\pi I_0(2y)$ in $B_E(y)$, which shifted $\Phi_r(1) - H_{\mathrm{borel}}(1)$ by $+2\pi I_0(2)$.)
 
-\begin{theorem}[Exact $5 \times 5$ Ramis--Sibuya Stokes Factorization and Zero Cross-Block Coupling]\label{thm:stokes}
-In the canonical formal basis at $y = \infty$ ordered by exponential slopes $(-2, -1, 0, +2, +3)$, the rank-$5$ irregular connection $(L_5, \nabla)$ with formal monodromy $\widehat{M}_\infty = \diag(-1, -1, +1, -1, -1)$ has exact Stokes matrices ($s := \sqrt{\pi}$)
-\begin{equation}\label{eq:stokes-mats}
-  S_0 = I_5 + 4is E_{1,3} - 2i E_{1,4} - 2i E_{2,5}, \qquad
-  S_\pi = I_5 - 2i E_{4,1} - 4s E_{4,3} - 2i E_{5,2}.
-\end{equation}
-Then identically in the polynomial ring $\Z[i][s]$ (for every formal indeterminate~$s$):
+\begin{theorem}[Order-$7$ Full Differential System, Order-$4$ Difference Operator, and $5\times 5$ Algebraic Stokes Model]\label{thm:stokes}
+\leavevmode
 \begin{enumerate}
-  \item The Ramis--Sibuya monodromy $M_\infty^{\mathrm{RS}} := \widehat{M}_\infty S_\pi S_0$ satisfies $(M_\infty^{\mathrm{RS}} - I_5)^2 = 0$, $\rank(M_\infty^{\mathrm{RS}} - I_5) = 2$, $\det M_\infty^{\mathrm{RS}} = 1$, and $\operatorname{tr} M_\infty^{\mathrm{RS}} = 5$.
-  \item Grouping the basis as $\{-2, 0, +2\} \oplus \{-1, +3\}$ (indices $\{1,3,4\} \oplus \{2,5\}$) decomposes $S_0$, $S_\pi$, $\widehat{M}_\infty$, $M_\infty^{\mathrm{RS}}$, the connection matrix $C_{0\to\infty}(s)$, and the local monodromy $M_0 = I_5 - 2\pi i(E_{1,2}+E_{4,5})$ into an exact block-direct sum of a $3\times 3$ Struve block and a $2\times 2$ $e^y$-twisted Kloosterman block, with \emph{zero cross-block Stokes coupling} and exact global conjugacy $M_\infty^{\mathrm{RS}} C_{0\to\infty}(s) = C_{0\to\infty}(s) M_0^{-1}$ ($\det C_{0\to\infty} = -s^5$).
-  \item For general Struve Stokes multipliers $a, b \in \Z[i]$, unipotency $(M_{\mathrm{Str}}(a,b) - I_3)^2 = 0$ holds if and only if $b = ia$.
-  \item The difference section $\Psi_r(y) := \Phi_r(y) - H_{\mathrm{borel}}(y) = ((r-\pi)-e^y)I_0(2y)$ satisfies the minimal order-$4$ operator $\mathcal{D}_4 \in \Z[y][\partial_y]$ with leading polynomial $q_4(y) = y^2(15y^2-1)$ ($q_4(1) = 14 \ne 0$) and irregular characteristic polynomial $P_4(\lambda) = 15(\lambda+2)(\lambda+1)(\lambda-2)(\lambda-3)$, strictly excluding slope $0$ ($P_4(0) = 180 \ne 0$). Hence $\pi + e \ne r$ is equivalent to the single irregular-section non-intersection statement $\Psi_r(1) \ne 0$.
+  \item \emph{Order-$4$ difference operator for $\Psi_r$:} The difference section $\Psi_r(y) := \Phi_r(y) - H_{\mathrm{borel}}(y) = ((r-\pi)-e^y)I_0(2y)$ satisfies the minimal order-$4$ operator $\mathcal{D}_4 = \operatorname{LCLM}(\mathcal{D}_{\mathrm{Bes}}, \mathcal{D}_{\mathrm{shift}}) \in \Z[y][\partial_y]$ with leading polynomial $q_4(y) = y^2(15y^2-1)$ ($q_4(1) = 14 \ne 0$) and irregular characteristic polynomial $P_4(\lambda) = 15(\lambda+2)(\lambda+1)(\lambda-2)(\lambda-3)$, strictly excluding slope $0$ ($P_4(0) = 180 \ne 0$). Hence $\pi + e \ne r$ is equivalent to $\Psi_r(1) \ne 0$.
+  \item \emph{True order-$7$ annihilating operator for the full system containing $H_{\mathrm{borel}}$:} Integration by parts on $H_{\mathrm{borel}}(y)$ yields the inhomogeneous Bessel--Struve equation $y H_{\mathrm{borel}}'' + H_{\mathrm{borel}}' + 4y H_{\mathrm{borel}} = 2$, and differentiating once gives the homogeneous order-$3$ equation $y H_{\mathrm{borel}}''' + 2 H_{\mathrm{borel}}'' + 4y H_{\mathrm{borel}}' + 4 H_{\mathrm{borel}} = 0$ with irregular characteristic roots $\{0, \pm 2i\}$. Consequently, the joint space spanned by $\{H_{\mathrm{borel}}, I_0(2y), e^y I_0(2y)\}$ (including $\Phi_r(y)$) is annihilated by an explicit order-$7$ linear differential operator $L_7 \in \Q[y][\partial_y]$ with invertible $7\times 7$ derivative matrix at $y = 1$ and full $7$-slope irregular characteristic polynomial proportional to $\lambda(\lambda^2 + 4)(\lambda^2 - 4)(\lambda + 1)(\lambda - 3)$ (roots $\{0, \pm 2i, \pm 2, -1, +3\}$).
+  \item \emph{Independent $5\times 5$ algebraic Stokes model:} For the $5$-slope submodel $(-2, -1, 0, +2, +3)$ with formal monodromy $\widehat{M}_\infty = \diag(-1, -1, +1, -1, -1)$ and model matrices ($s := \sqrt{\pi}$)
+  \begin{equation}\label{eq:stokes-mats}
+    S_0 = I_5 + 4is E_{1,3} - 2i E_{1,4} - 2i E_{2,5}, \qquad
+    S_\pi = I_5 - 2i E_{4,1} - 4s E_{4,3} - 2i E_{5,2},
+  \end{equation}
+  one has identically in $\Z[i][s]$: (a)~$(M_\infty^{\mathrm{RS}} - I_5)^2 = 0$, $\rank(M_\infty^{\mathrm{RS}} - I_5) = 2$, $\det M_\infty^{\mathrm{RS}} = 1$, $\operatorname{tr} M_\infty^{\mathrm{RS}} = 5$ for $M_\infty^{\mathrm{RS}} := \widehat{M}_\infty S_\pi S_0$; (b)~under the grouping $\{1,3,4\}\oplus\{2,5\}$, all matrices decompose into a $3\times 3 \oplus 2\times 2$ block-direct sum with zero cross-block entries and exact global conjugacy $M_\infty^{\mathrm{RS}} C_{0\to\infty}(s) = C_{0\to\infty}(s) M_0^{-1}$ ($\det C_{0\to\infty} = -s^5$); and (c)~for general Struve entries $(a, b) \in \Z[i]^2$, unipotency $(M_{\mathrm{Str}}(a,b) - I_3)^2 = 0 \iff b = ia$. Because the true system containing $H_{\mathrm{borel}}$ has order~$7$ (carrying the extra slopes $\pm 2i$ omitted by the $5$-slope submodel), these $5\times 5$ identities are retained strictly as an independent algebraic check; computing the analytic connection and Stokes matrices of the full order-$7$ system remains open.
 \end{enumerate}
 \end{theorem}
 
@@ -138,7 +137,7 @@ The following two obstructions hold unconditionally.
     \item $L_2 := L_0 \circ L_1 = t^3(1+t^2)\partial_t^2 + t(4t^3-\pi t^2+2t-\pi)\partial_t + (2t^3-\pi t^2+\pi)$ is the unique monic minimal operator of $B_\pi(t)$ over $\C(t)$, and annihilates the essential-singularity solution $t^{-1}e^{-\pi/t}$;
     \item Consequently, \emph{no} Fuchsian linear differential operator over $\C(t)$ of any order annihilates $B_\pi(t)$; in particular, $B_\pi(t)$ is not a $G$-function (not even over $\C$) and $h_\pi(z) = \sin(z)/(z-\pi)$ is not an $E$-function.
   \end{itemize}
-  \item \emph{Lambert-$W$ countermodel to \textup{(J1)+(J2)} (Wall~\#51B):} For any $\lambda \in \R_{>0}$, define the scaled ring $\mathcal{E}_\lambda := \{f(\lambda z) : f \in \Efunc(\Qbar)\}$ with evaluation ring $\Ering_\lambda := \{g(1) : g \in \mathcal{E}_\lambda\}$ and zero set $\mathcal{Z}(\mathcal{E}_\lambda) := \{\zeta \in \C : \exists g \in \mathcal{E}_\lambda\setminus\{0\},\, g(\zeta)=0\}$. Then $\mathcal{E}_\lambda \cong \Efunc(\Qbar)$ as differential rings; hence $\mathcal{E}_\lambda$ satisfies \textup{(J1)}, \textup{(J2)}, Ritt's factorization theorem, Shapiro's conjecture, Hadamard order~$\le 1$, and differential Galois group $\mathbb{G}_m^2$ for $(e^{\lambda z}, \sin(\lambda z), \cos(\lambda z))$ if and only if $\Efunc(\Qbar)$ does. Yet:
+  \item \emph{Lambert-$W$ countermodel to \textup{(J1)+(J2)} (Wall~\#51B):} For any $\lambda \in \R_{>0}$, define the scaled ring $\mathcal{E}_\lambda := \{f(\lambda z) : f \in \Efunc(\Qbar)\}$ with evaluation ring $\Ering_\lambda := \{g(1) : g \in \mathcal{E}_\lambda\}$ and zero set $\mathcal{Z}(\mathcal{E}_\lambda) := \{\zeta \in \C : \exists g \in \mathcal{E}_\lambda\setminus\{0\},\, g(\zeta)=0\}$. Then $\Phi_\lambda(f)(z) := f(\lambda z)$ is a $\C$-algebra isomorphism $\Efunc(\Qbar) \xrightarrow{\sim} \mathcal{E}_\lambda$ intertwining $\frac{d}{dz}$ with $\lambda^{-1}\frac{d}{dz}$ (hence transferring pure algebraic, division, common-zero, Hadamard-order, and $\C(z)$-differential-Galois properties automatically, while scaling ordinary derivatives by $\lambda$ so statements referencing fixed ordinary derivatives or $\Qbar$-coefficient normalizations do not transfer blindly). In particular, $\mathcal{E}_\lambda$ satisfies \textup{(J1)}, \textup{(J2)}, Ritt's factorization theorem, Shapiro's conjecture, Hadamard order~$\le 1$, and differential Galois group $\mathbb{G}_m^2$ for $(e^{\lambda z}, \sin(\lambda z), \cos(\lambda z))$ over $\C(z)$ if and only if $\Efunc(\Qbar)$ does. Yet:
   \begin{itemize}
     \item At $\lambda_* := W_0(\pi) = 1.07365819479614917209\ldots$ (unique positive root of $\lambda e^\lambda = \pi$), the zero $\zeta_* = \pi/\lambda_* \in \mathcal{Z}(\mathcal{E}_{\lambda_*})$ of $\sin(\lambda_* z)$ and the value $e_* = e^{\lambda_*} \in \Ering_{\lambda_*}$ satisfy $\zeta_*/e_* = 1$ identically (while $\sin(\lambda_*) \ne 0$).
     \item At $\lambda_+^{(\mathrm{high})} = 1.24754186867541800084\ldots$ and $\lambda_+^{(\mathrm{low})} = 0.86883483027816272162\ldots$ (the two positive roots of $\pi/\lambda + e^\lambda = 6$), the zero $\zeta_+ = \pi/\lambda_+$ and value $e_+ = e^{\lambda_+}$ satisfy $\zeta_+ + e_+ = 6$ identically (while $\sin(\lambda_+) \ne 0$).
@@ -231,10 +230,26 @@ One cannot evade the $n_g$-variable explosion by restricting Siegel modular form
 together with the universal $2 \times 2$ identity $\operatorname{adj}(M_0) = J_2^T M_0 J_2$ ($J_2 = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$), forces every genus-$2$ Igusa generator $(\psi_4, \psi_6, X_{10}, \chi_{12})$ pulled back to $\tau M_0$ into the Fricke $+1$-eigenspace $M_{2k}^+(\Gamma_0(N))$ of Krull dimension~$2$ (producing Sturm-certified integer algebraic syzygies on $N=3, 5$). Likewise, on scaled periods $\Omega_m = i\varepsilon_m M_0$ all holomorphic Bertrand--Zudilin derivatives remain locked to the $1$-dimensional scaling orbit $\mathcal{C}_m(\mu_*)$ ($\mu_* = (b\pi/(ae))^{2a}$), while mixed-scale matrices $\Omega_m^{\mathrm{mix}} = i\begin{pmatrix}\varepsilon_m & \varepsilon_m/2 \\ \varepsilon_m/2 & y_2\end{pmatrix}$ with fixed $y_2 = O(1)$ inject transcendental CM periods such as $E_4(i) = 3\Gamma(1/4)^8/(2\pi)^6$. Thus the sharpest unblocked modular frontier opened by Theorem~\ref{thm:siegel} is to test whether orthogonal Borcherds/Type~IV forms on $\SO_0(2,m)$ ($m \ge 5$) and Picard unitary forms on $\SU(p,1)$ ($p \ge 3$) preserve small-$q$ $S$-duality and rational-point specialization under multipoint elimination.
 \end{remark}
 
-\section{Proof of Theorem~\ref{thm:stokes}: Exact \texorpdfstring{$5 \times 5$}{5x5} Stokes Decoupling}
+\section{Proof of Theorem~\ref{thm:stokes}: Order-\texorpdfstring{$7$}{7} Operator and \texorpdfstring{$5 \times 5$}{5x5} Algebraic Stokes Model}
 
 \begin{proof}[Proof of Theorem~\ref{thm:stokes}]
-Let $P$ be the $5 \times 5$ permutation matrix reordering the formal slope basis $(-2,-1,0,+2,+3)$ into the grouped basis $((-2, 0, +2) \mid (-1, +3))$ (indices $(1,3,4 \mid 2,5)$). Conjugating $\widehat{M}_\infty$, $S_0$, and $S_\pi$ from \eqref{eq:stokes-mats} by $P$ yields exact block-diagonal matrices with zero $3\times 2$ and $2\times 3$ cross-blocks:
+\emph{Part~(1).} Performing symbolic elimination on the second-order Bessel equation $y u'' + u' - 4y u = 0$ for $I_0(2y)$ and the shifted equation $y v'' + (1 - 2y) v' - (3y + 1) v = 0$ for $e^y I_0(2y)$ yields the minimal order-$4$ least common left multiple $\mathcal{D}_4 = \operatorname{LCLM}(\mathcal{D}_{\mathrm{Bes}}, \mathcal{D}_{\mathrm{shift}}) \in \Z[y][\partial_y]$ with exact polynomial coefficients
+\begin{align*}
+  q_4(y) &= y^2(15y^2 - 1), & q_3(y) &= -4y + 2y^2 + 30y^3 - 30y^4, \\
+  q_2(y) &= -2 + 6y - 8y^2 - 45y^3 - 105y^4, & q_1(y) &= 2 + 30y + 7y^2 - 105y^3 + 120y^4, \\
+  q_0(y) &= 4 - 16y - 12y^2 + 60y^3 + 180y^4
+\end{align*}
+(verified across all derivative orders directly from the two ODEs in \texttt{verify\_shortnote1.py}, and formalized in Lean~4 as \texttt{Route1CDTCore7.lean}). Reading the leading $y^4$-coefficients gives $P_4(\lambda) = 15\lambda^4 - 30\lambda^3 - 105\lambda^2 + 120\lambda + 180 = 15(\lambda + 2)(\lambda + 1)(\lambda - 2)(\lambda - 3)$, so $P_4(0) = 180 \ne 0$ and $q_4(1) = 14 \ne 0$. Since $I_0(2) > 0$, $\Psi_r(1) = ((r-\pi)-e)I_0(2) = 0 \iff \pi + e = r$.
+
+\emph{Part~(2).} Differentiating $H_{\mathrm{borel}}(y) = \int_0^\infty e^{-2yt}(1+t^2)^{-1/2}\,dt$ twice under the integral sign gives $H_{\mathrm{borel}}''(y) + 4 H_{\mathrm{borel}}(y) = 4\int_0^\infty \sqrt{1+t^2}\,e^{-2yt}\,dt$. Integrating by parts using $\frac{d}{dt}(e^{-2yt}) = -2y e^{-2yt}$ and the boundary values $\sqrt{1+t^2}e^{-2yt}\big|_{t=0}^\infty = -1$ gives
+\[
+  y\big(H_{\mathrm{borel}}''(y) + 4 H_{\mathrm{borel}}(y)\big)
+  \;=\; 2 - 2\int_0^\infty \frac{-t}{\sqrt{1+t^2}} e^{-2yt}\,dt
+  \;=\; 2 - H_{\mathrm{borel}}'(y),
+\]
+i.e., $y H_{\mathrm{borel}}'' + H_{\mathrm{borel}}' + 4y H_{\mathrm{borel}} = 2$. Differentiating once eliminates the inhomogeneous constant~$2$ and yields the order-$3$ homogeneous operator $\mathcal{D}_3 = y\partial_y^3 + 2\partial_y^2 + 4y\partial_y + 4$, whose leading $y$-coefficient characteristic polynomial is $\lambda(\lambda^2 + 4)$ with roots $\{0, \pm 2i\}$. Forming the least common left multiple $L_7 := \operatorname{LCLM}(\mathcal{D}_3, \mathcal{D}_4)$ in $\Q(y)\langle\partial_y\rangle$ (constructed explicitly and verified with zero symbolic remainder on all three basis generators, invertible $7\times 7$ derivative matrix at $y = 1$, and exact irregular characteristic polynomial proportional to $\lambda(\lambda^2+4)(\lambda^2-4)(\lambda+1)(\lambda-3)$ in \texttt{verify\_shortnote1.py}) proves Part~(2).
+
+\emph{Part~(3).} Let $P$ be the $5 \times 5$ permutation matrix reordering the $5$-slope model basis $(-2,-1,0,+2,+3)$ into $((-2, 0, +2) \mid (-1, +3))$ (indices $(1,3,4 \mid 2,5)$). Conjugating $\widehat{M}_\infty$, $S_0$, and $S_\pi$ from \eqref{eq:stokes-mats} by $P$ yields exact block-diagonal matrices with zero $3\times 2$ and $2\times 3$ cross-blocks:
 \[
   P S_0 P^T = \diag\!\big(S_0^{(3)}(s),\, S_0^{(2)}\big), \qquad
   P S_\pi P^T = \diag\!\big(S_\pi^{(3)}(s),\, S_\pi^{(2)}\big), \qquad
@@ -247,45 +262,16 @@ where $\widehat{M}_3 = \diag(-1, 1, -1)$, $\widehat{M}_2 = -I_2$, and
   S_0^{(2)} = \begin{pmatrix} 1 & -2i \\ 0 & 1 \end{pmatrix}, \qquad
   S_\pi^{(2)} = \begin{pmatrix} 1 & 0 \\ -2i & 1 \end{pmatrix}.
 \end{gather*}
-Direct matrix multiplication over the polynomial ring $\Z[i][s]$ gives
+Direct matrix multiplication over $\Z[i][s]$ gives
 \[
   M_{\mathrm{Str}}(s) := \widehat{M}_3 S_\pi^{(3)}(s) S_0^{(3)}(s) = \begin{pmatrix} -1 & -4is & 2i \\ 0 & 1 & 0 \\ 2i & -4s & 3 \end{pmatrix}, \qquad
-  M_{\mathrm{Bes}} := \widehat{M}_2 S_\pi^{(2)} S_0^{(2)} = \begin{pmatrix} -1 & 2i \\ 2i & 3 \end{pmatrix}.
+  M_{\mathrm{Bes}} := \widehat{M}_2 S_\pi^{(2)} S_0^{(2)} = \begin{pmatrix} -1 & 2i \\ 2i & 3 \end{pmatrix},
 \]
-Notice that in $N_3(s) := M_{\mathrm{Str}}(s) - I_3 = \begin{pmatrix} -2 & -4is & 2i \\ 0 & 0 & 0 \\ 2i & -4s & 2 \end{pmatrix}$, Row~$3$ equals $(-i)$ times Row~$1$ identically, while Row~$2$ vanishes; hence $\rank N_3(s) = 1$, and
-\[
-  N_3(s)^2 = \begin{pmatrix} 4 + (2i)^2 & (-2)(-4is) + (2i)(-4s) & -4i + 4i \\ 0 & 0 & 0 \\ -4i + 4i & (2i)(-4is) + 2(-4s) & (2i)^2 + 4 \end{pmatrix} = 0
-\]
-identically in $\Z[i][s]$ (every $s$-term cancels via $8is - 8is = 0$ and $8s - 8s = 0$). Likewise $N_2 := M_{\mathrm{Bes}} - I_2 = \begin{pmatrix} -2 & 2i \\ 2i & 2 \end{pmatrix}$ satisfies $N_2^2 = 0$, $\rank N_2 = 1$, $\det M_{\mathrm{Bes}} = 1$, $\operatorname{tr} M_{\mathrm{Bes}} = 2$. Combining blocks proves Part~(1).
-
-For Part~(2), set $C_3(s) := \begin{pmatrix} i & s^2 & -3is^2 \\ 0 & 0 & s \\ 1 & 0 & -s^2 \end{pmatrix}$ and $C_2(s) := \begin{pmatrix} i & s^2 \\ 1 & 0 \end{pmatrix}$, together with $M_{0,3}^{-1}(s) = \begin{pmatrix} 1 & 2is^2 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}$ and $M_{0,2}^{-1}(s) = \begin{pmatrix} 1 & 2is^2 \\ 0 & 1 \end{pmatrix}$ (representing $M_0^{-1} = I_5 + 2\pi i(E_{1,2}+E_{4,5})$ with $s^2 = \pi$). Direct entrywise multiplication over $\Z[i][s]$ gives
-\begin{gather*}
-  M_{\mathrm{Str}}(s) C_3(s) = \begin{pmatrix} i & -s^2 & -3is^2 \\ 0 & 0 & s \\ 1 & 2is^2 & -s^2 \end{pmatrix} = C_3(s) M_{0,3}^{-1}(s), \\[4pt]
-  M_{\mathrm{Bes}} C_2(s) = \begin{pmatrix} i & -s^2 \\ 1 & 2is^2 \end{pmatrix} = C_2(s) M_{0,2}^{-1}(s),
-\end{gather*}
-with $\det C_3(s) = s^3$ and $\det C_2(s) = -s^2$. Thus $C_{0\to\infty}(s) := P^T \diag(C_3(s), C_2(s)) P$ satisfies $\det C_{0\to\infty}(s) = -s^5$ and conjugates $M_\infty^{\mathrm{RS}}$ to $M_0^{-1}$ identically without any cross-block entry.
-
-For Part~(3), replacing $(4is, -4s)$ in $(S_0^{(3)}, S_\pi^{(3)})$ by arbitrary $(a, b) \in \Z[i]^2$ yields
-\[
-  \Bigl(\big(\widehat{M}_3 S_\pi^{(3)}(b) S_0^{(3)}(a) - I_3\big)^2\Bigr)_{1,2} \;=\; -2a - 2ib,
-\]
-which vanishes if and only if $b = ia$.
-
-For Part~(4), the least common left multiple $\mathcal{D}_4 = \operatorname{LCLM}(\mathcal{D}_{\mathrm{Bes}}, \mathcal{D}_{\mathrm{shift}}) \in \Z[y][\partial_y]$ annihilating both $I_0(2y)$ and $e^y I_0(2y)$ has exact polynomial coefficients
-\begin{align*}
-  q_4(y) &= y^2(15y^2 - 1), & q_3(y) &= -4y + 2y^2 + 30y^3 - 30y^4, \\
-  q_2(y) &= -2 + 6y - 8y^2 - 45y^3 - 105y^4, & q_1(y) &= 2 + 30y + 7y^2 - 105y^3 + 120y^4, \\
-  q_0(y) &= 4 - 16y - 12y^2 + 60y^3 + 180y^4
-\end{align*}
-(verified symbolically on $I_0(2y)$ and $e^y I_0(2y)$ in \texttt{verify\_shortnote1.py}, and formalized in pure-\texttt{Init} Lean~4.16.0 as \texttt{Route1CDTCore7.lean}). Reading the leading $y^4$-coefficients yields the irregular characteristic polynomial at $y = \infty$:
-\[
-  P_4(\lambda) = 15\lambda^4 - 30\lambda^3 - 105\lambda^2 + 120\lambda + 180 = 15(\lambda + 2)(\lambda + 1)(\lambda - 2)(\lambda - 3),
-\]
-so $P_4(0) = 180 \ne 0$ (slope~$0$ of $H_{\mathrm{borel}}$ is strictly absent) and $q_4(1) = 14 \ne 0$. Since $I_0(2) > 0$, $\Psi_r(1) = ((r-\pi)-e)I_0(2) = 0 \iff \pi + e = r$.
+with $(M_{\mathrm{Str}}(s) - I_3)^2 = 0$, $\rank(M_{\mathrm{Str}}(s) - I_3) = 1$, $(M_{\mathrm{Bes}} - I_2)^2 = 0$, and $\rank(M_{\mathrm{Bes}} - I_2) = 1$. Setting $C_3(s) := \begin{pmatrix} i & s^2 & -3is^2 \\ 0 & 0 & s \\ 1 & 0 & -s^2 \end{pmatrix}$ and $C_2(s) := \begin{pmatrix} i & s^2 \\ 1 & 0 \end{pmatrix}$ gives $M_{\mathrm{Str}}(s) C_3(s) = C_3(s) M_{0,3}^{-1}(s)$ and $M_{\mathrm{Bes}} C_2(s) = C_2(s) M_{0,2}^{-1}(s)$ with $\det C_3(s) = s^3$ and $\det C_2(s) = -s^2$, hence $C_{0\to\infty}(s) := P^T \diag(C_3(s), C_2(s)) P$ has $\det C_{0\to\infty} = -s^5$ and conjugates $M_\infty^{\mathrm{RS}}$ to $M_0^{-1}$. Finally, replacing $(4is, -4s)$ by arbitrary $(a, b) \in \Z[i]^2$ gives $\big((\widehat{M}_3 S_\pi^{(3)}(b) S_0^{(3)}(a) - I_3)^2\big)_{1,2} = -2a - 2ib$, which vanishes iff $b = ia$.
 \end{proof}
 
-\begin{remark}
-Theorem~\ref{thm:stokes} reveals a sharp geometric obstruction: because the $3\times 3$ Struve block (which generates $\pi$) and the $2\times 2$ $e^y$-twisted Kloosterman block (which generates $e$) have identically zero cross-block Stokes coupling, pure formal/Stokes-monodromy algebra at $y = \infty$ cannot couple $\pi$ and $e$. Any proof of $\pi + e \ne r$ via $(L_5, \nabla)$ must therefore exploit the \emph{finite-point} arithmetic rigidity at $y = 1$ ruling out $\Psi_r(1) = 0$ (i.e., an irregular exponential-period rigidity theorem of Bost--Charles / Fres\'an--Jossen type).
+\begin{remark}[Scope boundary for the order-$7$ system]
+Whereas the $5\times 5$ model matrices in Part~(3) exhibit exact block decoupling as an algebraic identity over $\Z[i][s]$, the true minimal operator $L_7$ annihilating $\Phi_r(y)$ has order~$7$ and carries the two additional imaginary slopes $\pm 2i$ arising from $H_{\mathrm{borel}}(y)$. Accordingly, we do \emph{not} claim any Stokes-decoupling arithmetic consequence for $L_7$ from the $5\times 5$ submodel; determining the full $7\times 7$ analytic connection and Stokes matrices across all Stokes sectors of $L_7$ remains an explicit open task.
 \end{remark}
 
 \section{Proof of Theorem~\ref{thm:jossen}: Irregular Borel ODE and \texorpdfstring{Lambert-$W$}{Lambert-W} Countermodel}
@@ -325,7 +311,7 @@ that $B_\pi(t) = -\frac{1}{2}\ln(1+t^2) + R_\pi(t)$ with $R_\pi$ continuous at $
 Therefore $L_2$ is the unique monic minimal operator of $B_\pi(t)$ over $\C(t)$. By Euclidean right-division in the Weyl ring $\C(t)\langle \partial_t \rangle$, \emph{every} linear differential operator $P \in \C(t)\langle \partial_t \rangle$ annihilating $B_\pi(t)$ factors as $P = Q \circ L_2$, and hence also annihilates $t^{-1}e^{-\pi/t}$, which has an essential singularity at $t = 0$. By Frobenius's theorem, no Fuchsian operator can annihilate a function with an essential singularity; thus $B_\pi(t)$ satisfies no Fuchsian ODE of any order over $\C(t)$, cannot be a $G$-function (by Andr\'e--Chudnovsky--Katz~\cite{Andre2000}), and $h_\pi(z)$ is not an $E$-function.
 
 \emph{Part~(2): Lambert-$W$ countermodel to \textup{(J1)+(J2)} (Wall~\#51B).}
-Fix $\lambda \in \R_{>0}$ and let $\Phi_\lambda : \Efunc(\Qbar) \to \mathcal{E}_\lambda$ be the bijection $\Phi_\lambda(f)(z) := f(\lambda z)$. Then $\Phi_\lambda$ is a ring isomorphism intertwining $\frac{d}{dz}$ with $\lambda \frac{d}{dz}$ (hence preserving the class of linear ODEs over $\C(z)$, differential Galois groups over $\C(z)$, Hadamard order, entire quotients, and divisibility of zeros):
+Fix $\lambda \in \R_{>0}$ and let $\Phi_\lambda : \Efunc(\Qbar) \to \mathcal{E}_\lambda$ be the bijection $\Phi_\lambda(f)(z) := f(\lambda z)$. Then $\Phi_\lambda$ is a $\C$-algebra isomorphism satisfying $(\Phi_\lambda(f))'(z) = \lambda\,\Phi_\lambda(f')(z)$, i.e., $\Phi_\lambda$ intertwines the ordinary derivative $\frac{d}{dz}$ on $\Efunc(\Qbar)$ with the rescaled derivation $\lambda^{-1}\frac{d}{dz}$ on $\mathcal{E}_\lambda$. (Care is required for statements phrased in terms of ordinary derivatives or fixed $\Qbar$-coefficient normalizations: for example, $\frac{d}{dz}(e z) = e$ introduces a transcendental constant if $\lambda \notin \Qbar$. By contrast, all pure quotient, zero-set, Hadamard-order, and $\C(z)$-differential-Galois properties transfer identically under $\Phi_\lambda$:)
 \begin{itemize}
   \item $f_1(\lambda z)/f_2(\lambda z)$ is entire $\iff f_1(z)/f_2(z)$ is entire, and lies in $\mathcal{E}_\lambda \iff f_1/f_2 \in \Efunc(\Qbar)$; thus $\mathcal{E}_\lambda$ satisfies \textup{(J1)} $\iff \Efunc(\Qbar)$ satisfies \textup{(J1)}.
   \item $f_1(\lambda \zeta) = f_2(\lambda \zeta) = 0$ with a common non-unit divisor $h(\lambda z) \in \mathcal{E}_\lambda$ vanishing at $\zeta$ $\iff f_1(\alpha) = f_2(\alpha) = 0$ ($\alpha := \lambda\zeta$) with $h \in \Efunc(\Qbar)$ vanishing at $\alpha$; thus $\mathcal{E}_\lambda$ satisfies \textup{(J2)} $\iff \Efunc(\Qbar)$ satisfies \textup{(J2)}.
@@ -353,7 +339,7 @@ Attempting to couple $z = 1$ and $z = \pi$ directly via the composition $y(z) = 
 \end{remark}
 
 \paragraph{Reproducibility and acknowledgments.}
-All exact rational Simplex LPs ($96$ symplectic LPs and $15$ Cartan domain checks), symbolic $5 \times 5$ Stokes and $\mathcal{D}_4$ verifications, Katz slope-$1$ Borel ODE identities, and $220$-digit outward-rounded \texttt{mpmath.iv} Lambert-$W$ countermodel certifications are reproduced with zero warnings (\texttt{EXIT 0}, runtime $\approx 2.1\,\mathrm{s}$) by the standalone script \texttt{verify\_shortnote1.py}. Generative AI tools assisted with the derivations, software, and preparation of the manuscript.
+All exact rational Simplex LPs ($96$ symplectic LPs and $15$ Cartan domain checks), symbolic $\mathcal{D}_4$ elimination, order-$7$ operator $L_7$ zero-remainder and $y=1$ invertibility checks, independent $5 \times 5$ model Stokes identities, Katz slope-$1$ Borel ODE identities, and $220$-digit outward-rounded \texttt{mpmath.iv} Lambert-$W$ countermodel certifications (with chain-rule verification) are reproduced with zero warnings (\texttt{EXIT 0}) by the standalone script \texttt{verify\_shortnote1.py}. Generative AI tools assisted with the derivations, software, and preparation of the manuscript.
 
 \begin{thebibliography}{10}
 

@@ -558,10 +558,11 @@ theorem gl2_quadratic_transform (a b c d A B C xi : Int) :
       (a * d - b * c) * (a * d - b * c) * C := Int.mul_comm C _
   rw [h1, h2, h3, ← Int.mul_add, ← Int.mul_add]
 
-/-- Marcovecchio (2014) log 2 threshold certification:
-    For EVERY m >= 4, K = 2^m >= 16 beats w_2*(log 2) < 11.841618 and K+1 >= 17 beats mu_2(log 2) < 12.841618. -/
+/-- Marcovecchio (2014) log 2 threshold certification (using safe upward rounding):
+    Marcovecchio (2014) proves mu_2(log 2) <= 12.84161813215... < 12.8416182 (w_2*(log 2) < 11.8416182).
+    For EVERY m >= 4, K = 2^m >= 16 beats 11.8416182 and K+1 >= 17 beats 12.8416182. -/
 theorem marcovecchio_2014_beats_log2 {m : Nat} (hm : 4 ≤ m) :
-    11841618 < 2 ^ m * 1000000 ∧ 12841618 < (2 ^ m + 1) * 1000000 := by
+    118416182 < 2 ^ m * 10000000 ∧ 128416182 < (2 ^ m + 1) * 10000000 := by
   have hpow : 2 ^ 4 ≤ 2 ^ m := pow_le_pow_of_le (b := 2) (by omega) hm
   have h16 : 16 ≤ 2 ^ m := by simpa using hpow
   exact ⟨by omega, by omega⟩

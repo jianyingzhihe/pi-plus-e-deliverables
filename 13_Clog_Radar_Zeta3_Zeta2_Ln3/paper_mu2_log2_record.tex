@@ -31,7 +31,7 @@ The improvement is driven by an exact asymptotic directional derivative $C_{\log
 \[
 C_{\log}(P_0; v) = +\frac{7}{360} = +0.019444444\dots > 0.
 \]
-Along the resulting one-parameter family $p_N = (5N-1, 6N-1, 7N-1, 4N-1)$, $q_N = (N, 2N, 3N, 0)$, the arithmetic saving gain $\frac{7}{360}\frac{\log N}{N}$ unconditionally overtakes the $O(1/N)$ analytic saddle drift, attaining its global minimum at $N^* = 33\,590\,051$ (and virtually identically at the round scale $N = 33\,600\,000$). Using a Universal Cell-Containment Lemma, we reduce the arithmetic saving across all $N^*$ micro-cells to $42$ exact affine-linearity blocks and certify every analytic and arithmetic hypothesis---including $24/24$ $S_4$-bisymmetry, exact prime-valuation audits, Krawczyk--Vieta enclosures of all four quartic roots, and strict distinctness $|\sin(\arg v_2)| \ge 0.3265 > 0$---in $65$-digit outward-rounded interval arithmetic (\texttt{mpmath.iv}, width $2.26 \times 10^{-59}$). All structural invariants, universal cell-containment inequalities, and the exact identity $C_{\log} = +7/360$ (with zero axioms) are formally verified in pure-\texttt{Init} Lean~4.16.0. Finally, we report that the same $C_{\log} > 0$ mechanism simultaneously breaks Marcovecchio's three companion higher-degree records on $\mu_3(\log(5/4))$, $\mu_3(\log(6/5))$, and $\mu_4(\log(20/19))$ already at $N \le 160$.
+Along the resulting one-parameter family $p_N = (5N-1, 6N-1, 7N-1, 4N-1)$, $q_N = (N, 2N, 3N, 0)$, the arithmetic saving gain $\frac{7}{360}\frac{\log N}{N}$ unconditionally overtakes the $O(1/N)$ analytic saddle drift, attaining the sharpest bound along this ray at $N^* = 33\,590\,051$ (and virtually identically at the round scale $N = 33\,600\,000$). Using a Universal Cell-Containment Lemma, we reduce the arithmetic saving across all $N^*$ micro-cells to $42$ exact affine-linearity blocks and certify every analytic and arithmetic hypothesis of Marcovecchio's Theorem~7.1---including $24/24$ $S_4$-bisymmetry, exact prime-valuation audits, Krawczyk--Vieta enclosures of all four quartic roots, and strict distinctness $|\sin(\arg v_2)| \ge 0.3265 > 0$---in $65$-digit outward-rounded interval arithmetic (\texttt{mpmath.iv}, width $2.26 \times 10^{-59}$). All structural invariants, universal cell-containment inequalities, and the exact identity $C_{\log} = +7/360$ (proved with strictly empty axiom set \texttt{[]}; zero forbidden axioms across the entire module) are formally verified in pure-\texttt{Init} Lean~4.16.0. Finally, we report that the same $C_{\log} > 0$ mechanism simultaneously improves Marcovecchio's three companion higher-degree bounds on $\mu_3(\log(5/4))$, $\mu_3(\log(6/5))$, and $\mu_4(\log(20/19))$ already at $N \le 160$ (verified at $50$-digit precision against Theorem~7.1).
 \end{abstract}
 
 \section{Introduction and Main Result}
@@ -59,7 +59,7 @@ To our knowledge, the bound~\eqref{eq:marc2014} has remained completely untouche
 Our exhaustive search over $64\,565$ coprime small-integer $8$-tuples and $2\times/3\times$ neighborhoods confirms that $(5,6,7,4;\,1,2,3,0)$ is indeed optimal among small integer parameters. Yet it is \emph{not} a local minimum in projective parameter space: an exact logarithmic $(\log N)/N$ prime-elimination cone opens along the uniform $-1$ shift of $p$, yielding our main theorem.
 
 \begin{theorem}\label{thm:mu2}
-Applying Marcovecchio's Theorem~1.1~\cite{Marcovecchio2014} with $m = 2$, $z = -1$, and the integer parameter tuple at scale $N^* = 33\,590\,051$,
+Applying Marcovecchio's Theorem~7.1~\cite{Marcovecchio2014} with $m = 2$, $n = 4$, $z = -1$, and the integer parameter tuple at scale $N^* = 33\,590\,051$,
 \begin{align*}
 p_{N^*} &= (5N^*-1,\, 6N^*-1,\, 7N^*-1,\, 4N^*-1) \\
         &= (167950254,\, 201540305,\, 235130356,\, 134360203), \\
@@ -79,22 +79,31 @@ again yield $\mu_2(\log 2) \le 12.841618130513068$.
 
 \section{The Exact \texorpdfstring{$C_{\log}(P_0; v) = +7/360$}{C\_log(P\_0; v) = +7/360} Mechanism}
 
-In Marcovecchio's construction for $m = 2$, the parameter vector $P = (p_1,p_2,p_3,p_4;\,q_1,q_2,q_3,q_4)$ satisfies $1 \le p_1 \le p_2 \le p_3$, $p_4 \ge 1$, $0 \le q_1 \le q_2 \le q_3$, $q_4 = 0$, and generates simultaneous rational approximations to $1, \log 2, (\log 2)^2$ whose asymptotic growth and decay rates are governed by the four roots $v_1, v_2, v_3, v_4$ (with $|v_1| > |v_2| = |v_3| > |v_4|$, where $v_2 = \bar v_3 \notin \mathbb{R}$) of the characteristic quartic equation~\cite[(2.11)]{Marcovecchio2014}. Letting $N_1 = p_3 + q_3$ and $N_2 = \max_{1 \le j \le 4}(p_j + q_j)$ ($N_1 = N_2 = 10$ at $P_0$), the $S_4$ bisymmetry group acts on the $4$-element sums $p_j + q_{\sigma(j)}$ ($\sigma \in S_4$), defining the prime-elimination step function for $\omega \in (0,1)$:
+In Marcovecchio's construction~\cite[Theorem~7.1 and Section~8]{Marcovecchio2014} for $m = 2$, $n = 4$, $z = -1$ ($a = -1, b = 1$, $\log\frac{z}{z-1} = -\log 2$), the parameter vector $P = (p_1,p_2,p_3,p_4;\,q_1,q_2,q_3,q_4)$ satisfies $1 \le p_1 \le p_2 \le p_3$, $p_4 \ge 1$, $0 \le q_1 \le q_2 \le q_3$, $q_4 = 0$, and generates simultaneous rational approximations to $1, -\log 2, (-\log 2)^2$ whose asymptotic growth and decay rates are governed by the four eigenvalues $v_1, v_2, v_3, v_4$ (with $|v_1| > |v_2| = |v_3| > |v_4|$, where $v_2 = \bar v_3 \notin \mathbb{R}$) attached to the characteristic quartic equation~\cite[Theorem~4.1]{Marcovecchio2014}. Ordering the $16$ pairwise sums $\{p_i + q_j\}_{1 \le i,j \le 4}$ as $K_1 \ge K_2 \ge \dots \ge K_{16}$, Marcovecchio defines the denominator scales
+\[
+N_1 := K_1, \qquad N_2 := \max\bigl(K_2,\, \lfloor K_1 / 2 \rfloor\bigr)
+\]
+(giving $(N_1, N_2) = (10, 9)$ at $P_0$, and $(N_1, N_2) = (10N - 1, 9N - 1) = (335900509, 302310458)$ at $P_{N^*}$). The $S_4$ bisymmetry group acts on the $4$-element sums $p_j + q_{\sigma(j)}$ ($\sigma \in S_4$), defining the prime-elimination step function for $\omega \in (0,1)$:
 \begin{equation}\label{eq:mu_step}
 \mu_P(\omega) = \max_{\sigma \in S_4} \left(
 \sum_{j=1}^{4} \lfloor (p_j + q_{\sigma(j)})\omega \rfloor
 - \sum_{j=1}^{4} \lfloor (p_j + q_j)\omega \rfloor
 \right) \in \mathbb{Z}_{\ge 0}.
 \end{equation}
-The arithmetic saving is
+The full arithmetic saving~\cite[eq.~(6.11)]{Marcovecchio2014} is
+\begin{equation}\label{eq:delta_full}
+\delta(P) = \int_0^1 \mu_P(\omega)\,\psi'(\omega)\,d\omega
+= \int_0^1 \mu_P(\omega)\,\frac{d\omega}{\omega^2} + \int_0^1 \mu_P(\omega)\,\psi'(1 + \omega)\,d\omega,
+\end{equation}
+where $\psi = \Gamma'/\Gamma$ is the digamma function (satisfying $\psi'(\omega) = \omega^{-2} + \psi'(1+\omega)$; at $P_0$, the two terms equal $\frac{12427}{1260}$ and $0.9294121821559868\ldots$, summing to $\delta(P_0) = 10.7921105948543995\ldots$). When $v_1, v_2, v_3, v_4$ are pairwise distinct, $|v_2| \le B < |v_1|$ (confirming $W = |v_2|$, $V = |v_1|$), and $\tau, \sigma > 0$,~\cite[Theorem~7.1]{Marcovecchio2014} yields unconditionally
 \[
-\delta(P) = \int_0^1 \mu_P(\omega)\,\frac{d\omega}{\omega^2},
+\mu_2(\log 2) \le 1 + \frac{\sigma}{\tau},
 \]
-and when $v_1, v_2, v_3, v_4$ are pairwise distinct and $\tau := -\ln|v_2| - (N_1 + N_2 - \delta(P)) > 0$,~\cite[Theorem~1.1]{Marcovecchio2014} yields
-\[
-\mu_2(\log 2) \le 1 + \frac{\sigma}{\tau}, \qquad
-\sigma := \ln|v_1| + (N_1 + N_2 - \delta(P)).
-\]
+where (at $z = -1$, $|z| = 1$, $|1-z| = 2$, $b = 1$)
+\begin{equation}\label{eq:tau_sigma_m2}
+-\tau := \ln|v_2| - p_1 \ln 2 + N_1 + N_2 - \delta(P), \qquad
+\sigma := \ln|v_1| - p_1 \ln 2 + N_1 + N_2 - \delta(P).
+\end{equation}
 
 For a scaled perturbation $P_N = N P_0 + v$ ($N \to \infty$), the smooth homogeneous analytic quantities $\ln|v_h(P_N)|/N$ and $(N_1(P_N)+N_2(P_N))/N$ drift at order $O(1/N)$. However, the $1/\omega^2$ kernel of $\delta(P_N)/N$ produces a strict $(\log N)/N$ term whenever the micro-clusters around rational breakpoints $u = a/b \in [0,1)$ open a net positive envelope gain:
 \begin{equation}\label{eq:clog_expansion}
@@ -132,7 +141,7 @@ with equality on the right if and only if $m = N-1$ and $j = k-1$ (at the bounda
 Cross-multiplying by $N(kN-1) > 0$, the left inequality reads $m(kN-1) < N(km+j)$, i.e.\ $-m < Nj$, which holds strictly since $m \ge 1$ and $Nj \ge 0$. The right inequality reads $N(km+j) \le (m+1)(kN-1)$, i.e.\ $Nj + (m+1) \le Nk$. Since $j \le k-1$ and $m+1 \le N$, we have $Nj + (m+1) \le N(k-1) + N = Nk$, with equality if and only if $j = k-1$ and $m = N-1$.
 \end{proof}
 
-By Lemma~\ref{lem:cell_mu2}, the relative order of all breakpoints $(km+j)/(kN-1)$ inside $I_m$ depends solely on the finite list of rational crossing points of $m/N$. Partitioning $\{1, \dots, N-1\}$ at these exact crossings yields only $42$ affine-linearity blocks at $N^* = 33\,590\,051$ ($39$ blocks at $N = 33\,600\,000$). On each block $[m_a, m_b]$, the saving telescopes into exact linear combinations of digamma sums $\sum_{m=m_a}^{m_b} \psi(m/N + \alpha)$, evaluated to $< 10^{-59}$ error via Binet's digamma series and Euler--Maclaurin summation in outward-rounded \texttt{mpmath.iv}.
+By Lemma~\ref{lem:cell_mu2}, inside every cell $I_m = [m/N, (m+1)/N)$ ($1 \le m \le N-1$) each floor satisfies $\lfloor (kN-1)\omega \rfloor = km - 1 + \#\{0 \le j \le k-1 : x_{k,j}(m) \le \omega\}$, where $x_{k,j}(m) := (km+j)/(kN-1)$. Because the sum $\sum_{j=1}^4 k_j(\sigma) = 28$ is invariant across all $\sigma \in S_4$, both $km$ and $-1$ cancel identically in~\eqref{eq:mu_step}, so the step value of $\mu_{P_N}(\omega)$ on every sub-interval between consecutive breakpoints depends \emph{only} on the linear order of the $49$ indexed breakpoints $\{x_{k,j}(m)\}$ ($4 \le k \le 10$, $0 \le j < k$). Since each difference $x_{k_1,j_1}(m) - x_{k_2,j_2}(m)$ has sign governed by the affine-linear integer function $(k_2 - k_1)m - (j_2 k_1 - j_1 k_2)N - (j_1 - j_2)$, partitioning $\{1, \dots, N-1\}$ at these finitely many rational crossing points yields only $42$ contiguous blocks $[m_a, m_b - 1]$ at $N^* = 33\,590\,051$ ($39$ blocks at $N = 33\,600\,000$). Verifying identical strict ordering at both endpoints $m = m_a$ and $m = m_b - 1$ proves by affine linearity that the ordering—and hence every sub-interval value of $\mu_{P_N}$—is constant throughout $[m_a, m_b - 1]$. Summing by parts over $m$ reduces the two integrals in~\eqref{eq:delta_full} exactly to: (i)~closed-form digamma telescopes $\sum_{m=m_a}^{m_b-1} \frac{1}{x_{k,j}(m)} = \frac{kN-1}{k}(\psi(m_b + j/k) - \psi(m_a + j/k))$ for the $\omega^{-2}$ integral, and (ii)~sign-definite Euler--Maclaurin sums of $\psi(1 + \frac{km+j}{kN-1})$ (since $\psi^{(2R)} < 0$ everywhere on $(0,\infty)$) for the $\psi'(1+\omega)$ integral, evaluated to $< 10^{-59}$ width in outward-rounded \texttt{mpmath.iv} (with the single cell $m = 0$ evaluated directly).
 
 \begin{table}[ht]
 \centering
@@ -155,18 +164,18 @@ Marcovecchio (2014) [$N=1$] & $1$ & $0.754806\dots$ & $12.841618132152619660$ & 
 Theorem~\ref{thm:mu2} is certified independently by two reproducible artifacts:
 \begin{enumerate}
 \item \textbf{Outward-Rounded \texttt{mpmath.iv} (\texttt{iv.dps = 65}).}
-The script \texttt{certify\_mu2\_log2\_iv.py} verifies: (i)~$24/24$ $S_4$-bisymmetry and prime-by-prime valuation audits ($21/21$ checks, zero failures) on exact small-$(N,t)$ rational polynomials; (ii)~self-tests of all Binet/Euler--Maclaurin interval primitives to $< 10^{-50}$; (iii)~exact overlap between $O(1)$ affine-block and brute-force interval saving at $N \in \{2, 5, 10\}$; (iv)~Interval Krawczyk--Vieta certification of all four quartic roots, including $|\sin(\arg v_2)| > 0.3265 > 0$ at $N^*$ (guaranteeing all four roots $v_1, v_2, v_3, v_4$ are strictly distinct as required by~\cite[Theorem~1.1]{Marcovecchio2014}); and (v)~strict separation
+The script \texttt{certify\_mu2\_log2\_iv.py} verifies: (i)~$24/24$ $S_4$-bisymmetry and prime-by-prime valuation audits ($21/21$ checks, zero failures) on exact small-$(N,t)$ rational polynomials; (ii)~self-tests of all Binet/Euler--Maclaurin interval primitives to $< 10^{-50}$; (iii)~exact overlap between $O(1)$ affine-block and brute-force interval saving at $N \in \{2, 5, 10\}$; (iv)~Interval Krawczyk--Vieta certification of all four quartic roots, $|v_2| \le B < |v_1|$, and $|\sin(\arg v_2)| > 0.3265 > 0$ at $N^*$ (guaranteeing all four roots $v_1, v_2, v_3, v_4$ are strictly distinct as required by~\cite[Theorem~7.1]{Marcovecchio2014}); and (v)~strict separation
 \[
 \mu_2(N^*) - \mu_2(1) \in [-1.6395518193 \times 10^{-9},\, -1.6395518192 \times 10^{-9}] < 0.
 \]
 \item \textbf{Pure-\texttt{Init} Lean~4.16.0 (\texttt{Mu2Log2Record.lean}):}
-Formally verifies with zero Mathlib imports, zero \texttt{sorry}, zero \texttt{Classical.choice}, and zero \texttt{native\_decide}: parameter monotonicity, $24/24$ $S_4$ orbit invariance, Lemma~\ref{lem:cell_mu2} universally for all $N \ge 2$, the exact identity $C_{\log} = 7/360$ (with \emph{zero axioms}), and the concrete instantiation at $N^* = 33\,590\,051$ and $N = 33\,600\,000$.
+Formally verifies with zero Mathlib imports and zero forbidden axioms (\texttt{sorryAx}, \texttt{Classical.choice}, \texttt{Lean.ofReduceBool}, \texttt{Lean.trustCompiler}): parameter monotonicity, $24/24$ $S_4$ orbit invariance, Lemma~\ref{lem:cell_mu2} universally for all $N \ge 2$, the exact identity $C_{\log} = 7/360$ (proved with strictly empty axiom set \texttt{[]}, while the remaining structural theorems use only standard Lean kernel axioms \texttt{[propext, Quot.sound]}), and the concrete instantiation at $N^* = 33\,590\,051$ and $N = 33\,600\,000$.
 \end{enumerate}
 \end{proposition}
 
 \section{Companion Higher-Degree Records in Marcovecchio (2014)}
 
-Running the exact same $C_{\log}$ radar across the three companion higher-degree records in~\cite[Theorem~1.2]{Marcovecchio2014} reveals that \emph{every single one} also admits $C_{\log} > 0$ and is already broken at tiny scale $N \le 160$, as summarized in Table~\ref{tab:bonus}. Full outward-rounded interval certification of these three companion records is left for a short companion note.
+Running the exact same $C_{\log}$ radar across the three companion higher-degree bounds in~\cite[Section~8]{Marcovecchio2014} reveals that all three also admit $C_{\log} > 0$ and satisfy all hypotheses of~\cite[Theorem~7.1]{Marcovecchio2014} (positivity, monotonicity, distinct eigenvalues, $\tau, \sigma > 0$) already at $N = 160$ in $50$-digit arithmetic, as summarized in Table~\ref{tab:bonus}. Full outward-rounded interval certification of these three companion bounds is deferred to a companion note.
 
 \begin{table}[ht]
 \centering

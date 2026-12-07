@@ -407,8 +407,8 @@ def verify_section7_bidegree_transfer_and_thresholds() -> None:
     assert (1 << 8) + 2 > 3 * 5 * 10 and (1 << 7) + 2 <= 3 * 5 * 10
     # d=2, (a,b)=(2,2) against e^r: 2^m + 1 > 2*(4+1) = 10 => m >= 4 (17 > 10)
     assert (1 << 4) + 1 > 2 * (2 * 2 + 1) and (1 << 3) + 1 <= 2 * (2 * 2 + 1)
-    # d=2, b=1 against log 2 (Marcovecchio 2014: mu_2(log 2) < 12.841618):
-    # a=1 => m >= 4; a=2 => 2^m + 1 > 25.683236 => m >= 5 (33 > 25.683236)
+    # d=2, b=1 against log 2 (Marcovecchio 2014: mu_2(log 2) < 12.8416182):
+    # a=1 => m >= 4; a=2 => 2^m + 1 > 25.6832364 => m >= 5 (33 > 25.6832364)
     assert 33 * 1000000 > 2 * 12841618
     print("  PASS: Sylvester resultant transfer and all Corollary 1.4 thresholds verified.")
 

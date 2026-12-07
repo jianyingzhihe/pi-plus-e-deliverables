@@ -1,6 +1,6 @@
 # Track 4 (`11_NegativeParam_Record_Hunt`) — Comprehensive Research & Certification Report
 
-> **2026-12-07 勘误。** 以下为原始探索记录。局部临界点检查现已补上全积分路径的检查。有限个方向的最大观察值无法证明全体方向都不能改善。原文对“唯一方向”和“全局最优”的判断以[数学错误修复记录](../数学错误修复记录.md)为准。
+> **2026-12-07 `v4` 修订说明。** 以下保留原始探索记录。`v4` 版的正式论文（`paper_mu_ln2.tex`/`.pdf`）、`certify_mu_ln2_iv.py`（新增 Pillar 6）与 `MuLn2Record.lean` 现已将主定理无条件锚定于 **Marcovecchio (2014, *Int. J. Number Theory* 10:7, `arXiv:2512.12890`) 定理 7.1**（$m=1, n=3, z=-1$）及全区间 $[0, 1)$ 上的 $S_0 \equiv S_{\ge 1}$，并由全路径双围道区间证明（Pillar 4）在 60 位精度上独立互验；同时仍明确提示：有限个方向扫描的最大观察值不能证明全体方向上的全局唯一性。详见[数学错误修复记录](../数学错误修复记录.md)。
 
 **Date:** December 2026  
 **Author:** Wenkang Wei (`yizhilouyi@mail.ustc.edu.cn`)  

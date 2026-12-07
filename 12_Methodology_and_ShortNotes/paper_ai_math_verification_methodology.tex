@@ -80,7 +80,7 @@ In practice, four complementary Lie detectors proved decisive across our program
   When a numerical scheme tests whether $\pi + e \ne r$ by measuring an exponent ratio such as $\lambda_N(r) := \log Q_N(r) / (-\log |L_N(r)|)$ along a sequence of linear forms $L_N(r) = P_N + Q_N r$, one must run the identical code on a known rational decoy such as $r = 6$ (or $r = \lfloor \pi + e \rfloor = 5$). In our ledger route \texttt{P3} (a $q$-hypergeometric / Hilbert-space construction), the diagnostic ratio satisfied $\log Q_N / (-\log U_N) = 1 + O(1/\log N)$ \emph{identically} for the rational control $r = 6$, immediately exposing that the observed exponent was an artifact of generic rational approximation rather than an irrationality obstruction.
 
   \item \emph{Algebraic and Differential Countermodels.}
-  When a route relies on high-level conjectures rather than numerical Pad\'e approximants, the appropriate Lie detector is an isomorphic mathematical countermodel. For Jossen's (2021)~\cite{Jossen2021} entire-quotient and common-zero hypotheses \textup{(J1)--(J2)} on $E$-functions, scaling the argument via $\mathcal{E}_\lambda := \{f(\lambda z) : f \in \mathcal{E}_{\mathrm{func}}(\Qbar)\}$ preserves \textup{(J1)}, \textup{(J2)}, Ritt's factorization theorem, Shapiro's conjecture, and the differential Galois group $\mathbb{G}_m^2$ identically, yet at $\lambda_* = W_0(\pi) = 1.073658\ldots$ and $\lambda_+ = 1.247541\ldots$ achieves $\zeta_*/e_* = 1$ and $\zeta_+ + e_+ = 6$ exactly~\cite{WeiSN1}. Likewise, in quantitative M\"obius repulsion between $\log(1+1/Q)$ and $\mathrm{SL}_2(\Z)\cdot e^{-1}$~\cite{WeiSN2}, testing the certification inequality at $Q = 1$ acts as a sharp boundary Lie detector: it cleanly returns $m^* = 0$ (inactive), as required because $e - 1 = (1 - e^{-1})/e^{-1}$ has matrix height $M = 1$ and determinant $1$.
+  When a route relies on high-level conjectures rather than numerical Pad\'e approximants, the appropriate Lie detector is an isomorphic mathematical countermodel. For Jossen's (2021)~\cite{Jossen2021} entire-quotient and common-zero hypotheses \textup{(J1)--(J2)} on $E$-functions, scaling the argument via $\mathcal{E}_\lambda := \{f(\lambda z) : f \in \mathcal{E}_{\mathrm{func}}(\Qbar)\}$ preserves \textup{(J1)}, \textup{(J2)}, Ritt's factorization theorem, Shapiro's conjecture, and the differential Galois group $\mathbb{G}_m^2$ identically (while conjugating ordinary differentiation $d/dz \mapsto \lambda^{-1} d/dz$, so pure division and common-zero properties transfer automatically whereas fixed-derivative or normalization statements require checking the scaling factor), yet at $\lambda_* = W_0(\pi) = 1.073658\ldots$ and $\lambda_+ = 1.247541\ldots$ achieves $\zeta_*/e_* = 1$ and $\zeta_+ + e_+ = 6$ exactly~\cite{WeiSN1}. Likewise, in quantitative M\"obius repulsion between $\log(1+1/Q)$ and $\mathrm{SL}_2(\Z)\cdot e^{-1}$~\cite{WeiSN2}, testing the certification inequality at $Q = 1$ acts as a sharp boundary Lie detector: it cleanly returns $m^* = 0$ (inactive), as required because $e - 1 = (1 - e^{-1})/e^{-1}$ has matrix height $M = 1$ and determinant $1$.
 
   \item \emph{Adversarial Small-Instance Stress Tests.}
   Whenever a quantitative Diophantine inequality is claimed above a threshold, exhaustive search over small instances—such as testing all $\mathrm{SL}_2(\Z)$ matrices of height $M \le 80$ against $\log(1+1/100)$ in~\cite{WeiSN2}, or scanning small integers $U \ge 2$ against algebraic conjectures—rapidly catches missing edge cases; for instance, a user counterexample $U = 121$ immediately refuted our early draft claim \texttt{Theorem D2}.
@@ -209,13 +209,13 @@ Table~\ref{tab:refuted} records four additional draft claims caught earlier in t
 \caption{Four earlier draft claims refuted and repaired prior to manuscript preparation.}\label{tab:refuted}
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{@{}llll@{}}
+\begin{tabular}{@{}lp{3.4cm}p{3.0cm}p{4.4cm}@{}}
 \toprule
 Draft claim & Defect caught & Detection mechanism & Final resolution \\
 \midrule
 \texttt{Theorem D2} & False algebraic implication & Counterexample $U = 121$ & Retracted; exact scope logged \\
 Route~2 Ph.~6A & $\disc(ip/q) = -4pq$ ($\alpha = 1/19$) & Exact discriminant check & Fixed to $-4p^2q^2$ ($\alpha_{\mathrm{true}} = 1$) \\
-\texttt{p115\_s1\_02b} & Omitted Worley Cases~2/3 \& $r_0$ & Exhaustive Worley audit & Repaired in~\cite{WeiSN2} (6 stages) \\
+\texttt{p115\_s1\_02b} & Omitted Worley Cases~2/3 \& $r_0$; all-$Q$ unproved & Exhaustive Worley + errata audit & Finite $2\le Q\le 1000$ certified in~\cite{WeiSN2}; all-$Q$ retracted \\
 \texttt{p115\_s1\_01} & False $d_m^{\mathrm{eff}} \le e^{1.04m}$ ($4\arctan$) & Rational check ($m \ge 8$) & Exact $2$-adic bound $\le e^{1.74m}$~\cite{WeiSN2} \\
 \bottomrule
 \end{tabular}
@@ -253,7 +253,7 @@ Table~\ref{tab:lean-corpus} deliberately separates active core files ($106$ file
   \item \texttt{S4\_CoPisotFourExpCore.lean} ($663$ lines), \texttt{A1\_Clausen3F2Cert.lean} ($747$ lines),
   \item \texttt{VerifyAllAxioms.lean} ($75$ lines), and the root file \texttt{PiPlusEDeliverables.lean} ($14$ lines),
 \end{itemize}
-whose programmatic \texttt{Lean.collectAxioms} gate audits $198$ internal \texttt{thmInfo} declarations ($133$ public, $65$ private) with \texttt{FORBIDDEN\_HITS = 0}.
+whose programmatic \texttt{Lean.collectAxioms} gate audited $198$ internal \texttt{thmInfo} declarations ($133$ public, $65$ private) in the initial six-file v1 release reported in Table~\ref{tab:lean-corpus}, and subsequently scaled to $14$ standalone deliverable modules ($552$ audited declarations: $397$ public, $155$ private; $226$ using standard kernel axioms \texttt{[propext, Quot.sound]}; \texttt{FORBIDDEN\_HITS = 0}) in the current v4 release.
 
 Crucially, to avoid overstating mathematical depth, we classified all $40$ imported modules ($54{,}897$ lines) of \texttt{pi\_plus\_e\_lean} into three honest substance tiers (Table~\ref{tab:tiers}):
 \begin{itemize}

@@ -17,8 +17,8 @@ Unconditional Theorem Verified Here:
     3. w_2*(alpha_{m,Q}) >= 2^m, mu_2(alpha_{m,Q}) = w_2*(alpha_{m,Q}) + 1 >= 2^m + 1, and w_2(alpha_{m,Q}) >= 2^m
        (via explicit irreducible quadratic approximants beta_r = p_r/Q^{M_r} + (1 - sqrt(1 - 4 Q^{-2 M_r}))/2).
     4. Immediate Unconditional Corollaries (using GL_2(Q)-invariance of mu_2 and w_2*):
-       - Against log 2: Marcovecchio (2014) proves mu_2(log 2) < 12.841618 (w_2*(log 2) < 11.841618).
-         Thus for EVERY m >= 4 (K = 2^m >= 16, mu_2 >= 17 > 12.841618) and EVERY Q >= 2:
+       - Against log 2: Marcovecchio (2014) proves mu_2(log 2) < 12.8416182 (w_2*(log 2) < 11.8416182).
+         Thus for EVERY m >= 4 (K = 2^m >= 16, mu_2 >= 17 > 12.8416182) and EVERY Q >= 2:
              log 2 + alpha_{m,Q} not in Q,   and   alpha_{m,Q} not in GL_2(Q) . log 2.
        - Against e^r (r in Q^x): Mahler (1932) proves w_2(e^r) = 2 (mu_2 <= 3).
          Works for EVERY m >= 2 (K >= 4) and EVERY Q >= 2.
@@ -322,7 +322,7 @@ print("\n" + "=" * 108, flush=True)
 print("PART 5: UNCONDITIONAL CROSS-WORLD INDEPENDENCE THRESHOLD CHECK (MARCOVECCHIO 2014 & MAHLER 1932)", flush=True)
 print("=" * 108, flush=True)
 
-marcovecchio_mu2_log2 = 12.841618
+marcovecchio_mu2_log2 = 12.8416182
 marcovecchio_w2s_log2 = marcovecchio_mu2_log2 - 1.0
 mahler_mu2_er = 3.0  # w_2(e^r) = 2 => mu_2(e^r) = w_2*(e^r) + 1 <= 3
 
@@ -335,7 +335,7 @@ for m in [1, 2, 3, 4, 5, 6]:
     print(
         f"  m={m} (K=2^{m}={K:2d}, D={D:3d}): PROVED w_1=1 (mu=2), w_2* >= {K:2d}, mu_2 >= {mu2_lb:2d} | "
         f"beats e^r (<=3): {'YES' if beats_er else 'no ':3s} | "
-        f"beats log 2 (<12.841618): {'YES (ALL Q>=2!)' if beats_log2 else 'no'}",
+        f"beats log 2 (<12.8416182): {'YES (ALL Q>=2!)' if beats_log2 else 'no'}",
         flush=True,
     )
 

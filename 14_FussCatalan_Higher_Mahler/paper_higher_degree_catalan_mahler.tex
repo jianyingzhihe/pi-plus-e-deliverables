@@ -167,7 +167,7 @@ Let $\alpha, \beta \in \R$ be transcendental numbers. Suppose there exists a non
   \[
     2^{m+1} + 2 > a(d+2)\bigl(w_{bd}(\beta) + 1\bigr),
   \]
-  every nonzero $P \in \Z[X,Y]$ of bidegree $\le (a,b)$ satisfies $P(\alpha_{d,m,Q}, \beta) \neq 0$. In particular, for $d = 2$ and $\beta = \log 2$, Marcovecchio's bound $\mu_2(\log 2) < 12.841618$~\cite{Marcovecchio2014} implies that whenever $2^m + 1 > 12.841618\, a$, $\log 2$ is not a rational function of degree $\le a$ of $\alpha_{2,m,Q}$ for any $Q \ge 2$.
+  every nonzero $P \in \Z[X,Y]$ of bidegree $\le (a,b)$ satisfies $P(\alpha_{d,m,Q}, \beta) \neq 0$. In particular, for $d = 2$ and $\beta = \log 2$, Marcovecchio's bound $\mu_2(\log 2) < 12.8416182$~\cite{Marcovecchio2014} implies that whenever $2^m + 1 > 12.8416182\, a$, $\log 2$ is not a rational function of degree $\le a$ of $\alpha_{2,m,Q}$ for any $Q \ge 2$.
 \end{enumerate}
 \end{corollary}
 
@@ -441,11 +441,11 @@ For~(1), by Mahler~\cite{Mahler1932}, $e^r$ ($r \in \Q^\times$) satisfies $w_N(e
 \]
 contradicting~\eqref{eq:exp-thresh}. For the quadratic family $\alpha_{2,m,Q}$ ($\mu_2 \ge 2^m + 1$), the same inequality yields $2b + 1 \ge (2^m + 1)/a$, contradicted when $2^m + 1 > a(2b+1)$.
 
-For~(2), classical transcendence measures of Mahler~\cite{Mahler1932,Mahler1953}, Feldman~\cite{Feldman1960,Feldman1968}, and Waldschmidt~\cite{Waldschmidt1978} guarantee $w_N(\beta) < \infty$ for every $N \ge 1$ when $\beta \in \{\pi, \pi^2, \log\gamma\}$ ($\gamma \in \Qbar_{>0} \setminus \{1\}$). If $P(\alpha_{d,m,Q}, \beta) = 0$ with bidegree $\le (a,b)$, Theorem~\ref{thm:transfer} forces $w_{bd}(\beta) + 1 \ge \frac{2(2^m+1)}{a(d+2)}$, impossible under our hypothesis. When $d = 2$ and $\beta = \log 2$, a rational relation $\log 2 = A(\alpha_{2,m,Q})/B(\alpha_{2,m,Q})$ of degree $\le a$ corresponds to $P(X,Y) = B(X)Y - A(X)$ of bidegree $(a, 1)$, so Theorem~\ref{thm:transfer} gives $\mu_2(\log 2) \ge (2^m + 1)/a$, contradicting Marcovecchio's~\cite{Marcovecchio2014} bound $\mu_2(\log 2) < 12.841618$ whenever $2^m + 1 > 12.841618\, a$.
+For~(2), classical transcendence measures of Mahler~\cite{Mahler1932,Mahler1953}, Feldman~\cite{Feldman1960,Feldman1968}, and Waldschmidt~\cite{Waldschmidt1978} guarantee $w_N(\beta) < \infty$ for every $N \ge 1$ when $\beta \in \{\pi, \pi^2, \log\gamma\}$ ($\gamma \in \Qbar_{>0} \setminus \{1\}$). If $P(\alpha_{d,m,Q}, \beta) = 0$ with bidegree $\le (a,b)$, Theorem~\ref{thm:transfer} forces $w_{bd}(\beta) + 1 \ge \frac{2(2^m+1)}{a(d+2)}$, impossible under our hypothesis. When $d = 2$ and $\beta = \log 2$, a rational relation $\log 2 = A(\alpha_{2,m,Q})/B(\alpha_{2,m,Q})$ of degree $\le a$ corresponds to $P(X,Y) = B(X)Y - A(X)$ of bidegree $(a, 1)$, so Theorem~\ref{thm:transfer} gives $\mu_2(\log 2) \ge (2^m + 1)/a$, contradicting Marcovecchio's~\cite{Marcovecchio2014} bound $\mu_2(\log 2) < 12.8416182$ whenever $2^m + 1 > 12.8416182\, a$.
 \end{proof}
 
 \begin{remark}[Concrete thresholds for Corollary~\ref{cor:bideg}(1)]
-At $d = 3$, condition~\eqref{eq:exp-thresh} excludes against $e^r$ ($r \in \Q^\times$, all $Q \ge 2$): linear/M\"obius relations $(a,b)=(1,1)$ for $m \ge 4$ ($34 > 20$); biquadratic relations $(2,2)$ for $m \ge 6$ ($130 > 70$); and bicubic relations $(3,3)$ for $m \ge 7$ ($258 > 150$). At $d = 2$, biquadratic relations with $e^r$ are excluded already for $m \ge 4$ ($17 > 10$), and quadratic-rational relations $\log 2 = A(\alpha_{2,m,Q})/B(\alpha_{2,m,Q})$ ($\deg A, \deg B \le 2$) are excluded for $m \ge 5$ ($33 > 25.683236$).
+At $d = 3$, condition~\eqref{eq:exp-thresh} excludes against $e^r$ ($r \in \Q^\times$, all $Q \ge 2$): linear/M\"obius relations $(a,b)=(1,1)$ for $m \ge 4$ ($34 > 20$); biquadratic relations $(2,2)$ for $m \ge 6$ ($130 > 70$); and bicubic relations $(3,3)$ for $m \ge 7$ ($258 > 150$). At $d = 2$, biquadratic relations with $e^r$ are excluded already for $m \ge 4$ ($17 > 10$), and quadratic-rational relations $\log 2 = A(\alpha_{2,m,Q})/B(\alpha_{2,m,Q})$ ($\deg A, \deg B \le 2$) are excluded for $m \ge 5$ ($33 > 25.6832364$).
 \end{remark}
 
 \section{Mod-\texorpdfstring{$p$}{p} Fuss--Catalan Obstruction, the \texorpdfstring{$\Bad$}{Bad} Barrier, Numerical Audit, and Lean~4 Certificate}

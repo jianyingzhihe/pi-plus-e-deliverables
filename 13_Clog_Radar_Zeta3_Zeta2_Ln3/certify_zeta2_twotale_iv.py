@@ -14,13 +14,14 @@ THIS CERTIFICATE (ZERO python-flint dependency — 100% pure outward-rounded mpm
       mu(zeta(2)) <= 5.019370027902... < 5.01937003 < 5.019378377 < mu_Giraudin(2026) < 5.095411785 < mu_Zudilin(2014)!
 
 Certification Pillars (matching & tightening ALL 4 lemmas of arXiv:2610.02912 in pure mpmath.iv):
-  Pillar 1: Exact rational Whipple check q_n + q_hat_n = 0 (for n = 0, 1, 2) + exact coincidence p_n + p_hat_n = 0 (n = 0, 1)!
+  Pillar 1: Exact rational Whipple check q_n + q_hat_n = 0 (n = 0, 1, 2 on new record) + exact rational
+            coincidence p_n + p_hat_n = 0 (n = 0 on new record, n = 0, 1 on Zudilin (7,6,5,8), and n = 0, 1, 2 on (5,4,3,6))!
   Pillar 2: Exact rational step-function computation of phi (Tale 1), phi_hat (Tale 2), tilde_phi = max(phi, phi_hat),
             and refined Lemma 2 denominator step function u_2(x) -> certified K!
   Pillar 3: Outward-rounded mpmath.iv Krawczyk certification of the cubic roots tau_1 (real) & tau_0 (complex),
             C_0, C_1, C_2~, mu = (C_0 + C_1)/(C_0 - C_2~), and strict positivity C_0 - K > 0!
   Pillar 4: Outward-rounded mpmath.iv adaptive interval cover proving Lemma 4:
-            sup_{y in R} H_hat(y) < -K - 1 on Re(tau) = sigma_0 (including rigorous tail bound for y >= 2000),
+            sup_{y in R} H_hat(y) < -K - 1 on Re(tau) = sigma_0 (including rigorous tail bound for y >= 5000),
             unconditionally proving r_n + r_hat_n = 0 for all sufficiently large n without creative telescoping!
 """
 import bisect
@@ -135,6 +136,71 @@ def verify_whipple_exact(al, b4, n_max=2):
             qhn += v0 * v1 * v2 * v3
         qhn = qhn if (hd % 2 == 0) else -qhn
         assert qn + qhn == 0, f"Whipple failed at n={n}: qn={qn}, qhn={qhn}"
+    return True
+
+
+def verify_exact_pn_coincidence(al, b4, n_vals):
+    """Exact rational verification of BOTH q_n + q_hat_n = 0 AND p_n + p_hat_n = 0 via Zudilin Prop. 1 & 3."""
+    be = beta_of(al, b4); H = hatp_of(al, b4)
+    ha0, hb0, ha1, hb1, ha2, hb2, ha3, hb3 = H
+    def dmul(x, y): return (x[0]*y[0], x[0]*y[1] + x[1]*y[0])
+    def ddiv(x, y): return (x[0]/y[0], (x[1]*y[0] - x[0]*y[1])/(y[0]*y[0]))
+    for n in n_vals:
+        a = [al[j]*n + 1 for j in range(4)]
+        b = [be[j]*n + 1 for j in range(3)] + [be[3]*n + 2]
+        d = sum(a) - sum(b); a2s = sorted(a)[1]
+        H2 = [F(0)]
+        for m in range(1, b[3] + 5): H2.append(H2[-1] + F(1, m*m))
+        qn = 0; pn = F(0); Cks = {}
+        for k in range(a[3], b[3]):
+            ck = (1 if ((d + b[3] + k) % 2 == 0) else -1) * (
+                math.comb(k-b[0], k-a[0])*math.comb(k-b[1], k-a[1])*math.comb(k-b[2], k-a[2])*math.comb(b[3]-a[3]-1, k-a[3])
+            )
+            Cks[k] = ck; qn += ck; pn += ck * H2[k - a2s]
+        def eval_R(t_val):
+            num = 1
+            for j in range(3):
+                for r in range(b[j], a[j]): num *= (t_val + r)
+            den = math.factorial(a[0]-b[0])*math.factorial(a[1]-b[1])*math.factorial(a[2]-b[2])
+            for r in range(a[3], b[3]): den *= (t_val + r)
+            return F(num * math.factorial(b[3] - a[3] - 1), den)
+        P_vals = [eval_R(m - a2s) - sum(F(ck, m - a2s + k) for k, ck in Cks.items()) for m in range(1, d + 2)]
+        poly_term = F(0); diffs = list(P_vals)
+        for l in range(d + 1):
+            poly_term += F(-1 if (l & 1) else 1, l + 1) * diffs[0]
+            diffs = [diffs[i+1] - diffs[i] for i in range(len(diffs) - 1)]
+        pn = (-1 if (d & 1) else 1) * (pn - poly_term)
+        qn = -qn if (d & 1) else qn
+
+        Ha0 = ha0*n+2; Ha = [ha1*n+1, ha2*n+1, ha3*n+1]
+        Hb0 = hb0*n+2; Hb1 = hb1*n+1; Hb = [hb2*n+2, hb3*n+2]
+        hd = Hb[0] + Hb[1]; ha2s = sorted(Ha)[1]; hb3s = max(Hb); ha0s = min(Ha0, 2*ha2s)
+        L1 = [F(0)]; L2 = [F(0)]
+        for l in range(1, 2*hb3s + 5):
+            sg = 1 if (l & 1) else -1
+            L1.append(L1[-1] + F(sg, l)); L2.append(L2[-1] + F(sg, l*l))
+        qhn = 0; phn = F(0)
+        for k in range(ha2s, hb3s):
+            num = (F(1), F(0)); m0 = Ha0 - Hb0; m1 = Ha[0] - Hb1
+            for j in range(m0): num = dmul(num, (F(-2*k + Hb0 + j), F(2)))
+            for j in range(m1): num = dmul(num, (F(-k + Hb1 + j), F(1)))
+            den = (F(1), F(0)); poles = 0
+            for r in range(Ha[1], Hb[0]):
+                if r == k: poles += 1
+                else: den = dmul(den, (F(-k + r), F(1)))
+            for r in range(Ha[2], Hb[1]):
+                if r == k: poles += 1
+                else: den = dmul(den, (F(-k + r), F(1)))
+            if poles == 0: continue
+            fac = F(math.factorial(Hb[0]-Ha[1]-1) * math.factorial(Hb[1]-Ha[2]-1), math.factorial(m0) * math.factorial(m1))
+            val = ddiv(num, den); val = (val[0]*fac, val[1]*fac)
+            if poles == 2:
+                qhn += val[0]; phn += 2 * val[0] * L2[2*k - ha0s] + val[1] * L1[2*k - ha0s]
+            else:
+                phn += val[0] * L1[2*k - ha0s]
+        qhn = -qhn if (hd & 1) else qhn
+        phn = -phn if (hd & 1) else phn
+        assert qn + qhn == 0 and pn + phn == 0, f"Exact coincidence failed at al={al}, n={n}: q={qn+qhn}, p={pn+phn}"
     return True
 
 
@@ -440,7 +506,10 @@ SIGMA0_NEW = F(-882367, 10000)
 
 t1 = time.perf_counter()
 verify_whipple_exact(AL_NEW, B4_NEW, n_max=2)
-print(f"  [Pillar 1] Exact Whipple check q_n + q_hat_n = 0 for n = 0, 1, 2: EXACT PASS! ({time.perf_counter()-t1:.2f}s)", flush=True)
+verify_exact_pn_coincidence((5, 4, 3, 6), 10, (0, 1, 2))
+verify_exact_pn_coincidence((7, 6, 5, 8), 14, (0, 1))
+verify_exact_pn_coincidence(AL_NEW, B4_NEW, (0,))
+print(f"  [Pillar 1] Exact Whipple check q_n + q_hat_n = 0 (n = 0, 1, 2 on record) & exact p_n + p_hat_n = 0 (n=0 record, n=0..1 Zudilin, n=0..2 (5,4,3,6)): EXACT PASS! ({time.perf_counter()-t1:.2f}s)", flush=True)
 
 t2 = time.perf_counter()
 be_n, H_n, ivf_n, ivh_n, ivt_n = build_exact_tables(AL_NEW, B4_NEW)

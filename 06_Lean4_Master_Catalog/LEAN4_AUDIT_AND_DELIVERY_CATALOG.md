@@ -1,4 +1,7 @@
-# Master Lean 4 Audit & Delivery Catalog — $\pi + e$ Research Bundle (2026-12-06)
+# Master Lean 4 Audit & Delivery Catalog — $\pi + e$ Research Bundle (2026-12-06; `v4` Update 2026-12-07)
+
+> [!NOTE]
+> **`v4` Package Expansion Note (2026-12-07):** The tables below preserve the exact `v1` cross-repository baseline snapshot (when `PiPlusEDeliverables` contained its initial 3 modules / `149` audited declarations). As of **`v4`**, the standalone pure-`Init` package `06_Lean4_Standalone_Deliverables/PiPlusEDeliverables` has expanded to **14 modules** (`S2`–`S4`, `A1`, `B1`, `A2`, `SideQuestB`, `MuLn2`, `Mu2Log2`, `Ln3LinIndep`, `Zeta3RV01`, `Zeta2TwoTale`, `FussCatalanHigherMahler`, `MahlerRigidityCore` + `VerifyAllAxioms`), auditing **`552` declarations (`397` public, `155` private), `226` using standard Lean kernel axioms `[propext, Quot.sound]`, `FORBIDDEN_HITS = 0`** (0 `sorryAx`, 0 `Classical.choice`, 0 `Lean.ofReduceBool`, 0 `Lean.trustCompiler`, 0 errors, 0 warnings), verified live by `REPRODUCE_ALL.ps1`.
 
 > [!IMPORTANT]
 > **Independent Audit Verdict (Lean 4.16.0, Pure `Init`, Zero Mathlib)**

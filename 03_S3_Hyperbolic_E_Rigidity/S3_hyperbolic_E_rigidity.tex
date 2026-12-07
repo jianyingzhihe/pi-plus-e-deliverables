@@ -66,7 +66,7 @@ This yields a sweeping geometric rigidity principle: for every Brody-hyperbolic 
 \begin{enumerate}[label=(\roman*), leftmargin=2.2em]
   \item a complete classification of $\mathcal{R}(\xi) := \{R \in \overline{\mathbb{Q}}(X) : R(\xi) \in \mathbf{E}\}$ for every $\xi \in \mathbf{E} \setminus \overline{\mathbb{Q}}$ and a sharp M\"obius-puncture bound $|S(\xi)| \le 2$ for every $\xi \in \mathbb{C} \setminus \overline{\mathbb{Q}}$;
   \item a complete classification of $C(\mathbf{E})$ on all irreducible affine curves $C \subset \mathbb{A}^n_{\overline{\mathbb{Q}}}$ (smooth or singular) by the Euler characteristic $\chi(\widetilde{C})$ of the normalization;
-  \item an exact characterization of algebraic radicals of polynomials in $e^\alpha$: for $P \in \overline{\mathbb{Q}}[X]\setminus\{0\}$, $d \ge 2$, and $\alpha \in \overline{\mathbb{Q}}^\times$, one has $(P(e^\alpha))^{1/d} \in \mathbf{E}$ if and only if $P(X) = c X^k Q(X)^d$ (in particular $\sqrt{a + b e^\alpha} \notin \mathbf{E}$ for all $a,b,\alpha \in \overline{\mathbb{Q}}^\times$);
+  \item an exact characterization of algebraic radicals of polynomials in $e^\alpha$: for $P \in \overline{\mathbb{Q}}[X]\setminus\{0\}$, $d \ge 2$, and $\alpha \in \overline{\mathbb{Q}}^\times$, one has $(P(e^\alpha))^{1/d} \in \mathbf{E}$ if and only if $P(X) = c X^k Q(X)^d$ (which recovers unit-factorizable exclusions such as $\sqrt{1+e}, (1+e)^{1/3}, \sqrt{1+e+e^2} \notin \mathbf{E}$—equivalently deducible from~\cite{FraccaroLapierre2026} and Lindemann--Weierstrass—while also excluding genuinely non-unit-factorizable radicals such as $\sqrt{e^3 - e + 1} \notin \mathbf{E}$ on curves with $\mathcal{O}(C)^\times = \overline{\mathbb{Q}}^\times$);
   \item higher-dimensional rigidity for affine abelian complements $A \setminus D$ (where $\mathcal{O}(A\setminus D)^\times = \overline{\mathbb{Q}}^\times$), affine hyperplane complements $\mathbb{A}^n \setminus \bigcup_{j=1}^{2n} H_j$, nonlinear hypersurface complements (via Ru's Second Main Theorem), semi-abelian subvarieties, and affine Fermat hypersurfaces $\sum_{i=1}^k a_i X_i^d = 1$ ($d > k(k-1)$);
   \item an independent, cohomology-free proof of $\mathbf{E}^\times = \overline{\mathbb{Q}}^\times \exp(\overline{\mathbb{Q}})$ via Rosenlicht's unit theorem, cyclic-quotient uniqueness, and a Wronskian leading Laurent term formula.
 \end{enumerate}
@@ -162,8 +162,12 @@ Let $P(X) \in \Qbar[X]$ be a nonzero polynomial, let $d \ge 2$ be an integer, an
 \[
   P(X) \;=\; c\, X^k\, Q(X)^d \qquad \text{for some } c \in \Qbar^\times,\ k \in \Z_{\ge 0},\ Q(X) \in \Qbar[X].
 \]
-In particular, $(a + b e^\alpha)^{1/d} \notin \Ering$ for all $a, b, \alpha \in \Qbar^\times$ and all integers $d \ge 2$; for instance, $\sqrt{1+e}$, $\sqrt{e-1}$, and $\sqrt{e^2-1}$ do not lie in $\Ering$.
+In particular, $(a + b e^\alpha)^{1/d} \notin \Ering$ for all $a, b, \alpha \in \Qbar^\times$ and $d \ge 2$, and $\sqrt{e^3 - e + 1} \notin \Ering$.
 \end{theorem}
+
+\begin{remark}[Attribution on unit-factorizable radical specializations]\label{rem:unit-factorizable}
+For the special cases $\sqrt{1+e}$, $(1+e)^{1/3}$, and $\sqrt{1+e+e^2}$ (more generally $(a + b e^\alpha)^{1/d}$ and $\sqrt{a + b e^\alpha + c e^{2\alpha}}$), the conclusion $y \notin \Ering$ already follows directly from Fraccaro--Lapierre's unit classification~\eqref{eq:E-units}~\cite{FraccaroLapierre2026} combined with Lindemann--Weierstrass: for example, if $y = \sqrt{1+e} \in \Ering$ then $(y-1)(y+1) = e \in \Ering^\times$ forces $y \pm 1 \in \Ering^\times = \Qbar^\times \exp(\Qbar)$ with $(y+1) - (y-1) = 2$, contradicting Lindemann--Weierstrass; similarly for $y = (1+e)^{1/3}$ ($y^3 - 1 = e$ factors into three units with algebraic pairwise differences) and $y = \sqrt{1+e+e^2}$ ($(y + e + \frac{1}{2})(y - e - \frac{1}{2}) = -\frac{3}{4} \in \Qbar^\times$ with difference $2e+1$). The genuinely new reach of Theorems~\ref{thm:curves} and~\ref{thm:radicals} beyond~\eqref{eq:E-units} is on higher-genus and elliptic radicals whose coordinate rings have \emph{no} non-constant units at all ($\OO(C)^\times = \Qbar^\times$), such as $Y^2 = X^3 - X + 1$ (giving $\sqrt{e^3 - e + 1} \notin \Ering$) and Corollary~\ref{cor:curve-exclusions} (e.g., $\sqrt{J_0(1)^3 - J_0(1)} \notin \Ering$).
+\end{remark}
 
 In higher dimensions, Theorem~\ref{thm:lifting} pairs with classical hyperbolicity and Nevanlinna theorems to yield unconditional rigidity even when $\OO(V)^\times = \Qbar^\times$ has no non-constant units at all:
 

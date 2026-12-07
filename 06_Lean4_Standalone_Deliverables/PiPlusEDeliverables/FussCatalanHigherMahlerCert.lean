@@ -750,10 +750,11 @@ theorem cor14_exp_thresholds_d3 {m1 m2 m3 : Nat} (h1 : 4 ≤ m1) (h2 : 6 ≤ m2)
 
 /-- Corollary 1.4(a)-(b) at d = 2:
     biquadratic (2,2) excluded against e^r for m >= 4;
-    quadratic-rational (a=2, b=1) excluded against log 2 for m >= 5. -/
+    quadratic-rational (a=2, b=1) excluded against log 2 for m >= 5
+    (using Marcovecchio's safely upward-rounded bound mu_2(log 2) < 12.8416182). -/
 theorem cor14_d2_thresholds {m1 m2 : Nat} (h1 : 4 ≤ m1) (h2 : 5 ≤ m2) :
     (2 * (2 * 2 + 1) < 2 ^ m1 + 1) ∧
-    (2 * 12841618 < (2 ^ m2 + 1) * 1000000) := by
+    (2 * 128416182 < (2 ^ m2 + 1) * 10000000) := by
   have p1 : 2 ^ 4 ≤ 2 ^ m1 := pow_le_pow_of_le (b := 2) (by omega) h1
   have p2 : 2 ^ 5 ≤ 2 ^ m2 := pow_le_pow_of_le (b := 2) (by omega) h2
   have v1 : 16 ≤ 2 ^ m1 := by simpa using p1

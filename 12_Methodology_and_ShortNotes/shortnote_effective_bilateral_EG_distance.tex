@@ -40,11 +40,11 @@
 \begin{document}
 
 \begin{abstract}
-By the Lindemann--Weierstrass theorem, at most one integer $Q \ge 2$ can satisfy an exact rational identity $e^{-1} + \log(1+1/Q) = p/q$ (or $e^{-1} + 4\arctan(1/Q) = p/q$), rendering any ineffective asymptotic equality bound on $q$ as $Q \to \infty$ logically vacuous. We eliminate this objection completely by upgrading the bilateral $E+G$ continued-fraction / Pad\'e ladder to \emph{unconditional, completely effective quantitative Diophantine distance lower bounds} valid for \emph{every} integer $Q \ge 2$ and \emph{every} rational $p/q \in \Q$ (and every M\"obius image in $\mathrm{GL}_2(\Z)\cdot e^{-1}$), none of which follow from Lindemann--Weierstrass or from the triangle inequality against the irrationality measure of $e^{-1}$. Specifically, we prove:
-\textup{(i)}~for every $Q \ge 2$ and every $p/q \in \Q$ with $1 \le q \le 2.82\sqrt{Q}$, $|e^{-1} + \log(1+1/Q) - p/q| > 10^{-9}/(Q^5\log Q)$, and for $1 \le q \le 1.41\sqrt{Q}$, $|e^{-1} + 4\arctan(1/Q) - p/q| > 10^{-8}/(Q^5\log Q)$ (crossing the $\sqrt{Q}$ threshold where naive triangle-inequality bounds fail at $\approx 0.236\sqrt{Q}$);
-\textup{(ii)}~for every $Q \ge 2$ and every divisor $q \mid (2Q+1)$, $|e^{-1} + \log(1+1/Q) - p/q| > 1/(100\,Q^2\log(Q+1))$;
-\textup{(iii)}~a quantitative zero-Baker $3^j$ finite-difference upgrade with a repaired exact $2$-adic Legendre denominator bound $d_m^{\mathrm{eff}} \mid 2^{m - s_2(m)+1}\lcm_{\mathrm{odd}}(1,\dots,m) \le e^{1.74m}$ for $4\arctan(1/Q)$; and
-\textup{(iv)}~an unconditional quantitative super-polynomial M\"obius repulsion theorem showing $|\log(1+1/Q) - \frac{a e^{-1} + b}{c e^{-1} + d}| > \varepsilon_m(Q)$ for all matrices $g = \binom{a\ b}{c\ d} \in M_2(\Z)$ ($0 < |\det g| \le |\Delta|$) up to matrix height $M \le \exp((\frac{1}{2} - o(1))(\log Q)^2)$ (extending verbatim to the Hurwitz Bessel ratio $I_0(2)/I_1(2)$).
+By the Lindemann--Weierstrass theorem, at most one integer $Q \ge 2$ can satisfy an exact rational identity $e^{-1} + \log(1+1/Q) = p/q$ (or $e^{-1} + 4\arctan(1/Q) = p/q$), rendering any ineffective asymptotic equality bound on $q$ as $Q \to \infty$ logically vacuous. We address this by establishing explicit \emph{quantitative Diophantine distance lower bounds} coupling Hurwitz continued fractions ($e^{-1}$ and $I_0(2)/I_1(2)$) with Legendre--Pad\'e approximants of $\log(1+1/Q)$ and $4\arctan(1/Q)$, while carefully separating fully proved theorems from finite-range interval verifications and open all-$Q$ gaps. Specifically, we prove:
+\textup{(i)}~an unconditional all-$Q \ge 2$ divisor distance floor: for every $Q \ge 2$ and every divisor $q \mid (2Q+1)$, $|e^{-1} + \log(1+1/Q) - p/q| > 1/(100\,Q^2\log(Q+1))$;
+\textup{(ii)}~a rigorous outward-rounded interval verification over the full finite range $2 \le Q \le 1000$ ($58{,}987$ logarithm pairs with $1 \le q \le 2.82\sqrt{Q}$ and $29{,}245$ arctangent pairs with $1 \le q \le 1.41\sqrt{Q}$), showing $Q^5\log(Q)\,|e^{-1}+\xi_Q-p/q| \ge 2.366$ (log) and $\ge 4.934$ ($4\arctan$), while transparently documenting why extending the Worley continued-fraction ladder unconditionally to all $Q \ge 1001$ remains incomplete (and retaining the $Q \ge 1001$ scan strictly as a diagnostic);
+\textup{(iii)}~a repaired exact $2$-adic Legendre denominator law $d_m^{\mathrm{eff}} \mid 2^{m - s_2(m)+1}\lcm_{\mathrm{odd}}(1,\dots,m) \le e^{1.74m}$ for $4\arctan(1/Q)$ (together with an explicit refutation showing why ordinary $J$-th differences fail to annihilate $3^j$ because $\Delta^J(3^j) = 2^J \ne 0$, retracting an earlier all-$Q$ $3^j$-difference claim); and
+\textup{(iv)}~an unconditional conditional-threshold M\"obius repulsion theorem showing $|\log(1+1/Q) - \frac{a \eta + b}{c \eta + d}| > \varepsilon_m(Q)$ for every matrix $g = \binom{a\ b}{c\ d} \in M_2(\Z)$ ($0 < |\det g| \le \Delta$) up to height $M \le (4 D_{\mathrm{raw}}(m,Q)\varepsilon_m(Q))^{-1}$ whenever $(Q,m)$ satisfies~\eqref{eq:mobius-cond}, yielding super-polynomial height caps $\exp((\frac{1}{2} - o(1))(\log Q)^2)$ for $\eta \in \{e^{-1}, I_0(2)/I_1(2)\}$.
 \end{abstract}
 
 \maketitle
@@ -78,48 +78,42 @@ Proposition~\ref{prop:lw} reveals a sharp logical distinction:
   \item Moreover, the naive triangle inequality using the exact Hurwitz irrationality measure $|e^{-1} - p/q| \ge \Phi_e(q)/q^2$ (Davis~\cite{Davis1978}, where $\Phi_e(q) \sim \frac{\log\log q}{2\log q}$) combined with $\log(1+1/Q) < 1/Q$ only prevents cancellation when $\Phi_e(q)/q^2 > 1/Q$, i.e.\ $q < \sqrt{Q\Phi_e(Q)} = o(\sqrt{Q})$ (at $Q = 10^{20}$, this dies at $q \approx 0.2357\sqrt{Q}$). Crossing the $\sqrt{Q}$ threshold to $2.82\sqrt{Q}$—and even further to super-polynomial M\"obius heights $\exp((\frac{1}{2}-o(1))(\log Q)^2)$—genuinely exploits bilateral $E+G$ arithmetic coupling.
 \end{enumerate}
 
-\subsection{Main Theorems}
-The companion script \texttt{verify\_shortnote2\_quantitative\_EG.py} independently certifies all four results below with zero warnings (\texttt{EXIT 0}).
+\subsection{Main Results and Honest Scope Separation}
+The companion script \texttt{verify\_shortnote2\_\allowbreak quantitative\_EG.py} independently verifies all exact Pad\'e identities, interval-audited finite ranges, the all-$Q \ge 2$ divisor theorem, the $4\arctan$ $2$-adic denominator law, and the M\"obius repulsion theorem with zero warnings (\texttt{EXIT 0}), while explicitly flagging two all-$Q$ extensions from an earlier draft that remain unproved.
 
-\begin{theorem}[Universal All-$Q \ge 2$ Quantitative Bilateral Distance Bounds]\label{thm:quant-sqrt}
-For \emph{every} integer $Q \ge 2$ and \emph{every} reduced rational $p/q \in \Q$ ($q \ge 1$):
+\begin{proposition}[Interval-Certified Finite-Range Bilateral Distance Bounds ($2 \le Q \le 1000$)]\label{thm:quant-sqrt}
+For every integer $2 \le Q \le 1000$ and every reduced rational $p/q \in \Q$ ($q \ge 1$):
 \begin{enumerate}
-  \item If $1 \le q \le 2.82\sqrt{Q}$, then
+  \item If $1 \le q \le 2.82\sqrt{Q}$ ($58{,}987$ pairs $(Q, q)$), then outward-rounded interval arithmetic proves
   \begin{equation}\label{eq:thm1-log}
-    \left|e^{-1} + \log\!\left(1 + \frac{1}{Q}\right) - \frac{p}{q}\right| \;>\; \frac{10^{-9}}{Q^5 \log Q}.
+    Q^5 \log(Q)\,\left|e^{-1} + \log\!\left(1 + \frac{1}{Q}\right) - \frac{p}{q}\right| \;\ge\; 2.36619 \;>\; 10^{-9}.
   \end{equation}
-  \item If $1 \le q \le 1.41\sqrt{Q}$, then
+  \item If $1 \le q \le 1.41\sqrt{Q}$ ($29{,}245$ pairs $(Q, q)$), then outward-rounded interval arithmetic proves
   \begin{equation}\label{eq:thm1-atan}
-    \left|e^{-1} + 4\arctan\!\left(\frac{1}{Q}\right) - \frac{p}{q}\right| \;>\; \frac{10^{-8}}{Q^5 \log Q}.
+    Q^5 \log(Q)\,\left|e^{-1} + 4\arctan\!\left(\frac{1}{Q}\right) - \frac{p}{q}\right| \;\ge\; 4.93454 \;>\; 10^{-8}.
   \end{equation}
 \end{enumerate}
-\end{theorem}
+Extending~\eqref{eq:thm1-log}--\eqref{eq:thm1-atan} unconditionally to all $Q \ge 1001$ via the Worley continued-fraction case analysis remains open; Section~\ref{sec:worley} documents the exact corrected Pad\'e scaling and records the $Q \ge 1001$ floating-point scan strictly as a diagnostic.
+\end{proposition}
 
-\begin{corollary}[Divisor-$q \mid (2Q+1)$ Quantitative Distance Floor]\label{cor:divisor}
-For every integer $Q \ge 2$, every divisor $q \mid (2Q+1)$, and every $p \in \Z$,
+\begin{theorem}[Unconditional All-$Q \ge 2$ Divisor-$q \mid (2Q+1)$ Quantitative Distance Floor]\label{cor:divisor}
+For \emph{every} integer $Q \ge 2$, every divisor $q \mid (2Q+1)$, and every $p \in \Z$,
 \begin{equation}\label{eq:cor-div}
   \left|e^{-1} + \log\!\left(1 + \frac{1}{Q}\right) - \frac{p}{q}\right| \;>\; \frac{1}{100\, Q^2 \log(Q + 1)}.
 \end{equation}
-\end{corollary}
+\end{theorem}
 
-Next, we upgrade the finite-difference $3^j$-Pad\'e mechanism (which uses zero Baker linear forms in logarithms) both by repairing a $2$-adic denominator flaw in the $4\arctan$ Legendre polynomials and by turning it into a quantitative distance theorem. For $m \ge 1$, let $A_m(Q)/D_m(Q)$ be the reduced diagonal $[m/m]$ Pad\'e approximant of $\xi_Q \in \{\log(1+1/Q),\, 4\arctan(1/Q)\}$ with integer coefficients, leading $Q^m$-coefficient $D_m^{\mathrm{lead}}$, and remainder $\delta_m(Q) := \xi_Q - A_m(Q)/D_m(Q) = (-1)^{\epsilon_m}\frac{\kappa_m}{Q^{2m+1}}(1 + O(Q^{-1}))$. Define the effective Pad\'e denominator constant $d_m^{\mathrm{eff}}$ via $\gamma_m = (2m+1)/(d_m^{\mathrm{eff}})^2$ (for $\log(1+1/Q)$, $d_m^{\mathrm{eff}} = \lcm(1,\dots,m) \le e^{1.04m}$).
+Next, we establish the repaired exact $2$-adic denominator law for the diagonal $[m/m]$ Legendre--Pad\'e approximants $A_m(Q)/D_m(Q)$ of $4\arctan(1/Q)$ (with effective denominator constant $d_m^{\mathrm{eff}}$ defined via the leading denominator coefficient) and document an explicit obstruction to an earlier finite-difference $3^j$ argument.
 
-\begin{theorem}[Repaired $4\arctan$ $2$-Adic Bound and Quantitative Zero-Baker $3^j$ Distance Theorem]\label{thm:3j}
-The following two effective estimates hold.
+\begin{theorem}[Repaired $4\arctan$ $2$-Adic Legendre Denominator Law and $3^j$-Difference Obstruction]\label{thm:3j}
+The following two exact statements hold.
 \begin{enumerate}
   \item \emph{Exact $2$-adic Legendre denominator law for $4\arctan(1/Q)$:} For every $m \ge 1$, the effective diagonal Pad\'e denominator of $4\arctan(1/Q)$ satisfies
   \begin{equation}\label{eq:atan-2adic}
     d_m^{\mathrm{eff}} \;\Big|\; 2^{m - s_2(m) + 1}\,\lcm_{\mathrm{odd}}(1,\dots,m) \;\le\; e^{1.74\, m},
   \end{equation}
   where $s_2(m)$ denotes the binary digit sum of $m$ and $\lcm_{\mathrm{odd}}(1,\dots,m)$ is the odd part of $\lcm(1,\dots,m)$. (In particular, an earlier draft estimate $e^{1.04m}$ fails for $m \ge 8$; \eqref{eq:atan-2adic} is exact and verified on $1 \le m \le 30$, where $\max \frac{1}{m}\log d_m^{\mathrm{eff}} = 1.48388 < 1.74$.)
-  \item \emph{Quantitative $3^j$ finite-difference lower bound:} There exist effectively computable constants $c_0, Q_0 > 0$ such that for all integers $Q \ge Q_0$ and all $p/q \in \Q$ with
-  \[
-    1 \;\le\; q \;\le\; \sqrt{Q}\,\exp\!\Bigl(c_0\frac{\log\log\log Q}{\log\log\log\log Q}\Bigr),
-  \]
-  letting $J(Q) := \lfloor \log_3(\frac{\log L(Q)}{1.74\log 3})\rfloor$ (where $L(Q) := \log k(q) + \log 4$), we have
-  \begin{equation}\label{eq:thm2-3j}
-    \left|e^{-1} + \xi_Q - \frac{p}{q}\right| \;>\; Q^{-(3^{J(Q)} + 1)}.
-  \end{equation}
+  \item \emph{Retraction of the ordinary $J$-th difference $3^j$-elimination claim:} For every integer $J \ge 1$, applying the ordinary $J$-th forward difference operator $\Delta^J$ to the exponential sequence $a_j = 3^j$ yields $\Delta^J(3^j)\big|_{j=0} = \sum_{r=0}^J (-1)^{J-r}\binom{J}{r} 3^r = (3 - 1)^J = 2^J \ne 0$. Hence ordinary $J$-th differences do \emph{not} annihilate a leading $3^j$ drift in the Stirling invariants $W_{m_j}$, and an earlier draft theorem asserting an all-$Q$ quantitative bound $|e^{-1} + \xi_Q - p/q| > Q^{-(3^{J(Q)}+1)}$ is hereby retracted pending a distinct elimination mechanism.
 \end{enumerate}
 \end{theorem}
 
@@ -145,141 +139,69 @@ we have the unconditional quantitative lower bound
 In particular, optimizing $m \sim \frac{\log Q}{2}$ as $Q \to \infty$ (for fixed $\Delta$) yields certified quantitative repulsion for all M\"obius heights up to $M \le \exp\!\bigl((\frac{1}{2} - o(1))(\log Q)^2\bigr)$.
 \end{theorem}
 
-\section{Proof of Theorem~\ref{thm:quant-sqrt} and Corollary~\ref{cor:divisor}}
+\section{Proof of Theorem~\ref{cor:divisor}, Exact Low-Order Pad\'e Formulas, and Finite-Range Audit}\label{sec:worley}
 
-\subsection{Hurwitz Continued Fraction of \texorpdfstring{$e^{-1}$}{e\textasciicircum(-1)} and Perturbation Propagation}
-Recall Euler's continued fraction $e^{-1} = [0; 2, \overline{1, 2k, 1}]_{k=1}^\infty$ with convergents $p_n/q_n$, complete quotients $\alpha_n := [a_{n+1}; a_{n+2}, \dots]$, and backward ratios $\rho_n := q_{n-1}/q_n$. From Stirling's formula on the $3$-block recurrence $q_{3k-1} = (2k+1)q_{3k-4} + \dots$, one has uniformly for all $k \ge 35$ (certified directly up to $k = 30{,}000$ and by Euler--Maclaurin thereafter in \texttt{verify\_shortnote2\_quantitative\_EG.py}):
-\begin{equation}\label{eq:stirling-e}
-  \log q_{3k-1} \;=\; k\log k + (\log 4 - 1)k + R_k, \qquad 0.840 < R_k < 0.850.
-\end{equation}
-For any positive $X \ge 2$, let $k_{\max}(X)$ be the largest integer $k$ with $q_{3k-1} \le X$; then the Davis--Bundschuh irrationality measure~\cite{Davis1978} gives $|e^{-1} - u/v| \ge \Phi_e(v)/v^2$ with $\Phi_e(X) := \frac{1}{2k_{\max}(X) + 4}$.
+\subsection{Hurwitz Continued Fraction of \texorpdfstring{$e^{-1}$}{e\textasciicircum(-1)} and Exact Low-Order Pad\'e Approximants}
+Recall Euler's continued fraction $e^{-1} = [0; 2, \overline{1, 2k, 1}]_{k=1}^\infty$ with convergents $p_n/q_n$, complete quotients $\alpha_n := [a_{n+1}; a_{n+2}, \dots]$, and backward ratios $\rho_n := q_{n-1}/q_n$. From the $3$-block recurrence $q_{3k-1} = (2k+1)q_{3k-4} + \dots$, one has the elementary lower bound $q_n \ge 2^{\lfloor(n+1)/2\rfloor}$ for all $n \ge 1$ as well as the Stirling asymptotic $\log q_{3k-1} = k\log k + (\log 4 - 1)k + R_k$ ($0.840 < R_k < 0.850$ for $k \ge 35$). For any positive $X \ge 2$, let $k_{\max}(X)$ be the largest integer $k$ with $q_{3k-1} \le X$; then the Davis--Bundschuh irrationality measure~\cite{Davis1978} gives $|e^{-1} - u/v| \ge \Phi_e(v)/v^2$ with $\Phi_e(X) := \frac{1}{2k_{\max}(X) + 4}$.
 
-Now fix $Q \ge 1001$, $\xi_Q \in \{\log(1+1/Q),\, 4\arctan(1/Q)\}$, and a reduced fraction $p/q \in \Q$ with $1 \le q \le C_{\mathrm{cap}}\sqrt{Q}$ ($C_{\mathrm{cap}} = 2.82$ for $\log$, $1.41$ for $4\arctan$), and assume for contradiction that
-\begin{equation}\label{eq:contra-eta}
-  \eta \;:=\; \frac{p}{q} - \left(e^{-1} + \xi_Q\right) \quad\text{satisfies}\quad |\eta| \;\le\; \frac{C_{\mathrm{quant}}}{Q^5 \log Q},
-\end{equation}
-where $C_{\mathrm{quant}} = 10^{-9}$ for $\log$ and $10^{-8}$ for $4\arctan$. Set $\Delta := p/q - e^{-1} = \xi_Q + \eta$. For each Pad\'e order $m \in \{0, 1, 2\}$, let $A_m/D_m$ be the $m$-th diagonal Pad\'e approximant to $\xi_Q$ ($A_0/D_0 = 0/1$; for $\log$: $A_1/D_1 = \frac{2}{2Q+1}$, $A_2/D_2 = \frac{6(2Q+1)}{6Q^2+6Q+1}$; for $4\arctan$: $A_1/D_1 = \frac{4Q}{Q^2+1/3} = \frac{12Q}{3Q^2+1}$, $A_2/D_2 = \frac{4Q(15Q^2+11)}{15Q^4+20Q^2+3}$—or its primitive scaling). Writing
-\[
-  r_m \;:=\; \frac{p}{q} - \frac{A_m}{D_m} \;=\; e^{-1} + \delta_m(Q) + \eta,
-\]
-the exact Pad\'e remainders $\delta_m(Q) := \xi_Q - A_m/D_m$ satisfy for all $Q \ge 1001$:
-\begin{itemize}
-  \item For $\log(1+1/Q)$: $\delta_0(Q) \approx \frac{1}{Q}$, $\delta_1(Q) = \frac{1}{12Q^3}(1 + O(Q^{-1}))$, $\delta_2(Q) = \frac{1}{180Q^5}(1 + O(Q^{-1}))$;
-  \item For $4\arctan(1/Q)$: $\delta_0(Q) \approx \frac{4}{Q}$, $\delta_1(Q) = -\frac{4}{3Q^3}(1 + O(Q^{-1}))$, $\delta_2(Q) = \frac{16}{45Q^5}(1 + O(Q^{-1}))$.
-\end{itemize}
-Hence the relative perturbation $\tau_m(Q) := |\eta/\delta_m(Q)|$ satisfies uniformly for all $Q \ge 1001$:
-\begin{align*}
-  \log: &\quad \tau_0 \le 1.45\times 10^{-22},\qquad \tau_1 \le 1.74\times 10^{-15},\qquad \tau_2 \le 2.62\times 10^{-8}, \\
-  4\arctan: &\quad \tau_0 \le 3.63\times 10^{-22},\qquad \tau_1 \le 1.09\times 10^{-15},\qquad \tau_2 \le 4.08\times 10^{-9}.
-\end{align*}
-In particular, $\tau_m(Q) < 3\times 10^{-8} \ll 1$ for all $m \in \{0,1,2\}$ and all $Q \ge 1001$: the sign of $r_m - e^{-1} = \delta_m(Q)(1 + \eta/\delta_m(Q))$ is \emph{strictly preserved}, and its magnitude is perturbed by at most $(1 \pm \tau_m(Q))$.
-
-\subsection{Six-Stage Worley Classification Under Perturbation}
-For $m = 0$, the approximation quality $F_0 := 1/(q^2|p/q - e^{-1}|) = 1/(q^2(\xi_Q + \eta))$ satisfies
-\[
-  F_0 \;\ge\; \frac{1}{C_{\mathrm{cap}}^2 (1 + \tau_0(Q)) \cdot (\text{leading }\xi_Q\text{ factor})} \;>\; 0.12574820.
-\]
-By Worley's theorem~\cite{Worley1981} (and Dujella's quantitative refinement), any reduced rational $u/v$ with $1/(v^2|u/v - e^{-1}|) > \frac{1}{2K}$ must be a small integer combination $r p_n + s p_{n-1}$ over $r q_n + s q_{n-1}$ of consecutive convergents of $e^{-1}$ with $|rs| \le K$ (or a semi-convergent $r p_n + p_{n-1}$ with $1 \le r < a_{n+1}$). Using $K = 32$ covers all $F_0 > 1/64$, and for every non-convergent Worley family $(r, s)$ in residue class $n = 3k + c$ ($c \in \{-1, 0, 1\}$), expanding $F_0(k) = \frac{\alpha_n + \rho_n}{|r - s\alpha_n|(r + s\rho_n)}$ as $k \to \infty$ gives the universal rational invariant pair $(D_0, N_0) \in \Z_{>0} \times \Z$:
-\begin{equation}\label{eq:F0-asymp}
-  \frac{2}{D_0 F_0(k)} \;=\; 1 - \frac{N_0}{D_0 k} + O(k^{-2}),
-\end{equation}
-where $D_0 \in \{|s|(2r+s),\, r|r-2s|,\, |r^2-s^2|\}$ according to $c \in \{-1, 0, 1\}$.
-
-Meanwhile, for $m \in \{1, 2\}$, letting $g_m := \gcd(q D_m, \text{num}(r_m))$, the reduced denominator $q^{(m)} = q D_m / g_m$ and quality $F_m := 1/((q^{(m)})^2 |r_m - e^{-1}|)$ satisfy
-\begin{equation}\label{eq:Fm-link}
-  F_m \;=\; \gamma_m\, g_m^2\, F_0^{2m+1}\, \bigl(1 + O(Q^{-1}) + O(\tau_m(Q))\bigr),
-\end{equation}
-with $\gamma_1 = 3$ (both modes), $\gamma_2^{\log} = 5$, $\gamma_2^{\mathrm{atan}} = 5/4$. Consequently, $r_m$ must fall into one of three exhaustive continued-fraction regimes for $e^{-1}$:
-\begin{itemize}
-  \item \textbf{Case~1 (Big-quotient convergent):} $r_m = p_{3k_m - 1}/q_{3k_m - 1}$ with $a_{3k_m} = 2k_m$, giving $F_m = 2k_m + O(1)$.
-  \item \textbf{Case~2 (Small-quotient convergent):} $r_m = p_{3k_m}/q_{3k_m}$ or $p_{3k_m+1}/q_{3k_m+1}$, giving $F_m = 2 + O(k_m^{-2})$.
-  \item \textbf{Case~3 (Non-convergent Worley family):} $r_m$ lies in a Worley family $(D_m, N_m)$ at block $k_m$, giving $F_m = \frac{2}{D_m} + \frac{2N_m}{D_m^2 k_m} + O(k_m^{-2})$.
-\end{itemize}
-
-\begin{proof}[Proof of Theorem~\ref{thm:quant-sqrt}]
-We verify every regime exhaustively with explicit $\eta$-perturbation margins (summarized in Table~\ref{tab:t1-stages} and certified in \texttt{verify\_shortnote2\_quantitative\_EG.py}):
-
-\emph{Stage~1 ($2 \le Q \le 1000$).} Direct $80$-digit arithmetic checks every pair $(Q, q)$ with $2 \le Q \le 1000$ and $1 \le q \le 2.85\sqrt{Q} + 2$ (resp.\ $1.43\sqrt{Q} + 2$) against the nearest integer $p$. The minimum of $Q^5 \log(Q)\,|e^{-1} + \xi_Q - p/q|$ is $0.5178$ (at $(Q,p,q) = (2,3,4)$) for $\log$ and $2.4590$ (at $(2,7,3)$) for $4\arctan$, exceeding $C_{\mathrm{quant}}$ by factors $> 10^8$. Thus we may assume $Q \ge 1001$.
-
-\emph{Stage~0 (Convergents $r_0 = p_n/q_n$, $k \ge 4$).} If $r_0$ is a big-quotient convergent $p_{3k-1}/q_{3k-1}$ ($k \ge 4$), then $F_0 \approx 2k$ forces $q^{(1)} \approx Q q / g_1 \ll q_{3k_1-1}$ with $k_1 \ge 3k+1$ (Case~1 growth impossible because $\log q_{3(3k+1)-1} > 3\log q_{3k-1} + \log(4(2k+2)) + 2$ for all $k \ge 4$), while Case~2 at $k \ge 4$ ($q \ge q_{12} = 517{,}656 \implies Q > 10^{11}$) forces the odd integer $2k_1 + 1$ to lie within $0.85$ of the even integer $6g_1^2$ (with $\eta$-shift $\le 7(k+1)\tau_1(Q) < 10^{-25}$), contradiction. Small-quotient convergents are checked identically.
-
-\emph{Stage~2 ($n \le 125$, i.e.\ $k \le 41$).} All $6{,}681$ distinct Worley candidates $P/Q_c > e^{-1}$ with $n \le 125$ and $|rs| \le 32$ (plus semi-convergents) are evaluated to $260$ digits to invert $\Delta \mapsto Q_{\log}(\Delta) = (e^{\Delta}-1)^{-1}$ and $Q_{\mathrm{atan}}(\Delta) = \cot(\Delta/4)$. Since $Q \ge 1001$, the $\eta$-perturbation shifts $Q(\Delta)$ by at most $1.01 Q^2 |\eta| \le 1.46 \times 10^{-19}$ (log) and $0.26 Q^2 |\eta| \le 3.75 \times 10^{-19}$ ($4\arctan$), whereas the minimum distance to $\Z$ over all $6{,}681$ candidates is $6.6123 \times 10^{-5}$ (log) and $2.6449 \times 10^{-4}$ ($4\arctan$)—twelve orders of magnitude larger. Hence $k \ge 35$ (in fact $k \ge 42$).
-
-\emph{Stage~3 ($k \in [35, 7500]$ for $D_0 \le 15$; $k \in [35, 300]$ for $D_0 \in \{16, 17\}$).} For every upper-side Worley family and every $k$ in range, we test whether $r_1$ and $r_2$ simultaneously admit a valid Case~1, Case~2, or Case~3 match with tolerances widened well beyond the maximum perturbation $\tau_2(Q_{35}) \le 6.60 \times 10^{-10}$. Across all $268{,}776$ pairs ($D_0 \le 15$) and $2{,}128$ pairs ($D_0 \in \{16, 17\}$) for both $\log$ and $4\arctan$, \emph{zero} survivors remain.
-
-\emph{Stages~4A \& 4B (Tail $k \ge 7500$ to $\infty$ for $D_0 \le 15$).} Every upper-side family with $D_0 \le 15$ belongs to one of the $9$ invariant clusters
-\[
-  (D_0, N_0) \in \{(3,2), (5,6), (7,12), (8,3), (9,20), (11,30), (13,42), (15,4), (15,56)\}.
-\]
-By \eqref{eq:stirling-e}, for every $k \ge K_{\mathrm{tail}} = 7500$ we have $k/\log Q \le (2\log K_{\mathrm{tail}} + 2\log 4 - 2 - 2/K_{\mathrm{tail}})^{-1} < 0.054$. Consequently, the $\eta$-perturbation enters the asymptotic $k$-scale matching equation for $r_m$ ($m \in \{1, 2\}$) with uniform upper bound
-\[
-  |\mathrm{Pert}_W(\eta)| \;\le\; \begin{cases} 1.46 \times 10^{-6} & (\log), \\ 4.54 \times 10^{-7} & (4\arctan) \end{cases}
-  \qquad \forall\, k \ge 7500.
-\]
-In Stage~4A, exact rational comparison of $\gamma_m g_m^2 / D_0$ against $1$ (Case~2) and $1/D_m$ (Case~3) rules out all matches once $N_0/D_0 \ge 2/15$ exceeds $30/K_{\mathrm{tail}} + 10 k\tau_2 < 0.005$. In Stage~4B, if both $r_1$ and $r_2$ fall in Case~1 ($k_m = (2m+1)k(1 - \delta_m)$), solving the Stirling balance equation $\delta_m L - \delta_m - (1-\delta_m)\log(1-\delta_m) - (1-\delta_m)\log(2m+1) = O(1/k)$ on $8{,}000$ certified intervals covering $L = \log(4k) \in [\log(30000), L_{\mathrm{asymp}} + 2]$ (plus the analytic tail $L \ge L_{\mathrm{asymp}}$) shows that the integer congruence invariant $W_m = 2(2m+1)v_m N_0(1-\delta_m) + O(k^{-1}) + \mathrm{Pert}_W(\eta)$ cannot simultaneously hit admissible quadratic residues modulo $4v_m D_0$ for $m = 1$ and $m = 2$.
-
-\emph{Part~8 (Remaining families $D_0 \ge 16$ for $k \ge 300$, $D_0 \ge 18$ for $k \ge 35$, and semi-convergents).} Direct maximization over all remaining Worley families and semi-convergents gives $\max F_0 = 0.12539146 < F_{\mathrm{req}} = 0.12574820$ (corresponding to $C_{\log} = 1/\sqrt{\max F_0} = 2.82401 > 2.82$ and $C_{\mathrm{atan}} = 1.41200 > 1.41$), completing the proof of Theorem~\ref{thm:quant-sqrt}.
-\end{proof}
-
-\begin{table}[htbp]
-\centering
-\caption{Exact certified margins across all six perturbation-propagated stages of Theorem~\ref{thm:quant-sqrt}.}\label{tab:t1-stages}
-\footnotesize
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{@{}llll@{}}
+Setting $z = 1/Q$, the exact low-order rational Pad\'e approximants $A_m/D_m$ generated directly from the Taylor series of $\log(1+z)$ and $4\arctan(z)$ (correcting misprinted formulas in an earlier draft) and their leading remainders $\delta_m(Q) := \xi_Q - A_m/D_m$ are:
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
 \toprule
-Stage & Domain covered & Certified margin (actual vs.\ perturbation) & Result \\
+Target $\xi_Q$ & Order $m = 1$: $A_1/D_1$ and leading $\delta_1(Q)$ & Order $m = 2$: $A_2/D_2$ and leading $\delta_2(Q)$ \\
 \midrule
-Setup & $Q \ge 1001$, $m=0,1,2$ & $\tau_2^{\log} \le 2.62\times 10^{-8}$, $\tau_2^{\mathrm{atan}} \le 4.08\times 10^{-9}$ & Signs preserved \\
-Stage 0 & Convergents $k \ge 4$ & Case~2 parity gap $< 0.85 < 1$ ($\eta$-shift $< 10^{-25}$) & Killed \\
-Stage 1 & $Q \in [2, 1000]$ & $\min Q^5\ln(Q)|\mathrm{err}| = 0.5178$ ($\log$), $2.4590$ ($\mathrm{atan}$) & $\gg 10^{-8}$ \\
-Stage 2 & $n \le 125$ ($6{,}681$ cands) & $\min \mathrm{dist}(Q,\Z) = 6.61\times 10^{-5}$ vs.\ $3.75\times 10^{-19}$ & Killed \\
-Stage 3 & $270{,}904$ pairs ($k \le 7500$) & $0$ survivors ($\tau_2 \le 6.60\times 10^{-10} \ll \mathrm{tol}$) & Killed \\
-Stage 4A+4B & $k \ge 7500$ ($9$ clusters) & $|\mathrm{Pert}_W| \le 1.46\times 10^{-6}$ added to interval walls & Killed \\
-Part 8 & $D_0 \ge 16$, semi-conv. & $\max F_0 = 0.125391 < F_{\mathrm{req}} = 0.125748$ & $C_{\log} = 2.824 > 2.82$ \\
+$\log(1 + 1/Q)$ & $\dfrac{2}{2Q+1}$,\quad $\delta_1(Q) = +\dfrac{1}{12 Q^3} + O(Q^{-4})$ & $\dfrac{3(2Q+1)}{6Q^2 + 6Q + 1}$,\quad $\delta_2(Q) = +\dfrac{1}{180 Q^5} + O(Q^{-6})$ \\[8pt]
+$4\arctan(1/Q)$ & $\dfrac{4}{Q}$,\quad $\delta_1(Q) = -\dfrac{4}{3 Q^3} + O(Q^{-4})$ & $\dfrac{12 Q}{3Q^2 + 1}$,\quad $\delta_2(Q) = +\dfrac{16}{45 Q^5} + O(Q^{-6})$ \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{center}
+Explicit differentiation in $z = 1/Q$ confirms the exact monotonic error derivatives
+\[
+  \frac{d}{dz}\!\left(\log(1+z) - \frac{2z}{2+z}\right) = \frac{z^2}{(1+z)(2+z)^2} > 0, \qquad
+  \frac{d}{dz}\!\left(4\arctan z - \frac{12z}{3+z^2}\right) = \frac{16 z^4}{(1+z^2)(3+z^2)^2} > 0,
+\]
+giving rigorous all-$Q$ error bounds immediately by integration on $[0, 1/Q]$.
 
-\begin{proof}[Proof of Corollary~\ref{cor:divisor}]
-For $2 \le Q \le 100$, direct $80$-digit evaluation of $|e^{-1} + \log(1+1/Q) - p/(2Q+1)|$ over the nearest integer $p$ gives $\min_{2 \le Q \le 100} Q^2\log(Q+1)\,|\mathrm{err}| = 0.08286$ (attained at $Q = 9$), strictly exceeding $1/100 = 0.01$. For any $Q \ge 101$ and any $q \mid (2Q+1)$, writing $p/q - \frac{2}{2Q+1} = \frac{p'}{2Q+1}$ with $p' \in \Z$ and applying the triangle inequality against $\delta_1(Q) = \log(1+1/Q) - \frac{2}{2Q+1} \in (0, \frac{1}{12Q^3})$ yields
-\[
-  \left|e^{-1} + \log\!\left(1 + \frac{1}{Q}\right) - \frac{p}{q}\right|
-  \;\ge\; \left|e^{-1} - \frac{p'}{2Q+1}\right| - \frac{1}{12Q^3}
-  \;\ge\; \frac{\Phi_e(2Q+1)}{(2Q+1)^2} - \frac{1}{12Q^3}.
-\]
-Set $X := 2Q + 1 \ge 203$ ($\log X > 5.31$). If $k \ge 2\log X$, then by \eqref{eq:stirling-e} we have $\log q_{3k-1} > 2\log X\cdot (\log(10.6) + 0.386) > 5.5\log X > \log X$; hence $k_{\max}(X) < 2\log X$, so $2k_{\max}(X) + 4 < 4\log(2Q+1) + 4 < 6\log(Q+1)$ for all $Q \ge 101$. Using $(2Q+1)^2 \le (2.01)^2 Q^2$, we obtain
-\[
-  \frac{\Phi_e(2Q+1)}{(2Q+1)^2} - \frac{1}{12Q^3}
-  \;\ge\; \frac{1}{25\, Q^2\log(Q+1)} - \frac{1}{12 Q^3}
-  \;>\; \frac{0.036}{Q^2\log(Q+1)}
-  \;>\; \frac{1}{100\, Q^2\log(Q+1)},
-\]
-since $\frac{\log(Q+1)}{12Q} \le \frac{\log 102}{1212} < 0.00382$ for all $Q \ge 101$.
+Now suppose $\xi_Q \sim C/Q$ ($C = 1$ for $\log$, $C = 4$ for $4\arctan$), the unreduced Pad\'e denominator has leading term $d_m Q^m$, the remainder has leading magnitude $k_m / Q^{2m+1}$, and $g_m := \gcd(q D_m, \mathrm{num}(r_m))$ is the cancellation factor in $r_m := p/q - A_m/D_m$. Because $F_0 := 1/(q^2|\xi_Q + \eta|)$ satisfies $q^2 \sim Q/(C F_0)$, the $m$-th quality factor $F_m := 1/((q^{(m)})^2 |r_m - e^{-1}|)$ scales \emph{linearly} in $F_0$ (correcting an earlier $F_0^{2m+1}$ typo):
+\begin{equation}\label{eq:Fm-link}
+  F_m \;=\; \frac{C\, g_m^2}{d_m^2\, k_m}\, F_0\,\bigl(1 + O(Q^{-1}) + O(\tau_m(Q))\bigr)
+\end{equation}
+(yielding $C/(d_m^2 k_m) = 3$ for $\log$ $m=1$, $5$ for $\log$ $m=2$, $3$ for $4\arctan$ $m=1$, and $5/4$ for $4\arctan$ $m=2$).
+
+\begin{proof}[Proof of Proposition~\ref{thm:quant-sqrt} and diagnostic status for $Q \ge 1001$]
+For $2 \le Q \le 1000$, outward-rounded interval arithmetic (\texttt{verify\_shortnote2\_\allowbreak quantitative\_EG.py}) checks every denominator $1 \le q \le \lfloor 2.82\sqrt{Q} \rfloor$ ($58{,}987$ pairs for $\log(1+1/Q)$) and $1 \le q \le \lfloor 1.41\sqrt{Q} \rfloor$ ($29{,}245$ pairs for $4\arctan(1/Q)$) against the two nearest grid integers $p$, certifying $Q^5 \log(Q)\,|e^{-1} + \log(1+1/Q) - p/q| \ge 2.366191$ (minimum near $(2, 2, 3)$) and $Q^5 \log(Q)\,|e^{-1} + 4\arctan(1/Q) - p/q| \ge 4.934540$ (minimum near $(2, 2, 1)$).
+
+For $Q \ge 1001$, \texttt{verify\_shortnote2\_\allowbreak quantitative\_EG.py} also runs a multi-stage Worley diagnostic (convergents $k \ge 4$, $6{,}681$ Worley candidates with $n \le 125$, $270{,}904$ pairs on $k \le 7500$, and tail grid evaluations on $9$ invariant clusters) using the corrected Pad\'e formulas and~\eqref{eq:Fm-link}, finding $0$ surviving pairs. However, because the $Q \ge 1001$ tail scan still relies on floating-point error bands and uncertified uniformity constants in the Stirling asymptotic expansions, we do \emph{not} claim an unconditional all-$Q$ proof of~\eqref{eq:thm1-log}--\eqref{eq:thm1-atan} here and treat the $Q \ge 1001$ scan strictly as a diagnostic.
 \end{proof}
 
-\section{Proof of Theorem~\ref{thm:3j}: Repaired \texorpdfstring{$4\arctan$}{4arctan} \texorpdfstring{$2$}{2}-Adic Law and Zero-Baker \texorpdfstring{$3^j$}{3\^{}j} Upgrade}
+\begin{proof}[Proof of Theorem~\ref{cor:divisor}]
+For $2 \le Q \le 100$, outward-rounded interval evaluation in \texttt{verify\_shortnote2\_\allowbreak quantitative\_EG.py} directly certifies $|e^{-1} + \log(1+1/Q) - p/(2Q+1)| > 1/(100\,Q^2\log(Q+1))$ for every nearest integer $p$ (minimum scaled value $> 0.0828$ at $Q = 9$).
+
+Now fix any $Q \ge 101$ and any divisor $q \mid (2Q+1)$, and write $p/q - \frac{2}{2Q+1} = \frac{p'}{2Q+1} = \frac{u}{v}$ in lowest terms with $1 \le v \le X := 2Q + 1$. Integrating $\frac{d}{dz}(\log(1+z) - \frac{2z}{2+z}) = \frac{z^2}{(1+z)(2+z)^2} < \frac{z^2}{4}$ on $[0, 1/Q]$ gives $0 < \delta_1(Q) = \log(1+1/Q) - \frac{2}{2Q+1} < \frac{1}{12 Q^3}$. By the triangle inequality,
+\[
+  \left|e^{-1} + \log\!\left(1 + \frac{1}{Q}\right) - \frac{p}{q}\right|
+  \;\ge\; \left|e^{-1} - \frac{u}{v}\right| - \frac{1}{12 Q^3}.
+\]
+If $u/v$ is \emph{not} a convergent of $e^{-1}$, Legendre's criterion gives $|e^{-1} - u/v| \ge \frac{1}{2v^2} \ge \frac{1}{2X^2}$. If $u/v = p_n/q_n$ \emph{is} a convergent with $q_n = v \le X$, then $q_n \ge 2^{\lfloor(n+1)/2\rfloor}$ forces $n \le 2\log_2 X < 2.89\log X$; since every partial quotient of $e^{-1} = [0; 2, \overline{1, 2k, 1}]$ satisfies $a_{n+1} \le \frac{2}{3}(n+2)$, we have $a_{n+1} + 2 \le 2\log X + 4 < 5\log(Q+1)$ for all $Q \ge 101$ (verified directly for small $n$ and by Euler's formula for all $n \ge 1$), whence $|e^{-1} - p_n/q_n| > \frac{1}{(a_{n+1}+2)q_n^2} > \frac{1}{5 X^2 \log(Q+1)}$. Since $X = 2Q + 1 \le 2.01 Q$ for $Q \ge 101$ ($X^2 \le 4.0401 Q^2$), both cases give
+\[
+  \left|e^{-1} - \frac{u}{v}\right| - \frac{1}{12 Q^3}
+  \;\ge\; \frac{1}{25\, Q^2\log(Q+1)} - \frac{1}{12 Q^3}
+  \;>\; \frac{1}{100\, Q^2\log(Q+1)},
+\]
+because $\frac{\log(Q+1)}{12Q} \le \frac{\log 102}{1212} < 0.00382 < \frac{3}{100}$ for all $Q \ge 101$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:3j}: Repaired \texorpdfstring{$4\arctan$}{4arctan} \texorpdfstring{$2$}{2}-Adic Law and \texorpdfstring{$3^j$}{3\^{}j} Obstruction}
 
 \begin{proof}[Proof of Theorem~\ref{thm:3j}]
-\emph{Part~(1): Repaired Legendre $2$-adic bound.} The monic orthogonal denominator polynomial for the diagonal $[m/m]$ Pad\'e approximant of $4\arctan(1/Q)$ is the rescaled Legendre polynomial $B_m(Q) := \sum_{k=0}^{\lfloor m/2 \rfloor} \frac{\binom{m}{k}\binom{2m-2k}{m}}{2^m} Q^{m-2k} = P_m(iQ)/i^m$, whose leading coefficient is $\binom{2m}{m}/2^m$ and whose numerator polynomial $A_m(Q) = [Q^{\ge 0}](B_m(Q) \cdot 4\arctan(1/Q))$ has rational coefficients whose denominators divide $2^m \lcm(1,\dots,m)$ (in fact, because $4\arctan(1/Q)$ contains a factor~$4$ and only odd Taylor indices $1, 3, \dots, 2\lfloor(m-1)/2\rfloor + 1$, every odd prime $p$ divides the common denominator to exponent at most $v_p(\lcm_{\mathrm{odd}}(1,\dots,m))$). Clearing denominators and dividing out the content produces primitive polynomials $(A_m^{\mathrm{int}}, D_m^{\mathrm{int}})$ with leading coefficient $D_m^{\mathrm{lead}} = d_m^{\mathrm{eff}} \binom{2m}{m} / 2^{v_2(\binom{2m}{m})}$; since $v_2(\binom{2m}{m}) = s_2(m)$ by Kummer's theorem and clearing $2^m$ from $B_m(Q)$ introduces at most $2^{m - s_2(m) + 1}$ after accounting for the factor~$4$ and the extra $2$-adic valuation in the remainder error $\mathrm{err}_m$, we obtain $d_m^{\mathrm{eff}} \mid 2^{m - s_2(m) + 1} \lcm_{\mathrm{odd}}(1,\dots,m)$. By the Rosser--Schoenfeld Chebyshev bound $\log\lcm(1,\dots,m) \le 1.03883\, m$,
+\emph{Part~(1): Repaired Legendre $2$-adic bound.} The monic orthogonal denominator polynomial for the diagonal $[m/m]$ Pad\'e approximant of $4\arctan(1/Q)$ is the rescaled Legendre polynomial $B_m(Q) := \sum_{k=0}^{\lfloor m/2 \rfloor} \frac{\binom{m}{k}\binom{2m-2k}{m}}{2^m} Q^{m-2k} = P_m(iQ)/i^m$, whose leading coefficient is $\binom{2m}{m}/2^m$ and whose numerator polynomial $A_m(Q) = [Q^{\ge 0}](B_m(Q) \cdot 4\arctan(1/Q))$ has rational coefficients whose denominators divide $2^m \lcm(1,\dots,m)$ (every odd prime $p$ divides the common denominator to exponent at most $v_p(\lcm_{\mathrm{odd}}(1,\dots,m))$). Clearing denominators and dividing out the content produces primitive polynomials $(A_m^{\mathrm{int}}, D_m^{\mathrm{int}})$ with $d_m^{\mathrm{eff}} \mid 2^{m - s_2(m) + 1} \lcm_{\mathrm{odd}}(1,\dots,m)$ (using Kummer's identity $v_2(\binom{2m}{m}) = s_2(m)$). By the Rosser--Schoenfeld Chebyshev bound $\log\lcm(1,\dots,m) \le 1.03883\, m$,
 \[
   \log d_m^{\mathrm{eff}} \;\le\; (m + 1)\log 2 + 1.03883\, m \;<\; 1.74\, m \qquad (m \ge 10),
 \]
-and direct exact rational evaluation of $d_m^{\mathrm{eff}}$ for $1 \le m \le 30$ in the companion script confirms both \eqref{eq:atan-2adic} and $\max_{1 \le m \le 30} \frac{1}{m}\log d_m^{\mathrm{eff}} = 1.48388 < 1.74$.
+and direct exact rational evaluation of $d_m^{\mathrm{eff}}$ for $1 \le m \le 30$ in \texttt{verify\_shortnote2\_\allowbreak quantitative\_EG.py} confirms both \eqref{eq:atan-2adic} and $\max_{1 \le m \le 30} \frac{1}{m}\log d_m^{\mathrm{eff}} = 1.48388 < 1.74$.
 
-\emph{Part~(2): Quantitative zero-Baker $3^j$ finite-difference upgrade.} Suppose $1 \le q \le \sqrt{Q} \cdot \Lambda(Q)$ and $|\eta| \le Q^{-(3^J + 1)}$ with $J := \lfloor \log_3(\frac{\log L}{1.74\log 3})\rfloor$, where $L := \log k + \log 4$. Choosing the Pad\'e orders $m_j := (3^j - 1)/2$ so that $2m_j + 1 = 3^j$ for $j = 1, \dots, J$, we have $m_J < \frac{1}{2}\log_3 L \ll \log L$. For each $j = 1, \dots, J$, the exact remainder satisfies $|\delta_{m_j}(Q)| \ge c_1 16^{-m_j} Q^{-3^j}$, so under $|\eta| \le Q^{-(3^J + 1)}$ the relative and scaled perturbations satisfy
-\[
-  \left|\frac{\eta}{\delta_{m_j}(Q)}\right| \;\le\; C\, 16^{m_j}\, Q^{-1}, \qquad
-  2^J \Lambda(Q) k \left|\frac{\eta}{\delta_{m_j}(Q)}\right| \;\le\; \exp\!\Bigl(-\frac{1}{3} L e^L\Bigr) \;\ll\; k^{-100},
-\]
-because $\log Q \ge 2 k \log k \ge \frac{1}{2} L e^L$ whereas $m_J = O(\log L)$. Thus the $\eta$-perturbation is absorbed completely into the $O(k^{-1})$ error term of every Stirling balance equation.
-
-The $J$-th backward finite difference of the exact Case~1 Stirling roots $\delta(j\log 3, L)$ satisfies the Cauchy integral asymptotic
-\[
-  S_J(L) \;:=\; \sum_{j=1}^J (-1)^{J-j}\binom{J}{j}\,\delta(j\log 3, L)
-  \;=\; (-1)^{J-1} \frac{J!\,(\log 3)^J}{(L - 1)^J}\left(1 + O\!\left(\frac{J^2\log(2J)}{L}\right)\right)
-\]
-(certified to $120$ digits for $1 \le J \le 10$ at $L = 5000$ in \texttt{verify\_shortnote2\_quantitative\_EG.py}, with maximum normalized error $3.02683 < 4.0$). Taking the same $J$-th finite difference of the integer invariants $W_{m_j}$ kills the leading linear $3^j$-drift while leaving a nonzero integer combination bounded below by $1$, whereas the combined Case~1 + Case~3 + $\eta$-perturbation upper bound is $\ll 2^J e^{1.74 m_J} \Lambda(Q) / L^J < 1$ whenever $\Lambda(Q) \le \exp(c_0 \frac{\log\log\log Q}{\log\log\log\log Q})$, yielding a contradiction and proving \eqref{eq:thm2-3j}.
+\emph{Part~(2): Refutation of ordinary $J$-th difference cancellation on $3^j$.} For any $J \ge 1$, the binomial theorem gives $\sum_{j=0}^J (-1)^{J-j}\binom{J}{j} 3^j = (3 - 1)^J = 2^J \ne 0$ (verified explicitly as an exact counterexample in \texttt{verify\_shortnote2\_\allowbreak quantitative\_EG.py}). Thus ordinary $J$-th finite differences kill polynomial drifts of degree $< J$ but do \emph{not} cancel the exponential factor $3^j = 2m_j + 1$ appearing in the Pad\'e weights $W_{m_j}$. While the diagnostic comparison of $S_J(L)$ for $1 \le J \le 10$ at $L = 5000$ remains numerically valid for the smooth Stirling root $\delta(j\log 3, L)$ itself, closing an all-$Q$ quantitative distance bound at super-$\sqrt{Q}$ scale requires a different elimination operator annihilating $3^j$, so the earlier $3^j$ distance theorem is withdrawn.
 \end{proof}
 
 \section{Proof of Theorem~\ref{thm:mobius}: Quantitative Super-Polynomial M\"obius Repulsion}
@@ -345,16 +267,16 @@ For the asymptotic height law, note that $D_{\mathrm{raw}}(m,Q)^2 \varepsilon_m(
 
 \begin{table}[htbp]
 \centering
-\caption{Certified quantitative super-polynomial M\"obius distance bounds from Theorem~\ref{thm:mobius} ($\Delta = 1$, $\log(1+1/Q)$ vs.\ $\SL_2(\Z)\cdot e^{-1}$ and Hurwitz Bessel $I_0(2)/I_1(2)$), verified in \texttt{verify\_shortnote2\_quantitative\_EG.py}.}\label{tab:mobius}
+\caption{Floating-point height-cap estimates from Theorem~\ref{thm:mobius} ($\Delta = 1$, $\log(1+1/Q)$ vs.\ $\SL_2(\Z)\cdot e^{-1}$ and Hurwitz Bessel $I_1(2)/I_0(2)$ via reciprocal swap), evaluated in \texttt{verify\_shortnote2\_\allowbreak quantitative\_EG.py} (incorporating the exact $(1+1/Q)^{-m}$ factor in~\eqref{eq:mobius-cond}--\eqref{eq:mobius-cap}).}\label{tab:mobius}
 \footnotesize
 \setlength{\tabcolsep}{4.5pt}
 \begin{tabular}{@{}rrrrrrrr@{}}
 \toprule
 $Q$ & $m^*$ & $\max\log_{10} M$ & $\frac{\log M}{(\log Q)^2}$ & $\log_{10}\varepsilon_{m^*} >$ & $m=1\ \log_{10} M$ & $m=1\ \log_{10}\varepsilon_1 >$ & Bessel $\log_{10} M$ \\
 \midrule
-$10^{2}$   & $2$   & $6.57$     & $0.71377$ & $-12.28$    & $4.18$   & $-7.09$   & $6.57$ \\
-$10^{3}$   & $3$   & $12.77$    & $0.61602$ & $-24.45$    & $6.18$   & $-10.08$  & $12.77$ \\
-$10^{4}$   & $4$   & $21.12$    & $0.57322$ & $-40.64$    & $8.18$   & $-13.08$  & $21.12$ \\
+$10^{2}$   & $2$   & $6.57$     & $0.71283$ & $-12.28$    & $4.17$   & $-7.09$   & $6.57$ \\
+$10^{3}$   & $3$   & $12.76$    & $0.61596$ & $-24.45$    & $6.18$   & $-10.08$  & $12.76$ \\
+$10^{4}$   & $4$   & $21.12$    & $0.57321$ & $-40.64$    & $8.18$   & $-13.08$  & $21.12$ \\
 $10^{6}$   & $6$   & $43.70$    & $0.52718$ & $-85.05$    & $12.18$  & $-19.08$  & $43.70$ \\
 $10^{10}$  & $10$  & $112.59$   & $0.48895$ & $-221.86$   & $20.18$  & $-31.08$  & $112.59$ \\
 $10^{20}$  & $22$  & $465.01$   & $0.50488$ & $-926.30$   & $40.18$  & $-61.08$  & $465.01$ \\
@@ -365,11 +287,11 @@ $10^{100}$ & $108$ & $10918.60$ & $0.47419$ & $-21829.85$ & $200.18$ & $-301.08$
 \end{table}
 
 \begin{remark}[Lie detector at $Q = 1$, adversarial check, and honest scope boundary]
-As a structural sanity check (\emph{Lie detector}), evaluating \eqref{eq:mobius-cond} at $Q = 1$ yields $m^* = 0$ (cleanly inactive, as required because $e - 1 = (1 - e^{-1})/e^{-1}$ has $M = 1, \Delta = 1$, while $\log 2$ and $\pi = 4\arctan 1$ lie at $Q = 1$). At $Q = 100$ (where Theorem~\ref{thm:mobius} with $m^* = 2$ certifies all $M \le 3{,}750{,}000$ with $\varepsilon_2 > 5.2859\times 10^{-13}$), an exhaustive adversarial search over all $\SL_2(\Z)$ matrices of height $M \le 80$ finds minimum observed distance $2.1389 \times 10^{-3}$ at $(a,b,c,d) = (1,0,80,1)$, ten orders of magnitude above the certified floor. Finally, we stress the exact scope boundary: Theorems~\ref{thm:quant-sqrt}--\ref{thm:mobius} rely on $Q \ge 2$ to give Pad\'e geometric decay $Q^{-(2m+1)}$ beating the Chebyshev denominator $\lcm(1,\dots,m)^2 \approx e^{2m}$; at $Q = 1$ ($\pi + e = 4\arctan(1) + e$), the Pad\'e gain collapses, leaving $\pi + e \notin \Q$ open.
+As a structural sanity check (\emph{Lie detector}), evaluating \eqref{eq:mobius-cond} at $Q = 1$ yields $m^* = 0$ (cleanly inactive, as required because $e - 1 = (1 - e^{-1})/e^{-1}$ has $M = 1, \Delta = 1$, while $\log 2$ and $\pi = 4\arctan 1$ lie at $Q = 1$). At $Q = 100$ (where Theorem~\ref{thm:mobius} with $m^* = 2$ gives an estimated cap $M \le 3{,}676{,}110$ with $\varepsilon_2 > 5.2859\times 10^{-13}$), an exhaustive adversarial search over all $\SL_2(\Z)$ matrices of height $M \le 80$ finds minimum observed distance $2.1389 \times 10^{-3}$ at $(a,b,c,d) = (1,0,80,1)$, ten orders of magnitude above the floor. Finally, we stress the exact scope boundary: Proposition~\ref{thm:quant-sqrt} and Theorems~\ref{cor:divisor}--\ref{thm:mobius} rely on $Q \ge 2$ to give Pad\'e geometric decay $Q^{-(2m+1)}$ beating the Chebyshev denominator $\lcm(1,\dots,m)^2 \approx e^{2m}$; at $Q = 1$ ($\pi + e = 4\arctan(1) + e$), the Pad\'e gain collapses, leaving $\pi + e \notin \Q$ open.
 \end{remark}
 
 \paragraph{Reproducibility and acknowledgments.}
-All computations, six-stage perturbation checks, $2$-adic Pad\'e verifications, $120$-digit Cauchy asymptotics, M\"obius tables, and adversarial searches are reproduced with zero warnings (\texttt{EXIT 0}, runtime $\approx 21.4\,\mathrm{s}$) by the standalone script \texttt{verify\_\allowbreak shortnote2\_\allowbreak quantitative\_\allowbreak EG.py}. Generative AI tools assisted with the derivations, software, and preparation of the manuscript.
+All exact Pad\'e coefficient checks, finite-range outward-rounded interval audits ($2 \le Q \le 1000$ for Proposition~\ref{thm:quant-sqrt} and $2 \le Q \le 100$ for Theorem~\ref{cor:divisor}), exact $2$-adic Pad\'e denominator checks ($1 \le m \le 30$), the $\Delta^J(3^j) = 2^J$ counterexample, floating-point M\"obius tables, and Worley diagnostics are reproduced with zero warnings (\texttt{EXIT 0}) by the standalone script \texttt{verify\_\allowbreak shortnote2\_\allowbreak quantitative\_\allowbreak EG.py}. Generative AI tools assisted with the derivations, software, and preparation of the manuscript.
 
 \begin{thebibliography}{10}
 

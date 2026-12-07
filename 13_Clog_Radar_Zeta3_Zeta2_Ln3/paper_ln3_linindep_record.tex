@@ -100,11 +100,11 @@ with $\alpha_2^{\star} := 4 - \sum_{k=1}^{9} U_2(P_k)\alpha_k \ge 0$, then the p
 \[
 R_n(x) = \sum_{i=1}^{n+1} a_i \left(\frac{1}{x^i} + \frac{1}{(70-x)^i}\right) + \sum_{j=0}^{n-2} b_j x^j
 \]
-satisfies $v_7(a_i) \ge i-2$, $v_5(a_i) \ge i-2$, $v_3(a_i) \ge i-1$, and $v_2(a_i) \ge 3i - 4 - \alpha_2^{\star} n$ for all $1 \le i \le n+1$. Hence multiplying the two integrals
+satisfies $v_7(a_i) \ge i-2$, $v_5(a_i) \ge i-2$, $v_3(a_i) \ge i-1$, and $v_2(a_i) \ge 3i - 4 - \alpha_2^{\star} n$ for all $1 \le i \le n+1$. Hence, exactly as in~\cite[Lemma~4]{BLS2018}, multiplying the two integrals
 \[
 I_{1,n} = \int_{35}^{40} R_n(x)\,dx, \qquad I_{2,n} = \int_{40}^{42} R_n(x)\,dx
 \]
-by $M_n = 2^{\lfloor \alpha_2^{\star} n \rfloor} D_{n}$ clears all denominators of the rational parts while keeping the coefficients of $\ln(4/3)$ and $\ln(9/8)$ integral.
+by $M_n := 70 \cdot 2^{\lfloor \alpha_2^{\star} n \rfloor} D_{n}$ (where the fixed factor $70 = 2 \cdot 5 \cdot 7$ clears the constant offsets $i-2$ at $p \in \{5,7\}$ and $3i-4$ at $p = 2$, while contributing $o(1)$ to $\frac{1}{n}\ln M_n$) clears all denominators of the rational parts while keeping the coefficients of $\ln(4/3)$ and $\ln(9/8)$ integral.
 
 To explore beyond the $8$-polynomial basis of~\cite{BLS2018}, we enumerated $397$ primitive linear polynomials $Q(t) = A t - B$ and $60$ quadratic polynomials $Q(t) = A t^2 - B t + C$ with maximal $\Upsilon$-vectors and solved the exact minimax linear program for minimizing $\max(\lambda/\tau_1, \lambda/\tau_2)$ via cutting-plane simplex iteration. The global optimum selects a single new linear polynomial:
 \[
@@ -169,7 +169,7 @@ Choosing $\rho = \frac{2521177}{100000} = 25.21177 < 35 < 70$ places $x = -\rho$
 \begin{proposition}[Outward-Rounded \texttt{mpmath.iv} Certificate]\label{prop:iv}
 Running the reproducible script \texttt{certify\_ln3\_linindep\_iv.py} at $55$-digit outward-rounded interval precision (\texttt{iv.dps = 55}) establishes unconditionally:
 \begin{enumerate}
-\item \textbf{Direct Lemma~3 Prime Audit:} On a scaled exact test instance ($n = 24$, all $9$ polynomials active with exponents $(7,10,1,2,2,6,2,2,2)$), all $25$ partial-fraction coefficients $a_1, \dots, a_{25}$ satisfy the exact $p$-adic valuation bounds for $p \in \{2,3,5,7\}$ with zero failures.
+\item \textbf{Direct Lemma~3 \& Lemma~4 Prime Audit:} On a scaled exact test instance ($n = 24$, all $9$ polynomials active with exponents $(7,10,1,2,2,6,2,2,2)$), all $25$ partial-fraction coefficients $a_1, \dots, a_{25}$ satisfy the exact $p$-adic valuation bounds for $p \in \{2,3,5,7\}$ and exact integrality under $M_n = 70 \cdot 2^{\alpha_2^{\star} n} D_n$ with zero failures.
 \item \textbf{Certified Decay Rates and Strict Separation:} Adaptive branch-and-bound combined with strict-concavity certification ($(\ln|g|)'' < 0$ on peak neighborhoods) encloses the global maxima on $[0, 25]$ ($85$ splits, peak $t_1^* \approx 9.94179392$) and $[25, 49]$ ($37$ splits, peak $t_2^* \approx 38.88170805$):
 \begin{align*}
 \tau_1 &\in [1.42234858859169245594,\, 1.42234858859169245595], \\

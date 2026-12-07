@@ -198,7 +198,23 @@ for i in range(1, n_test + 2):
     if vpf(acc, 7) < i - 2 or vpf(acc, 5) < i - 2 or vpf(acc, 3) < i - 1 or vpf(acc, 2) < 3 * i - 4 - a2_test:
         fp_l3 += 1
 assert fp_l3 == 0
-print(f"  [Lemma 3 Direct Exact Audit] n={n_test}, ALL 9 polynomials active (incl. P9=29t-245): {n_test+1} a_i values checked for p in {{2,3,5,7}}, FP = 0 EXACT PASS!", flush=True)
+# Also directly verify BLS Lemma 4 integrality with the exact constant factor 70:
+# M_n = 70 * 2^{a2_test} * D_{n_test} clears ALL denominators of a_i * (42, 40, 28, 30)^{i-1} for 1 <= i <= n+1!
+D_ntest = math.lcm(*range(1, n_test + 1))
+M_ntest = F(70) * (F(2) ** a2_test) * D_ntest
+for i in range(1, n_test + 2):
+    deg_t = n_test + 1 - i
+    acc = F(0)
+    for k in range(deg_t + 1):
+        if deg_t - k < len(Num_t):
+            acc += F(Num_t[deg_t - k] * math.comb(n_test + k, k), 70 ** (n_test + 1 + k))
+    for c_val in (42, 40, 28, 30):
+        # Multiply by D_n / (i-1) for i >= 2 (the harmonic denominators in BLS Lemma 4) and c_val^{i-1}:
+        term = M_ntest * acc * (c_val ** (i - 1))
+        if i >= 2:
+            term /= (i - 1)
+        assert term.denominator == 1, f"BLS Lemma 4 integrality failed at i={i}, c={c_val}!"
+print(f"  [Lemma 3 & 4 Direct Exact Audit] n={n_test}, ALL 9 polynomials active (incl. P9=29t-245): {n_test+1} a_i values checked for p in {{2,3,5,7}} & M_n=70*2^{{a2*n}}*D_n integrality, FP = 0 EXACT PASS!", flush=True)
 
 
 # ==============================================================================
