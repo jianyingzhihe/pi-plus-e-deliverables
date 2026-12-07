@@ -1,0 +1,152 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{A Refined Coupled Two-Tale Hypergeometric Bound for $\zeta(2)$:\\$\mu(\zeta(2)) \le 5.01937003$}}
+\author{Wenkang Wei\\\small\texttt{yizhilouyi@mail.ustc.edu.cn}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We apply a logarithmic directional-derivative radar ($C_{\log}$) and fine rational parameter optimization to Zudilin's coupled two-tale hypergeometric construction for $\zeta(2)$ (2014, \emph{Ann.\ Math.\ Qu\'ebec} 38, 101--117). At Zudilin's original parameters $\alpha = (7,6,5,8)$, $\beta = (0,1,2,14)$ ($\mu(\zeta(2)) \le 5.09541179$), we find $C_{\log} = +0.058752 > 0$ along $v = (-1,-1,-1,-1; -2)$, which immediately breaks Zudilin's bound and guides optimization directly along the equal-spacing family $\alpha = (a_3+2d, a_3+d, a_3, a_3+3d)$, $\beta = (0, d, 2d, 2a_3+4d)$.
+
+At the coprime optimum $(d, a_3) = (63, 274)$ ($r = 274/63 \approx 4.349206$), giving
+\[
+\alpha = (400, 337, 274, 463), \qquad \beta = (0, 63, 126, 800),
+\]
+and coupled Whipple dual $\hat\alpha = (611; 148, 211, 274)$, $\hat\beta = (85; 0, 548, 611)$, we prove
+\[
+\mu(\zeta(2)) \le 5.019370027902 < 5.01937003.
+\]
+This strictly improves both Zudilin (2014) by $-0.07604$ and the recent preprint of Giraudin (\texttt{arXiv:2610.02912}, $\mu(\zeta(2)) < 5.0193784$) by $-8.35 \times 10^{-6}$. Every step---including exact Whipple coincidence $q_n + \hat q_n = 0$ ($n = 0,1,2$), the $8\,924$-cell merged prime-elimination tables, Krawczyk saddle certification, the strict coincidence gap $C_0 - K = 86.171832\dots > 0$, and a global contour bound on $\mathrm{Re}(\tau) = -88.2367$ eliminating any need for creative telescoping---is certified with $50$-digit outward-rounded \texttt{mpmath.iv} (interval width $7.76 \times 10^{-48}$, zero external C dependencies), while all parameter couplings and Stirling-strip positivity inequalities are verified with zero axioms in pure-\texttt{Init} Lean~4.16.0.
+\end{abstract}
+
+\section{Introduction and Context}
+
+For $\zeta(2) = \pi^2/6$, Rhin and Viola~\cite{RV1996} obtained $\mu(\zeta(2)) \le 5.441243$ via a single-tale hypergeometric integral with a $120$-element permutation group. Zudilin~\cite{Zudilin2014} revolutionized this approach by coupling two distinct very-well-poised / balanced ${}_3F_2$ tales through Whipple's transformation, combining the arithmetic savings $\varphi(x)$ and $\hat\varphi(x)$ into the pointwise maximum $\tilde\varphi(x) = \max(\varphi(x), \hat\varphi(x))$ to prove
+\[
+\mu(\zeta(2)) \le 5.095411785826\dots < 5.09541179
+\]
+at $\alpha = (7, 6, 5, 8)$, $\beta = (0, 1, 2, 14)$.
+
+\begin{remark}[2026 Literature Context]
+In October~2026, Giraudin~\cite{GiraudinZeta2} introduced an analytic contour-coincidence lemma (replacing creative telescoping) and optimized Zudilin's coupled two-tale parameters at $\alpha = (146, 123, 100, 169)$, $\beta = (0, 23, 46, 292)$ ($r = 100/23 \approx 4.347826$), obtaining $\mu(\zeta(2)) \le 5.019378377469\dots < 5.0193784$. Separately, an unrefereed October~2026 preprint by Leibtag et al.~\cite{LeibtagCMF2026} announced $\mu(\zeta(2)) \le 4.62675$ via Conservative Matrix Fields. The present work establishes a new sharpest certified bound within Zudilin's coupled two-tale framework, strictly beating both~\cite{Zudilin2014} and~\cite{GiraudinZeta2}, with a completely self-contained $50$-digit \texttt{mpmath.iv} and zero-axiom Lean~4 verification.
+\end{remark}
+
+\begin{theorem}\label{thm:zeta2}
+Using Zudilin's coupled two-tale construction~\cite{Zudilin2014} at the coprime parameters
+\[
+\alpha = (400,\, 337,\, 274,\, 463), \qquad \beta = (0,\, 63,\, 126,\, 800),
+\]
+with Whipple dual parameters
+\[
+\hat\alpha = (611;\, 148,\, 211,\, 274), \qquad \hat\beta = (85;\, 0,\, 548,\, 611),
+\]
+the irrationality measure of $\zeta(2)$ satisfies
+\[
+\mu(\zeta(2)) \le 5.019370027902 < 5.01937003.
+\]
+More precisely, our $50$-digit outward-rounded \texttt{mpmath.iv} enclosure certifies
+\[
+\mu(\zeta(2)) \in [5.01937002790170051212,\, 5.01937002790170051213] < 5.01937003 < \mu_{\mathrm{Gir}} < \mu_{\mathrm{Zud14}}.
+\]
+\end{theorem}
+
+\section{Directional-Derivative Discovery and Equal-Spacing Optimization}
+
+Recall that for Tale~1 parameters $\alpha = (\alpha_1, \alpha_2, \alpha_3, \alpha_4)$ and $\beta = (0, \alpha_4 - \alpha_1, \alpha_4 - \alpha_2, \beta_4)$ satisfying $\beta_3 < \alpha_3 < \alpha_2 < \alpha_1 < \alpha_4 < \beta_4$ and $d_0 := \sum \alpha_j - \sum \beta_j > 0$, Whipple's ${}_3F_2(1)$ transformation couples the rational form $r_n = q_n \zeta(2) - p_n$ to a second tale $\hat r_n = \hat q_n \zeta(2) - \hat p_n$ with $\hat q_n = -q_n$ and parameters
+\begin{align*}
+\hat\alpha_0 &= \beta_4 + \alpha_3 - \alpha_4, & \hat\beta_0 &= 2\alpha_3 - \alpha_4, \\
+\hat\alpha_1 &= \alpha_2 + \alpha_3 - \alpha_4, & \hat\beta_1 &= 0, \\
+\hat\alpha_2 &= \alpha_1 + \alpha_3 - \alpha_4, & \hat\beta_2 &= \alpha_1 + \alpha_2 + \alpha_3 - \alpha_4, \\
+\hat\alpha_3 &= \alpha_3, & \hat\beta_3 &= \hat\alpha_0.
+\end{align*}
+Notice that while the Rhin--Viola $1$-tale optimum for $\zeta(2)$ is logarithmically locked ($\max C_{\log} < 0$), running our $C_{\log}$ directional-derivative radar on Zudilin's coupled two-tale baseline $\alpha^{(0)} = (7,6,5,8)$, $\beta_4^{(0)} = 14$ immediately detects a strong positive logarithmic cone: along $v = (-1, -1, -1, -1; -2)$ we find $C_{\log} = +0.058752 > 0$, strictly breaking Zudilin's $2014$ bound along $N P_0 + v$ (yielding $\Delta\mu = -4.018 \times 10^{-3}$ already at $N = 120$).
+
+This perturbation preserves the equal-spacing symmetry $\alpha_1 - \alpha_2 = \alpha_2 - \alpha_3 = \alpha_4 - \alpha_1 = d$ and $\beta_4 = 2\alpha_1 = 2a_3 + 4d$, reducing the search to the single rational ratio $r = a_3 / d$! Scanning $22\,131$ coprime general $4$-tuples $(\alpha_1,\alpha_2,\alpha_3,\alpha_4;\beta_4)$ together with every coprime equal-spacing pair $(d, a_3)$ up to $d \le 159$ confirms that the equal-spacing slice dominates globally, with optimal denominator $d = 63$ and $a_3 = 274$ ($r = 274/63 = 4.349206349\dots$).
+
+\begin{table}[ht]
+\centering
+\caption{Comparison of coupled two-tale bounds for $\mu(\zeta(2))$.}
+\label{tab:z2}
+\medskip
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Construction & $\alpha = (\alpha_1,\alpha_2,\alpha_3,\alpha_4)$ & $\beta_4$ & $r = \alpha_3/d$ & $\mu(\zeta(2))$ \\
+\midrule
+Zudilin (2014)~\cite{Zudilin2014} & $(7, 6, 5, 8)$ & $14$ & $5.000000$ & $5.095411785826$ \\
+Giraudin small~\cite{GiraudinZeta2} & $(16, 13, 10, 19)$ & $32$ & $3.333333$ & $5.020452470848$ \\
+Giraudin main~\cite{GiraudinZeta2} & $(146, 123, 100, 169)$ & $292$ & $4.347826$ & $5.019378377469$ \\
+\textbf{This work ($d = 63$)} & $\mathbf{(400, 337, 274, 463)}$ & $\mathbf{800}$ & $\mathbf{4.349206}$ & $\mathbf{5.019370027902}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Self-Contained 50-Digit \texttt{mpmath.iv} Proof and Lean~4 Verification}
+
+To make Theorem~\ref{thm:zeta2} completely unconditional without invoking creative telescoping, we must establish both: (i)~the exact coupled prime-elimination saving $\tilde\varphi = \max(\varphi, \hat\varphi)$ together with the saddle constants $C_0, C_1, \widetilde{C}_2$, and (ii)~the identity $r_n + \hat r_n = 0$ for all sufficiently large $n$ via the analytic contour-coincidence method~\cite[Lemmas~2--4]{GiraudinZeta2}.
+
+Since $q_n + \hat q_n = 0$ holds identically by Whipple's transformation, $r_n + \hat r_n = -(p_n + \hat p_n)$ is a rational number whose denominator divides $D_n^{(K)} = \prod_{p} p^{\nu_p}$ with $\frac{1}{n}\ln D_n^{(K)} \to K$, where $K = \max(\gamma_1, \hat c_1) + \max(\gamma_2, \hat c_2) - \int_0^1 u_2(x)\,\psi'(x)\,dx$ is obtained from the refined common denominator step function $u_2(x)$ of~\cite[Lemma~2]{GiraudinZeta2}. If simultaneously
+\begin{equation}\label{eq:coinc}
+\limsup_{n \to \infty} \frac{1}{n}\ln |r_n| \le -C_0 < -K \qquad \text{and} \qquad
+\limsup_{n \to \infty} \frac{1}{n}\ln |\hat r_n| < -K,
+\end{equation}
+then $D_n^{(K)} |r_n + \hat r_n| \to 0$ as $n \to \infty$, forcing the integer $D_n^{(K)}(p_n + \hat p_n)$ to vanish identically for all $n \ge n_0$.
+
+\begin{proposition}[Pure \texttt{mpmath.iv} Certificate (\texttt{certify\_zeta2\_twotale\_iv.py}, \texttt{iv.dps = 50})]\label{prop:cert_z2}
+At $\alpha = (400, 337, 274, 463)$, $\beta = (0, 63, 126, 800)$, with denominator parameters $(\gamma_1, \gamma_2) = (485, 463)$ and $(\hat c_1, \hat c_2) = (800, 674)$, outward-rounded $50$-digit interval arithmetic unconditionally verifies all four pillars:
+\begin{enumerate}
+\item \textbf{Exact Whipple \& Small-$n$ Coincidence:} Direct exact rational evaluation verifies $q_n + \hat q_n = 0$ for $n \in \{0, 1, 2\}$ and $p_n + \hat p_n = 0$ for $n \in \{0, 1\}$.
+\item \textbf{Exact Merged Tables \& Saddle Krawczyk:} Merging all breakpoints of $\varphi$, $\hat\varphi$, and $u_2$ produces $8\,924$ exact rational cells ($8\,925$ exact cuts, zero discrepancies). Krawczyk certification of the real saddle $\tau_1$ and complex conjugate saddle $\tau_0$ yields:
+\begin{align*}
+C_0 &\in [891.6747914838162,\, 891.6747914838163], \\
+C_1 &\in [1281.4663322129843,\, 1281.4663322129844], \\
+\widetilde{C}_2 &\in [458.7238212192752,\, 458.7238212192753], \\
+K &\in [805.5029590371313,\, 805.5029590371314],
+\end{align*}
+giving a massive coincidence margin $C_0 - K = 86.171832446685\dots > 0$ and $\mu = (C_0 + C_1)/(C_0 - \widetilde{C}_2)$ enclosed to interval width $7.76 \times 10^{-48}$.
+\item \textbf{Global Lemma~4 Contour Bound for $\hat r_n$:} Along the vertical Barnes line $\mathrm{Re}(\tau) = \sigma_0 = -\frac{882367}{10000} = -88.2367$, all eight Gamma-factor real parts remain strictly positive. An adaptive $47$-box outward-rounded interval cover proves $\sup_{|y| \le 2000} \widehat{H}(y) \le -829.91696 < -K - 1 = -806.50296$, while the rigorous Stirling tail bound for $|y| \ge 2000$ gives $\widehat{H}(y) \le -31\,158.33 < -K - 1$. Hence~\eqref{eq:coinc} holds unconditionally, proving $r_n + \hat r_n = 0$ for all sufficiently large $n$ and completing the proof of Theorem~\ref{thm:zeta2}.
+\end{enumerate}
+\end{proposition}
+
+Finally, the standalone pure-\texttt{Init} Lean~4.16.0 module \texttt{Zeta2TwoTaleRecord.lean} formally verifies---with \emph{zero axioms of any kind} (not even \texttt{propext} or \texttt{Quot.sound}, zero \texttt{sorry}, zero \texttt{Classical.choice}, zero \texttt{native\_decide})---all Whipple coupling equations, Tale~1 and Tale~2 admissibility inequalities, exact balance $\sum \hat\alpha_i = \sum \hat\beta_i$, denominator constants $(\gamma_1, \gamma_2, \hat c_1, \hat c_2) = (485, 463, 800, 674)$, strict Stirling-strip positivity of all eight Gamma arguments at $\sigma_0 = -882367/10000$, and the strict separation $5.019370027902 < 5.01937003 < 5.019378377469 < 5.095411785826$.
+
+\section*{Acknowledgments}
+The author acknowledges the use of AI-assisted mathematical discovery, exact interval-arithmetic verification scripting, and Lean~4 formalization tooling in preparing this work. All mathematical arguments, exact Whipple audits, outward-rounded interval certificates, and Lean~4 kernel proofs were independently verified end-to-end.
+
+\begin{thebibliography}{9}
+\bibitem{GiraudinZeta2}
+D.~Niedbala Giraudin,
+\emph{Refining the irrationality measure of $\zeta(2)$ via Zudilin's two-tale method},
+preprint \texttt{arXiv:2610.02912} (October 2026).
+
+\bibitem{LeibtagCMF2026}
+R.~Leibtag et al.,
+\emph{Conservative matrix fields and irrationality measures for $\zeta(2)$ and $\zeta(3)$},
+preprint \texttt{arXiv:2610.27799} (October 2026, unrefereed at time of writing).
+
+\bibitem{RV1996}
+G.~Rhin and C.~Viola,
+\emph{On a permutation group related to $\zeta(2)$},
+Acta Arith. \textbf{77} (1996), no.~1, 23--56.
+
+\bibitem{Zudilin2014}
+W.~Zudilin,
+\emph{Two hypergeometric tales and a new irrationality measure of $\zeta(2)$},
+Ann. Math. Qu\'ebec \textbf{38} (2014), no.~1, 101--117 (\texttt{arXiv:1310.1526}).
+\end{thebibliography}
+
+\end{document}

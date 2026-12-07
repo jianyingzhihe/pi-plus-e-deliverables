@@ -1,6 +1,7 @@
-# Build & cache artifacts
+# Build, cache & local third-party reference downloads
 .lake/
 **/__pycache__/
+**/refs/
 *.pyc
 *.pyo
 *.aux

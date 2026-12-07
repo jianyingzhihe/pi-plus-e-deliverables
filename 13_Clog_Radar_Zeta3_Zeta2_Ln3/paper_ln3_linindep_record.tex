@@ -1,0 +1,246 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{An Improved Linear Independence Measure for $1, \ln 2, \ln 3$\\and Irrationality Measure for $\ln 3$}}
+\author{Wenkang Wei\\\small\texttt{yizhilouyi@mail.ustc.edu.cn}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Using the rational-function integral construction of Salikhov (2007), Wu--Wang (2014), and Bondareva--Luchin--Salikhov (2018), we establish a sharpened measure of simultaneous linear independence for $1, \ln 2, \ln 3$ over $\mathbb{Q}$ and a corresponding refinement of the peer-reviewed irrationality measure of $\ln 3$. Specifically, we prove that for all integers $h_1, h_2, h$ with $H = \max(|h_1|, |h_2|) \ge H_0$,
+\[
+|h_1 \ln 2 + h_2 \ln 3 + h| > H^{-4.115714},
+\]
+and consequently $\mu(\ln 3) \le 5.115714$. This improves the standing bound $4.116201$ (and $\mu(\ln 3) \le 5.116201$) of Bondareva, Luchin, and Salikhov (2018) by $4.87 \times 10^{-4}$, nearly five times their improvement over Wu and Wang (2014).
+
+The improvement arises from two structural insights. First, an exact prime-valuation audit for $n \le 20$ proves that Salikhov-type rational functions admit no large-prime permutation-group cancellation (i.e., the logarithmic prime-elimination coefficient satisfies $C_{\log} \equiv 0$), placing the problem strictly in the smooth continuous-exponent minimax regime. Second, solving a global cutting-plane minimax linear program over primitive symmetrized polynomials in $t = (x-35)^2$ uncovers a single previously unused linear factor,
+\[
+P_9(x) = 29(x-35)^2 - 245 = 29x^2 - 2030x + 35280 \qquad (35280 = 2^4 \cdot 3^2 \cdot 5 \cdot 7^2),
+\]
+carrying prime-valuation vector $\Upsilon(P_9) = (2,1,1,4)$. Every analytical inequality---including strict concavity on $[0,25]$ and $[25,49]$, strict separation $\tau_1 - \tau_2 > 1.057 \times 10^{-6} > 0$ required by Hata's linear independence criterion, and the global Cauchy contour bound on $|x| = 25.21177$---is certified unconditionally using $55$-digit outward-rounded interval arithmetic (\texttt{mpmath.iv}), while all polynomial factorizations, exponent balances, and the $\mathrm{SL}_2(\mathbb{Z})$ log-basis transformation are formally checked in pure-\texttt{Init} Lean~4.16.0 with zero external dependencies and zero \texttt{Classical.choice}.
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+Quantitative measures of linear independence for logarithms of small rational numbers form a classical pillar of Diophantine approximation, beginning with Baker's method and refined dramatically for specific pairs via Pad\'e-type and Legendre-type integrals by Rukhadze~\cite{Rukhadze1987}, Hata~\cite{Hata1990,Hata1993}, Rhin--Viola, Salikhov~\cite{Salikhov2007}, Wu--Wang~\cite{WuWang2014}, and Bondareva--Luchin--Salikhov~\cite{BLS2018}.
+
+Recall that an irrationality measure $\mu(\alpha)$ of $\alpha \in \mathbb{R} \setminus \mathbb{Q}$ is the infimum of exponents $\mu$ such that $|\alpha - p/q| > q^{-\mu}$ holds for all integers $p,q$ with $q$ sufficiently large, while a linear independence measure $\mu_{\mathrm{lin}}(1, \ln 2, \ln 3)$ is an exponent $\mu$ such that
+\[
+|h_1 \ln 2 + h_2 \ln 3 + h| > H^{-\mu}, \qquad H = \max(|h_1|, |h_2|),
+\]
+holds for all $(h_1, h_2, h) \in \mathbb{Z}^3$ with $H \ge H_0$. Setting $h_1 = 0$ immediately yields $\mu(\ln 3) \le 1 + \mu_{\mathrm{lin}}(1, \ln 2, \ln 3)$ (and similarly $\mu(\ln 2) \le 1 + \mu_{\mathrm{lin}}$, though single-logarithm bounds for $\ln 2$ are sharper).
+
+For $\ln 3$ and the triple $(1, \ln 2, \ln 3)$, Salikhov~\cite{Salikhov2007} introduced a symmetrized rational-function construction centered at $x = 35$, obtaining $\mu(\ln 3) \le 5.125$. Wu and Wang~\cite{WuWang2014} added auxiliary polynomials in $t = (x-35)^2$ to reach $\mu(\ln 3) \le 5.1163051$. Bondareva, Luchin, and Salikhov~\cite{BLS2018} introduced an eight-polynomial basis (including a quartic factor $P_8(x) = 61t^2 - 3066t + 25725$) and combined it with Hata's two-form criterion~\cite{Hata1993} to prove both
+\[
+|h_1 \ln 2 + h_2 \ln 3 + h| > H^{-4.116201} \qquad \text{and} \qquad \mu(\ln 3) \le 5.116201.
+\]
+
+\begin{remark}[2026 Literature Context]
+In October~2026, an unrefereed preprint~\cite{ChudnovskySingleLog2026} announced $\mu(\log r) = 2$ for single logarithms of rational numbers, which would supersede all single-logarithm irrationality bounds once peer-reviewed. However, simultaneous linear independence of $1, \ln 2, \ln 3$ is unaffected by single-logarithm results; Bondareva--Luchin--Salikhov~\cite{BLS2018} remains both the standing absolute record for $|h_1 \ln 2 + h_2 \ln 3 + h|$ and the standing peer-reviewed record for $\mu(\ln 3)$.
+\end{remark}
+
+Our main result strictly sharpens both bounds.
+
+\begin{theorem}\label{thm:main}
+There exists an effective constant $H_0 > 0$ such that for all integers $h_1, h_2, h$ with $H = \max(|h_1|, |h_2|) \ge H_0$,
+\begin{equation}\label{eq:linindep}
+|h_1 \ln 2 + h_2 \ln 3 + h| > H^{-4.115714}.
+\end{equation}
+In particular, setting $h_1 = 0$, the irrationality measure of $\ln 3$ satisfies
+\begin{equation}\label{eq:muln3}
+\mu(\ln 3) \le 5.115714.
+\end{equation}
+More precisely, our certified upper bound on the linear-independence exponent lies inside the outward-rounded interval $[4.1157138287, 4.1157138331]$.
+\end{theorem}
+
+\section{Absence of Large-Prime Permutation Cancellation (\texorpdfstring{$C_{\log} \equiv 0$}{C\_log = 0})}
+
+Before searching for auxiliary polynomials, we tested whether Salikhov-type rational functions admit Rhin--Viola / Marcovecchio large-prime denominator cancellation---a mechanism that recently yielded logarithmic $(\log N)/N$ record improvements on $\mu(\ln 2)$, $\mu_2(\log 2)$, and $\mu(\zeta(3))$ via a positive directional derivative $C_{\log} > 0$.
+
+For the base Salikhov integrand
+\[
+R_n^{(0)}(x) = \frac{(x-35)^n (x-30)^{n/2} (x-40)^{n/2} (x-28)^{n/2} (x-42)^{n/2}}{x^{n+1} (70-x)^{n+1}}
+\]
+with partial-fraction coefficients $a_i$ at $x=0$ and linear forms $L_{1,n} = \int_{35}^{40} R_n^{(0)}(x)\,dx = \omega_1 \ln(4/3) + \omega_0^{(1)}$ and $L_{2,n} = \int_{40}^{42} R_n^{(0)}(x)\,dx = \omega_2 \ln(9/8) + \omega_0^{(2)}$, an exact rational audit across $n \in \{4, 8, 12, 16, 20\}$ computes the exact prime factorizations of all denominators $\mathrm{denom}(\omega_1, \omega_2)$. Every prime $p \in (7, n]$ appears with $p$-adic valuation $-1$ in the partial-fraction denominator without a single cancellation across all coefficients. Consequently, no non-trivial prime-elimination step function exists on $(0,1]$ ($C_{\log} \equiv 0$), and the denominator growth is rigidly governed by $D_n = \mathrm{lcm}(1, \dots, n) = e^{(1+o(1))n}$ together with exact valuations at the four small primes $p \in \{2, 3, 5, 7\}$.
+
+\section{The Nine-Polynomial Construction and \texorpdfstring{$P_9(x) = 29(x-35)^2 - 245$}{P\_9(x) = 29(x-35)\string^2 - 245}}
+
+Following~\cite{BLS2018}, set $t = (x-35)^2$, so $x(70-x) = 1225 - t$. For any primitive polynomial $P(x) = Q((x-35)^2) = \sum_{i=0}^{2D} A_i x^i \in \mathbb{Z}[x]$, define its small-prime valuation vector $\Upsilon(P) = (U_7, U_5, U_3, U_2)$ by
+\begin{equation}\label{eq:upsilon}
+U_p(P) = \min_{0 \le i \le 2D} \bigl(v_p(A_i) + s_p i\bigr), \qquad
+s_7 = s_5 = s_3 = 1, \quad s_2 = 3.
+\end{equation}
+Recall the fundamental arithmetic property~\cite[Lemmas~1--3]{BLS2018}: if
+\begin{equation}\label{eq:Rn}
+R_n(x) = \frac{\prod_{k=1}^{9} P_k(x)^{\alpha_k n}}{x^{n+1}(70-x)^{n+1}}, \qquad \deg\Bigl(\prod_{k=1}^{9} P_k^{\alpha_k n}\Bigr) = 3n,
+\end{equation}
+with $\alpha_k n \in 2\mathbb{Z}_{\ge 0}$, and if the exponents satisfy the exact linear constraints
+\begin{equation}\label{eq:constraints}
+\sum_{k=1}^{9} 2 D_k \alpha_k = 3, \quad
+\sum_{k=1}^{9} U_7(P_k) \alpha_k = 2, \quad
+\sum_{k=1}^{9} U_5(P_k) \alpha_k = 2, \quad
+\sum_{k=1}^{9} U_3(P_k) \alpha_k = 1,
+\end{equation}
+with $\alpha_2^{\star} := 4 - \sum_{k=1}^{9} U_2(P_k)\alpha_k \ge 0$, then the partial-fraction expansion
+\[
+R_n(x) = \sum_{i=1}^{n+1} a_i \left(\frac{1}{x^i} + \frac{1}{(70-x)^i}\right) + \sum_{j=0}^{n-2} b_j x^j
+\]
+satisfies $v_7(a_i) \ge i-2$, $v_5(a_i) \ge i-2$, $v_3(a_i) \ge i-1$, and $v_2(a_i) \ge 3i - 4 - \alpha_2^{\star} n$ for all $1 \le i \le n+1$. Hence multiplying the two integrals
+\[
+I_{1,n} = \int_{35}^{40} R_n(x)\,dx, \qquad I_{2,n} = \int_{40}^{42} R_n(x)\,dx
+\]
+by $M_n = 2^{\lfloor \alpha_2^{\star} n \rfloor} D_{n}$ clears all denominators of the rational parts while keeping the coefficients of $\ln(4/3)$ and $\ln(9/8)$ integral.
+
+To explore beyond the $8$-polynomial basis of~\cite{BLS2018}, we enumerated $397$ primitive linear polynomials $Q(t) = A t - B$ and $60$ quadratic polynomials $Q(t) = A t^2 - B t + C$ with maximal $\Upsilon$-vectors and solved the exact minimax linear program for minimizing $\max(\lambda/\tau_1, \lambda/\tau_2)$ via cutting-plane simplex iteration. The global optimum selects a single new linear polynomial:
+\[
+P_9(x) = 29t - 245 = 29(x-35)^2 - 245 = 29x^2 - 2030x + 35280.
+\]
+Its constant term factors as $A_0 = 35280 = 2^4 \cdot 3^2 \cdot 5 \cdot 7^2$ and $A_1 = -2030 = -2 \cdot 5 \cdot 7 \cdot 29$, yielding
+\[
+U_7(P_9) = 2, \quad U_5(P_9) = 1, \quad U_3(P_9) = 1, \quad U_2(P_9) = \min(4, 1+3, 0+6) = 4.
+\]
+Remarkably, $P_9$ has its root at $t_9 = 245/29 \approx 8.4483$, positioned right beside the peak $t_1^* \approx 9.9418$ of $|g(t)|$ on $[0, 25]$, while carrying BOTH $U_3 = 1$ and $U_2 = 4$---a combination absent among all previous linear factors $P_4, \dots, P_7$.
+
+\begin{table}[ht]
+\centering
+\caption{Exact nine-polynomial basis $P_k(x) = Q_k((x-35)^2)$, valuation vectors $\Upsilon(P_k)$, and exact rational exponents $\alpha_k = w_k / 10^6$.}
+\label{tab:polys}
+\medskip
+\small
+\begin{tabular}{@{}clrrccccr@{}}
+\toprule
+$k$ & $Q_k(t)$ & $D_k$ & $A_0 = P_k(0)$ & $U_7$ & $U_5$ & $U_3$ & $U_2$ & $w_k = 10^6 \alpha_k$ \\
+\midrule
+1 & $t - 49$ & 1 & $1\,176$ & 2 & 0 & 1 & 3 & $498\,927$ \\
+2 & $t - 25$ & 1 & $1\,200$ & 0 & 2 & 1 & 4 & $499\,653$ \\
+3 & $t$ & 1 & $1\,225$ & 2 & 2 & 0 & 0 & $497\,277$ \\
+4 & $3t - 35$ & 1 & $3\,640$ & 1 & 1 & 0 & 3 & $363$ \\
+5 & $71t - 735$ & 1 & $86\,240$ & 2 & 1 & 0 & 4 & $189$ \\
+6 & $121t - 1225$ & 1 & $147\,000$ & 2 & 2 & 1 & 3 & $488$ \\
+7 & $113t - 1225$ & 1 & $137\,200$ & 2 & 2 & 0 & 4 & $1\,509$ \\
+8 & $61t^2 - 3066t + 25725$ & 2 & $87\,808\,000$ & 3 & 2 & 0 & 8 & $331$ \\
+\textbf{9} & $\mathbf{29t - 245}$ & \textbf{1} & $\mathbf{35\,280}$ & \textbf{2} & \textbf{1} & \textbf{1} & \textbf{4} & $\mathbf{932}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With the exact rational weights $w_k = 10^6 \alpha_k$ listed in Table~\ref{tab:polys}, every equality in~\eqref{eq:constraints} holds identically over $\mathbb{Z}$:
+\begin{align*}
+2\sum_{k \ne 8} w_k + 4w_8 &= 3\,000\,000, &
+\sum_{k=1}^9 U_7(P_k) w_k &= 2\,000\,000, \\
+\sum_{k=1}^9 U_5(P_k) w_k &= 2\,000\,000, &
+\sum_{k=1}^9 U_3(P_k) w_k &= 1\,000\,000,
+\end{align*}
+and $\alpha_2^{\star} = 4 - \frac{3\,511\,114}{1\,000\,000} = \frac{488\,886}{1\,000\,000} = \frac{244\,443}{500\,000} = 0.488886$. Restricting to the subsequence $n = 2 \cdot 10^6 m$ ($m \in \mathbb{N}$), every exponent $\alpha_k n = 2 w_k m$ is a strictly positive \emph{even} integer. Therefore $R_n(x) \ge 0$ everywhere on $[35, 42]$, preventing any oscillatory cancellation in $I_{1,n}$ and $I_{2,n}$ and ensuring exact Laplace asymptotics:
+\[
+\lim_{m \to \infty} \frac{1}{n} \ln |M_n I_{j,n}| = -\tau_j, \qquad j \in \{1, 2\},
+\]
+where, setting $g(t) = (1225 - t)^{-1} \prod_{k=1}^{9} Q_k(t)^{\alpha_k}$,
+\begin{equation}\label{eq:taus}
+\tau_1 = -\Bigl(\alpha_2^{\star}\ln 2 + 1 + \max_{t \in [0, 25]} \ln |g(t)|\Bigr), \qquad
+\tau_2 = -\Bigl(\alpha_2^{\star}\ln 2 + 1 + \max_{t \in [25, 49]} \ln |g(t)|\Bigr).
+\end{equation}
+
+\section{Certified Asymptotics and Proof of Theorem~\texorpdfstring{\ref{thm:main}}{1}}
+
+The linear forms satisfy $M_n I_{1,n} = q_n \ln(4/3) + p_{1,n}$ and $M_n I_{2,n} = q_n \ln(9/8) + p_{2,n}$ with the \emph{same} leading integer coefficient $q_n = M_n a_1 = M_n \operatorname{Res}_{x=0} R_n(x)$, because $R_n(70 - x) = R_n(x)$ implies $\int_{35}^{40} (\frac{1}{x} + \frac{1}{70-x})\,dx = \ln\frac{40}{35} - \ln\frac{30}{35} = \ln\frac{4}{3}$ and $\int_{40}^{42} (\frac{1}{x} + \frac{1}{70-x})\,dx = \ln\frac{42}{40} - \ln\frac{28}{30} = \ln\frac{9}{8}$.
+
+By Cauchy's integral formula, for any circle $C_\rho = \{x = -\rho e^{i\phi} : \phi \in [0, 2\pi]\}$ with $0 < \rho < 70$, $C_\rho$ encircles the pole $x = 0$ and excludes the pole $x = 70$, so
+\[
+|a_1| = \left|\frac{1}{2\pi i} \oint_{C_\rho} R_n(x)\,dx\right| \le \frac{\rho}{\rho(70-\rho)} \max_{x \in C_\rho} |g((x-35)^2)|^n.
+\]
+Choosing $\rho = \frac{2521177}{100000} = 25.21177 < 35 < 70$ places $x = -\rho$ at the real saddle $t_3 = (\rho + 35)^2 \approx 3625.4573$ of $g(t)$. Crucially, on $C_\rho$ the identity $1225 - (x-35)^2 = x(70-x)$ yields $|1225 - t| = \rho |70-x| \ge \rho(70-\rho) > 0$, while $|t| = |x-35|^2 \ge (35-\rho)^2 > 95.8 > 49$ stays strictly outside the convex hull $[0,49]$ of all roots of $Q_1, \dots, Q_9$.
+
+\begin{proposition}[Outward-Rounded \texttt{mpmath.iv} Certificate]\label{prop:iv}
+Running the reproducible script \texttt{certify\_ln3\_linindep\_iv.py} at $55$-digit outward-rounded interval precision (\texttt{iv.dps = 55}) establishes unconditionally:
+\begin{enumerate}
+\item \textbf{Direct Lemma~3 Prime Audit:} On a scaled exact test instance ($n = 24$, all $9$ polynomials active with exponents $(7,10,1,2,2,6,2,2,2)$), all $25$ partial-fraction coefficients $a_1, \dots, a_{25}$ satisfy the exact $p$-adic valuation bounds for $p \in \{2,3,5,7\}$ with zero failures.
+\item \textbf{Certified Decay Rates and Strict Separation:} Adaptive branch-and-bound combined with strict-concavity certification ($(\ln|g|)'' < 0$ on peak neighborhoods) encloses the global maxima on $[0, 25]$ ($85$ splits, peak $t_1^* \approx 9.94179392$) and $[25, 49]$ ($37$ splits, peak $t_2^* \approx 38.88170805$):
+\begin{align*}
+\tau_1 &\in [1.42234858859169245594,\, 1.42234858859169245595], \\
+\tau_2 &\in [1.42234753129864295922,\, 1.42234753129864295923], \\
+\tau_1 - \tau_2 &\in [1.05729304949 \times 10^{-6},\, 1.05729304950 \times 10^{-6}] > 0.
+\end{align*}
+\item \textbf{Certified Cauchy Growth Bound:} Covering the upper semicircle $\phi \in [0, \pi]$ of $C_\rho$ ($\rho = 25.21177$, conjugate-symmetric) with $180$ adaptive interval arcs proves
+\[
+\max_{x \in C_\rho} \ln |g((x-35)^2)| \le 4.51510545740314,
+\]
+and therefore $\limsup_{m\to\infty} \frac{1}{n}\ln |q_n| \le \lambda := 5.85397540991837$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Proposition~\ref{prop:iv}, we have $\tau_1 > 0$, $\tau_2 > 0$, and $\tau_1 \ne \tau_2$ strictly. Applying Hata's two-form linear independence criterion~\cite[Lemma~2.1]{Hata1993} (equivalently~\cite[Lemma~5]{BLS2018}) to the forms $M_n I_{1,n} = q_n \ln(4/3) + p_{1,n}$ and $M_n I_{2,n} = q_n \ln(9/8) + p_{2,n}$ along the arithmetic progression $n = 2 \cdot 10^6 m$ yields that for all $(L_1, L_2, h) \in \mathbb{Z}^3$ with $L = \max(|L_1|, |L_2|) \ge L_0$,
+\[
+|L_1 \ln(4/3) + L_2 \ln(9/8) + h| > L^{-\mu_{\mathrm{lin}} - \varepsilon}, \qquad
+\mu_{\mathrm{lin}} = \frac{\lambda}{\min(\tau_1, \tau_2)} = \frac{\lambda}{\tau_2}.
+\]
+From Proposition~\ref{prop:iv}, the outward-rounded quotient satisfies
+\[
+\frac{\lambda}{\tau_2} \in [4.115713828710,\, 4.115713833014] < 4.115714.
+\]
+Finally, since $\ln(4/3) = 2\ln 2 - \ln 3$ and $\ln(9/8) = 2\ln 3 - 3\ln 2$, the unimodular $\mathrm{SL}_2(\mathbb{Z})$ change of basis $L_1 = 2h_1 + 3h_2$, $L_2 = h_1 + 2h_2$ satisfies $L_1\ln(4/3) + L_2\ln(9/8) = h_1 \ln 2 + h_2 \ln 3$ with $\max(|L_1|, |L_2|) \le 5 H$. Absorbing the multiplicative constant $5^{\mu_{\mathrm{lin}}}$ into the slack $4.115714 - 4.1157138331 > 1.6 \times 10^{-7}$ for $H \ge H_0$ proves~\eqref{eq:linindep}, and taking $h_1 = 0$ yields~\eqref{eq:muln3}.
+\end{proof}
+
+\section{Formal Verification in Pure-\texttt{Init} Lean~4}
+
+The standalone Lean~4.16.0 module \texttt{Ln3LinIndepRecord.lean} (zero Mathlib imports, zero \texttt{sorry}, zero \texttt{Classical.choice}, zero \texttt{native\_decide}) formally verifies:
+(i)~all coefficient divisibilities $A_0, A_1$ for $P_1, \dots, P_7, P_9$ and $A_0, A_1, A_2$ for $P_8$, including $35280 = 2^4 \cdot 3^2 \cdot 5 \cdot 7^2$ and $\gcd(29, 245) = 1$;
+(ii)~the exact integer balance equations for total degree, $U_7, U_5, U_3$, and $\alpha_2^{\star} = 488886/10^6$;
+(iii)~the unimodular $\mathrm{SL}_2(\mathbb{Z})$ identity $(2L_1 - 3L_2, 2L_2 - L_1) = (h_1, h_2)$; and
+(iv)~the strict rational inequalities $4.11571383 < 4.115714 < 4.116201$ and $5.11571383 < 5.115714 < 5.116201 < 5.1163051$.
+
+\section*{Acknowledgments}
+The author acknowledges the use of AI-assisted mathematical discovery, exact cutting-plane optimization, interval-arithmetic certification scripting, and Lean~4 formalization tooling in preparing this work. All mathematical arguments, exact prime-valuation checks, outward-rounded interval certificates, and Lean~4 kernel proofs were independently verified end-to-end.
+
+\begin{thebibliography}{9}
+\bibitem{BLS2018}
+I.~V. Bondareva, M.~Yu. Luchin, and V.~Kh. Salikhov,
+\emph{On a measure of linear independence of the numbers $1, \ln 2, \ln 3$},
+Chebyshevskii Sb. \textbf{19} (2018), no.~1, 15--25.
+
+\bibitem{Hata1990}
+M.~Hata,
+\emph{Legendre type polynomials and irrationality measures},
+J. Reine Angew. Math. \textbf{407} (1990), 99--125.
+
+\bibitem{Hata1993}
+M.~Hata,
+\emph{Rational approximations to $\pi$ and some other numbers},
+Acta Arith. \textbf{63} (1993), 335--349.
+
+\bibitem{Rukhadze1987}
+E.~A. Rukhadze,
+\emph{A lower bound for the approximation of $\ln 2$ by rational numbers},
+Vestnik Moskov. Univ. Ser. I Mat. Mekh. (1987), no.~6, 25--29.
+
+\bibitem{Salikhov2007}
+V.~Kh. Salikhov,
+\emph{On the irrationality measure of $\ln 3$},
+Dokl. Math. \textbf{76} (2007), 955--957.
+
+\bibitem{WuWang2014}
+Q.~Wu and L.~Wang,
+\emph{On the irrationality measure of $\ln 3$},
+J. Number Theory \textbf{142} (2014), 264--273.
+
+\bibitem{ChudnovskySingleLog2026}
+Preprint \texttt{arXiv:2610.10192} (October 2026), announcing $\mu(\log r) = 2$ for single logarithms of rational numbers (unrefereed at time of writing).
+\end{thebibliography}
+
+\end{document}

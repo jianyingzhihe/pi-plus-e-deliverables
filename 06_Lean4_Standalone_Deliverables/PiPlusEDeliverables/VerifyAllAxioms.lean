@@ -1,19 +1,25 @@
 /-
 Copyright (c) 2026 Wenkang Wei. All rights reserved.
-Programmatic Kernel Axiom Auditor for ALL 8 modules of `PiPlusEDeliverables`:
-  - `PiPlusEDeliverables.S2_MuPiSqrt3Cert`
-  - `PiPlusEDeliverables.S3_HyperbolicERigidityCore`
-  - `PiPlusEDeliverables.S4_CoPisotFourExpCore`
-  - `PiPlusEDeliverables.A1_Clausen3F2Cert`
-  - `B1ResonanceQmCert` (`PiPlusEDeliverables.B1_ResonanceQmCert`)
-  - `A2CarlitzPellarinCert` (`PiPlusEDeliverables.A2_CarlitzPellarinCert`)
-  - `SideQuestB` (`PiPlusEDeliverables.SideQuestB_MahlerW2Cert`)
-  - `MuLn2Record` (`PiPlusEDeliverables.MuLn2Record`)
+Programmatic Kernel Axiom Auditor for ALL 14 modules of `PiPlusEDeliverables`:
+  1.  `PiPlusEDeliverables.S2_MuPiSqrt3Cert`
+  2.  `PiPlusEDeliverables.S3_HyperbolicERigidityCore`
+  3.  `PiPlusEDeliverables.S4_CoPisotFourExpCore`
+  4.  `PiPlusEDeliverables.A1_Clausen3F2Cert`
+  5.  `B1ResonanceQmCert`
+  6.  `A2CarlitzPellarinCert`
+  7.  `SideQuestB`
+  8.  `MuLn2Record`
+  9.  `Mu2Log2Record`
+  10. `Ln3LinIndepRecord`
+  11. `Zeta3RV01Record`
+  12. `Zeta2TwoTaleRecord`
+  13. `HigherCatalanMahler`
+  14. `MahlerRigidityCore`
 
 Run with:
   `lake env lean PiPlusEDeliverables/VerifyAllAxioms.lean`
 
-Inspects EVERY theorem declared across all 8 modules via `Lean.collectAxioms`
+Inspects EVERY theorem declared across all 14 modules via `Lean.collectAxioms`
 and FAILS compilation if ANY theorem depends on ANY forbidden axiom
 (`sorryAx`, `Classical.choice`, `Lean.ofReduceBool`, `Lean.trustCompiler`).
 -/
@@ -32,7 +38,13 @@ private def hasTargetPrefix (n : Name) : Bool :=
   s.startsWith "B1ResonanceQmCert." ||
   s.startsWith "A2CarlitzPellarinCert." ||
   s.startsWith "SideQuestB." ||
-  s.startsWith "MuLn2Record."
+  s.startsWith "MuLn2Record." ||
+  s.startsWith "Mu2Log2Record." ||
+  s.startsWith "Ln3LinIndepRecord." ||
+  s.startsWith "Zeta3RV01Record." ||
+  s.startsWith "Zeta2TwoTaleRecord." ||
+  s.startsWith "HigherCatalanMahler." ||
+  s.startsWith "MahlerRigidityCore."
 
 private def hasSubstr (haystack needle : String) : Bool :=
   (haystack.splitOn needle).length > 1
@@ -47,7 +59,13 @@ private def hasTargetPrivate (n : Name) : Bool :=
      hasSubstr s "B1_ResonanceQmCert" ||
      hasSubstr s "A2_CarlitzPellarinCert" ||
      hasSubstr s "SideQuestB_MahlerW2Cert" ||
-     hasSubstr s "MuLn2Record")
+     hasSubstr s "MuLn2Record" ||
+     hasSubstr s "Mu2Log2Record" ||
+     hasSubstr s "Ln3LinIndepRecord" ||
+     hasSubstr s "Zeta3RV01Record" ||
+     hasSubstr s "Zeta2TwoTaleRecord" ||
+     hasSubstr s "FussCatalanHigherMahlerCert" ||
+     hasSubstr s "MahlerRigidityCore")
 
 private def isForbiddenAxiom (ax : Name) : Bool :=
   ax == ``sorryAx ||

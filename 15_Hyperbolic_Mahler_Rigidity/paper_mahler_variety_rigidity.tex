@@ -1,0 +1,737 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\emergencystretch=1.5em
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!45!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Ga}{\mathbb{G}_a}
+\newcommand{\Gm}{\mathbb{G}_m}
+\newcommand{\Ering}{\mathbf{E}}
+\newcommand{\Mring}{\mathbf{M}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\MaxSpec}{\operatorname{MaxSpec}}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\trdeg}{\operatorname{tr.deg}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\TM}{\mathrm{TM}}
+
+\title[Algebraic-Group Orbit Lifting and Affine Rigidity on Mahler Values]{%
+Algebraic-Group Orbit Lifting, Unit Group Characterization,\\
+and Affine Variety Rigidity in the Ring of Mahler-Function Values}
+
+\author{Wenkang Wei}
+\email{yizhilouyi@mail.ustc.edu.cn}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+For an integer $q \ge 2$ and an algebraic number $\alpha \in \overline{\mathbb{Q}}$ with $0 < |\alpha| < 1$, let $\mathbf{M}_{q,\alpha} \subset \mathbb{C}$ denote the $\overline{\mathbb{Q}}$-algebra of values $f(\alpha)$ of linear $q$-Mahler power series $f(z) \in \overline{\mathbb{Q}}[[z]]$ analytic at $\alpha$. Unlike Siegel $E$-functions, which are entire on $\mathbb{C}$ and have unit group $\mathbf{E}^\times = \overline{\mathbb{Q}}^\times \exp(\overline{\mathbb{Q}})$, Mahler functions live only on the open unit disk $\mathbb{D}$ (typically with $|z|=1$ as a natural boundary), and $\mathbf{M}_{q,\alpha}^\times$ contains transcendental infinite products such as the Thue--Morse value $\mathrm{TM}(\alpha) = \prod_{k=0}^\infty (1 - \alpha^{2^k})$, order-$2$ products, and ramified multisection values, yielding transcendental points on $X^2 + Y^2 = 1$.
+
+Despite the absence of global entire continuation, we establish a purely algebraic \emph{exact Zariski-closure linear-algebraic-group orbit lifting theorem} on $\mathbf{M}_{q,\alpha}$: by proving that the category $\mathrm{Mod}_\sigma^{\mathrm{free}}(\mathcal{O}_\beta)$ over the forward-orbit PID $\mathcal{O}_\beta$ is a neutral Tannakian category (via a torsion-shift vanishing theorem) and combining Philippon--Adamczewski--Faverjon lifting with Rosenlicht's generic-orbit theorem, we show that for every affine variety $V \subset \mathbb{A}^n_{\overline{\mathbb{Q}}}$ and every $x \in V(\mathbf{M}_{q,\alpha})$, the $\overline{\mathbb{Q}}$-Zariski closure $W_x = \overline{\{x\}}^{\mathrm{Zar}/\overline{\mathbb{Q}}} \subseteq V$ is the dominant regular image of a connected linear algebraic group $G^0$ over $\overline{\mathbb{Q}}$, with an orbit map $\varphi : G^0_{\mathbb{C}} \to (W_x)_{\mathbb{C}}$ satisfying $\varphi(1) = x$.
+
+This yields seven unconditional consequences:
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em]
+  \item \emph{$(\mathbb{A}^1, \mathbb{G}_m)$-rigid affine variety rigidity:} $V(\mathbf{M}_{q,\alpha}) = V(\overline{\mathbb{Q}})$ whenever $V$ admits no non-constant regular morphism from $\mathbb{A}^1$ or $\mathbb{G}_m$ (strictly broader than Brody hyperbolicity);
+  \item \emph{complete characterization of the unit group $\mathbf{M}_{q,\alpha}^\times$:} $x \in \mathbf{M}_{q,\alpha}^\times$ if and only if $x = c \prod_{k=0}^\infty R(\gamma^{q^{tk}})$ for $c \in \overline{\mathbb{Q}}^\times$, $t \ge 1$, $d \ge 1$ with $\gcd(d,q)=1$, $\gamma^d = \alpha^{q^{k_0}}$, and $R \in \overline{\mathbb{Q}}(w)^\times$ with $R(0)=1$;
+  \item \emph{ring pathologies and non-divisibility:} $\mathbf{M}_{q,\alpha}$ is neither a field nor Noetherian, and in sharp contrast to $\mathbf{E}^\times$, the unit $\mathrm{TM}(\alpha)$ admits no $m$-th root in $\mathbf{M}_{2,\alpha}$ for any $m \ge 2$;
+  \item \emph{complete curve classification:} $C(\mathbf{M}_{q,\alpha}) = \nu(\mathbf{M}_{q,\alpha}^\times)$ when $\chi(\widetilde{C}) = 0$ (even for singular $C$) and $C(\mathbf{M}_{q,\alpha}) = C(\overline{\mathbb{Q}})$ when $\chi(\widetilde{C}) < 0$;
+  \item \emph{sharp rational-function and radical exclusions:} $|S_{\mathbf{M}_{q,\alpha}}(\xi)| \le 2$ for every $\xi \in \mathbb{C} \setminus \overline{\mathbb{Q}}$, and $(P(\mathrm{TM}(\alpha)))^{1/d} \in \mathbf{M}_{2,\alpha}$ if and only if $P(X) = c Q(X)^d$ (stricter than for $e^\alpha \in \mathbf{E}$);
+  \item \emph{total polynomial rigidity for unipotent-orbit Mahler values:} $\overline{\overline{\mathbb{Q}}(\xi)} \cap \mathbf{M}_{q,\alpha} = \overline{\mathbb{Q}}[\xi]$ for the Fredholm series $S_q(\alpha)$, Baum--Sweet $f_{\mathrm{BS}}(\alpha)$, and Rudin--Shapiro $f_{\mathrm{RS}}(\alpha)$;
+  \item \emph{higher-dimensional rigidity and tensor-product descent:} purely algebraic rigidity on abelian complements $A \setminus D$, \emph{pure subtorus rigidity} in semi-abelian varieties, Green--Ru--Fermat exclusions, and a general tensor-product descent theorem upgrading rigidity and unit structure to linearly disjoint products of Mahler algebras.
+\end{enumerate}
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+Recent breakthroughs have transformed the ring-theoretic study of special values of functional equations. For the $\Qbar$-algebra $\Ering \subset \C$ of values of Siegel $E$-functions at algebraic points, Fischler and Rivoal~\cite{FischlerRivoal2026} proved that $\Ering$ is not a field (and is neither Noetherian nor factorial), and Fraccaro and Lapierre~\cite{FraccaroLapierre2026} determined its unit group $\Ering^\times = \Qbar^\times \exp(\Qbar)$. Using Beukers' lifting theorem~\cite{Beukers2006} and Tannakian trivialization on $\Gm$, the author subsequently established an exact Zariski-closure entire-curve lifting principle yielding $V(\Ering) = V(\Qbar)$ for every Brody-hyperbolic affine variety $V$ over $\Qbar$, together with curve, rational-function, radical, and higher-dimensional rigidity theorems.
+
+The parallel world of \emph{Mahler $M$-functions}---formal power series $f(z) \in \Qbar[[z]]$ satisfying a nonzero linear functional equation
+\begin{equation}\label{eq:mahler-scalar}
+  p_0(z) f(z) + p_1(z) f(z^q) + \cdots + p_m(z) f(z^{q^m}) \;=\; 0, \qquad p_j \in \Qbar[z],\quad p_0 p_m \neq 0,
+\end{equation}
+for an integer $q \ge 2$---exhibits a strikingly different analytic and arithmetic landscape. Every $M_q$-function has a positive radius of convergence $\rho(f) > 0$ and extends meromorphically to the open unit disk $\D = \{z \in \C : |z| < 1\}$ (see Nishioka~\cite[Chapter~1]{Nishioka1996}), but the unit circle $\partial\D$ is almost always a natural boundary; there is no global entire continuation to $\C$. Moreover, scaling $z \mapsto \alpha z$ does not preserve~\eqref{eq:mahler-scalar}, so values depend on both the base $q$ and the evaluation point $\alpha$.
+
+For a fixed integer $q \ge 2$ and an algebraic number $\alpha \in \Qbar$ with $0 < |\alpha| < 1$, define the $\Qbar$-algebra
+\[
+  \Mring_{q,\alpha} \;:=\; \big\{ f(\alpha) : f(z) \in \Qbar[[z]] \text{ is an } M_q\text{-function holomorphic at } \alpha \big\} \;\subset\; \C.
+\]
+(Since sums and products of $M_q$-functions are $M_q$-functions and holomorphicity at $\alpha$ is preserved under addition and multiplication, $\Mring_{q,\alpha}$ is a $\Qbar$-subalgebra of $\C$; note that we impose \emph{no} a priori regularity assumption on $\alpha$.) More generally, writing $q_1 \sim q_2$ when $q_1^a = q_2^b$ for integers $a, b \ge 1$ and $\alpha_1 \sim \alpha_2$ when $\alpha_1^r = \alpha_2^s$ for integers $r, s \ge 1$, we define the multiplicative-class algebra
+\[
+  \Mring_{[q],[\alpha]} \;:=\; \Qbar\big[\big\{ f(\beta) : q' \sim q,\ \beta \sim \alpha,\ f \text{ is an } M_{q'}\text{-function holomorphic at } \beta \big\}\big],
+\]
+and the global Mahler algebra $\Mring := \Qbar\big[\bigcup_{q \ge 2,\, 0 < |\alpha| < 1} \Mring_{q,\alpha}\big]$.
+
+Before formulating any rigidity theorem on $\Mring_{q,\alpha}$, three concrete counterexamples warn against naive analogies with $\Ering$:
+\begin{itemize}[leftmargin=1.8em]
+  \item \emph{Infinite-product transcendental units:} The Thue--Morse series $\TM(z) := \prod_{k=0}^\infty (1 - z^{2^k}) = \sum_{n=0}^\infty (-1)^{s_2(n)} z^n$ satisfies $\TM(z^2) = (1-z)^{-1} \TM(z)$, while $\TM(z)^{-1}$ satisfies $\TM(z^2)^{-1} = (1-z)\TM(z)^{-1}$. Hence $\TM(\alpha) \in \Mring_{2,\alpha}^\times$ is a transcendental unit, and the pair $\big(\frac{1}{2}(\TM(\alpha) + \TM(\alpha)^{-1}),\, \frac{1}{2i}(\TM(\alpha) - \TM(\alpha)^{-1})\big)$ gives a transcendental $\Mring_{2,\alpha}$-point on the unit circle $X^2 + Y^2 = 1$.
+  \item \emph{Higher-order units with disconnected Galois groups:} The product $f(z) = \prod_{k=0}^\infty (1 - z^{4^k})$ has minimal $2$-Mahler order $2$ with disconnected Galois group $\Gm^2 \rtimes (\Z/2\Z)$, yet $f(\alpha) \in \Mring_{2,\alpha}^\times$ because $f$ becomes rank~$1$ over $\sigma_4 = \sigma_2^2$.
+  \item \emph{Ramified multisection units:} At $\alpha = 1/8$, the number $\TM(1/2)$ lies in $\Mring_{2,1/8}^\times$ even though $\TM(z^{1/3})$ is a Puiseux series rather than a power series in $z$: its $3$-multisection $\TM(w) = h_0(w^3) + w h_1(w^3) + w^2 h_2(w^3)$ realizes both $\TM(1/2)$ and $\TM(1/2)^{-1}$ inside $\Mring_{2,1/8}$ via a $3 \times 3$ rational $4$-Mahler system (Example~\ref{ex:ramified-unit}).
+\end{itemize}
+
+The central discovery of this paper is that, even though Mahler functions cannot be analytically continued outside $\D$, the Tannakian category $\mathrm{Mod}_\sigma^{\mathrm{free}}(\OO_\beta)$ over the forward-orbit PID $\OO_\beta$ bypasses entire continuation completely and yields a \emph{purely algebraic} orbit-lifting principle strictly stronger than Brody hyperbolicity.
+
+\begin{theorem}[Exact Zariski-Closure Linear-Algebraic-Group Orbit Lifting]\label{thm:orbit-lifting}
+Let $q \ge 2$, let $\alpha \in \Qbar$ satisfy $0 < |\alpha| < 1$, let $V \subset \A^n_{\Qbar}$ be an affine algebraic variety defined over $\Qbar$, and let $x = (x_1, \dots, x_n) \in V(\Mring_{q,\alpha})$. Set $W_x := \overline{\{x\}}^{\mathrm{Zar}/\Qbar} \subseteq V$. Then there exist a connected linear algebraic group $G^0$ defined over $\Qbar$ and a dominant regular morphism of affine varieties over $\C$,
+\[
+  \varphi : G^0_{\C} \longrightarrow (W_x)_{\C} \;\subseteq\; V_{\C},
+\]
+such that:
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em]
+  \item $\varphi(1) = x$;
+  \item $\overline{\varphi(G^0_{\C})}^{\mathrm{Zar}} = (W_x)_{\C} = \overline{\{x\}}^{\mathrm{Zar}/\Qbar} \times_{\Qbar} \C$;
+  \item there also exists a dominant regular morphism $\varphi_0 : G^0 \to W_x$ defined over $\Qbar$ (in particular, $W_x$ is a unirational affine variety over $\Qbar$);
+  \item there exists an entire curve $\Psi : \C \to V(\C)$ with $\Psi(0) = x$ and $\overline{\Psi(\C)}^{\mathrm{Zar}} = (W_x)_{\C}$.
+\end{enumerate}
+\end{theorem}
+
+Because every connected linear algebraic group over $\Qbar$ is generated by subgroups isomorphic to $\Ga$ and $\Gm$ (via the Jordan--Chevalley decomposition), Theorem~\ref{thm:orbit-lifting} immediately implies a purely algebraic rigidity criterion that requires no complex analysis whatsoever:
+
+\begin{corollary}[$(\A^1, \Gm)$-Rigid Affine Variety Rigidity]\label{cor:alg-rigidity}
+Let $V \subset \A^n_{\Qbar}$ be an affine algebraic variety defined over $\Qbar$ admitting no non-constant regular morphism $\A^1_{\Qbar} \to V$ or $\mathbb{G}_{m,\Qbar} \to V$ (in particular, this holds if $V(\C)$ is Brody hyperbolic, or if $V$ is an affine open subvariety of a projective variety over $\Qbar$ containing no rational curves). Then for every $q \ge 2$ and every $\alpha \in \Qbar$ with $0 < |\alpha| < 1$,
+\[
+  V(\Mring_{q,\alpha}) \;=\; V(\Mring_{[q],[\alpha]}) \;=\; V(\Qbar).
+\]
+\end{corollary}
+
+Combining the Tannakian framework on $\OO_\beta$ with Rosenlicht's unit theorem on $G^0$, a Kummer--iterate connectedness reduction, and discrete Fourier multisection completely classifies the unit group $\Mring_{q,\alpha}^\times$:
+
+\begin{theorem}[Complete Characterization of the Unit Group $\Mring_{q,\alpha}^\times$]\label{thm:units}
+Let $q \ge 2$ and $\alpha \in \Qbar$ with $0 < |\alpha| < 1$. A number $x \in \C^\times$ lies in $\Mring_{q,\alpha}^\times$ if and only if there exist integers $k_0 \ge 0$, $t \ge 1$, $d \ge 1$ with $\gcd(d,q) = 1$, an algebraic number $\gamma \in \Qbar$ satisfying $\gamma^d = \alpha^{q^{k_0}}$, a constant $c \in \Qbar^\times$, and a rational function $R(w) \in \Qbar(w)^\times$ with $R(0) = 1$ having no zeros or poles on $\{\gamma^{q^{tk}} : k \ge 0\}$, such that
+\begin{equation}\label{eq:unit-product}
+  x \;=\; c \prod_{k=0}^\infty R\big(\gamma^{q^{tk}}\big).
+\end{equation}
+\end{theorem}
+
+Using Theorem~\ref{thm:units}, the $G^0$-action on Fredholm series, and a backward-tree valuation obstruction, we settle the basic ring-theoretic properties of $\Mring_{q,\alpha}$ and uncover a sharp divisibility divergence from $\Ering$:
+
+\begin{theorem}[Ring Pathologies and Non-Divisibility of $\TM(\alpha)$]\label{thm:ring-pathologies}
+Let $q \ge 2$ and $\alpha \in \Qbar$ with $0 < |\alpha| < 1$.
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em]
+  \item \emph{(Not a field.)} For the Fredholm series $S_q(z) = \sum_{k=0}^\infty z^{q^k}$, one has $S_q(\alpha) + c \notin \Mring_{q,\alpha}^\times$ for every $c \in \Qbar$. For $q = 2$ and every $a \in \Qbar^\times$, $a + \TM(\alpha) \notin \Mring_{2,\alpha}^\times$. Thus $\Mring_{q,\alpha}$ and $\Mring_{[q],[\alpha]}$ are not fields.
+  \item \emph{(Not Noetherian.)} Letting $j_1 < j_2 < \cdots$ be the positive integers coprime to $q$ and $a_r := S_q(\alpha^{j_r}) \in \Mring_{q,\alpha}$, the ideals $I_N := (a_1, \dots, a_N) \subset \Mring_{q,\alpha}$ form a strictly ascending infinite chain $I_1 \subsetneq I_2 \subsetneq I_3 \subsetneq \cdots$. Thus $\Mring_{q,\alpha}$ and $\Mring_{[q],[\alpha]}$ are not Noetherian.
+  \item \emph{(No non-trivial roots of $\TM(\alpha)$.)} For every integer $m \ge 2$, $(\TM(\alpha))^{1/m} \notin \Mring_{2,\alpha}$ (and indeed $\notin \Mring_{[2],[\alpha]}$). In contrast to $\Ering^\times / \Qbar^\times \cong (\Qbar, +)$, which is uniquely divisible, the transcendental unit $\TM(\alpha) \in \Mring_{2,\alpha}^\times$ admits no $m$-th root for any $m \ge 2$.
+\end{enumerate}
+\end{theorem}
+
+In dimension $1$, Theorem~\ref{thm:orbit-lifting} and a Tannakian character-sheaf argument yield a complete classification of $\Mring_{q,\alpha}$-points on arbitrary (possibly singular) affine curves:
+
+\begin{theorem}[Complete Classification of $C(\Mring_{q,\alpha})$ on Irreducible Affine Curves]\label{thm:curves}
+Let $C \subset \A^n_{\Qbar}$ be an irreducible affine curve (smooth or singular) defined over $\Qbar$, with normalization $\nu : \widetilde{C} = \overline{C} \setminus S \to C$, where $\overline{C}$ has genus $g \ge 0$ and $s = |S| \ge 1$. Put $\chi(\widetilde{C}) = 2 - 2g - s$. Then:
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em]
+  \item ($\chi(\widetilde{C}) = +1$, i.e., $\widetilde{C} \cong \A^1$): $\nu(\Mring_{q,\alpha}) \subseteq C(\Mring_{q,\alpha})$ contains arbitrary transcendental points;
+  \item ($\chi(\widetilde{C}) = 0$, i.e., $\widetilde{C} \cong \Gm$): identifying $\widetilde{C} \cong \Gm$ over $\Qbar$, one has unconditionally
+  \[
+    C(\Mring_{q,\alpha}) \;=\; \nu(\Mring_{q,\alpha}^\times);
+  \]
+  \item ($\chi(\widetilde{C}) < 0$, i.e., $g \ge 2$, or $g = 1$ with $s \ge 1$, or $g = 0$ with $s \ge 3$):
+  \[
+    C(\Mring_{q,\alpha}) \;=\; C(\Mring_{[q],[\alpha]}) \;=\; C(\Qbar).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Rational Functions, Sharp M\"obius Trichotomy, and Thue--Morse Radicals]\label{thm:rational-radicals}
+Let $q \ge 2$ and $\alpha \in \Qbar$ with $0 < |\alpha| < 1$.
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em]
+  \item For every $\xi \in \Mring_{q,\alpha} \setminus \Qbar$, the $\Qbar$-algebra $\mathcal{R}_{\Mring_{q,\alpha}}(\xi) := \{R \in \Qbar(X) : R(\xi) \in \Mring_{q,\alpha}\}$ is
+  \[
+    \mathcal{R}_{\Mring_{q,\alpha}}(\xi) \;=\;
+    \begin{cases}
+      \Qbar\big[X, (X - a_0)^{-1}\big], & \text{if } \xi = a_0 + u \text{ for (unique) } a_0 \in \Qbar,\ u \in \Mring_{q,\alpha}^\times \setminus \Qbar^\times, \\
+      \Qbar[X], & \text{otherwise.}
+    \end{cases}
+  \]
+  \item For every $\xi \in \C \setminus \Qbar$, set $S_{\Mring_{q,\alpha}}(\xi) := \{a \in \Qbar : (\xi - a)^{-1} \in \Mring_{q,\alpha}\} \cup (\{\infty\} \text{ if } \xi \in \Mring_{q,\alpha}) \subset \PP^1(\Qbar)$. Then $|S_{\Mring_{q,\alpha}}(\xi)| \le 2$ unconditionally, with equality if and only if $\xi \in \PGL_2(\Qbar) \cdot (\Mring_{q,\alpha}^\times \setminus \Qbar^\times)$. For $q = 2$, $\xi = (1 + \TM(\alpha))^{-1} \notin \Mring_{2,\alpha}$ achieves $S_{\Mring_{2,\alpha}}(\xi) = \{0, 1\}$.
+  \item Let $R_1, R_2 \in \Qbar(X)$ be non-constant with L\"uroth field $\Qbar(R_1, R_2) = \Qbar(u)$ and $R_i = \widetilde{R}_i(u)$. If $|\mathrm{Poles}_u(\widetilde{R}_1) \cup \mathrm{Poles}_u(\widetilde{R}_2)| \ge 3$ in $\PP^1(\Qbar)$, then for every $\xi \in \C \setminus \Qbar$ at least one of $R_1(\xi), R_2(\xi)$ fails to lie in $\Mring_{q,\alpha}$.
+  \item \emph{(Exact characterization of Thue--Morse radicals.)} Let $P(X) \in \Qbar[X] \setminus \{0\}$ and $d \ge 2$. Then a $d$-th root $(P(\TM(\alpha)))^{1/d}$ belongs to $\Mring_{2,\alpha}$ if and only if
+  \[
+    P(X) \;=\; c\, Q(X)^d \qquad \text{for some } c \in \Qbar^\times,\ Q(X) \in \Qbar[X].
+  \]
+  In particular, $(\TM(\alpha))^{1/d} \notin \Mring_{2,\alpha}$ and $(a + b\,\TM(\alpha))^{1/d} \notin \Mring_{2,\alpha}$ for all $a, b \in \Qbar^\times$ and $d \ge 2$.
+\end{enumerate}
+\end{theorem}
+
+For Mahler values whose Galois group contains a $1$-parameter unipotent subgroup acting linearly on the value, a remarkably strong \emph{total polynomial rigidity} holds, eliminating even $\chi = +1$ algebraic covers such as $\sqrt{\xi}$:
+
+\begin{theorem}[Unipotent Linear-Orbit Rigidity --- Total Polynomial Rigidity]\label{thm:unipotent-rigidity}
+Let $\xi \in \Mring_{q,\alpha} \setminus \Qbar$ be realized as a linear form on a regular $q$-Mahler system with connected Tannakian Galois group $G^0$, and suppose $G^0_{\C}$ contains a $1$-dimensional unipotent subgroup $U \cong \Ga$ along which the orbit coordinate $t \mapsto \xi(t)$ is a non-constant degree-$1$ polynomial in $t$. Then the algebraic closure of $\Qbar(\xi)$ inside $\Mring_{q,\alpha}$ is simply the polynomial ring:
+\begin{equation}\label{eq:poly-rigidity}
+  \overline{\Qbar(\xi)} \;\cap\; \Mring_{q,\alpha} \;=\; \Qbar[\xi].
+\end{equation}
+In particular,~\eqref{eq:poly-rigidity} holds unconditionally for:
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em]
+  \item the Fredholm value $\xi = S_q(\alpha) = \sum_{k=0}^\infty \alpha^{q^k}$ (any $q \ge 2$, $G^0 = \Ga$);
+  \item the Baum--Sweet value $\xi = f_{\mathrm{BS}}(\alpha)$ ($q = 2$, $G^0 = \SL_2$);
+  \item the Rudin--Shapiro value $\xi = f_{\mathrm{RS}}(\alpha)$ ($q = 2$, $G^0 = \GL_2$).
+\end{enumerate}
+Consequently, for every such $\xi$, $\mathcal{R}_{\Mring_{q,\alpha}}(\xi) = \Qbar[X]$ and $(P(\xi))^{1/d} \notin \Mring_{q,\alpha}$ for every $d \ge 2$ and every polynomial $P \in \Qbar[X]$ not of the form $c Q(X)^d$.
+\end{theorem}
+
+In higher dimensions, Theorem~\ref{thm:orbit-lifting} delivers both purely algebraic rigidity theorems (strictly stronger than their $\Ering$-function counterparts in abelian and semi-abelian varieties) and Nevanlinna-theoretic exclusions via the Bruhat entire curve $\Psi$:
+
+\begin{theorem}[Higher-Dimensional Rigidity on $\Mring_{q,\alpha}$]\label{thm:higher-dim}
+Let $q \ge 2$ and $\alpha \in \Qbar$ with $0 < |\alpha| < 1$.
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em]
+  \item \emph{(Affine abelian complements; purely algebraic.)} If $A$ is an abelian variety over $\Qbar$ and $D \subset A$ is any divisor over $\Qbar$ such that $V = A \setminus D$ is affine, then $V(\Mring_{q,\alpha}) = V(\Qbar)$.
+  \item \emph{(Pure subtorus rigidity in semi-abelian varieties.)} Let $1 \to T \to A \to B \to 0$ be a semi-abelian variety over $\Qbar$ ($T \cong \Gm^r$, $B$ abelian), and let $V \subset A$ be a closed affine subvariety. For every $x \in V(\Mring_{q,\alpha})$, the complex Zariski closure $(W_x)_{\C}$ is a translate $x \cdot T_1$ of a closed connected subtorus $T_1 \subseteq T$ contained in $V$. In particular, if $V$ contains no translate of a positive-dimensional torus $\Gm$, then $V(\Mring_{q,\alpha}) = V(\Qbar)$.
+  \item \emph{(Hyperplane complements; via Green~\cite{Green1972}.)} If $L_1, \dots, L_{2n} \in \Qbar[X_1,\dots,X_n]$ are affine linear forms whose zero loci together with $H_\infty \subset \PP^n$ are in general position, then no $x \in \Mring_{q,\alpha}^n \setminus \Qbar^n$ satisfies $L_j(x) \in \Mring_{q,\alpha}^\times$ for all $1 \le j \le 2n$.
+  \item \emph{(Nonlinear hypersurface complements; via Ru~\cite{Ru2004}.)} If $F_1, \dots, F_{n+1} \in \Qbar[X_1,\dots,X_n]$ define hypersurfaces whose projective closures together with $H_\infty$ are in general position in $\PP^n$, then any $x \in \Mring_{q,\alpha}^n$ with $F_1(x), \dots, F_{n+1}(x) \in \Mring_{q,\alpha}^\times$ satisfies $\trdeg_{\Qbar}\Qbar(x_1,\dots,x_n) \le n-1$.
+  \item \emph{(Affine Fermat hypersurfaces; via Green~\cite{Green1975}.)} For $a_1, \dots, a_k \in \Qbar^\times$ and any $d > k(k-1)$, every $x \in \Mring_{q,\alpha}^k$ satisfying $\sum_{i=1}^k a_i x_i^d = 1$ admits a partition $\{1,\dots,k\} = I_0 \sqcup I_1 \sqcup \cdots \sqcup I_r$ such that $x_i \in \Qbar$ for $i \in I_0$ ($\sum_{i \in I_0} a_i x_i^d = 1$), and for each $m \ge 1$, $|I_m| \ge 2$, $x_i/x_j \in \Qbar^\times$ ($i, j \in I_m$), and $\sum_{i \in I_m} a_i x_i^d = 0$.
+\end{enumerate}
+\end{theorem}
+
+Finally, to pass from individual component rings $\Mring_{[q],[\alpha]}$ to linearly disjoint tensor products (as arise from the multivariate Mahler theory of Adamczewski--Faverjon~\cite{AdamczewskiFaverjon2026,FaverjonAdamczewski2026}), we prove a general purely algebraic descent theorem:
+
+\begin{theorem}[Tensor-Product Rigidity Descent and Unit Decomposition]\label{thm:tensor-descent}
+Let $k$ be an algebraically closed field and let $\{A_i\}_{i \in I}$ be any family of reduced $k$-algebras.
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em]
+  \item For every affine algebraic variety $V \subset \A^n_k$, if $V(A_i) = V(k)$ for every $i \in I$, then
+  \[
+    V\Bigl(\bigotimes_{i \in I,\, k} A_i\Bigr) \;=\; V(k).
+  \]
+  \item If every $A_i$ is an integral domain over $k$, then the unit group of the tensor product is generated by the factor unit groups:
+  \[
+    \Bigl(\bigotimes_{i \in I,\, k} A_i\Bigr)^\times \;=\; \Big\langle \bigcup_{i \in I} A_i^\times \Big\rangle \;\cong\; k^\times \times \bigoplus_{i \in I} \big(A_i^\times / k^\times\big).
+  \]
+  In particular, any non-unit of any $A_i$ remains a non-unit in $\bigotimes_{i \in I, k} A_i$, and if some $A_i$ is not Noetherian, then $\bigotimes_{i \in I, k} A_i$ is not Noetherian.
+\end{enumerate}
+\end{theorem}
+
+Table~\ref{tab:comparison} summarizes the exact structural contrast between the ring of $E$-function values $\Ering$ and the Mahler rings $\Mring_{q,\alpha}$.
+
+\begin{table}[ht]
+\centering
+\caption{Structural comparison between the rings $\Ering$ and $\Mring_{q,\alpha}$.}\label{tab:comparison}
+\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}p{2.9cm}p{5.5cm}p{6.5cm}@{}}
+\toprule
+Property & $E$-function ring $\Ering$ & Mahler ring $\Mring_{q,\alpha}$ \\
+\midrule
+Analytic domain & Entire on $\C$ & Meromorphic on $\D$; natural boundary $\partial\D$ \\
+Lifting mechanism & Entire curve $\C^\times \to V$ (Kummer--Pianzola) & Algebraic orbit $G^0 \to V$ on $\OO_\beta$ (purely algebraic) \\
+Sufficient rigidity & Brody hyperbolicity & $(\A^1, \Gm)$-rigidity (strictly broader) \\
+Unit group & $\Qbar^\times \exp(\Qbar)$ & $c \prod_{k=0}^\infty R(\gamma^{q^{tk}})$, $\gamma^d = \alpha^{q^{k_0}}$, $\gcd(d,q)=1$ \\
+Unit divisibility & $\Ering^\times / \Qbar^\times \cong \Qbar$ (uniquely divisible) & $\TM(\alpha)^{1/m} \notin \Mring_{2,\alpha}$ for all $m \ge 2$ \\
+Circle $X^2 + Y^2 = 1$ & $\big(\frac{ce^\beta + c^{-1}e^{-\beta}}{2}, \frac{ce^\beta - c^{-1}e^{-\beta}}{2i}\big)$ & $\big(\frac{u + u^{-1}}{2}, \frac{u - u^{-1}}{2i}\big)$, $u \in \Mring_{q,\alpha}^\times$ \\
+Radical $(P(u))^{1/d}$ & $P = c X^k Q^d$ ($u = e^\alpha$) & $P = c Q^d$ ($u = \TM(\alpha)$; no $X^k$ factor) \\
+Semi-abelian $W_x$ & Translate of semi-abelian subvariety & Translate of pure subtorus $T_1 \subseteq T$ \\
+Ring pathologies & Not field, not Noetherian, not UFD & Not field, not Noetherian (UFD open) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Automatic Regularization and the Neutral Tannakian Category \texorpdfstring{$\mathrm{Mod}_\sigma^{\mathrm{free}}(\mathcal{O}_\beta)$}{Mod\_sigma\^{}free(O\_beta)}}
+
+Fix an integer $q \ge 2$ and let $K := \Qbar(z)$ with the injective endomorphism $\sigma : K \to K$, $\sigma(h(z)) = h(z^q)$ (also acting on $\Qbar((z))$ by $\sigma(\sum a_n z^n) = \sum a_n z^{qn}$).
+
+\subsection{Automatic Invertibility and Reduction to a Regular Point}
+
+\begin{lemma}[Automatic Invertibility of Mahler Companion Matrices]\label{lem:auto-gl}
+Let $e_1(z), \dots, e_m(z) \in \Qbar((z))$ be $\Qbar(z)$-linearly independent Laurent series spanning a $\sigma$-stable $\Qbar(z)$-vector space, so that $F(z) = (e_1(z), \dots, e_m(z))^T$ satisfies $F(z^q) = B(z) F(z)$ for a unique matrix $B(z) \in M_m(\Qbar(z))$. Then $B(z) \in \GL_m(\Qbar(z))$.
+\end{lemma}
+
+\begin{proof}
+Suppose $\det B(z) \equiv 0$. Then there exists a nonzero polynomial row vector $u(z)^T \in \Qbar[z]^m$ such that $u(z)^T B(z) \equiv 0$, whence $u(z)^T F(z^q) \equiv 0$. Writing each entry $u_j(z) = \sum_{r=0}^{q-1} z^r u_{j,r}(z^q)$ with $u_{j,r} \in \Qbar[w]$, we obtain
+\[
+  \sum_{r=0}^{q-1} z^r \Biggl(\sum_{j=1}^m u_{j,r}(z^q)\, e_j(z^q)\Biggr) \;\equiv\; 0 \qquad \text{in } \Qbar((z)).
+\]
+Comparing exponents of $z$ modulo $q$ yields $\sum_{j=1}^m u_{j,r}(z^q) e_j(z^q) \equiv 0$, hence $\sum_{j=1}^m u_{j,r}(w) e_j(w) \equiv 0$, for every $0 \le r \le q-1$. Since $u(z) \not\equiv 0$, some $u_{\cdot,r} \not\equiv 0$, contradicting the $\Qbar(z)$-linear independence of $e_1, \dots, e_m$.
+\end{proof}
+
+\begin{lemma}[Automatic Reduction to a Regular Point]\label{lem:auto-reg}
+Let $f_1(z), \dots, f_n(z) \in \Qbar[[z]]$ be $M_q$-functions, each holomorphic at an algebraic point $\alpha \in \Qbar$ with $0 < |\alpha| < 1$. Let $V_{\mathrm{M}} := \mathrm{span}_{\Qbar(z)}\{1,\, \sigma^k(f_i) : k \ge 0,\ 1 \le i \le n\} \subset \Qbar[[z]]$, and choose a $\Qbar(z)$-basis $e_1(z) = 1, e_2(z), \dots, e_m(z)$ of $V_{\mathrm{M}}$ drawn from $\{1, \sigma^k(f_i)\}$. Put $F(z) = (e_1(z), \dots, e_m(z))^T$, satisfying $F(z^q) = B(z) F(z)$ with $B(z) \in \GL_m(\Qbar(z))$ by Lemma~\ref{lem:auto-gl}. Then for every sufficiently large integer $k_0 \ge 0$:
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em]
+  \item $\beta := \alpha^{q^{k_0}}$ satisfies $0 < |\beta| < \min_{1 \le j \le m} \rho(e_j)$, and both $B(z)$ and $B(z)^{-1}$ are regular (have no pole) at $\beta^{q^k}$ for every $k \ge 0$;
+  \item the unique rational vectors $w_1(z), \dots, w_n(z) \in \Qbar(z)^m$ such that $f_i(z) = w_i(z)^T F(z^{q^{k_0}})$ have no pole at $z = \alpha$;
+  \item consequently $f_i(\alpha) = w_i(\alpha)^T F(\beta)$ for all $1 \le i \le n$, with $w_i(\alpha) \in \Qbar^m$ and $F(\beta)_1 = e_1(\beta) = 1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Each $e_j$ is an $M_q$-function in $\Qbar[[z]]$ and hence has positive radius of convergence $\rho(e_j) > 0$~\cite[Theorem~1.2.1]{Nishioka1996}. Moreover, $B(z)$ and $B(z)^{-1}$ have only finitely many poles in $\C^\times$. Since $0 < |\alpha| < 1$ implies $|\alpha^{q^k}| \to 0$ strictly decreasingly, part~(a) holds for all sufficiently large $k_0$.
+
+For such $k_0$, each $f_i(z) = v_i(z)^T F(z)$ with $v_i \in \Qbar(z)^m$; iterating $F(z) = B(z)^{-1} F(z^q)$ $k_0$ times gives $f_i(z) = w_i(z)^T F(z^{q^{k_0}})$ where $w_i(z)^T = v_i(z)^T B(z)^{-1} B(z^q)^{-1} \cdots B(z^{q^{k_0-1}})^{-1} \in \Qbar(z)^m$. Notice that $F(z^{q^{k_0}})$ is holomorphic at $z = \alpha$ because $|\alpha^{q^{k_0}}| = |\beta| < \min_j \rho(e_j)$. Suppose for contradiction that some $w_i(z)$ has a pole of maximal order $r \ge 1$ at $z = \alpha$. Multiplying $f_i(z) = w_i(z)^T F(z^{q^{k_0}})$ by $(z - \alpha)^r$ and letting $z \to \alpha$, the left-hand side vanishes because $f_i$ is holomorphic at $\alpha$, while the right-hand side approaches $c^T F(\beta)$ with $c = \lim_{z \to \alpha} (z-\alpha)^r w_i(z) \in \Qbar^m \setminus \{0\}$. Since $\beta$ is a regular point of $F(z) = B(z)^{-1} F(z^q)$ (part~(a)), the linear lifting theorem of Philippon~\cite{Philippon2015} and Adamczewski--Faverjon~\cite[Theorem~1.5]{AdamczewskiFaverjon2017} lifts $c^T F(\beta) = 0$ to a nontrivial linear relation $q(z)^T F(z) \equiv 0$ with $q \in \Qbar[z]^m$ and $q(\beta) = c \neq 0$, contradicting the $\Qbar(z)$-linear independence of $e_1, \dots, e_m$. Hence $w_i(z)$ is regular at $\alpha$, proving~(b) and~(c).
+\end{proof}
+
+\begin{example}[Apparent pole cancellation at a non-regular point]\label{ex:pole-cancel}
+Take $f(z) = (1 - 2z)\TM(z)$, satisfying $f(z) = A(z) f(z^2)$ with $A(z) = \frac{(1-2z)(1-z)}{1-2z^2}$. The point $\alpha = 1/\sqrt{2}$ is \emph{not} regular for $A(z)$ because $1 - 2\alpha^2 = 0$, yet $f$ is holomorphic at $\alpha$. Iterating to $k_0 = 2$ ($\beta = \alpha^4 = 1/4$, which is regular) gives $w(z) = A(z)A(z^2) = \frac{(1-2z)(1-z)(1-z^2)}{1 - 2z^4}$: the apparent pole $(1 - 2z^2)$ cancels identically, and $w(1/\sqrt{2}) = 2 - \frac{3}{2}\sqrt{2} \in \Qbar^\times$ is finite.
+\end{example}
+
+\subsection{The Forward-Orbit PID \texorpdfstring{$\OO_\beta$}{O\_beta} and Its Neutral Tannakian Category}
+
+Unlike $E$-function differential systems (which can be desingularized on $\Gm$), the backward orbit of a nonzero singularity of $B(z)$ under $z \mapsto z^q$ is infinite, so no cofinite $\sigma$-stable Zariski open $U \subset \A^1_{\Qbar}$ avoids the singularities of $B$. Instead, we localize at the complement of the forward orbit of $\beta$:
+\[
+  S_\beta \;:=\; \big\{ g(z) \in \Qbar[z] : g(\beta^{q^k}) \neq 0 \text{ for all } k \ge 0 \big\}, \qquad \OO_\beta \;:=\; S_\beta^{-1} \Qbar[z] \;\subset\; K = \Qbar(z).
+\]
+Since $0 < |\beta| < 1$ and $q \ge 2$, the points $\beta^{q^k}$ ($k \ge 0$) have strictly decreasing moduli and are pairwise distinct. Because $\OO_\beta$ is a localization of the PID $\Qbar[z]$, $\OO_\beta$ is a PID whose nonzero prime ideals are precisely the maximal ideals $\mathfrak{m}_k := (z - \beta^{q^k})\OO_\beta$ ($k \ge 0$). If $g \in S_\beta$, then $g((\beta^{q^k})^q) = g(\beta^{q^{k+1}}) \neq 0$ for all $k \ge 0$, so $\sigma(S_\beta) \subseteq S_\beta$ and $\sigma$ restricts to an injective ring endomorphism $\sigma : \OO_\beta \hookrightarrow \OO_\beta$. Since $\OO_\beta$ is an integral domain and a PID, $\OO_\beta$ is torsion-free and hence \emph{flat} over itself via $\sigma$.
+
+Define the category $\mathrm{Mod}_\sigma^{\mathrm{free}}(\OO_\beta)$ whose objects are pairs $(M, \Phi)$, where $M$ is a finitely generated free $\OO_\beta$-module and $\Phi : \sigma^* M := M \otimes_{\OO_\beta, \sigma} \OO_\beta \xrightarrow{\sim} M$ is an $\OO_\beta$-linear isomorphism, and whose morphisms $f : (M_1, \Phi_1) \to (M_2, \Phi_2)$ are $\OO_\beta$-linear maps satisfying $\Phi_2 \circ \sigma^*(f) = f \circ \Phi_1$. For our regular system $F(z^q) = B(z) F(z)$ with $B \in \GL_m(\OO_\beta)$, we attach the object $\mathcal{M}_0 := (\OO_\beta^m, \Phi_0)$ where $\Phi_0(\sigma^* v) = B(z)^{-1} \sigma(v)$ (so $F(z)$ is formally $\Phi_0$-horizontal: $B(z)^{-1} F(z^q) = F(z)$).
+
+\begin{theorem}[Neutral Tannakian Structure via Torsion-Shift Vanishing]\label{thm:tannakian}
+The category $\mathrm{Mod}_\sigma^{\mathrm{free}}(\OO_\beta)$ is a neutral Tannakian category over $\Qbar$, equipped with the exact faithful $\Qbar$-linear tensor fiber functor
+\[
+  \omega_\beta : \mathrm{Mod}_\sigma^{\mathrm{free}}(\OO_\beta) \longrightarrow \mathrm{Vec}_{\Qbar}, \qquad \omega_\beta(M, \Phi) \;:=\; M \otimes_{\OO_\beta, \mathrm{ev}_\beta} \Qbar \;=\; M / \mathfrak{m}_0 M.
+\]
+\end{theorem}
+
+\begin{proof}
+We verify the Deligne--Milne axioms~\cite[Theorem~2.11]{DeligneMilne1982}.
+
+\emph{1. $\Qbar$-linearity and $\End(\mathbf{1}) = \Qbar$.} The tensor unit is $\mathbf{1} = (\OO_\beta, \mathrm{id})$. An endomorphism of $\mathbf{1}$ is multiplication by $h \in \OO_\beta \subset \Qbar(z)$ with $h(z^q) = h(z)$, forcing $h \in \Qbar$.
+
+\emph{2. Torsion-shift vanishing and abelianity.} Let $f : (M_1, \Phi_1) \to (M_2, \Phi_2)$ be any morphism in $\mathrm{Mod}_\sigma^{\mathrm{free}}(\OO_\beta)$. Because $\OO_\beta$ is a PID, $\ker(f) \subset M_1$ is free; since $\sigma$ is flat, $\sigma^*(\ker f) = \ker(\sigma^* f)$, and $\Phi_1$ restricts to an isomorphism $\sigma^*(\ker f) \xrightarrow{\sim} \ker f$.
+
+For the cokernel $C := M_2 / f(M_1)$, exactness of $\sigma^*$ and invertibility of $\Phi_1, \Phi_2$ induce an $\OO_\beta$-module isomorphism $\overline{\Phi} : \sigma^*(C) \xrightarrow{\sim} C$. Decompose $C = T \oplus F_{\mathrm{free}}$ into its torsion submodule $T$ and a free complement $F_{\mathrm{free}}$. Since $\sigma^*$ preserves torsion and freeness, $\overline{\Phi}$ restricts to an isomorphism $\sigma^*(T) \xrightarrow{\sim} T$. By the structure theorem over the PID $\OO_\beta$, $T = \bigoplus_{k \ge 0} T_k$ where each $T_k$ is $\mathfrak{m}_k$-primary and $T_k = 0$ for all $k > K$ (for some $K \ge 0$).
+
+We compute $\sigma^*(\OO_\beta / \mathfrak{m}_k^e) \cong \OO_\beta / (z^q - \beta^{q^k})^e \OO_\beta$ for each $k \ge 0$ and $e \ge 1$:
+\begin{itemize}[leftmargin=1.8em]
+  \item For $k = 0$: every root of $z^q - \beta$ has modulus $|\beta|^{1/q} > |\beta| \ge |\beta^{q^j}|$ for all $j \ge 0$ (as $0 < |\beta| < 1$ and $q \ge 2$). Thus $z^q - \beta \in S_\beta \subset \OO_\beta^\times$, so $\sigma^*(\OO_\beta / \mathfrak{m}_0^e) = 0$.
+  \item For $k \ge 1$: write $z^q - \beta^{q^k} = (z - \beta^{q^{k-1}}) \prod_{\zeta^q = 1,\, \zeta \neq 1} (z - \zeta \beta^{q^{k-1}})$. For every $\zeta \neq 1$ and every $j \ge 0$, if $j \neq k-1$ then $|\beta^{q^j}| \neq |\beta^{q^{k-1}}| = |\zeta \beta^{q^{k-1}}|$, while if $j = k-1$ then $\beta^{q^{k-1}} \neq \zeta \beta^{q^{k-1}}$. Hence the cofactor lies in $\OO_\beta^\times$, giving $(z^q - \beta^{q^k})\OO_\beta = \mathfrak{m}_{k-1}$ and $\sigma^*(\OO_\beta / \mathfrak{m}_k^e) \cong \OO_\beta / \mathfrak{m}_{k-1}^e$.
+\end{itemize}
+Consequently, the $\mathfrak{m}_k$-primary component of $\sigma^*(T)$ is isomorphic to $T_{k+1}$ for every $k \ge 0$. Comparing lengths $L(k) := \mathrm{length}_{\OO_\beta}(T_k)$ across $\sigma^*(T) \cong T$ yields $L(k) = L(k+1)$ for all $k \ge 0$. Since $L(k) = 0$ for all $k > K$, induction gives $L(k) = 0$ for all $k \ge 0$, so $T = 0$ and $C = \coker(f)$ is free! Hence $f(M_1) \subset M_2$ is a direct summand and $\mathrm{Mod}_\sigma^{\mathrm{free}}(\OO_\beta)$ is abelian.
+
+\emph{3. Rigid symmetric monoidal structure.} Tensor products $(M_1 \otimes_{\OO_\beta} M_2, \Phi_1 \otimes \Phi_2)$ and duals $(M^\vee, \Phi^\vee)$ with $M^\vee = \Hom_{\OO_\beta}(M, \OO_\beta)$ and $\Phi^\vee(\sigma^* \lambda) = (\sigma^* \lambda) \circ \Phi^{-1}$ satisfy the standard evaluation/coevaluation axioms because every object is finite free and $\Phi$ is an isomorphism.
+
+\emph{4. Exactness, faithfulness, and tensor compatibility of $\omega_\beta$.} Every short exact sequence $0 \to M_1 \to M_2 \to M_3 \to 0$ splits as $\OO_\beta$-modules since $M_3$ is free, so $\omega_\beta$ is exact and preserves tensor products. If $f : M_1 \to M_2$ satisfies $\omega_\beta(f) = 0$, then since $\mathrm{im}(f)$ is a free direct summand of $M_2$, $\omega_\beta(\mathrm{im}(f)) = 0$ forces $\mathrm{rk}(\mathrm{im}(f)) = 0$, hence $f = 0$; thus $\omega_\beta$ is faithful.
+\end{proof}
+
+\begin{lemma}[Saturated Submodules are Subobjects]\label{lem:saturated-subobject}
+Let $(M, \Phi) \in \mathrm{Mod}_\sigma^{\mathrm{free}}(\OO_\beta)$ and let $I \subset M$ be an $\OO_\beta$-submodule such that $M/I$ is torsion-free and $\Phi(\sigma^* I) \subseteq I$. Then $\Phi(\sigma^* I) = I$ and $I$ is a subobject of $(M, \Phi)$ in $\mathrm{Mod}_\sigma^{\mathrm{free}}(\OO_\beta)$.
+\end{lemma}
+
+\begin{proof}
+Since $\OO_\beta$ is a PID and $M/I$ is torsion-free, $M = I \oplus N$ for a free complement $N$. In adapted bases of $I$ and $N$, the matrix of $\Phi : \sigma^* I \oplus \sigma^* N \xrightarrow{\sim} I \oplus N$ has block upper-triangular form $\bigl(\begin{smallmatrix} M_{11} & M_{12} \\ 0 & M_{22} \end{smallmatrix}\bigr) \in \GL_r(\OO_\beta)$, so $\det(M_{11})\det(M_{22}) \in \OO_\beta^\times$, forcing $M_{11} \in \GL_{\mathrm{rk}(I)}(\OO_\beta)$ and hence $\Phi(\sigma^* I) = I$.
+\end{proof}
+
+Let $K_\infty := \bigcup_{k \ge 0} \Qbar(z^{1/q^k})$ be the inversive closure of $(K, \sigma)$, on which $\sigma(z^{1/q^k}) = z^{1/q^{k-1}}$ is an automorphism with constant field $K_\infty^\sigma = \Qbar$. For any object $\mathcal{M}_0 \in \mathrm{Mod}_\sigma^{\mathrm{free}}(\OO_\beta)$, let $\langle \mathcal{M}_0 \rangle^\otimes_{\OO_\beta}$ be the Tannakian subcategory generated by $\mathcal{M}_0$, and let $G := \underline{\Aut}^\otimes(\omega_\beta|_{\langle \mathcal{M}_0 \rangle^\otimes}) \subset \GL_m$ be its algebraic Tannakian Galois group over $\Qbar$.
+
+\begin{proposition}[Comparison with Difference Picard--Vessiot Theory]\label{prop:tannakian-pv}
+The base-change functors
+\[
+  \langle \mathcal{M}_0 \rangle^\otimes_{\OO_\beta} \;\longrightarrow\; \langle \mathcal{M}_0 \otimes_{\OO_\beta} K \rangle^\otimes_K \;\longrightarrow\; \langle \mathcal{M}_0 \otimes_{\OO_\beta} K_\infty \rangle^\otimes_{K_\infty}
+\]
+are equivalences of neutral Tannakian categories over $\Qbar$. In particular, $G$ is canonically isomorphic to the difference Picard--Vessiot Galois group of $Y(z^q) = B(z) Y(z)$ over $(K_\infty, \sigma)$ in the sense of van der Put--Singer~\cite{vanderPutSinger1997} and Roques~\cite{Roques2018}.
+\end{proposition}
+
+\begin{proof}
+\emph{First arrow ($\OO_\beta \to K$).} Every subobject $W \subset M \otimes_{\OO_\beta} K$ intersects $M$ in a saturated $\sigma$-stable lattice $I = W \cap M$, which is a subobject of $M$ by Lemma~\ref{lem:saturated-subobject}, giving essential surjectivity on subobjects. For full faithfulness, let $f : M_1 \otimes K \to M_2 \otimes K$ be a $\sigma$-morphism. Pick a minimal polynomial $p(z) = \prod_k (z - \beta^{q^k})^{e_k}$ ($e_k \ge 0$) such that $p(z) f(M_1) \subseteq M_2$. If some $e_k > 0$, let $k_{\max}$ be the largest index with $e_{k_{\max}} > 0$. In the identity $f \circ \Phi_1 = \Phi_2 \circ \sigma^*(f)$, since $\Phi_1, \Phi_2$ are invertible over $\OO_\beta$, the left-hand side has a pole of order $e_{k_{\max}} > 0$ at $\beta^{q^{k_{\max}}}$, whereas the right-hand side has polar order equal to that of $f$ at $\beta^{q^{k_{\max}+1}}$, which is $0$ by maximality of $k_{\max}$---contradiction. Thus $p(z) = 1$ and $f$ is already defined over $\OO_\beta$.
+
+\emph{Second arrow ($K \to K_\infty$).} This follows Roques~\cite[\S2.2]{Roques2018}: if a vector $v \in K_\infty^r$ satisfies $v(z) = C(z)^{-1} v(z^q)$ with $C \in \GL_r(K)$ and $v \in \Qbar(z^{1/q^k})^r$ ($k \ge 1$), then $v(z^q) \in \Qbar(z^{1/q^{k-1}})^r$ and hence $v(z) = C(z)^{-1} v(z^q) \in \Qbar(z^{1/q^{k-1}})^r$. By induction, $v \in K^r$. Applying this to $\Hom(M_1, M_2) = M_1^\vee \otimes M_2$ yields full faithfulness; applying it to the Pl\"ucker ratios of any $\sigma$-subspace $W \subset M \otimes_K K_\infty$ (normalizing a nonzero Pl\"ucker coordinate to $1$, which satisfies the same backward descent $k \to k-1$) shows every subobject over $K_\infty$ descends to $K$.
+\end{proof}
+
+\section{Proof of the Exact Linear-Algebraic-Group Orbit Lifting Theorem}
+
+Let $x = (x_1, \dots, x_n) \in V(\Mring_{q,\alpha})$, and apply Lemma~\ref{lem:auto-reg} to obtain the column vector $F(z) = (1, e_2(z), \dots, e_m(z))^T \in \Qbar[[z]]^m$, $F(z^q) = B(z) F(z)$ with $B \in \GL_m(\OO_\beta)$, a regular point $\beta = \alpha^{q^{k_0}}$, and constant vectors $w_1(\alpha), \dots, w_n(\alpha) \in \Qbar^m$ with $x_i = w_i(\alpha)^T F(\beta)$. Let $\mathcal{M}_0 = (\OO_\beta^m, \Phi_0)$ and $G = \underline{\Aut}^\otimes(\omega_\beta|_{\langle \mathcal{M}_0 \rangle^\otimes}) \subset \GL_m$, acting on $\omega_\beta(\mathcal{M}_0) = \Qbar^m$ by left multiplication $Y \mapsto g Y$ and on $\omega_\beta(\Sym^D(\mathcal{M}_0^\vee)) = \Sym^D((\Qbar^m)^\vee)$ by $(g \cdot P)(Y) = P(g^{-1} Y)$.
+
+On $\Sym^D(\mathcal{M}_0^\vee) = \OO_\beta[Y_1,\dots,Y_m]_D$, the dual $\sigma$-action $\Psi_D : \sigma^*(\OO_\beta[Y]_D) \xrightarrow{\sim} \OO_\beta[Y]_D$ is given explicitly by
+\begin{equation}\label{eq:dual-action}
+  \big(\Psi_D(\sigma^* Q)\big)(z, Y) \;=\; Q\big(z^q,\, B(z) Y\big),
+\end{equation}
+which satisfies $(\Psi_D(\sigma^* Q))(z, F(z)) = Q(z^q, B(z) F(z)) = Q(z^q, F(z^q)) = \sigma(Q(z, F(z)))$.
+
+\begin{lemma}[$G$-Invariance of $I_{F(\beta)}$]\label{lem:G-inv}
+Let $I_{F(\beta)} := \{P \in \Qbar[Y_1,\dots,Y_m] : P(F(\beta)) = 0\}$. Then for every $P \in I_{F(\beta)}$ and every $g \in G(\C)$ (more generally $g \in G(R)$ for any $\C$-algebra $R$), one has $P(g \cdot F(\beta)) = 0$.
+\end{lemma}
+
+\begin{proof}
+Since $e_1(z) \equiv 1$, the first row of $B(z)$ is $(1, 0, \dots, 0)$, so the linear form $\ell_1(Y) = Y_1 \in \mathcal{M}_0^\vee$ satisfies $\Psi_1(\sigma^* \ell_1) = \ell_1$ and spans a trivial subobject $\mathbf{1} \subset \mathcal{M}_0^\vee$. Thus every $g \in G(R)$ fixes $\ell_1$, meaning $(g \cdot Y)_1 = Y_1$ and in particular $(g \cdot F(\beta))_1 = F(\beta)_1 = 1$.
+
+Now let $P = \sum_{j=0}^D P_j \in I_{F(\beta)}$ ($P_j$ homogeneous of degree $j$), and form its homogenization $\widehat{P}(Y) := \sum_{j=0}^D P_j(Y) Y_1^{D-j} \in \Sym^D((\Qbar^m)^\vee)$. Then $\widehat{P}(F(\beta)) = P(F(\beta)) = 0$. Because $\beta$ is a regular point of $F(z) = B(z)^{-1} F(z^q)$, the algebraic lifting theorem of Philippon~\cite[Theorem~1.1]{Philippon2015} and Adamczewski--Faverjon~\cite[Theorem~1.5]{AdamczewskiFaverjon2017} (see also~\cite{AdamczewskiFaverjon2024}) produces a homogeneous polynomial $\widehat{Q}(z, Y) \in \Qbar[z][Y_1,\dots,Y_m]_D$ such that $\widehat{Q}(z, F(z)) \equiv 0$ and $\widehat{Q}(\beta, Y) = \widehat{P}(Y)$.
+
+Set $\mathcal{J}_D := \{Q \in \OO_\beta[Y]_D : Q(z, F(z)) \equiv 0\} \subset \Sym^D(\mathcal{M}_0^\vee)$. Because $\Qbar((z))$ is an integral domain, $\Sym^D(\mathcal{M}_0^\vee)/\mathcal{J}_D$ is torsion-free over $\OO_\beta$, and~\eqref{eq:dual-action} shows $\Psi_D(\sigma^* \mathcal{J}_D) \subseteq \mathcal{J}_D$. By Lemma~\ref{lem:saturated-subobject}, $\mathcal{J}_D$ is a subobject of $\Sym^D(\mathcal{M}_0^\vee)$ in $\langle \mathcal{M}_0 \rangle^\otimes$, so $\omega_\beta(\mathcal{J}_D)$ is $G$-stable. Since $\widehat{P} = \widehat{Q}(\beta, \cdot) \in \omega_\beta(\mathcal{J}_D)$, for every $g \in G(R)$ the translate $g^{-1}\cdot \widehat{P} = (Y \mapsto \widehat{P}(g Y))$ lies in $\omega_\beta(\mathcal{J}_D) \otimes_{\Qbar} R$ and therefore vanishes at $F(\beta)$:
+\[
+  0 \;=\; \widehat{P}(g \cdot F(\beta)) \;=\; \sum_{j=0}^D P_j(g \cdot F(\beta))\, \big(\underbrace{(g \cdot F(\beta))_1}_{=\,1}\big)^{D-j} \;=\; P(g \cdot F(\beta)). \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Constant $\sigma_q$-Invariant Laurent Series]\label{lem:const-laurent}
+If $h(z) \in \Qbar((z))$ satisfies $h(z^q) = h(z)$, then $h(z) \in \Qbar$.
+\end{lemma}
+
+\begin{proof}
+Write $h(z) = \sum_{n \ge n_0} c_n z^n$. If $n_0 < 0$ with $c_{n_0} \neq 0$, then $\ord_0(h(z^q)) = q n_0 < n_0 = \ord_0(h(z))$, impossible; hence $h \in \Qbar[[z]]$. Comparing coefficients of $z^n$ ($n \ge 1$) in $h(z) = h(z^q)$ gives $c_n = 0$ if $q \nmid n$ and $c_{qm} = c_m$ for all $m \ge 1$. Strong induction on $n \ge 1$ forces $c_n = 0$ for all $n \ge 1$, so $h(z) = c_0 \in \Qbar$.
+\end{proof}
+
+Let $Z := \overline{\{F(\beta)\}}^{\mathrm{Zar}/\Qbar} = \Spec(\Qbar[Y]/I_{F(\beta)}) \subset \A^m_{\Qbar}$. Because $I_{F(\beta)}$ is prime and $\Qbar$ is algebraically closed, $Z$ is an irreducible affine variety over $\Qbar$, and by Lemma~\ref{lem:G-inv} the algebraic group $G$ acts algebraically on $Z$.
+
+\begin{proposition}[Dense Open $G^0$-Orbit on $Z$]\label{prop:dense-orbit}
+The field of $G$-invariant rational functions on $Z$ is trivial: $\Qbar(Z)^G = \Qbar$. Consequently, $Z$ contains a nonempty $G$-invariant Zariski-open orbit $U_0 \subset Z$ defined over $\Qbar$, one has $F(\beta) \in U_0(\C)$, and the connected-component orbit $G^0_{\C} \cdot F(\beta)$ is Zariski-dense in $Z_{\C}$.
+\end{proposition}
+
+\begin{proof}
+Let $R \in \Qbar(Z)^G$. Homogenizing numerator and denominator via $Y_1$ (which equals $1$ on $Z$), write $R = P_1 / P_2$ with $P_1, P_2 \in \omega_\beta(\Sym^D(\mathcal{M}_0^\vee)/\mathcal{J}_D)$ for some $D \ge 0$ and $P_2 \neq 0$ on $Z$. Set $S_d := \Sym^d(\mathcal{M}_0^\vee) / \mathcal{J}_d \in \langle \mathcal{M}_0 \rangle^\otimes$, so $\omega_\beta(S_d)$ embeds into $\Qbar[Z]$. Let $U_2 := \mathrm{span}_{\Qbar}(G \cdot P_2) \subseteq \omega_\beta(S_D)$ and $U_1 := \mathrm{span}_{\Qbar}(G \cdot P_1) \subseteq \omega_\beta(S_D)$. Because $R = P_1 / P_2$ is $G$-invariant in $\Qbar(Z)$, multiplication by $R$ defines a $G$-equivariant isomorphism $\mu_R : U_2 \xrightarrow{\sim} U_1$ satisfying $\mu_R(u) \cdot v = \mu_R(v) \cdot u$ in $\omega_\beta(S_{2D})$ for all $u, v \in U_2$.
+
+By the Tannakian equivalence $\langle \mathcal{M}_0 \rangle^\otimes \simeq \mathrm{Rep}_{\Qbar}(G)$, $U_2$ and $U_1$ lift to subobjects $\mathcal{U}_2, \mathcal{U}_1 \subseteq S_D$ and $\mu_R$ lifts to an isomorphism $\widetilde{\mu}_R : \mathcal{U}_2 \xrightarrow{\sim} \mathcal{U}_1$ in $\langle \mathcal{M}_0 \rangle^\otimes$. The bilinear morphism $\mathcal{U}_2 \otimes \mathcal{U}_2 \to S_{2D}$, $q_1 \otimes q_2 \mapsto \widetilde{\mu}_R(q_1) q_2 - \widetilde{\mu}_R(q_2) q_1$, vanishes under the faithful functor $\omega_\beta$ and is therefore zero. Lifting sections of $S_D$ to $\OO_\beta[Y]_D$ and evaluating at $Y = F(z)$ (which kills $\mathcal{J}_D$), the ratio
+\[
+  h(z) \;:=\; \frac{\widetilde{\mu}_R(q)(z, F(z))}{q(z, F(z))} \;\in\; \Qbar((z))
+\]
+is independent of the choice of $q \in \mathcal{U}_2$ with $q(z, F(z)) \not\equiv 0$ (such $q$ exists since $P_2 \in \omega_\beta(\mathcal{U}_2)$ has $P_2(F(\beta)) \neq 0$). Choosing an $\OO_\beta$-basis $\mathbf{q} = (q_1,\dots,q_r)^T$ of $\mathcal{U}_2$ and setting $\mathbf{q}' = \widetilde{\mu}_R(\mathbf{q})$, both $\mathbf{q}$ and $\mathbf{q}'$ obey the same matrix relation $\Psi_D(\sigma^* \mathbf{q}) = C(z)\mathbf{q}$ and $\Psi_D(\sigma^* \mathbf{q}') = C(z)\mathbf{q}'$ ($C \in \GL_r(\OO_\beta)$). Evaluating at $Y = F(z)$ gives
+\begin{align*}
+  h(z^q)\,\mathbf{q}(z^q, F(z^q)) &\;=\; \mathbf{q}'(z^q, F(z^q)) \;=\; C(z)\,\mathbf{q}'(z, F(z)) \\
+  &\;=\; h(z)\, C(z)\,\mathbf{q}(z, F(z)) \;=\; h(z)\,\mathbf{q}(z^q, F(z^q)).
+\end{align*}
+Since $\mathbf{q}(z^q, F(z^q)) \not\equiv 0$, we obtain $h(z^q) = h(z)$, so $h(z) \equiv c \in \Qbar$ by Lemma~\ref{lem:const-laurent}. Picking $Q_2 \in \mathcal{U}_2$ specializing at $z = \beta$ to $P_2$, both $Q_2(z, F(z))$ and $\widetilde{\mu}_R(Q_2)(z, F(z))$ are meromorphic on the connected open disk $|z| < \min_j \rho(e_j)$ containing $\beta$ and regular at $\beta$; by the identity theorem, $P_1(F(\beta)) / P_2(F(\beta)) = h(\beta) = c \in \Qbar$. Hence $P_1 - c P_2 \in I_{F(\beta)}$, so $R = c \in \Qbar$.
+
+By Rosenlicht's generic-orbit theorem~\cite[Theorem~2]{Rosenlicht1956}, we have the dimension identity $\trdeg_{\Qbar}\Qbar(Z)^G = \dim Z - \max_{z \in Z} \dim(G \cdot z)$, so $\Qbar(Z)^G = \Qbar$ forces $Z$ to admit a nonempty Zariski-open $G$-orbit $U_0 \subset Z$ defined over $\Qbar$. Because $Z \setminus U_0$ is a proper closed $\Qbar$-subvariety of $Z = \overline{\{F(\beta)\}}^{\mathrm{Zar}/\Qbar}$, the generic point $F(\beta)$ must lie in $U_0(\C)$. Thus $G_{\C} \cdot F(\beta) = U_0(\C)$ is Zariski-dense in $Z_{\C}$. Writing $G_{\C} = \bigsqcup_{j=1}^r g_j G^0_{\C}$, irreducibility of $Z_{\C}$ forces one translate $\overline{g_j G^0_{\C} \cdot F(\beta)}^{\mathrm{Zar}}$ to equal $Z_{\C}$, and multiplying by $g_j^{-1}$ yields $\overline{G^0_{\C} \cdot F(\beta)}^{\mathrm{Zar}} = Z_{\C}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:orbit-lifting} and Corollary~\ref{cor:alg-rigidity}]
+Let $\pi_w : \A^m_{\Qbar} \to \A^n_{\Qbar}$ be the $\Qbar$-linear map $\pi_w(Y) = (w_1(\alpha)^T Y, \dots, w_n(\alpha)^T Y)$. Since $\pi_w(F(\beta)) = x$, $\pi_w$ restricts to a dominant $\Qbar$-morphism $\pi_w : Z \to W_x$. Define
+\[
+  \varphi : G^0_{\C} \longrightarrow (W_x)_{\C}, \qquad \varphi(g) \;:=\; \pi_w(g \cdot F(\beta)).
+\]
+Then $\varphi(1) = \pi_w(F(\beta)) = x$, and since $G^0_{\C} \cdot F(\beta)$ is Zariski-dense in $Z_{\C}$ (Proposition~\ref{prop:dense-orbit}) and $\pi_w : Z_{\C} \to (W_x)_{\C}$ is dominant, $\overline{\varphi(G^0_{\C})}^{\mathrm{Zar}} = (W_x)_{\C}$, establishing~(1) and~(2).
+
+For~(3), Hilbert's Nullstellensatz yields a $\Qbar$-point $p_0 \in U_0(\Qbar)$. Since $G \cdot p_0 = U_0$ is dense in the irreducible variety $Z$, $G^0 \cdot p_0$ is dense in $Z$, so $\varphi_0 : G^0 \to W_x$, $g \mapsto \pi_w(g \cdot p_0)$, is a dominant regular morphism over $\Qbar$.
+
+For~(4), choose a Borel subgroup $B = T \ltimes U^+$ and opposite maximal unipotent subgroup $U^-$ of $G^0_{\C}$ (for a maximal torus $T \cong \Gm^r$ and unipotent groups $U^\pm \cong \A^{n_\pm}$). By the Bruhat decomposition~\cite[\S14.12]{Borel1991}, the multiplication map $\mu : U^- \times T \times U^+ \to G^0_{\C}$ is an open immersion onto a dense big cell, with $\mu(0, 1, 0) = 1$. Identifying $U^- \cong \C^{n_-}$, $T \cong (\C^\times)^r$, and $U^+ \cong \C^{n_+}$ via exponential coordinates, pick $N := n_- + r + n_+$ complex numbers $\lambda_1, \dots, \lambda_N$ linearly independent over $\Q$ and define $\Gamma : \C \to G^0(\C)$ by
+\[
+  \Gamma(w) \;:=\; \mu\big((e^{\lambda_1 w}-1, \dots, e^{\lambda_{n_-} w}-1),\; (e^{\lambda_{n_-+1} w}, \dots, e^{\lambda_{n_-+r} w}),\; (e^{\lambda_{n_-+r+1} w}-1, \dots, e^{\lambda_N w}-1)\big).
+\]
+Then $\Gamma(0) = \mu(0, 1, 0) = 1$. Because exponential functions $e^{\lambda_1 w}, \dots, e^{\lambda_N w}$ with $\Q$-linearly independent exponents are algebraically independent over $\C$, $\Gamma(\C)$ is Zariski-dense in $U^- \times T \times U^+$ and hence in $G^0_{\C}$. Setting $\Psi := \varphi \circ \Gamma : \C \to V(\C)$ gives an entire curve with $\Psi(0) = x$ and $\overline{\Psi(\C)}^{\mathrm{Zar}} = \overline{\varphi(G^0_{\C})}^{\mathrm{Zar}} = (W_x)_{\C}$.
+
+Finally, to prove Corollary~\ref{cor:alg-rigidity}, suppose $x \in V(\Mring_{q,\alpha}) \setminus V(\Qbar)$. Then $\dim W_x \ge 1$, so the $\Qbar$-morphism $\varphi_0 : G^0 \to W_x \subseteq V$ from~(3) is non-constant. By the Jordan--Chevalley decomposition in $G^0 \subset \GL_m$~\cite[Corollary~11.10]{Borel1991}, every element $g = g_s g_u \in G^0(\Qbar)$ factors into a semisimple part $g_s$ lying in a maximal torus $T \cong \Gm^r \subset G^0$ and a unipotent part $g_u$ lying (if $g_u \neq 1$) in the $1$-parameter unipotent subgroup $\{\exp(t \log g_u)\} \cong \Ga \subset G^0$. Hence $G^0(\Qbar)$ is generated by copies of $\Gm$ and $\Ga$. Since $\varphi_0$ is non-constant, its restriction to some left translate $g_0 H$ of a subgroup $H \cong \Ga$ or $H \cong \Gm$ must be non-constant, giving a non-constant regular morphism $\A^1_{\Qbar} \to V$ or $\mathbb{G}_{m,\Qbar} \to V$. Thus $V(\Mring_{q,\alpha}) = V(\Qbar)$, and $V(\Mring_{[q],[\alpha]}) = V(\Qbar)$ follows immediately from Lemma~\ref{lem:directed-union} in Section~7.
+\end{proof}
+
+\section{Unit Group Characterization, Non-Divisibility, and Ring Pathologies}
+
+\subsection{Kummer--Iterate Connectedness Reduction}
+
+\begin{lemma}[Connectedness Reduction for Mahler Systems]\label{lem:connected-reduction}
+Let $F(z^q) = B(z) F(z)$ ($B \in \GL_m(\OO_\beta)$) have Tannakian Galois group $G$ over $(\OO_\beta, \sigma_q)$ with identity component $G^0$. Then there exist integers $t \ge 1$ and $d \ge 1$ with $\gcd(d, q) = 1$ such that, setting $z = w^d$ and choosing $\gamma \in \Qbar$ with $\gamma^d = \beta$, the pulled-back $q^t$-Mahler system
+\[
+  F\big((w^{q^t})^d\big) \;=\; B_t(w^d)\, F(w^d), \qquad B_t(z) \;:=\; B(z^{q^{t-1}}) \cdots B(z^q) B(z),
+\]
+is regular over $\OO_{\gamma, q^t} := \{p(w)/r(w) \in \Qbar(w) : r(\gamma^{q^{tk}}) \neq 0\ \forall k \ge 0\}$ and has Tannakian Galois group equal to the connected group $G^0$.
+\end{lemma}
+
+\begin{proof}
+By Proposition~\ref{prop:tannakian-pv}, $G$ is the difference Picard--Vessiot Galois group of $Y(z^q) = B(z) Y(z)$ over $(K_\infty, \sigma_q)$. Let $R$ be its Picard--Vessiot ring over $K_\infty$. By van der Put--Singer~\cite[Corollary~1.16]{vanderPutSinger1997}, $R = R_0 \oplus \cdots \oplus R_{t-1}$ decomposes into $t \ge 1$ integral domains cyclically permuted by $\sigma_q$, and $R_0$ is a $\sigma_{q^t}$-Picard--Vessiot domain for $Y(z^{q^t}) = B_t(z) Y(z)$ over $(K_\infty, \sigma_{q^t})$ with Galois group $G_0 = \mathrm{Stab}_G(R_0) \supseteq G^0$.
+
+Let $L_0 := \Frac(R_0)$ and let $E := L_0 \cap \overline{K_\infty}$ be the relative algebraic closure of $K_\infty$ in $L_0$. By~\cite[Proposition~1.20]{vanderPutSinger1997}, $E / K_\infty$ is a finite Galois extension stabilized by $\sigma_{q^t}$ with $\Gal(E / K_\infty) \cong G_0 / G^0$, and the $\sigma_{q^t}$-Picard--Vessiot Galois group over $E$ is precisely $G^0$.
+
+We prove $E = K_\infty(z^{1/d})$ for some $d \ge 1$ with $\gcd(d, q) = 1$. Since $E / K_\infty$ is finite and $K_\infty = \bigcup_{k \ge 0} \Qbar(z^{1/q^k})$, choose $k_1 \ge 0$ and a finite Galois extension $E_0 / \Qbar(u)$ ($u := z^{1/q^{k_1}}$) such that $E = K_\infty \cdot E_0$ and $[E_0 : \Qbar(u)] = [E : K_\infty]$. Let $S \subset \PP^1_u(\Qbar)$ be the finite branch locus of $E_0 / \Qbar(u)$, and set $S^* := S \cap \Qbar^\times$. Because $\sigma_{q^t}(E) = E$, we have $\sigma_{q^t}(E_0) \cdot K_\infty = E_0 \cdot K_\infty$, so there exists $r \ge 0$ with
+\[
+  \sigma_{q^t}(E_0) \cdot \Qbar(w_1) \;=\; E_0 \cdot \Qbar(w_1), \qquad w_1 := u^{1/q^r}.
+\]
+The two finite morphisms $\psi_1(w_1) = w_1^{q^r}$ and $\psi_2(w_1) = w_1^{q^{r+t}}$ on $\Gm$ are \'etale (characteristic~$0$), so the branch loci in $\Qbar^\times$ of $E_0 \cdot \Qbar(w_1)$ and $\sigma_{q^t}(E_0) \cdot \Qbar(w_1)$ over $\Qbar(w_1)$ are $\psi_1^{-1}(S^*)$ and $\psi_2^{-1}(S^*)$, respectively. Equality of fields forces $\psi_1^{-1}(S^*) = \psi_2^{-1}(S^*)$ in $\Qbar^\times$. Taking cardinalities gives
+\[
+  q^r\, |S^*| \;=\; |\psi_1^{-1}(S^*)| \;=\; |\psi_2^{-1}(S^*)| \;=\; q^{r+t}\, |S^*|.
+\]
+Since $q \ge 2$ and $t \ge 1$, $q^r \neq q^{r+t}$, forcing $|S^*| = 0$ and hence $S \subseteq \{0, \infty\}$. Because $\pi_1^{\text{\'et}}(\Gm/\Qbar) \cong \widehat{\Z}$, every finite Galois extension of $\Qbar(u)$ unramified outside $\{0, \infty\}$ is a Kummer extension $E_0 = \Qbar(u^{1/D})$. Factoring $D = q^s d$ with $\gcd(d, q) = 1$, we have $u^{1/q^s} \in K_\infty$ and therefore $E = K_\infty(z^{1/d})$.
+
+Setting $w := z^{1/d}$ and $\gamma \in \Qbar$ with $\gamma^d = \beta$, one has $(\gamma^{q^{tk}})^d = \beta^{q^{tk}}$ for all $k \ge 0$, so $B_t(w^d) \in \GL_m(\OO_{\gamma, q^t})$ and $F(w^d)$ converges on $|w| < (\min_j \rho(e_j))^{1/d} > |\gamma|$. Moreover, the inversive closure of $(\Qbar(w), \sigma_{q^t})$ is $\bigcup_{k \ge 0} \Qbar(w^{1/q^{tk}}) = K_\infty(z^{1/d}) = E$ (since $\gcd(d,q) = 1$). Applying Proposition~\ref{prop:tannakian-pv} to $(\OO_{\gamma, q^t}, \sigma_{q^t})$ identifies its Tannakian Galois group with the Picard--Vessiot group over $(E, \sigma_{q^t})$, which is $G^0$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:units}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:units}]
+$(\Rightarrow)$ Suppose $x = f(\alpha) \in \Mring_{q,\alpha}^\times$, with inverse $g(\alpha) = x^{-1}$ for $M_q$-functions $f, g$ holomorphic at $\alpha$. Apply Lemma~\ref{lem:auto-reg} to $\{f, g\}$ to obtain a regular system $F(z^q) = B(z) F(z)$ ($B \in \GL_m(\OO_\beta)$, $\beta = \alpha^{q^{k_0}}$) and constant vectors $w_f, w_g \in \Qbar^m$ with $f(\alpha) = w_f^T F(\beta)$ and $g(\alpha) = w_g^T F(\beta)$. Passing via Lemma~\ref{lem:connected-reduction} to $(w, \sigma_{q^t})$ with $z = w^d$ ($\gcd(d,q)=1$) and $\gamma^d = \beta$, the pulled-back system $F(w^{d q^t}) = B_t(w^d) F(w^d)$ over $\OO_{\gamma, q^t}$ has connected Tannakian Galois group $G^0$ and $\Qbar(w)$-linearly independent coordinates $e_1(w^d), \dots, e_m(w^d)$ (since $w \mapsto w^d$ is non-constant).
+
+Applying Lemma~\ref{lem:G-inv} (over $\OO_{\gamma, q^t}$) to $P(Y) = (w_f^T Y)(w_g^T Y) - 1 \in I_{F(\beta)}$ yields
+\[
+  \big(w_f^T (\tau F(\beta))\big)\big(w_g^T (\tau F(\beta))\big) \;=\; 1 \qquad \forall\, \tau \in G^0(\C).
+\]
+Hence $\tau \mapsto w_f^T (\tau F(\beta))$ is a nowhere-vanishing regular function on the connected algebraic group $G^0_{\C}$. By Rosenlicht's unit theorem~\cite[Theorem~3]{Rosenlicht1961}, there exists an algebraic character $\chi : G^0 \to \Gm$ (automatically defined over $\Qbar$) such that
+\[
+  w_f^T (\tau F(\beta)) \;=\; \chi(\tau)\, w_f^T F(\beta) \qquad \forall\, \tau \in G^0(\C).
+\]
+For every $\tau \in G^0(\Qbar)$, the linear form $\ell_f(Y) = w_f^T Y \in \omega_\gamma(\mathcal{M}_{0,w}^\vee)$ satisfies $(\tau^{-1}\cdot \ell_f - \chi(\tau)\ell_f)(F(\beta)) = 0$ with coefficients in $\Qbar$. Because $e_1(w^d), \dots, e_m(w^d)$ are $\Qbar(w)$-linearly independent and $\gamma$ is regular, Philippon--Adamczewski--Faverjon linear lifting forces $\tau^{-1}\cdot \ell_f = \chi(\tau) \ell_f$ for all $\tau \in G^0(\Qbar)$. Thus $\Qbar \cdot \ell_f$ is a $1$-dimensional $G^0$-subrepresentation of $\omega_\gamma(\mathcal{M}_{0,w}^\vee)$.
+
+By Tannakian equivalence over $\OO_{\gamma, q^t}$, $\Qbar \cdot \ell_f$ lifts to a rank-$1$ subobject $\OO_{\gamma, q^t} \cdot (u(w)^T Y) \subset \mathcal{M}_{0,w}^\vee$, where $u(w) \in \OO_{\gamma, q^t}^m$ satisfies $u(\gamma) = w_f$ and $u(w^{q^t})^T B_t(w^d) = r(w) u(w)^T$ for a unit $r(w) \in \OO_{\gamma, q^t}^\times$. Defining $h(w) := u(w)^T F(w^d) \in \Qbar((w))^\times$, we obtain
+\[
+  h(w^{q^t}) \;=\; u(w^{q^t})^T B_t(w^d) F(w^d) \;=\; r(w)\, h(w), \qquad h(\gamma) \;=\; u(\gamma)^T F(\gamma^d) \;=\; w_f^T F(\beta) \;=\; x.
+\]
+Writing the leading Laurent term at $w = 0$ as $h(w) = c_0 w^\nu (1 + O(w))$ ($c_0 \in \Qbar^\times$, $\nu \in \Z$) and comparing orders in $h(w^{q^t}) = r(w) h(w)$ gives $r(w) = w^{\nu(q^t - 1)} R(w)^{-1}$ where $R(w) \in \Qbar(w)^\times$ satisfies $R(0) = 1$ and has no zeros or poles on $\{\gamma^{q^{tk}} : k \ge 0\}$ (since $r \in \OO_{\gamma, q^t}^\times$ and $\gamma \neq 0$). Setting $\tilde{h}(w) := c_0^{-1} w^{-\nu} h(w) \in 1 + w\Qbar[[w]]$, we have $\tilde{h}(w) = R(w) \tilde{h}(w^{q^t})$, so iterating gives $\tilde{h}(w) = \prod_{k=0}^\infty R(w^{q^{tk}})$ and $x = h(\gamma) = c_0 \gamma^\nu \prod_{k=0}^\infty R(\gamma^{q^{tk}})$, which has the form~\eqref{eq:unit-product} with $c = c_0 \gamma^\nu \in \Qbar^\times$.
+
+$(\Leftarrow)$ Conversely, suppose $x = c \prod_{k=0}^\infty R(\gamma^{q^{tk}})$ as in~\eqref{eq:unit-product}, and set $\tilde{h}(w) := \prod_{k=0}^\infty R(w^{q^{tk}}) \in 1 + w\Qbar[[w]]$, which has positive radius of convergence $\rho(\tilde{h}) > 0$. Choose $M \ge 0$ large enough that $|w_1| < \rho(\tilde{h})$ where $w_1 := \gamma^{q^{tM}}$; then $w_1^d = \alpha^{q^{k_0 + tM}}$ and $\tilde{h}(\gamma) = \bigl(\prod_{k=0}^{M-1} R(\gamma^{q^{tk}})\bigr) \tilde{h}(w_1)$ with nonzero algebraic prefix. Since $\gcd(d, q) = 1$, set $t' := t \cdot \varphi(d)$ so that $q^{t'} \equiv 1 \pmod d$, and put $\widetilde{R}(w) := \prod_{i=0}^{\varphi(d)-1} R(w^{q^{ti}}) \in \Qbar(w)^\times$, giving $\tilde{h}(w) = \widetilde{R}(w) \tilde{h}(w^{q^{t'}})$.
+
+Decompose $\tilde{h}(w) = \sum_{r=0}^{d-1} w^r h_r(w^d)$ with multisection series $h_r(z) \in \Qbar[[z]]$ ($0 \le r \le d-1$). Because every conjugate $\zeta^j w_1$ ($\zeta^d = 1$) satisfies $|\zeta^j w_1| = |w_1| < \rho(\tilde{h})$, the discrete Fourier formula $h_r(w^d) = \frac{1}{d} w^{-r} \sum_{j=0}^{d-1} \zeta^{-rj} \tilde{h}(\zeta^j w)$ shows that each $h_r(z)$ is holomorphic at $z = w_1^d = \alpha^{q^{k_0 + tM}}$. Writing $\widetilde{R}(w) = \sum_{s=0}^{d-1} w^s \widetilde{R}_s(w^d)$ ($\widetilde{R}_s \in \Qbar(z)$) and noting that $w^{q^{t'}} = w \cdot (w^d)^{(q^{t'}-1)/d}$ (as $d \mid q^{t'} - 1$), comparing powers of $w$ modulo $d$ in $\tilde{h}(w) = \widetilde{R}(w)\tilde{h}(w^{q^{t'}})$ yields a $d \times d$ linear $q^{t'}$-Mahler system
+\[
+  \big(h_0(z), \dots, h_{d-1}(z)\big)^T \;=\; M(z)\,\big(h_0(z^{q^{t'}}), \dots, h_{d-1}(z^{q^{t'}})\big)^T, \qquad M(z) \in M_d(\Qbar(z)).
+\]
+Hence every $h_r(z)$ is an $M_{q^{t'}}$-function (and therefore an $M_q$-function), so $h_r(z^{q^{k_0 + tM}})$ is an $M_q$-function holomorphic at $\alpha$. Thus
+\[
+  x \;=\; c\Bigl(\prod_{k=0}^{M-1} R(\gamma^{q^{tk}})\Bigr)\sum_{r=0}^{d-1} w_1^r\, h_r\big(\alpha^{q^{k_0 + tM}}\big) \;\in\; \Mring_{q,\alpha}.
+\]
+Applying the identical construction to $R(w)^{-1}$ gives $x^{-1} \in \Mring_{q,\alpha}$, so $x \in \Mring_{q,\alpha}^\times$.
+\end{proof}
+
+\begin{example}[Certified ramified multisection unit $\TM(1/2) \in \Mring_{2,1/8}^\times$]\label{ex:ramified-unit}
+Take $q = 2$, $d = 3$ ($\gcd(3,2)=1$), $t = 1$, $t' = \varphi(3) = 2$ ($2^2 = 4 \equiv 1 \pmod 3$), $\alpha = 1/8$, and $\gamma = 1/2$ ($\gamma^3 = \alpha$). Since $\TM(w) = (1-w)(1-w^2)\TM(w^4) = (1 - w - w^2 + w^3)\TM(w^4)$, decomposing $\TM(w) = h_0(w^3) + w h_1(w^3) + w^2 h_2(w^3)$ yields the exact $3 \times 3$ $4$-Mahler system $(h_0(z), h_1(z), h_2(z))^T = M(z) (h_0(z^4), h_1(z^4), h_2(z^4))^T$ with
+\[
+  M(z) \;=\; \begin{pmatrix} 1+z & -z^2 & -z^3 \\ -1 & z(1+z) & -z^3 \\ -1 & -z & z^2(1+z) \end{pmatrix}, \qquad \det M(z) \;=\; z^3 (z-1)^2 (z+1),
+\]
+and an analogous invertible $3 \times 3$ $4$-Mahler system for $\TM(w)^{-1}$, proving $\TM(1/2) \in \Mring_{2,1/8}^\times$.
+\end{example}
+
+\subsection{Proof of Theorem~\ref{thm:ring-pathologies}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ring-pathologies}]
+\emph{(a) Non-field.} The Fredholm series $S_q(z) = \sum_{k=0}^\infty z^{q^k}$ satisfies $F(z^q) = \bigl(\begin{smallmatrix} 1 & 0 \\ -z & 1 \end{smallmatrix}\bigr) F(z)$ for $F(z) = (1, S_q(z))^T$, regular at every $0 < |\alpha| < 1$. Because $S_q(z)$ is transcendental over $\Qbar(z)$~\cite[Chapter~1]{Nishioka1996}, its Tannakian Galois group is the connected unipotent group $G = G^0 = \big\{\bigl(\begin{smallmatrix} 1 & 0 \\ \tau & 1 \end{smallmatrix}\bigr) : \tau \in \Ga\big\} \cong \Ga$. If $S_q(\alpha) + c$ had an inverse $g(\alpha) \in \Mring_{q,\alpha}$, form a joint regular system for $\{1, S_q, g\}$ with connected Galois group $\widetilde{G}^0$. By Tannakian functoriality~\cite[Proposition~2.21(a)]{DeligneMilne1982}, the restriction $\widetilde{G}^0 \to G^0 = \Ga$ is surjective. Choosing any lift $\tilde{\tau} \in \widetilde{G}^0(\C)$ of $\tau = -(S_q(\alpha) + c) \in \Ga(\C)$, Lemma~\ref{lem:G-inv} applied to $(S_q(\alpha) + c) g(\alpha) - 1 = 0$ gives $0 \cdot g(\tilde{\tau}) = 1$, a contradiction. Similarly, for $\TM(z)$ ($G^0 = \Gm$) and $a \in \Qbar^\times$, lifting $c_0 = -a/\TM(\alpha) \in \Gm(\C)$ annihilates $a + c_0 \TM(\alpha)$, so $a + \TM(\alpha) \notin \Mring_{2,\alpha}^\times$.
+
+\emph{(b) Non-Noetherian.} Let $j_1 < j_2 < \cdots$ be the positive integers coprime to $q$, and set $f_r(z) := S_q(z^{j_r})$ and $a_r := f_r(\alpha) \in \Mring_{q,\alpha}$. Since $f_r(z^q) = f_r(z) - z^{j_r}$ and no nontrivial $\Qbar$-linear combination $\sum_{r=1}^N c_r z^{j_r}$ is of the form $h(z) - h(z^q)$ for $h \in \Qbar(z)$ (comparing terms at $z^{j_r}$ with $q \nmid j_r$), the functions $f_1, \dots, f_{N+1}$ are algebraically independent over $\Qbar(z)$~\cite[Theorem~3.2.1]{Nishioka1996} with joint Galois group $\Ga^{N+1}$. Suppose for contradiction that $a_{N+1} = \sum_{r=1}^N b_r a_r$ with $b_r \in \Mring_{q,\alpha}$. In a joint regular system for $\{1, f_1, \dots, f_{N+1}, b_1, \dots, b_N\}$ with connected Galois group $\widetilde{G}^0$, the projection $\widetilde{G}^0 \twoheadrightarrow \Ga^{N+1}$ is surjective. Picking $\tilde{\tau} \in \widetilde{G}^0(\C)$ mapping to $(-a_1, \dots, -a_N, 1 - a_{N+1}) \in \Ga^{N+1}(\C)$, Lemma~\ref{lem:G-inv} applied to $a_{N+1} - \sum_{r=1}^N b_r a_r = 0$ gives $1 - \sum_{r=1}^N b_r(\tilde{\tau}) \cdot 0 = 0$, contradiction. Hence $a_{N+1} \notin I_N$ for every $N \ge 1$.
+
+\emph{(c) Backward-tree proof that $(\TM(\alpha))^{1/m} \notin \Mring_{2,\alpha}$.} Suppose $y \in \Mring_{2,\alpha}$ satisfies $y^m = \TM(\alpha)$ for some integer $m \ge 2$. Since $y \cdot (y^{m-1}\TM(\alpha)^{-1}) = 1$, we have $y \in \Mring_{2,\alpha}^\times$. By Theorem~\ref{thm:units}, $y = c \prod_{k=0}^\infty R(\gamma^{2^{tk}})$ with $\gamma^d = \alpha^{2^{k_0}}$, $d \ge 1$ odd, $t \ge 1$, $c \in \Qbar^\times$, and $R \in \Qbar(w)^\times$ ($R(0)=1$, regular and nonzero on $\{\gamma^{2^{tk}}\}$). Set $h(w) := c \prod_{k=0}^\infty R(w^{2^{tk}})$ and $P_t(w) := \prod_{j=0}^{t-1} (1 - w^{d \cdot 2^j})$. Then $\TM(w^d) = P_t(w) \TM(w^{d \cdot 2^t})$, while $\TM(\alpha) = \bigl(\prod_{j=0}^{k_0 - 1}(1 - \alpha^{2^j})\bigr) \TM(\gamma^d) = c_1 \TM(\gamma^d)$ with $c_1 \in \Qbar^\times$. Therefore the meromorphic $2^t$-Mahler series $u(w) := h(w)^m / (c_1 \TM(w^d)) \in \Qbar((w))^\times$ satisfies
+\[
+  u(w) \;=\; \frac{R(w)^m}{P_t(w)}\, u(w^{2^t}), \qquad u(\gamma) \;=\; \frac{y^m}{\TM(\alpha)} \;=\; 1.
+\]
+Since $u(\gamma) = 1 \in \Qbar$ at the regular point $\gamma$ (increasing $k_0$ if needed so $P_t$ and $R$ are regular and nonzero on $\{\gamma^{2^{tk}}\}$), Nishioka's theorem~\cite[Theorem~4.2.1]{Nishioka1996} implies $u(w)$ is algebraic over $\Qbar(w)$, and every algebraic Mahler series in $\Qbar((w))$ is rational~\cite[Theorem~5.1.7]{Nishioka1996}; thus $u(w) \in \Qbar(w)^\times$. Rearranging yields
+\begin{equation}\label{eq:backward-tree-eq}
+  P_t(w)\, u(w) \;=\; R(w)^m\, u(w^{2^t}) \qquad \text{in } \Qbar(w)^\times.
+\end{equation}
+For every $b \in \Qbar^\times$, $\ord_b(u(w^{2^t})) = \ord_{b^{2^t}}(u)$ (as $w \mapsto w^{2^t}$ is unramified on $\Gm$), so taking valuations at $b$ modulo $m$ in~\eqref{eq:backward-tree-eq} gives
+\begin{equation}\label{eq:val-mod-m}
+  \ord_b(P_t) + \ord_b(u) \;\equiv\; \ord_{b^{2^t}}(u) \pmod m \qquad \forall\, b \in \Qbar^\times.
+\end{equation}
+
+Let $\zeta \in \Qbar^\times$ be a primitive $2^{t-1}$-th root of unity (taking $\zeta = 1$ when $t = 1$). Because $d$ is odd, $\zeta^d$ also has exact order $2^{t-1}$ (resp. $1$), so $(1 - w^{d \cdot 2^j})$ vanishes at $\zeta$ only for $j = t-1$, with a simple zero; thus $\ord_\zeta(P_t) = 1$, while $\zeta^{2^t} = 1$. On the other hand, $P_t(w)$ vanishes only at roots of unity whose $2$-part of order is at most $2^{t-1}$.
+
+Construct a backward $2^t$-tree above $\zeta$: pick $\zeta_0 = \zeta$ and inductively $\zeta_{n+1} \in \Qbar^\times$ with $\zeta_{n+1}^{2^t} = \zeta_n$. For every $n \ge 1$, the $2$-part of the order of $\zeta_n$ is $2^{tn + \max(t-1,0)} \ge 2^t > 2^{t-1}$, so $P_t(\zeta_n) \neq 0$ and~\eqref{eq:val-mod-m} gives $\ord_{\zeta_n}(u) \equiv \ord_{\zeta_{n-1}}(u) \pmod m$ for all $n \ge 1$. Since the $\zeta_n$ are pairwise distinct and $u \in \Qbar(w)^\times$ has finitely many zeros and poles, $\ord_{\zeta_N}(u) = 0$ for large $N$; descending the chain yields $\ord_\zeta(u) \equiv 0 \pmod m$.
+
+Similarly, pick a primitive $2^t$-th root of unity $\eta_1$ (so $\eta_1^{2^t} = 1$) and a backward chain $\eta_{n+1}^{2^t} = \eta_n$ ($n \ge 1$). Every $\eta_n$ ($n \ge 1$) has $2$-order $2^{tn} \ge 2^t > 2^{t-1}$, so $P_t(\eta_n) \neq 0$ and descending from large $N$ gives $\ord_1(u) \equiv \ord_{\eta_1}(u) \equiv \cdots \equiv \ord_{\eta_N}(u) = 0 \pmod m$.
+
+Substituting $b = \zeta$ into~\eqref{eq:val-mod-m} now yields
+\[
+  1 + 0 \;\equiv\; \ord_\zeta(P_t) + \ord_\zeta(u) \;\equiv\; \ord_{\zeta^{2^t}}(u) \;=\; \ord_1(u) \;\equiv\; 0 \pmod m,
+\]
+contradicting $m \ge 2$. Since every element of $\Mring_{[2],[\alpha]}$ lies in some $\Mring_{2^s, \alpha_1}$ with $\alpha_1^a = \alpha^b$ (Lemma~\ref{lem:directed-union}) and the same proof applies verbatim over $\alpha_1$ (absorbing $a, b$ into $d, k_0$ and $s$ into $t$), $(\TM(\alpha))^{1/m} \notin \Mring_{[2],[\alpha]}$.
+\end{proof}
+
+\section{Affine Curves, Rational Functions, Radicals, and Total Polynomial Rigidity}
+
+\subsection{Proof of Theorem~\ref{thm:curves}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:curves}]
+\emph{Case~(1) ($\chi(\widetilde{C}) = +1$).} Since $\nu : \A^1 \to C$ is polynomial over $\Qbar$, $\nu(\Mring_{q,\alpha}) \subseteq C(\Mring_{q,\alpha})$.
+
+\emph{Case~(3) ($\chi(\widetilde{C}) < 0$).} Suppose $C$ admitted a non-constant regular morphism $\psi : \A^1_{\Qbar} \to C$ or $\psi : \mathbb{G}_{m,\Qbar} \to C$. Because $\A^1$ and $\Gm$ are smooth, $\psi$ lifts through the normalization $\nu : \widetilde{C} \to C$ and extends to a non-constant finite morphism $\overline{\psi} : \PP^1 \to \overline{C}$. By L\"uroth's theorem, $g(\overline{C}) = 0$; moreover, $\overline{\psi}^{-1}(S) \subseteq \PP^1 \setminus \Gm = \{0, \infty\}$, so $s = |S| \le |\overline{\psi}^{-1}(S)| \le 2$, forcing $\chi(\widetilde{C}) = 2 - 2g - s \ge 0$, contradiction. Thus $C$ is $(\A^1, \Gm)$-rigid, and Corollary~\ref{cor:alg-rigidity} gives $C(\Mring_{q,\alpha}) = C(\Mring_{[q],[\alpha]}) = C(\Qbar)$.
+
+\emph{Case~(2) ($\chi(\widetilde{C}) = 0$).} Here $\widetilde{C} \cong \Gm$ over $\Qbar$ with coordinate $u : \widetilde{C} \xrightarrow{\sim} \Gm$. Since $\nu$ is given by Laurent polynomials over $\Qbar$, $\nu(\Mring_{q,\alpha}^\times) \subseteq C(\Mring_{q,\alpha})$, and since $\nu$ is finite dominant, $C(\Qbar) = \nu(\Qbar^\times) \subseteq \nu(\Mring_{q,\alpha}^\times)$.
+
+Conversely, let $x \in C(\Mring_{q,\alpha}) \setminus C(\Qbar)$. Since $C_{\mathrm{sing}}$ is finite (hence contained in $C(\Qbar)$), $x$ is a smooth point of $C$ with well-defined coordinate $u(x) \in \C^\times$. Apply Lemma~\ref{lem:auto-reg} and Lemma~\ref{lem:connected-reduction} to $x$ to obtain a regular system $F(w^{d q^t}) = B_t(w^d) F(w^d)$ over $\OO_{\gamma, q^t}$ with connected Galois group $G^0$ and orbit map $\varphi : G^0_{\C} \to C_{\C}$ ($\varphi(1) = x$, dominant onto $C_{\C}$). Because $G^0_{\C}$ is smooth (hence normal), $\varphi$ lifts uniquely through $\nu : \mathbb{G}_{m,\C} \to C_{\C}$ to a regular morphism $\widetilde{\varphi} : G^0_{\C} \to \mathbb{G}_{m,\C}$ with $\widetilde{\varphi}(1) = u(x)$. By Rosenlicht's unit theorem~\cite[Theorem~3]{Rosenlicht1961}, there is a character $\chi : G^0 \to \Gm$ over $\Qbar$ such that $\widetilde{\varphi}(g) = \chi(g) u(x)$ for all $g \in G^0(\C)$.
+
+Write the rational function $u \in \Qbar(C)^\times$ as a ratio $u = A(X)/B(X)$ of polynomials over $\Qbar$ with $B(x) \neq 0$, pull back along $\pi_w : Z \to C$, and homogenize via $Y_1$ to obtain $P_1, P_2 \in \omega_\gamma(S_D)$ ($S_D = \Sym^D(\mathcal{M}_{0,w}^\vee)/\mathcal{J}_D$) such that $R_u := P_1 / P_2 \in \Qbar(Z)^\times$ satisfies $R_u(F(\beta)) = u(x)$ and $R_u(g \cdot Y) = \chi(g) R_u(Y)$ on $Z$, i.e., $g \cdot R_u = \chi(g)^{-1} R_u$ for all $g \in G^0$.
+
+Set $U_2 := \mathrm{span}_{\Qbar}(G^0 \cdot P_2) \subseteq \omega_\gamma(S_D)$ and $U_1 := \mathrm{span}_{\Qbar}(G^0 \cdot P_1) \subseteq \omega_\gamma(S_D)$. Multiplication by $R_u$ defines a $G^0$-equivariant isomorphism $\mu_{R_u} : U_2 \otimes \Qbar_{\chi^{-1}} \xrightarrow{\sim} U_1$ in $\mathrm{Rep}_{\Qbar}(G^0)$, satisfying $\mu_{R_u}(v_1 \otimes 1) \cdot v_2 = \mu_{R_u}(v_2 \otimes 1) \cdot v_1$ in $\omega_\gamma(S_{2D})$. By Tannakian equivalence over $\OO_{\gamma, q^t}$, $\Qbar_{\chi^{-1}}$ lifts to a rank-$1$ object $\mathcal{L}_\chi = (\OO_{\gamma, q^t}, r(w)^{-1})$ ($r \in \OO_{\gamma, q^t}^\times$), $U_2, U_1$ lift to subobjects $\mathcal{U}_2, \mathcal{U}_1 \subseteq S_D$, and $\mu_{R_u}$ lifts to a $\sigma_{q^t}$-isomorphism $\widetilde{\mu} : \mathcal{U}_2 \otimes \mathcal{L}_\chi \xrightarrow{\sim} \mathcal{U}_1$. Evaluating on an $\OO_{\gamma, q^t}$-basis $\mathbf{q}$ of $\mathcal{U}_2$ at $Y = F(w^d)$ exactly as in Proposition~\ref{prop:dense-orbit}, the well-defined ratio $h(w) := \widetilde{\mu}(q \otimes 1)(w, F(w^d)) / q(w, F(w^d)) \in \Qbar((w))^\times$ satisfies $h(w^{q^t}) = r(w) h(w)$ and $h(\gamma) = P_1(F(\beta))/P_2(F(\beta)) = u(x)$. Extracting the leading Laurent term of $h$ at $w = 0$ expresses $u(x)$ in the form~\eqref{eq:unit-product}, so $u(x) \in \Mring_{q,\alpha}^\times$ by Theorem~\ref{thm:units}, and $x = \nu(u(x)) \in \nu(\Mring_{q,\alpha}^\times)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:rational-radicals}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rational-radicals}]
+\emph{(a)} Let $\xi \in \Mring_{q,\alpha} \setminus \Qbar$ and $R = P/Q \in \Qbar(X)$ with $\gcd(P, Q) = 1$, $Q$ monic, $\deg Q \ge 1$, and $R(\xi) \in \Mring_{q,\alpha}$. Picking B\'ezout polynomials $U P + V Q = 1$ yields $Q(\xi)^{-1} = U(\xi) R(\xi) + V(\xi) \in \Mring_{q,\alpha}$, and multiplying by $\prod (X - a_i)^{m_i}/(X - a_j)$ gives $(\xi - a_j)^{-1} \in \Mring_{q,\alpha}$ (so $\xi - a_j \in \Mring_{q,\alpha}^\times$) for every root $a_j \in \Qbar$ of $Q$. If $Q$ had two distinct roots $a_1 \neq a_2$, then $(\xi, (\xi - a_1)^{-1}, (\xi - a_2)^{-1})$ would lie on the curve $\{(X-a_1)Y_1 = 1,\ (X-a_2)Y_2 = 1\} \cong \PP^1 \setminus \{a_1, a_2, \infty\}$ with $\chi = -1 < 0$, forcing $\xi \in \Qbar$ by Theorem~\ref{thm:curves}(3), contradiction. The same curve proves uniqueness of $a_0$ when $\xi = a_0 + u$ ($u \in \Mring_{q,\alpha}^\times \setminus \Qbar^\times$).
+
+\emph{(b)} If $\infty \in S_{\Mring_{q,\alpha}}(\xi)$, part~(a) yields $|S_{\Mring_{q,\alpha}}(\xi)| \le 2$ with equality iff $\xi = a_0 + u$. If $a_1 \neq a_2 \in S_{\Mring_{q,\alpha}}(\xi) \cap \Qbar$, put $u_i := (\xi - a_i)^{-1} \in \Mring_{q,\alpha}$. The exact algebraic identity
+\[
+  \big((a_1 - a_2) u_1 + 1\big)\big((a_1 - a_2) u_2 - 1\big) \;=\; -1
+\]
+gives $r_1 := (\xi - a_2)/(\xi - a_1) = (a_1 - a_2) u_1 + 1 \in \Mring_{q,\alpha}^\times \setminus \Qbar^\times$, so $\xi \in \PGL_2(\Qbar) \cdot (\Mring_{q,\alpha}^\times \setminus \Qbar^\times)$ (and conversely). If three distinct finite $a_1, a_2, a_3$ lay in $S_{\Mring_{q,\alpha}}(\xi)$, then $r_1 = (\xi - a_2)/(\xi - a_1)$ and $r_2 = (\xi - a_3)/(\xi - a_1)$ would both lie in $\Mring_{q,\alpha}^\times$ and satisfy $(a_2 - a_3) + (a_3 - a_1) r_1 + (a_1 - a_2) r_2 = 0$, placing $(r_1, r_1^{-1}, r_2, r_2^{-1})$ on a $\PP^1 \setminus \{3\text{ pts}\}$ curve ($\chi = -1 < 0$), contradicting Theorem~\ref{thm:curves}(3). For sharpness, $\xi = (1 + \TM(\alpha))^{-1} \notin \Mring_{2,\alpha}$ (Theorem~\ref{thm:ring-pathologies}(a)) achieves $\xi^{-1} = 1 + \TM(\alpha) \in \Mring_{2,\alpha}$ and $(\xi - 1)^{-1} = -1 - \TM(\alpha)^{-1} \in \Mring_{2,\alpha}$.
+
+\emph{(c)} The image $C \subset \A^2_{\Qbar}$ of $(\widetilde{R}_1, \widetilde{R}_2) : \PP^1 \setminus S_u \to \A^2$ has normalization $\widetilde{C} = \PP^1 \setminus S_u$ with $\chi(\widetilde{C}) = 2 - |S_u| \le -1 < 0$, so Theorem~\ref{thm:curves}(3) forces $(R_1(\xi), R_2(\xi)) \in C(\Qbar)$ and hence $\xi \in \Qbar$.
+
+\emph{(d)} If $P(X) = c Q(X)^d$, then $(P(\TM(\alpha)))^{1/d} = \zeta c^{1/d} Q(\TM(\alpha)) \in \Mring_{2,\alpha}$. Conversely, write $P(X) = c X^k \prod_{i=1}^r (X - a_i)^{m_i}$ ($a_i \in \Qbar^\times$ distinct, $m_i \ge 1$) and suppose $y = (P(\TM(\alpha)))^{1/d} \in \Mring_{2,\alpha}$.
+\begin{itemize}[leftmargin=1.8em]
+  \item If $d \nmid m_1$ for some $a_1 \in \Qbar^\times$, put $g_0 = \gcd(d, k, m_1, \dots, m_r)$, $d_1 = d/g_0 \ge 2$, $k_1 = k/g_0$, $m'_i = m_i/g_0$, and $P_1(X) = c_1 X^{k_1} \prod (X - a_i)^{m'_i}$ with $y^{d_1} = P_1(\TM(\alpha))$. By Kummer theory, $C := \{Y^{d_1} = P_1(X),\ X Z = 1\} \subset \A^3_{\Qbar}$ is irreducible, and the degree-$d_1$ cover $\overline{\pi} : \overline{C} \to \PP^1$ has ramification index $e_{a_1} = d_1 / \gcd(d_1, m'_1) \ge 2$ above $a_1 \in \Gm$. By Riemann--Hurwitz on $\widetilde{C} = \overline{\pi}^{-1}(\Gm)$,
+  \[
+    \chi(\widetilde{C}) \;=\; -\sum_{a \in \C^\times} \sum_{p \in \overline{\pi}^{-1}(a)} (e_p - 1) \;\le\; -d_1\Bigl(1 - \frac{1}{e_{a_1}}\Bigr) \;\le\; -\frac{d_1}{2} \;\le\; -1 \;<\; 0.
+  \]
+  Theorem~\ref{thm:curves}(3) applied to $(\TM(\alpha), y, \TM(\alpha)^{-1}) \in C(\Mring_{2,\alpha})$ forces $\TM(\alpha) \in \Qbar$, contradiction.
+  \item Thus $d \mid m_i$ for all $i$, so $P(X) = c X^k Q(X)^d$. Suppose $d \nmid k$, and set $g_1 = \gcd(d, k)$, $d' = d/g_1 \ge 2$, $k' = k/g_1$ ($\gcd(d', k') = 1$). Then $(\TM(\alpha), y, \TM(\alpha)^{-1})$ lies on the (possibly singular) irreducible affine curve $C := \{Y^{d'} = c' X^{k'} Q(X)^{d'},\ X Z = 1\}$, whose normalization is $\widetilde{C} \cong \Gm$ with coordinate $s$ satisfying $X = s^{d'}$ and $Y = (c')^{1/d'} s^{k'} Q(s^{d'})$. By Theorem~\ref{thm:curves}(2), $s \in \Mring_{2,\alpha}^\times$ satisfies $s^{d'} = \TM(\alpha)$ with $d' \ge 2$, contradicting Theorem~\ref{thm:ring-pathologies}(c)! Hence $d \mid k$, so $P(X) = c (X^{k/d} Q(X))^d$. \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:unipotent-rigidity}}
+
+\begin{lemma}[Lifting Unipotent $1$-Parameter Subgroups]\label{lem:lift-unipotent}
+Let $\pi : H_1 \twoheadrightarrow H_2$ be a surjective homomorphism of connected linear algebraic groups over $\C$, and let $U \cong \Ga \subset H_2$ be any $1$-dimensional unipotent subgroup. Then there exists a $1$-dimensional unipotent subgroup $\widetilde{U} \cong \Ga \subset H_1$ such that $\pi|_{\widetilde{U}} : \widetilde{U} \xrightarrow{\sim} U$ is an isomorphism.
+\end{lemma}
+
+\begin{proof}
+Let $K := \pi^{-1}(U) \subset H_1$ and let $K^0$ be its identity component. Because $\pi(K) = U$ is connected and $[K : K^0] < \infty$, $\pi(K^0)$ is a finite-index closed subgroup of $U \cong \Ga$, hence $\pi(K^0) = U$. By Jordan--Chevalley decomposition, $K^0(\C)$ is generated by copies of $\Gm$ and $\Ga$. Since every algebraic group homomorphism $\Gm \to \Ga$ is trivial (a Laurent polynomial $p \in \C[t, t^{-1}]$ with $p(t_1 t_2) = p(t_1) + p(t_2)$ satisfies $t p'(t) = p'(1)$ and hence $p \equiv 0$), some subgroup $\widetilde{U} \cong \Ga \subset K^0 \subset H_1$ maps nontrivially to $U \cong \Ga$. Every nonzero algebraic endomorphism of $\Ga$ in characteristic~$0$ is scalar multiplication, so $\pi|_{\widetilde{U}} : \widetilde{U} \xrightarrow{\sim} U$ is an isomorphism.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:unipotent-rigidity}]
+Let $y \in \Mring_{q,\alpha}$ be algebraic over $\Qbar(\xi)$, and let $F(X, Y) \in \Qbar[X, Y]$ be the minimal irreducible polynomial of $(\xi, y)$ over $\Qbar$. Form a joint regular system for the system of $\xi$ and that of $y$, and pass via Lemma~\ref{lem:connected-reduction} to connected Tannakian Galois group $\widetilde{G}^0$. The restriction $\pi : \widetilde{G}^0 \twoheadrightarrow G^0$ is surjective~\cite[Proposition~2.21(a)]{DeligneMilne1982}. By Lemma~\ref{lem:lift-unipotent}, the $1$-parameter unipotent subgroup $U \cong \Ga \subset G^0_{\C}$ on which $\xi(t) = \xi + c t$ ($c \in \C^\times$) lifts to $\widetilde{U} \cong \Ga \subset \widetilde{G}^0_{\C}$ mapping isomorphically onto $U$. Restricting the orbit map $(\xi, y) : \widetilde{G}^0_{\C} \to \A^2_{\C}$ to $\widetilde{U} \cong \A^1_{\C}$ gives $\xi(t) = \xi + c' t$ ($c' \in \C^\times$) and a polynomial $y(t) \in \C[t]$ satisfying $F(\xi + c' t, y(t)) \equiv 0$ by Lemma~\ref{lem:G-inv}. Substituting $T = \xi + c' t$ and setting $Q(T) := y((T - \xi)/c') \in \C[T]$ yields $F(T, Q(T)) \equiv 0$, so $Y - Q(X)$ divides $F(X, Y)$ in $\C[X, Y]$. Because $F \in \Qbar[X, Y]$ is irreducible over the algebraically closed field $\Qbar$, it remains irreducible over $\C$, forcing $F(X, Y) = \lambda (Y - Q(X))$ ($\lambda \in \C^\times$). Comparing ratios of coefficients shows $Q(X) \in \Qbar[X]$, whence $y = Q(\xi) \in \Qbar[\xi]$.
+
+We verify the linear-orbit hypothesis for the three canonical series:
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em]
+  \item \emph{Fredholm $S_q(\alpha)$:} $F(z) = (1, S_q(z))^T$, $G^0 = \Ga = \big\{\bigl(\begin{smallmatrix} 1 & 0 \\ t & 1 \end{smallmatrix}\bigr)\big\}$, giving $S_q(t) = S_q(\alpha) + t$ (slope $1 \neq 0$).
+  \item \emph{Baum--Sweet $f_{\mathrm{BS}}(\alpha)$:} $f_{\mathrm{BS}}(z) = z f_{\mathrm{BS}}(z^2) + f_{\mathrm{BS}}(z^4)$ has regular companion system $B(z) = \bigl(\begin{smallmatrix} 0 & 1 \\ 1 & -z \end{smallmatrix}\bigr)$ ($\det B = -1$) on $0 < |z| < 1$, with connected Galois group $G^0 = \SL_2$ (Roques~\cite{Roques2018}; Dreyfus--Hardouin--Roques~\cite{DHR2018}). On the upper-triangular unipotent subgroup $U^+ = \big\{\bigl(\begin{smallmatrix} 1 & t \\ 0 & 1 \end{smallmatrix}\bigr)\big\} \subset \SL_2$, the first coordinate is $f_{\mathrm{BS}}(\alpha) + t\, f_{\mathrm{BS}}(\alpha^2)$, which has nonzero slope because $f_{\mathrm{BS}}(\alpha^2)$ is transcendental.
+  \item \emph{Rudin--Shapiro $f_{\mathrm{RS}}(\alpha)$:} $f_{\mathrm{RS}}(z) - (1-z)f_{\mathrm{RS}}(z^2) - 2z f_{\mathrm{RS}}(z^4) = 0$ has regular companion system $B(z) = \bigl(\begin{smallmatrix} 0 & 1 \\ 1/(2z) & -(1-z)/(2z) \end{smallmatrix}\bigr)$ ($\det B = -1/(2z)$) on $0 < |z| < 1$, with $G^0 = \GL_2 \supset \SL_2$~\cite{Roques2018,DHR2018}. Again $U^+ \subset \SL_2 \subset G^0$ gives $f_{\mathrm{RS}}(\alpha) + t\, f_{\mathrm{RS}}(\alpha^2)$ with nonzero transcendental slope $f_{\mathrm{RS}}(\alpha^2)$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\section{Higher-Dimensional Rigidity and Certified Concrete Examples}
+
+\begin{proof}[Proof of Theorem~\ref{thm:higher-dim}]
+\emph{(a)} Any regular morphism $\psi : \A^1_{\Qbar} \to A \setminus D$ or $\mathbb{G}_{m,\Qbar} \to A \setminus D$ extends to a morphism $\overline{\psi} : \PP^1_{\Qbar} \to A$ (as $\PP^1$ is a smooth curve and $A$ is projective). Every global $1$-form $\omega \in H^0(A, \Omega^1_A)$ pulls back to $\overline{\psi}^*\omega \in H^0(\PP^1, \Omega^1_{\PP^1}) = 0$; since $\Omega^1_A$ is globally generated, $\overline{\psi}$ is constant. Thus $V = A \setminus D$ is $(\A^1, \Gm)$-rigid and Corollary~\ref{cor:alg-rigidity} gives $V(\Mring_{q,\alpha}) = V(\Qbar)$.
+
+\emph{(b)} Let $x \in V(\Mring_{q,\alpha})$ and let $\varphi : G^0_{\C} \to (W_x)_{\C} \subset V_{\C} \subset A_{\C}$ be the dominant orbit morphism from Theorem~\ref{thm:orbit-lifting} ($\varphi(1) = x$). Composing with the projection $p : A \to B$ to the abelian variety $B$, every restriction of $p \circ \varphi$ to a subgroup $\Ga$ or $\Gm$ of $G^0_{\C}$ is constant by the same $1$-form argument as in~(a). Since $G^0_{\C}$ is generated by $\Ga$ and $\Gm$, $p \circ \varphi \equiv p(x)$ is constant, so $g \mapsto x^{-1} \varphi(g)$ is a regular morphism $G^0_{\C} \to T_{\C} \cong \mathbb{G}_{m,\C}^r$ sending $1 \mapsto 1$. By Rosenlicht's unit theorem~\cite[Theorem~3]{Rosenlicht1961}, every such morphism is a homomorphism of algebraic groups; hence its image $T_1 \subseteq T_{\C}$ is a closed connected subtorus (automatically defined over $\Q$), and $(W_x)_{\C} = \overline{\varphi(G^0_{\C})}^{\mathrm{Zar}} = x \cdot T_1 \subseteq V_{\C}$.
+
+\emph{(c)--(d)} Realizing $V = \A^n \setminus \bigcup_{j=1}^{2n} \{L_j = 0\}$ as $\{L_j(X) Y_j = 1\}$ (resp. $\A^n \setminus \bigcup_{j=1}^{n+1} \{F_j = 0\}$ as $\{F_j(X) Y_j = 1\}$), apply Theorem~\ref{thm:orbit-lifting}(4) to obtain an entire curve $\Psi : \C \to V(\C)$ with $\overline{\Psi(\C)}^{\mathrm{Zar}} = (W_x)_{\C}$. Green's theorem~\cite[Theorem~1]{Green1972} forces $\Psi$ to be constant in~(c) (hence $x \in V(\Qbar)$), while Ru's Second Main Theorem~\cite[Theorem~1.1]{Ru2004} forces $\Psi$ to be algebraically degenerate in~(d), giving $\trdeg_{\Qbar}\Qbar(x_1,\dots,x_n) = \dim W_x \le n - 1$.
+
+\emph{(e)} Let $x \in \Mring_{q,\alpha}^k$ satisfy $\sum_{i=1}^k a_i x_i^d = 1$ with $d > k(k-1)$, and let $\Psi : \C \to V_{k,d}(\C)$ be the entire curve from Theorem~\ref{thm:orbit-lifting}(4) with $\Psi(0) = x$ and $\overline{\Psi(\C)}^{\mathrm{Zar}} = (W_x)_{\C}$. By Green's Fermat theorem~\cite[p.~69]{Green1975}, there is a partition $\{1,\dots,k\} = I_0 \sqcup I_1 \sqcup \cdots \sqcup I_r$ such that $\Psi_i \equiv c_i \in \C$ is constant for $i \in I_0$ ($\sum_{I_0} a_i c_i^d = 1$), and for each $m \ge 1$, $|I_m| \ge 2$, $\Psi_i / \Psi_j \equiv c_{ij} \in \C^\times$ ($i, j \in I_m$), and $\sum_{I_m} a_i \Psi_i^d \equiv 0$. Since $\overline{\Psi(\C)}^{\mathrm{Zar}} = (W_x)_{\C}$ and $W_x$ is defined over $\Qbar$, any linear relation $X_i - c_i \in I_{\Qbar}(W_x) \otimes_{\Qbar} \C$ implies $1, X_i$ are $\C$-linearly dependent (hence $\Qbar$-linearly dependent) in $\Qbar[W_x]$, forcing $c_i \in \Qbar$. Similarly, $X_i - c_{ij} X_j \in I_{\Qbar}(W_x) \otimes_{\Qbar} \C$ with $X_j \notin I_{\Qbar}(W_x)$ forces $c_{ij} \in \Qbar^\times$. Evaluating at $w = 0$ yields the claimed partition for $x = \Psi(0)$.
+\end{proof}
+
+\begin{example}[Certified concrete instances on $\Mring_{2,\alpha}$]\label{ex:higher-dim-cert}
+\leavevmode
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em]
+  \item \emph{Green~(c) in $\A^2$:} The five projective lines $\{H_\infty, X, Y, X+Y-1, X+2Y-3\}$ have all $\binom{5}{3} = 10$ determinants nonzero, so no $(x, y) \in \Mring_{q,\alpha}^2 \setminus \Qbar^2$ has $x, y, x+y-1, x+2y-3 \in \Mring_{q,\alpha}^\times$. With only $3$ affine lines, $(\TM(\alpha), 1)$ witnesses sharpness ($\TM(\alpha), 1, \TM(\alpha) \in \Mring_{2,\alpha}^\times$).
+  \item \emph{Ru~(d) in $\A^2$:} The three quadrics $F_1 = X^2+Y^2-1$, $F_2 = X^2+2Y^2-3$, $F_3 = 2X^2+Y^2-5$ together with $H_\infty$ have empty triple intersections in $\PP^2$. Because $\TM(z)$ ($G^0 = \Gm$) and $S_2(z)$ ($G^0 = \Ga$) have no nontrivial common algebraic quotient, their joint Galois group is $\Gm \times \Ga$, so $(\TM(\alpha), S_2(\alpha))$ is algebraically independent over $\Qbar$. Hence at least one of $F_1(\TM(\alpha), S_2(\alpha)), F_2(\TM(\alpha), S_2(\alpha)), F_3(\TM(\alpha), S_2(\alpha))$ fails to lie in $\Mring_{2,\alpha}^\times$.
+  \item \emph{Fermat~(e) for $k = 3, d \ge 7$:} Because $\TM(\alpha)$ and $S_2(\alpha)$ are algebraically independent (so both are transcendental and $\TM(\alpha)/S_2(\alpha) \notin \Qbar^\times$), no partition $\{1, 2, 3\} = I_0 \sqcup \cdots$ can accommodate $(\TM(\alpha), S_2(\alpha), x_3)$ on $\epsilon_1 X_1^d + \epsilon_2 X_2^d + \epsilon_3 X_3^d = 1$ ($\epsilon_i \in \{\pm 1\}$): neither $1$ nor $2$ lies in $I_0$, $I_1 = \{1,2\}$ forces $\TM(\alpha)/S_2(\alpha) \in \Qbar^\times$, and $I_1 = \{1,2,3\}$ leaves $I_0 = \emptyset$ contradicting $\sum_{I_0} = 1$. Thus for every $d \ge 7$, all signs $\epsilon_i \in \{\pm 1\}$, and every $0 < |\alpha| < 1$,
+  \[
+    \Big(\epsilon_3\big(1 - \epsilon_1\,\TM(\alpha)^d - \epsilon_2\,S_2(\alpha)^d\big)\Big)^{1/d} \;\notin\; \Mring_{2,\alpha}.
+  \]
+\end{enumerate}
+\end{example}
+
+\section{Multiplicative Classes and Tensor-Product Rigidity Descent}
+
+\begin{lemma}[Directed-Union Structure of $\Mring_{[q],[\alpha]}$]\label{lem:directed-union}
+For any $q \ge 2$ and $\alpha \in \Qbar$ with $0 < |\alpha| < 1$, every finite subset of $\Mring_{[q],[\alpha]}$ is contained in a single ring $\Mring_{Q, \gamma}$ for some $Q \sim q$ and $\gamma \sim \alpha$ ($0 < |\gamma| < 1$). Consequently, $\Mring_{[q],[\alpha]}$ is a directed union of single-pair rings $\Mring_{Q, \gamma}$.
+\end{lemma}
+
+\begin{proof}
+It suffices to show that any finite collection $f_1(\beta_1), \dots, f_r(\beta_r)$ with $f_j$ an $M_{q_j}$-function holomorphic at $\beta_j$, $q_j \sim q$, and $\beta_j \sim \alpha$, lies in a single $\Mring_{Q, \gamma}$. Choose a common power $Q_0 = q_j^{a_j}$ ($a_j \ge 1$), so every $f_j$ is an $M_{Q_0}$-function. Since $\beta_j \sim \alpha$, there exist positive integers $s$ and $m_1, \dots, m_r$, an algebraic number $\gamma$ with $\gamma^s = \alpha$ ($0 < |\gamma| < 1$), and roots of unity $\zeta_1, \dots, \zeta_r$ such that $\beta_j = \zeta_j \gamma^{m_j}$.
+
+For each $j$, write the order of $\zeta_j$ as $N_{j,1} N_{j,2}$ with $\gcd(N_{j,1}, Q_0) = 1$ and $\mathrm{rad}(N_{j,2}) \mid Q_0$. Pick $k_j \ge 0$ so that $\eta_j := \zeta_j^{Q_0^{k_j}}$ has order dividing $N_{j,1}$, and let $N_1 := \mathrm{lcm}_j(N_{j,1})$ and $Q := Q_0^{\varphi(N_1)}$, so $\eta_j^Q = \eta_j$ for all $j$. Applying Lemma~\ref{lem:auto-reg} to each $f_j$ at $\beta_j$ with $k_0 \ge \max_j k_j$ expressible as a multiple of $\varphi(N_1)$ (increasing $k_0$ if needed) writes $f_j(\beta_j)$ as a $\Qbar$-linear combination of $e_{j,\ell}(\beta_j^{Q_0^{k_0}}) = e_{j,\ell}(\eta_j \gamma^{m_j Q_0^{k_0}})$, where each $e_{j,\ell}$ is an $M_Q$-function. Since $\eta_j^Q = \eta_j$, substituting $z \mapsto \eta_j z^{m_j Q_0^{k_0}}$ preserves the class of $M_Q$-functions: $h_{j,\ell}(z) := e_{j,\ell}(\eta_j z^{m_j Q_0^{k_0}})$ is an $M_Q$-function holomorphic at $\gamma$. Thus every $f_j(\beta_j) \in \Mring_{Q, \gamma}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tensor-descent}]
+\emph{(a)} Every $x \in V(\bigotimes_{i \in I, k} A_i)$ involves only finitely many tensor factors, so by induction it suffices to prove $V(A \otimes_k B) = V(k)$ for two reduced $k$-algebras $A, B$ with $V(A) = V(B) = V(k)$. Write each coordinate $x_r = \sum_{j=1}^N a_{rj} \otimes b_{rj}$ ($1 \le r \le n$), and let $A_0 := k[\{a_{rj}\}] \subseteq A$ and $B_0 := k[\{b_{rj}\}] \subseteq B$. Since $A_0 \otimes_k B_0 \hookrightarrow A \otimes_k B$ is injective, $x \in V(A_0 \otimes_k B_0)$.
+
+Because $B_0$ is a finitely generated reduced $k$-algebra over the algebraically closed field $k$, Hilbert's Nullstellensatz implies $B_0 / \mathfrak{m} = k$ for every $\mathfrak{m} \in \MaxSpec(B_0)$, and $\bigcap_{\mathfrak{m} \in \MaxSpec(B_0)} \mathfrak{m} = (0)$ (as $B_0$ is a reduced Jacobson ring). Extend $\{1\}$ to a $k$-basis $\{1\} \cup \{e_\lambda\}_{\lambda \in \Lambda}$ of $A_0$, and expand uniquely $x_r = 1 \otimes b_{r,0} + \sum_\lambda e_\lambda \otimes b_{r,\lambda}$ (finite sum, $b_{r,\lambda} \in B_0$). For each $\mathfrak{m} \in \MaxSpec(B_0)$, the $k$-algebra homomorphism $\mathrm{id}_{A_0} \otimes \pi_{\mathfrak{m}} : A_0 \otimes_k B_0 \to A_0 \otimes_k k = A_0$ sends $x$ into $V(A_0) \subseteq V(A) = V(k) \subseteq k^n \subset A_0^n$. Hence
+\[
+  (\mathrm{id}_{A_0} \otimes \pi_{\mathfrak{m}})(x_r) \;=\; \pi_{\mathfrak{m}}(b_{r,0})\cdot 1 + \sum_\lambda \pi_{\mathfrak{m}}(b_{r,\lambda})\cdot e_\lambda \;\in\; k \cdot 1.
+\]
+By $k$-linear independence of $\{1\} \cup \{e_\lambda\}$, we obtain $b_{r,\lambda} \in \mathfrak{m}$ for all $\lambda \in \Lambda$ and all $\mathfrak{m} \in \MaxSpec(B_0)$. Therefore $b_{r,\lambda} = 0$ for all $\lambda \in \Lambda$, so $x_r = 1 \otimes b_{r,0} \in B_0$ for all $r$, giving $x \in V(B_0) \subseteq V(B) = V(k)$.
+
+\emph{(b)} Again reduce to two integral domains $A, B$ over $k$, and let $u \in (A \otimes_k B)^\times$ with inverse $v \in (A \otimes_k B)^\times$. Choose finitely generated $k$-subalgebras $A_0 \subseteq A$ and $B_0 \subseteq B$ containing all tensor coefficients of $u$ and $v$, so $u \in (A_0 \otimes_k B_0)^\times$. Because $k$ is algebraically closed, $X := \Spec(A_0)$ and $Y := \Spec(B_0)$ are irreducible affine varieties over $k$ and $X \times_k Y = \Spec(A_0 \otimes_k B_0)$ is irreducible. By Rosenlicht's unit theorem on products~\cite[Theorem~2]{Rosenlicht1961}, every invertible regular function $u \in \OO(X \times_k Y)^\times$ factors as $u(x, y) = a(x) \cdot b(y)$ for $a \in \OO(X)^\times = A_0^\times \subseteq A^\times$ and $b \in \OO(Y)^\times = B_0^\times \subseteq B^\times$. Hence $(A \otimes_k B)^\times = A^\times \cdot B^\times$. The uniqueness modulo $k^\times$ follows from the $k$-linear independence of $A \otimes_k B$, and any strictly ascending ideal chain $I_1 \subsetneq I_2 \subsetneq \cdots$ in $A$ maps via $\mathrm{id}_A \otimes \pi_{\mathfrak{m}}$ back to $A$, so $I_1 \otimes B \subsetneq I_2 \otimes B \subsetneq \cdots$ remains strictly ascending in $A \otimes_k B$.
+\end{proof}
+
+\begin{remark}[Passage to the global Mahler algebra $\Mring$ and open boundaries]\label{rem:global-and-open}
+By Theorem~\ref{thm:tensor-descent}, \emph{whenever} a family of multiplicative-class Mahler algebras $\{\Mring_{[q_i],[\alpha_i]}\}_{i \in I}$ is linearly disjoint over $\Qbar$, their compositum $\bigotimes_{i \in I, \Qbar} \Mring_{[q_i],[\alpha_i]}$ automatically inherits Corollary~\ref{cor:alg-rigidity} ($V(\cdot) = V(\Qbar)$ for all $(\A^1,\Gm)$-rigid affine varieties), the unit decomposition of Theorem~\ref{thm:units}, the curve classification Theorem~\ref{thm:curves}(3), the sharp M\"obius bound $|S(\xi)| \le 2$, non-fieldness, non-Noetherianness, and all higher-dimensional rigidity exclusions of Theorem~\ref{thm:higher-dim}. In particular, this connects directly to the multivariate Mahler independence program of Adamczewski--Faverjon~\cite{AdamczewskiFaverjon2026} (and its Addendum on pairwise multiplicatively independent points) and the tensor-product decomposition of Faverjon--Adamczewski~\cite{FaverjonAdamczewski2026}.
+
+Two intriguing open problems remain on the algebraic boundary of $\Mring_{q,\alpha}$:
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em]
+  \item \emph{Factoriality of $\Mring_{q,\alpha}$:} For $\Ering$, Fischler--Rivoal~\cite{FischlerRivoal2026} disproved unique factorization via the infinite splitting $e - 1 = (e^{1/2^n} - 1)\prod_{k=1}^n (e^{1/2^k} + 1)$, exploiting the infinite divisibility of $\Ering^\times$. By Theorem~\ref{thm:ring-pathologies}(c), this mechanism is absent for $\TM(\alpha) \in \Mring_{2,\alpha}^\times$; whether $\Mring_{q,\alpha}$ is atomic or factorial remains open.
+  \item \emph{Mahler analogue of Jossen's conjecture:} If $f, g \in \Qbar[[z]]$ are nonzero $M_q$-functions such that $f/g$ is holomorphic at $0$ (or analytic on $\D$), must $f/g$ be an $M_q$-function? As in the differential setting, this reduces to functional divisibility inside the joint Mahler Picard--Vessiot ring, which lies outside the reach of point-evaluation lifting at algebraic $\alpha \in \D \setminus \{0\}$.
+\end{enumerate}
+\end{remark}
+
+\begin{remark}[Machine verification and acknowledgments]
+All symbolic identities, high-precision numerical checks (to $100+$ decimal digits), the explicit $3 \times 3$ $4$-Mahler multisection matrix for $\TM(1/2) \in \Mring_{2,1/8}^\times$, apparent pole cancellation, torsion-shift unit certificates, Baum--Sweet and Rudin--Shapiro functional equations, backward-tree cyclotomic valuations, and Green/Ru/Fermat certificates are independently verified in the companion Python script \texttt{verify\_mahler\_rigidity.py}. The combinatorial, arithmetic, and valuation core (torsion-shift vanishing, constant $\sigma_q$-series, backward-tree mod-$m$ contradiction, Euler-characteristic trichotomy, Riemann--Hurwitz radical bound, M\"obius identities, and the $k=3$ affine Fermat partition obstruction) is formally verified without external libraries or classical axioms in the pure-\texttt{Init} Lean~4.16.0 module \texttt{MahlerRigidityCore.lean}. Generative AI tools assisted with the derivations, software verification, and preparation of the manuscript.
+\end{remark}
+
+\begin{thebibliography}{99}
+
+\bibitem{AdamczewskiFaverjon2017}
+B.~Adamczewski and C.~Faverjon, \emph{M\'ethode de Mahler : relations lin\'eaires, transcendance et applications aux nombres automatiques}, Proc.\ London Math.\ Soc.\ (3) \textbf{115} (2017), no.~1, 55--90.
+
+\bibitem{AdamczewskiFaverjon2023}
+B.~Adamczewski and C.~Faverjon, \emph{A new proof of Nishioka's theorem in Mahler's method}, C.\ R.\ Math.\ Acad.\ Sci.\ Paris \textbf{361} (2023), 1011--1028.
+
+\bibitem{AdamczewskiFaverjon2024}
+B.~Adamczewski and C.~Faverjon, \emph{Relations alg\'ebriques entre valeurs de $E$-fonctions ou de $M$-fonctions}, C.\ R.\ Math.\ Acad.\ Sci.\ Paris \textbf{362} (2024), 1215--1241.
+
+\bibitem{AdamczewskiFaverjon2026}
+B.~Adamczewski and C.~Faverjon, \emph{Mahler's method in several variables and finite automata}, Ann.\ of Math.\ (2) \textbf{204} (2026), no.~2, 455--533; \emph{Addendum}, ibid., 535--543 (\texttt{arXiv:2407.18578}).
+
+\bibitem{Beukers2006}
+F.~Beukers, \emph{A refined version of the Siegel--Shidlovskii theorem}, Ann.\ of Math.\ (2) \textbf{163} (2006), no.~1, 369--379.
+
+\bibitem{Borel1991}
+A.~Borel, \emph{Linear Algebraic Groups}, 2nd ed., Graduate Texts in Mathematics, vol.~126, Springer-Verlag, New York, 1991.
+
+\bibitem{DeligneMilne1982}
+P.~Deligne and J.~S.~Milne, \emph{Tannakian categories}, in \emph{Hodge Cycles, Motives, and Shimura Varieties}, Lecture Notes in Mathematics, vol.~900, Springer-Verlag, Berlin, 1982, pp.~101--228.
+
+\bibitem{DHR2018}
+T.~Dreyfus, C.~Hardouin, and J.~Roques, \emph{Hypertranscendence of solutions of Mahler equations}, J.\ Eur.\ Math.\ Soc.\ (JEMS) \textbf{20} (2018), no.~9, 2209--2238.
+
+\bibitem{FaverjonAdamczewski2026}
+C.~Faverjon and B.~Adamczewski, \emph{Linear disjointness and values of Mahler $M$-functions}, preprint, \texttt{arXiv:2611.12396} (2026).
+
+\bibitem{FischlerRivoal2026}
+S.~Fischler and T.~Rivoal, \emph{The ring of values of $E$-functions is not a field}, preprint, \texttt{arXiv:2610.16603} (2026).
+
+\bibitem{FraccaroLapierre2026}
+N.~Fraccaro and D.~C.~Lapierre, \emph{Units in the ring of values of Siegel $E$-functions in the broad sense}, preprint, \texttt{hexagon:2611.01208v1} (2026).
+
+\bibitem{Green1972}
+M.~L.~Green, \emph{Holomorphic maps into complex projective space omitting hyperplanes}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{169} (1972), 89--103.
+
+\bibitem{Green1975}
+M.~L.~Green, \emph{Some Picard theorems for holomorphic maps to algebraic varieties}, Amer.\ J.\ Math.\ \textbf{97} (1975), no.~1, 43--75.
+
+\bibitem{Nishioka1990}
+Ku.~Nishioka, \emph{New approach in Mahler's method}, J.\ Reine Angew.\ Math.\ \textbf{407} (1990), 202--219.
+
+\bibitem{Nishioka1996}
+Ku.~Nishioka, \emph{Mahler Functions and Transcendence}, Lecture Notes in Mathematics, vol.~1631, Springer-Verlag, Berlin, 1996.
+
+\bibitem{Philippon2015}
+P.~Philippon, \emph{Groupes de Galois et nombres automatiques}, J.\ London Math.\ Soc.\ (2) \textbf{92} (2015), no.~3, 596--614.
+
+\bibitem{Roques2018}
+J.~Roques, \emph{On the algebraic relations between Mahler functions}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{370} (2018), no.~1, 321--355.
+
+\bibitem{Rosenlicht1956}
+M.~Rosenlicht, \emph{Some basic theorems on algebraic groups}, Amer.\ J.\ Math.\ \textbf{78} (1956), 401--443.
+
+\bibitem{Rosenlicht1961}
+M.~Rosenlicht, \emph{Toroidal algebraic groups}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{12} (1961), 984--988.
+
+\bibitem{Ru2004}
+M.~Ru, \emph{A defect relation for holomorphic curves intersecting hypersurfaces}, Amer.\ J.\ Math.\ \textbf{126} (2004), no.~1, 215--226.
+
+\bibitem{vanderPutSinger1997}
+M.~van~der~Put and M.~F.~Singer, \emph{Galois Theory of Difference Equations}, Lecture Notes in Mathematics, vol.~1666, Springer-Verlag, Berlin, 1997.
+
+\end{thebibliography}
+
+\end{document}
