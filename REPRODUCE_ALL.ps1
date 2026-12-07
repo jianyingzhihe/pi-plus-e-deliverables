@@ -1,10 +1,12 @@
-﻿$ErrorActionPreference = "Stop"
+﻿param([switch]$IncludeLongChecks)
+
+$ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $py   = "C:\Python314\python.exe"
 if (-not (Test-Path $py)) { $py = "python" }
 
 Write-Host "==============================================================================" -ForegroundColor Cyan
-Write-Host " Pi+e Master Delivery End-to-End Verification Suite (v3: 18 PDFs + 540 Lean)" -ForegroundColor Cyan
+Write-Host " Pi+e: selected arithmetic checks, Lean build, and archived PDF presence" -ForegroundColor Cyan
 Write-Host " Root: $root" -ForegroundColor Cyan
 Write-Host "==============================================================================" -ForegroundColor Cyan
 
@@ -27,62 +29,76 @@ function Run-Check {
 
 # v1 & v2 core checks
 Run-Check "Paper 1 (S1): cs4_bound.py" "$root\01_S1_ChowlaSelberg_Unscaled" {
-    & $py "certificates\cs4_bound.py"
+    & $py -B -X utf8 "certificates\cs4_bound.py"
 }
 Run-Check "Paper 2 (S2): certify_mu_pi_sqrt3_iv.py (-W error)" "$root\02_S2_MuPiSqrt3_Record_4p2172" {
-    & $py -W error "certify_mu_pi_sqrt3_iv.py" | Select-Object -Last 6
+    & $py -B -X utf8 -W error "certify_mu_pi_sqrt3_iv.py" | Select-Object -Last 6
 }
 Run-Check "Paper 3 (S3): verify_S3_examples.py" "$root\03_S3_Hyperbolic_E_Rigidity" {
-    & $py "verify_S3_examples.py" | Select-Object -Last 4
+    & $py -B -X utf8 "verify_S3_examples.py" | Select-Object -Last 4
 }
 Run-Check "Paper 4 (S4): verify_S4_iv.py" "$root\04_S4_CoPisot_FourExponentials" {
-    & $py "verify_S4_iv.py" | Select-Object -Last 4
+    & $py -B -X utf8 "verify_S4_iv.py" | Select-Object -Last 4
 }
 Run-Check "Paper 5 (A1): certify_A1_clausen_iv.py (-W error)" "$root\05_A1_Clausen_3F2_Measures" {
-    & $py -W error "certify_A1_clausen_iv.py" | Select-Object -Last 4
+    & $py -B -X utf8 -W error "certify_A1_clausen_iv.py" | Select-Object -Last 4
 }
 Run-Check "Paper 7 (A2): verify_paper7_carlitz.py (-W error)" "$root\09_Paper7_A2_Carlitz_Pellarin" {
-    & $py -W error "verify_paper7_carlitz.py" | Select-Object -Last 4
+    & $py -B -X utf8 -W error "verify_paper7_carlitz.py" | Select-Object -Last 4
 }
-Run-Check "Paper 9 (mu(ln 2)): certify_mu_ln2_iv.py (-W error)" "$root\11_NegativeParam_Record_Hunt" {
-    & $py -W error "certify_mu_ln2_iv.py" | Select-Object -Last 5
+Run-Check "Paper 9 (log(2) candidate and global contours): certify_mu_ln2_iv.py (-W error)" "$root\11_NegativeParam_Record_Hunt" {
+    & $py -B -X utf8 -W error "certify_mu_ln2_iv.py" | Where-Object { $_ -match "global contour|CANDIDATE BOUND|mu\(ln 2\) <=|Arithmetic and contour checks" }
 }
 Run-Check "Paper 10 (Methodology): verify_paper8_audit_metrics.py (-W error)" "$root\12_Methodology_and_ShortNotes" {
-    & $py -W error "verify_paper8_audit_metrics.py" | Select-Object -Last 4
+    & $py -B -X utf8 -W error "verify_paper8_audit_metrics.py" | Select-Object -Last 4
 }
 Run-Check "Short Note 1: verify_shortnote1.py (-W error)" "$root\12_Methodology_and_ShortNotes" {
-    & $py -W error "verify_shortnote1.py" | Select-Object -Last 4
+    & $py -B -X utf8 -W error "verify_shortnote1.py" | Select-Object -Last 4
 }
 Run-Check "Short Note 2: verify_shortnote2_quantitative_EG.py (-W error)" "$root\12_Methodology_and_ShortNotes" {
-    & $py -W error "verify_shortnote2_quantitative_EG.py" | Select-Object -Last 4
+    & $py -B -X utf8 -W error "verify_shortnote2_quantitative_EG.py" | Select-Object -Last 4
 }
 
 # v3 brand-new checks (Papers 13-18)
 Run-Check "Paper 13 (mu_2(log 2)): certify_mu2_log2_iv.py (-W error)" "$root\13_Clog_Radar_Zeta3_Zeta2_Ln3" {
-    & $py -W error "certify_mu2_log2_iv.py" | Select-Object -Last 6
+    & $py -B -X utf8 -W error "certify_mu2_log2_iv.py" | Select-Object -Last 6
 }
 Run-Check "Paper 14 (ln 3 lin indep): certify_ln3_linindep_iv.py (-W error)" "$root\13_Clog_Radar_Zeta3_Zeta2_Ln3" {
-    & $py -W error "certify_ln3_linindep_iv.py" | Select-Object -Last 6
+    & $py -B -X utf8 -W error "certify_ln3_linindep_iv.py" | Select-Object -Last 6
 }
 Run-Check "Paper 15 (zeta(3) RV01): certify_zeta3_rv01_iv.py (-W error)" "$root\13_Clog_Radar_Zeta3_Zeta2_Ln3" {
-    & $py -W error "certify_zeta3_rv01_iv.py" | Select-Object -Last 6
+    & $py -B -X utf8 -W error "certify_zeta3_rv01_iv.py" | Select-Object -Last 6
 }
 Run-Check "Paper 16 (zeta(2) Two-Tale): certify_zeta2_twotale_iv.py (-W error)" "$root\13_Clog_Radar_Zeta3_Zeta2_Ln3" {
-    & $py -W error "certify_zeta2_twotale_iv.py" | Select-Object -Last 6
+    & $py -B -X utf8 -W error "certify_zeta2_twotale_iv.py" | Select-Object -Last 6
 }
 Run-Check "Paper 17 (Higher-Degree Catalan-Mahler): verify_higher_catalan_mahler.py (-W error)" "$root\14_FussCatalan_Higher_Mahler" {
-    & $py -W error "verify_higher_catalan_mahler.py" | Select-Object -Last 6
+    & $py -B -X utf8 -W error "verify_higher_catalan_mahler.py" | Select-Object -Last 6
 }
 Run-Check "Paper 18 (Mahler Variety Rigidity): verify_mahler_rigidity.py (-W error)" "$root\15_Hyperbolic_Mahler_Rigidity" {
-    & $py -W error "verify_mahler_rigidity.py" | Select-Object -Last 6
+    & $py -B -X utf8 -W error "verify_mahler_rigidity.py" | Select-Object -Last 6
 }
 
 # Lean 4.16.0 unified 14-module package build + programmatic axiom gate (540 theorems, 0 forbidden)
 Run-Check "Lean 4: lake build PiPlusEDeliverables (14 modules, 0 errors, 0 warnings)" "$root\06_Lean4_Standalone_Deliverables" {
     & lake build
 }
-Run-Check "Lean 4: VerifyAllAxioms.lean (540 theorems, FORBIDDEN_HITS = 0)" "$root\06_Lean4_Standalone_Deliverables" {
+Run-Check "Lean 4: inspect forbidden and standard axiom dependencies" "$root\06_Lean4_Standalone_Deliverables" {
     & lake env lean "PiPlusEDeliverables\VerifyAllAxioms.lean" | Select-Object -Last 8
+}
+
+Run-Check "Four-exponentials valuation counterexample" "$root\04_S4_CoPisot_FourExponentials" {
+    & $py -B -X utf8 -W error "test_S4_padic_widening.py" --counterexample-only
+}
+if ($IncludeLongChecks) {
+    Run-Check "Paper 6: finite modular identity checks" "$root\08_Paper6_B1_Resonance_qm" {
+        & $py -B -X utf8 -W error "verify_B1_resonance_qm.py" | Select-Object -Last 4
+    }
+    Run-Check "Paper 8: numerical checks of the Catalan construction" "$root\10_SideQuestB_Mahler_Log2" {
+        & $py -B -X utf8 -W error "verify_sidequestB_mahler_w2.py" | Select-Object -Last 4
+    }
+} else {
+    Write-Host "[SKIP] Two long numerical checks. Run again with -IncludeLongChecks to include them."
 }
 
 # Verify all 18 delivered PDFs exist and are non-empty
@@ -117,5 +133,5 @@ foreach ($p in $pdfs) {
 }
 
 Write-Host "`n==============================================================================" -ForegroundColor Green
-Write-Host " ALL 18 MANUSCRIPTS + 540 LEAN 4 THEOREMS END-TO-END CHECKS PASSED!" -ForegroundColor Green
+Write-Host " SELECTED CHECKS PASSED. See the correction record for their mathematical scope." -ForegroundColor Green
 Write-Host "==============================================================================" -ForegroundColor Green

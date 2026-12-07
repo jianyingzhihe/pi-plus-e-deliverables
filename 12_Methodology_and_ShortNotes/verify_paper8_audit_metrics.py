@@ -7,8 +7,7 @@ Standalone Empirical Verification Script for Paper #8:
 Run with:
   C:\Python314\python.exe -W error verify_paper8_audit_metrics.py
 
-Reproduces and certifies EVERY quantitative forensic claim in Paper #8 directly
-from first principles and from the project's live audit artifacts:
+Reproduces selected checks from the methodology manuscript and inspects the current checkout:
   1. S2 Forensic Reproduction (Bugs #1, #3, #5, #7):
        - Bug #1: Lemma 1 derivative sign flip verified via SymPy;
        - Bug #3: z_0 = 4 scaling factor 1/2 vs 2 verified;
@@ -42,6 +41,7 @@ import mpmath as mp
 import numpy as np
 import sympy as sp
 
+REPOSITORY = pathlib.Path(__file__).resolve().parents[1]
 T0 = time.perf_counter()
 
 
@@ -60,9 +60,7 @@ def verify_s2_forensics():
 
     # Bug #7: Silent cubic-arc derivative typo 0.25*c1 vs 0.5*c1 -> Hessian eigenvalue -3904.884 vs -6508.5515!
     # Load certified saddle point from 02_S2_MuPiSqrt3_Record_4p2172/certified_summary.json
-    s2_json = pathlib.Path(
-        r"C:\Users\Administrator\.gemini\antigravity\scratch\pi_plus_e_delivery_20261206\02_S2_MuPiSqrt3_Record_4p2172\certified_summary.json"
-    )
+    s2_json = REPOSITORY / "02_S2_MuPiSqrt3_Record_4p2172/certified_summary.json"
     data = json.loads(s2_json.read_text(encoding="utf-8"))
     rec = data["record_2026"]
     U_s = complex(float(rec["U_in_re"][0]), float(rec["U_in_im"][0]))
@@ -112,9 +110,7 @@ def verify_a1_forensics():
     print("2. A1 FORENSIC REPRODUCTION (Phase 9 draft -> paper_clausen_3f2_measures.tex)")
     print("=" * 100)
 
-    a1_json = pathlib.Path(
-        r"C:\Users\Administrator\.gemini\antigravity\scratch\pi_plus_e_delivery_20261206\05_A1_Clausen_3F2_Measures\A1_clausen_certified_bounds.json"
-    )
+    a1_json = REPOSITORY / "05_A1_Clausen_3F2_Measures/A1_clausen_certified_bounds.json"
     a1 = json.loads(a1_json.read_text(encoding="utf-8"))
 
     # Bug #1: Exponent 3 vs 2 in 2D Euler remainder in phase9_front9L line 235
@@ -191,15 +187,11 @@ def verify_lean4_corpus_reconciliation():
     print("3. EXACT RECONCILIATION OF THE FOUR-CODEBASE PURE-INIT LEAN 4.16.0 CORPUS")
     print("=" * 100)
 
-    audit_json = pathlib.Path(
-        r"C:\Users\Administrator\.gemini\antigravity\scratch\pi_plus_e_delivery_20261206\06_Lean4_Master_Catalog\audit_all_lean4_results.json"
-    )
+    audit_json = REPOSITORY / "06_Lean4_Master_Catalog/audit_all_lean4_results.json"
     d = json.loads(audit_json.read_text(encoding="utf-8"))
 
     # Count PiPlusEDeliverables live from disk (6 files after adding A1_Clausen3F2Cert.lean)
-    deliv_root = pathlib.Path(
-        r"C:\Users\Administrator\.gemini\antigravity\scratch\pi_plus_e_delivery_20261206\06_Lean4_Standalone_Deliverables"
-    )
+    deliv_root = REPOSITORY / "06_Lean4_Standalone_Deliverables"
     deliv_files = sorted(f for f in deliv_root.rglob("*.lean") if ".lake" not in f.parts)
     deliv_lines = 0
     deliv_pub = 0
@@ -231,8 +223,8 @@ def verify_lean4_corpus_reconciliation():
             print(f"    {k}: list len = {len(v)}, sample keys = {list(v[0].keys())[:8] if v else []}")
 
     print(
-        f"  Live PiPlusEDeliverables (v2 expanded 8-module library): "
-        f"{len(deliv_files)} files, {deliv_lines:,d} lines, {deliv_pub} public / {deliv_tot} total user thms"
+        f"  Lean source counts (separate from kernel declarations): "
+        f"{len(deliv_files)} files, {deliv_lines:,d} lines, {deliv_pub} public / {deliv_tot} total explicit theorem and lemma declarations"
     )
     assert len(deliv_files) >= 6 and deliv_lines >= 2538
     v1_core = {"S2_MuPiSqrt3Cert.lean", "S3_HyperbolicERigidityCore.lean",

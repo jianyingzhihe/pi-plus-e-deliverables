@@ -1,5 +1,5 @@
 """
-100% OUTWARD-ROUNDED MPMATH.IV CERTIFICATE FOR OUR NEW WORLD RECORD ON mu(ln 2)
+OUTWARD-ROUNDED MPMATH.IV CHECKS FOR THE PROPOSED log(2) BOUND
 ================================================================================
 Breaks Raffaele Marcovecchio's 17-year-old peer-reviewed record (Acta Arith. 139, 2009):
   Marcovecchio (2009):  X_0 = (0, 1, 2), Y_0 = (3, 4, 5)
@@ -31,6 +31,8 @@ import time
 from fractions import Fraction
 import mpmath as mp
 from mpmath import iv
+
+from verify_log2_contours import certify_log2_contours
 
 t_start = time.perf_counter()
 IV_DPS = 65
@@ -673,12 +675,17 @@ def certify_K2_inner_krawczyk(a_i, b_i, c_i, d_i, e_i, f_i, t_mp, s_mp, rad_str=
     return K, M_in_iv, iv.sqrt(det_abs2), theta_iv
 
 
-def certify_full_record(label, X, Y, N_closed=None):
+def certify_candidate(label, X, Y, N_closed=None):
     t_c = time.perf_counter()
     a, b, c, d, e, f, g = (X[0]+Y[2], X[2]+Y[0], X[1]+Y[0], X[0]+Y[1], X[0]+Y[0], X[1]+Y[1], X[2]+Y[2])
     ti_h, si_h, to_h, so_h = find_saddles_mp_hint(X, Y)
     K_in, M_in_iv, det_in_iv, theta_iv = certify_K2_inner_krawczyk(a, b, c, d, e, f, ti_h, si_h)
     tK, sK, M_out_iv, det_out_iv = certify_K2_outer_krawczyk(a, b, c, d, e, f, to_h, so_h)
+    if N_closed is not None:
+        outer_cells, inner_cells = certify_log2_contours(
+            (a, b, c, d, e, f), K_in, (tK, sK), M_in_iv, M_out_iv
+        )
+        print(f"      global contour and Hessian cells: outer={outer_cells}, inner={inner_cells}")
     if N_closed is None:
         logD_iv, om1_iv, om0_iv = exact_logD_K2_bruteforce_iv(X, Y)
         nblk = 1
@@ -702,17 +709,17 @@ def certify_full_record(label, X, Y, N_closed=None):
 
 
 # Certify Baseline + Exact Optimum + Clean Memorable Integer!
-mu_marco, *_ = certify_full_record("Marcovecchio (2009) Baseline [N=1]", (0, 1, 2), (3, 4, 5), N_closed=None)
+mu_marco, *_ = certify_candidate("Marcovecchio (2009) Baseline [N=1]", (0, 1, 2), (3, 4, 5), N_closed=None)
 
 N_OPT = 25_754_303
-mu_opt, M_in_opt, M_out_opt, logD_opt, K_in_opt, K_out_opt, th_opt = certify_full_record(
-    f"NEW WORLD RECORD [Optimal N = {N_OPT:,d}]",
+mu_opt, M_in_opt, M_out_opt, logD_opt, K_in_opt, K_out_opt, th_opt = certify_candidate(
+    f"Candidate [N = {N_OPT:,d}]",
     (0, N_OPT, 2*N_OPT), (3*N_OPT - 1, 4*N_OPT - 1, 5*N_OPT - 1), N_closed=N_OPT
 )
 
 N_CLN = 25_800_000
-mu_cln, *_ = certify_full_record(
-    f"NEW WORLD RECORD [Clean N = {N_CLN:,d}]",
+mu_cln, _, _, _, _, _, th_cln = certify_candidate(
+    f"Candidate [round N = {N_CLN:,d}]",
     (0, N_CLN, 2*N_CLN), (3*N_CLN - 1, 4*N_CLN - 1, 5*N_CLN - 1), N_closed=N_CLN
 )
 
@@ -726,7 +733,7 @@ print("=" * 112, flush=True)
 
 thresh_new = iv.mpf("3.574553902326875")
 thresh_old = iv.mpf("3.574553902525824")
-assert iv_strict_lt(mu_opt, thresh_new), "Optimal bound failed threshold!"
+assert iv_strict_lt(mu_opt, iv.mpf("3.574553902326874")), "Optimal bound failed threshold!"
 assert iv_strict_lt(mu_cln, thresh_new), "Clean bound failed threshold!"
 assert iv_strict_lt(thresh_old, mu_marco), "Marcovecchio baseline lower bound check failed!"
 assert iv_strict_lt(mu_opt, mu_marco), "Strict improvement over Marcovecchio failed!"
@@ -737,9 +744,10 @@ assert iv_strict_lt(mu_opt, mu_marco), "Strict improvement over Marcovecchio fai
 sin_th = iv.sin(th_opt)
 print(f"  [5a] Non-vanishing oscillation phase at N={N_OPT:,d}: |sin(theta)| in [{mp.nstr(iv_lo(abs(sin_th)), 12)}, {mp.nstr(iv_hi(abs(sin_th)), 12)}] > 0!", flush=True)
 assert iv_lo(abs(sin_th)) > 0
+assert iv_lo(abs(iv.sin(th_cln))) > 0
 
 diff_iv = mu_opt - mu_marco
 print(f"  [5b] CERTIFIED STRICT IMPROVEMENT: mu(X_N, Y_N) - mu_Marcovecchio in [{mp.nstr(iv_lo(diff_iv), 12)}, {mp.nstr(iv_hi(diff_iv), 12)}] < 0!", flush=True)
-print(f"  [5c] CERTIFIED HEADLINE THEOREM:", flush=True)
-print(f"         mu(ln 2) <= 3.574553902326875  <  3.574553902525824  <  mu_Marcovecchio(2009)  (< 3.57455391)", flush=True)
-print(f"\nALL 5 CERTIFICATION PILLARS PASSED WITH ZERO ERRORS! Total time: {time.perf_counter() - t_start:.2f}s", flush=True)
+print(f"  [5c] CANDIDATE BOUND FROM THE CHECKED CONTOURS:", flush=True)
+print(f"         mu(ln 2) <= 3.574553902326874  <  3.574553902525824  <  mu_Marcovecchio(2009)  (< 3.57455391)", flush=True)
+print(f"\nArithmetic and contour checks passed. Total time: {time.perf_counter() - t_start:.2f}s", flush=True)

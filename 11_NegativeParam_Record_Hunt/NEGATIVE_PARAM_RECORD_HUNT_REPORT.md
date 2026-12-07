@@ -1,5 +1,7 @@
 # Track 4 (`11_NegativeParam_Record_Hunt`) — Comprehensive Research & Certification Report
 
+> **2026-12-07 勘误。** 以下为原始探索记录。局部临界点检查现已补上全积分路径的检查。有限个方向的最大观察值无法证明全体方向都不能改善。原文对“唯一方向”和“全局最优”的判断以[数学错误修复记录](../数学错误修复记录.md)为准。
+
 **Date:** December 2026  
 **Author:** Wenkang Wei (`yizhilouyi@mail.ustc.edu.cn`)  
 **Workspace Folder:** `C:\Users\Administrator\.gemini\antigravity\scratch\pi_plus_e_delivery_20261206\11_NegativeParam_Record_Hunt\`

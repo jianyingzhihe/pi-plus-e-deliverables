@@ -1,26 +1,11 @@
 #!/usr/bin/env python3
-r"""
-Phase 33 Vector B Diagnostic Test for Paper S4:
-Does incorporating p-adic / non-archimedean valuation bounds v_p(Delta_N^red)
-widen the tilted-ellipse window S_ell beyond 1.472246?
+r"""Exact valuations on selected lattices and a rank-two counterexample.
 
-Tests TWO sharp scenarios via exact p-adic Gaussian elimination mod p^K:
-  1. Unconditional Archimedean 4-Exp (generic rank-2 p-adic exponent matrix,
-     even when ALL FOUR bases satisfy b == 1 (mod p^e)!):
-       - Tuple A: (5, 9, 13, 17) == 1 (mod 4) at p=2 (e=2)
-       - Tuple B: (4, 7, 10, 13) == 1 (mod 3) at p=3 (e=1)
-       - Tuple C: (6, 11, 16, 21) == 1 (mod 5) at p=5 (e=1)
-       - Tuple D: (1+25, 1+50, 1+75, 1+100) = (26, 51, 76, 101) == 1 (mod 5^2)
-     Checks whether v_p(Delta_N^red) scales as Theta_2(N) ~ (2*N)^{3/2}/3 = O(N^{3/2})
-     (giving v_p / N^2 -> 0!) vs Theta(N^2)!
-  2. Simultaneous p-adic Rank-1 Control (p1^lam_p = a1, p2^lam_p = a2 in Z_p,
-     e.g. a1 == p1^L, a2 == p2^L (mod p^K) with L simulating an irrational 5-adic
-     integer lam_5 = sum 5^{k^2}):
-     Verifies that ONLY when an independent p-adic rank-1 relation holds does
-     v_p(Delta_N^red) jump from Theta(N^{3/2}) to Theta(N^2)!
-  3. Also checks prime ideals in Q(cos(2pi/7)) and Q(sqrt(2)) for co-Pisot units!
+The ellipse data are finite. The separate collinear control shows that
+rank two of the coefficient matrix alone does not bound the valuation.
 """
 
+import argparse
 import math
 import time
 import sympy as sp
@@ -113,7 +98,34 @@ def build_45deg_ellipse_lattice(N, tau=1.6):
     return [(i - mi, j - mj) for i, j in sel]
 
 
+def verify_collinear_counterexample():
+    # The four bases (4, 7, 4, 49) give log(4)*log(7) as a nonzero
+    # rank-two minor over Q_3, but the chosen lattice uses only the first axis.
+    # The unstripped determinant is Vandermonde in 4**j; stripping powers of
+    # 4 cannot change its 3-adic valuation.
+    for n in (3, 5, 9):
+        values = [4**j for j in range(n)]
+        determinant = math.prod(v-u for j, v in enumerate(values) for u in values[:j])
+        actual = 0
+        while determinant % 3 == 0:
+            determinant //= 3
+            actual += 1
+        expected = n*(n-1)//2 + sum(
+            sum(n-k for k in range(3**j, n, 3**j))
+            for j in range(1, n.bit_length())
+        )
+        assert actual == expected
+    print("Collinear control: rank-two logarithms are compatible with at least N(N-1)/2 factors of 3.")
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--counterexample-only", action="store_true")
+    args = parser.parse_args()
+    verify_collinear_counterexample()
+    if args.counterexample_only:
+        return
+
     t0 = time.perf_counter()
     print("=" * 88)
     print("PHASE 33 VECTOR B TEST: p-ADIC / NON-ARCHIMEDEAN VALUATION SCALING OF Delta_N^red")
@@ -153,11 +165,11 @@ def main():
             )
         # Confirm strict decay of v_p / N^2 from N=9 to N=81!
         assert ratios_n2[-1] < ratios_n2[0] * 0.6, f"Expected decay in v_p/N^2 for {label}!"
-        print(f"    --> CONFIRMED: v_p / Theta_2(N) stays O(1), while v_p / N^2 decays {ratios_n2[0]:.4f} -> {ratios_n2[-1]:.4f} -> 0!")
+        print(f"    --> Sampled v_p / N^2 decreases from {ratios_n2[0]:.4f} to {ratios_n2[-1]:.4f}.")
 
     # TEST 2: Contrast with SIMULTANEOUS p-adic Rank-1 Control (p1^lam_p = a1, p2^lam_p = a2 in Z_p)!
     print("\n[2] CONTRAST: SIMULTANEOUS p-ADIC RANK-1 CONTROL (p=5, e=1: p1=6, p2=11, a1=6^L, a2=11^L mod 5^K)")
-    print("    Using non-periodic L = sum_{k=0}^5 5^{k^2} simulating irrational lam_5 in Z_5 \\ Q:")
+    print("    The common exponent here is an integer specified modulo a finite 5-adic precision.")
     p = 5
     L_sim = sum(5 ** (k * k) for k in range(5))  # 1 + 5 + 5^4 + 5^9 + 5^16
     print(f"    {'N':>3s} | {'v_5 (rank-1)':>12s} | {'N(N-1)/2':>9s} | {'v_5 / N^2':>10s} | {'Theory (e+1/(p-1))/2 = 0.625'}")
@@ -203,16 +215,8 @@ def main():
     print(f"    u2 min poly: {f_u2} (max root = {max_r_u2:.6f}),  |N(u2 - 1)| = {N_u2_m1} (ramified prime above 7; gcd(u1-1, u2-1) = (1)!)")
     assert N_u1_m1 == 1 and N_u2_m1 == 7
 
-    print("\n[VERDICT ON PHASE 33 VECTOR B (p-ADIC / ADELIC WIDENING)]:")
-    print("  1. NEGATIVE (RIGOROUS NO-GO AT ORDER N^2): Without an independent p-adic 4-Exp rank-1")
-    print("     collapse, even if ALL FOUR bases satisfy b == 1 (mod p^e), the p-adic exponent matrix")
-    print("     has RANK 2, forcing bivariate monomial degree sum Theta_2(N) ~ (2N)^{3/2}/3 = O(N^{3/2}).")
-    print("     Thus v_p(Delta_N^red) / N^2 = O(N^{-1/2}) -> 0, giving ZERO widening of S_ell = 1.472246!")
-    print("  2. Moreover, for canonical small Pisot units (u1, u2 in Q(cos 2pi/7), phi in Q(sqrt 5),")
-    print("     rho in Q(rho)), u - 1 is ITSELF a unit (|N(u-1)| = 1), so NO prime ideal even divides u - 1!")
-    print("  3. POSITIVE CONDITIONAL CONTRAST: Only under a SIMULTANEOUS p-adic rank-1 hypothesis")
-    print("     (ln_p a1 / ln_p p1 = ln_p a2 / ln_p p2 in Z_p) does v_p(Delta_N^red) jump to Theta(N^2),")
-    print("     shifting the functional down by -(1/2)(e + 1/(p-1)) ln p!")
+    print("\nThe bivariate expansion supplies a lower bound of order N^(3/2).")
+    print("The ellipse samples do not bound valuation from above or settle widening at order N^2.")
     print(f"\nALL TESTS PASSED in {time.perf_counter() - t0:.2f}s (EXIT 0).")
 
 

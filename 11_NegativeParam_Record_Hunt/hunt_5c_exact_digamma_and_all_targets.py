@@ -12,6 +12,7 @@ Track 4 - BREAKTHROUGH VERIFICATION:
 import itertools
 import math
 import time
+from pathlib import Path
 from fractions import Fraction
 import numpy as np
 import mpmath as mp
@@ -19,9 +20,10 @@ import mpmath as mp
 t0 = time.perf_counter()
 
 # Load exact evaluators from hunt_5 (without running main)
-code5 = open(r"C:\Users\Administrator\.gemini\antigravity\scratch\pi_plus_e_delivery_20261206\11_NegativeParam_Record_Hunt\hunt_5_exact_directional_derivative_oracle.py").read().split("rng = np.random.default_rng")[0]
-ns5 = {}
-exec(code5, ns5)
+code5_source = Path(__file__).with_name("hunt_5_exact_directional_derivative_oracle.py")
+code5 = code5_source.read_text(encoding="utf-8").split("rng = np.random.default_rng")[0]
+ns5 = {"__file__": str(code5_source)}
+exec(compile(code5, str(code5_source), "exec"), ns5)
 
 
 # ==============================================================================
@@ -605,7 +607,7 @@ for builder in [build_fast_ln2, build_fast_pisqrt3, build_fast_rv96]:
 
     pos_idx = np.where(cl_grid > 1e-9)[0]
     pos_r = int(np.sum(cl_rand > 1e-9))
-    print(f"  >>> MAX C_log over S^4: {cur_cl:+.10f} at unit dir {np.round(cur_v, 5).tolist()} <<<", flush=True)
+    print(f"  >>> largest C_log found: {cur_cl:+.10f} at unit dir {np.round(cur_v, 5).tolist()} <<<", flush=True)
     print(f"  >>> Positive C_log hits: {len(pos_idx)} / 3124 in {{-2..2}}^5, {pos_r} / 20000 on S^4 <<<", flush=True)
 
     if cur_cl > 1e-9:
@@ -635,6 +637,6 @@ for builder in [build_fast_ln2, build_fast_pisqrt3, build_fast_rv96]:
             nstr = f"{math.exp(logN):.3e}" if logN < 500 else f"exp({logN:.1f})"
             print(f"    v={str(list(vt)):22s}: C_log={cl_v:+.6f} | N1*d1={N1*d1:+.5f}, N2*d2={N2*d2:+.5f} | C_const={C_const:+.5f} | N* ~ {nstr}", flush=True)
     else:
-        print(f"  [PROVABLE LOCAL LOGARITHMIC LOCK]: C_log(P0; v) <= 0 on ALL directions on S^4! (max={cur_cl:+.6e})", flush=True)
+        print(f"  No positive value found among the sampled and optimized directions. (max={cur_cl:+.6e})", flush=True)
 
 print(f"\nTotal time: {time.perf_counter() - t0:.2f}s", flush=True)

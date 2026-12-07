@@ -11,18 +11,20 @@ Also checks:
 import itertools
 import math
 import time
+from pathlib import Path
 from fractions import Fraction
 import numpy as np
 
 t0 = time.perf_counter()
 
-code5 = open(r"C:\Users\Administrator\.gemini\antigravity\scratch\pi_plus_e_delivery_20261206\11_NegativeParam_Record_Hunt\hunt_5_exact_directional_derivative_oracle.py").read().split("rng = np.random.default_rng")[0]
-ns5 = {}
-exec(code5, ns5)
+code5_source = Path(__file__).with_name("hunt_5_exact_directional_derivative_oracle.py")
+code5 = code5_source.read_text(encoding="utf-8").split("rng = np.random.default_rng")[0]
+ns5 = {"__file__": str(code5_source)}
+exec(compile(code5, str(code5_source), "exec"), ns5)
 
 
 class ExactFastCLogOracle:
-    """100% EXACT vectorized C_log(P0; v) = d^+/dt|_{0^+} int_0^1 S_ge1(floor(k_pi u + delta_pi t) - floor(k0 u + delta0 t)) du."""
+    """Floating-point evaluation of the directional formula for C_log(P0; v) = d^+/dt|_{0^+} int_0^1 S_ge1(floor(k_pi u + delta_pi t) - floor(k0 u + delta0 t)) du."""
     def __init__(self, base_terms, orbit_terms):
         self.base_terms = base_terms
         self.orbit_terms = orbit_terms
@@ -265,11 +267,11 @@ for builder in [build_ln2, build_pisqrt3_s2, build_pisqrt3_andro, build_rv96]:
 
     pos_idx = np.where(cl_grid > 1e-9)[0]
     pos_r = int(np.sum(cl_rand > 1e-9))
-    print(f"  >>> TRUE MAX C_log over S^4: {best_cl:+.10f} at unit dir {np.round(best_v, 5).tolist()} (dt={time.perf_counter()-t_b:.1f}s) <<<", flush=True)
+    print(f"  >>> largest C_log found: {best_cl:+.10f} at unit dir {np.round(best_v, 5).tolist()} (dt={time.perf_counter()-t_b:.1f}s) <<<", flush=True)
     print(f"  >>> Positive C_log hits: {len(pos_idx)} / 3124 in {{-2..2}}^5, {pos_r} / 30000 on S^4 <<<", flush=True)
 
     if best_cl > 1e-9:
-        print(f"  *** TRUE JACKPOT!! C_log > 0 VERIFIED FOR {name}!! ***", flush=True)
+        print(f"  *** Positive estimated coefficient found for {name}. ***", flush=True)
         # Collect ALL positive integer directions from grid + rounded best_v + top random!
         cands = []
         order_p = pos_idx[np.argsort(-cl_grid_u[pos_idx])]
@@ -305,6 +307,6 @@ for builder in [build_ln2, build_pisqrt3_s2, build_pisqrt3_andro, build_rv96]:
             nstr = f"{math.exp(logN):.3e}" if logN < 500 else f"exp({logN:.1f})"
             print(f"    v={str(list(vt)):22s}: C_log={cl_v:+.6f} | emp_s={es:+.6f} (pred={-w_D*cl_v:+.6f}) | N2*d2={nd2:+.5f} | N* ~ {nstr}", flush=True)
     else:
-        print(f"  [PROVABLE LOCAL LOGARITHMIC LOCK]: max C_log = {best_cl:+.6e} <= 0 on S^4!", flush=True)
+        print(f"  No positive value found in this search. Largest observed value: {best_cl:+.6e}.", flush=True)
 
 print(f"\nTotal time: {time.perf_counter() - t0:.2f}s", flush=True)

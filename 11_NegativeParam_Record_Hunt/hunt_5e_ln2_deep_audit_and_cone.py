@@ -1,18 +1,18 @@
 """
-Track 4 - Deep Ironclad Audit of Our New mu(ln 2) World-Record Family:
+Track 4 - Numerical diagnostics for the proposed log(2) parameter family:
     X_N = (0, N, 2N),   Y_N = (3N - 1, 4N - 1, 5N - 1)
 Checks:
   1. Fine cone search (20,000 samples around v = (0, 0, -1, -1, -1)) to check if ANY other direction beats v!
   2. Exact optimal N_opt maximizing Marcovecchio-2009 improvement (50-digit mpmath)!
-  3. Exact positive real double integral identity on [0, 1]^2:
-       Verify exact integral formula for K(X, Y; 2) with STRICTLY POSITIVE integrand on (0,1)^2
-       (proving K_n != 0 unconditionally for ALL N >= 1, n >= 1!!).
+  3. Exploratory comparison with other integral formulas. Nonvanishing at large
+     indices uses the separate interval and oscillation argument.
   4. Exact Fraction prime-by-prime audit (FP = 0) at N = 1, 2, 3, 4 (n = 1, 2) + exact saddle convergence check!
   5. Quick Hata/Salikhov 1D ln 3 audit to round out Target 2b.
 """
 import itertools
 import math
 import time
+from pathlib import Path
 from fractions import Fraction
 import numpy as np
 import mpmath as mp
@@ -20,18 +20,20 @@ import mpmath as mp
 t0 = time.perf_counter()
 
 # Import exact closed-form evaluator from hunt_5c (load functions only)
-code5c = open(r"C:\Users\Administrator\.gemini\antigravity\scratch\pi_plus_e_delivery_20261206\11_NegativeParam_Record_Hunt\hunt_5c_exact_digamma_and_all_targets.py").read()
+code5c_source = Path(__file__).with_name("hunt_5c_exact_digamma_and_all_targets.py")
+code5c = code5c_source.read_text(encoding="utf-8")
 # Slice before print("=" * 105...)
-ns5c = {}
-exec(code5c.split('print("=" * 105')[0], ns5c)
+ns5c = {"__file__": str(code5c_source)}
+exec(compile(code5c.split('print("=" * 105')[0], str(code5c_source), "exec"), ns5c)
 exact_logD_ln2_closed_form = ns5c["exact_logD_ln2_closed_form"]
 exact_saddles_K2_mp = ns5c["exact_saddles_K2_mp"]
 ns5 = ns5c["ns5"]
 
 # Import FastCLogOracle from hunt_5d
-code5d = open(r"C:\Users\Administrator\.gemini\antigravity\scratch\pi_plus_e_delivery_20261206\11_NegativeParam_Record_Hunt\hunt_5d_fixed_fast_clog.py").read()
-ns5d = {}
-exec(code5d.split("\nrng = np.random.default_rng")[0], ns5d)
+code5d_source = Path(__file__).with_name("hunt_5d_fixed_fast_clog.py")
+code5d = code5d_source.read_text(encoding="utf-8")
+ns5d = {"__file__": str(code5d_source)}
+exec(compile(code5d.split("\nrng = np.random.default_rng")[0], str(code5d_source), "exec"), ns5d)
 
 print("=" * 105, flush=True)
 print("1. FINE CONE SEARCH AROUND v = (0, 0, -1, -1, -1) ON MARCOVECCHIO ln 2", flush=True)
@@ -84,11 +86,11 @@ for k in [1, 2, 3, 5, 8, 12]:
                 print(f"    OFF-PLANE k={k:2d} v={str(list(vt)):22s}: C_log={cl_v:+.6f}, N2*d2={400*d2:+.4f}, ln(N*)={lnN:.2f}", flush=True)
             if lnN < best_Nstar_cone[0]:
                 best_Nstar_cone = (lnN, vt)
-print(f"  >>> Best crossover in entire cone: v={best_Nstar_cone[1]}, N* ~ {math.exp(best_Nstar_cone[0]):.4e} <<<", flush=True)
+print(f"  >>> Best crossover among the tested directions: v={best_Nstar_cone[1]}, N* ~ {math.exp(best_Nstar_cone[0]):.4e} <<<", flush=True)
 
 
 print("\n" + "=" * 105, flush=True)
-print("2. EXACT OPTIMAL N FOR X_N = (0, N, 2N), Y_N = (3N-1, 4N-1, 5N-1) (50-DIGIT MPMATH)", flush=True)
+print("2. NUMERICAL OPTIMIZATION FOR X_N = (0, N, 2N), Y_N = (3N-1, 4N-1, 5N-1) (50-DIGIT MPMATH)", flush=True)
 print("=" * 105, flush=True)
 mp.mp.dps = 50
 M_in_0, M_out_0, *_ = exact_saddles_K2_mp((0, 1, 2), (3, 4, 5), dps=50)

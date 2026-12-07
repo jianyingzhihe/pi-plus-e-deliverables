@@ -32,6 +32,7 @@ THEOREM (Asymptotic (log N)/N Expansion of Rhin-Viola / Marcovecchio / Androsenk
 import itertools
 import math
 import time
+from pathlib import Path
 from fractions import Fraction
 import numpy as np
 
@@ -142,9 +143,10 @@ class CLogOracle:
 
 
 # Import fast exact evaluators from hunt_5 (without running its main loop!)
-code5 = open(r"C:\Users\Administrator\.gemini\antigravity\scratch\pi_plus_e_delivery_20261206\11_NegativeParam_Record_Hunt\hunt_5_exact_directional_derivative_oracle.py").read().split("rng = np.random.default_rng")[0]
-ns5 = {}
-exec(code5, ns5)
+code5_source = Path(__file__).with_name("hunt_5_exact_directional_derivative_oracle.py")
+code5 = code5_source.read_text(encoding="utf-8").split("rng = np.random.default_rng")[0]
+ns5 = {"__file__": str(code5_source)}
+exec(compile(code5, str(code5_source), "exec"), ns5)
 
 
 # ==============================================================================
@@ -270,11 +272,11 @@ for builder in [build_clog_ln2, build_clog_pisqrt3, build_clog_rv96]:
                 cur_cl = clu; cur_v = vu
 
     pos_hits.sort(key=lambda r: -r[0])
-    print(f"  >>> MAX C_log(P0; v) OVER S^4: {cur_cl:+.10f} at unit dir {np.round(cur_v, 5).tolist()} <<<", flush=True)
+    print(f"  >>> largest C_log(P0; v) found: {cur_cl:+.10f} at unit dir {np.round(cur_v, 5).tolist()} <<<", flush=True)
     print(f"  >>> Positive C_log integer directions in {{-2..2}}^5: {len(pos_hits)} / 3124 <<<", flush=True)
 
     if cur_cl > 1e-9:
-        print(f"  *** JACKPOT!! C_log > 0 FOUND -> GUARANTEED WORLD-RECORD BREAK AT FINITE N!! ***", flush=True)
+        print(f"  *** JACKPOT!! Positive coefficient found. Check the directional asymptotics and finite candidate separately. ***", flush=True)
         # Test TOP 10 positive-C_log integer directions AND estimate exact crossover N* = exp(C_const / (w_D * C_log))!!
         # Pick small integer directions from pos_hits AND rounded cur_v!
         test_vs = []
@@ -316,6 +318,6 @@ for builder in [build_clog_ln2, build_clog_pisqrt3, build_clog_rv96]:
                 mu_new = eval_N(Nt, vt_win)
                 print(f"    N={Nt:6d}: mu = {mu_new:.15f} (GAIN = {mu0 - mu_new:+.12e})!", flush=True)
     else:
-        print(f"  >>> C_log(P0; v) <= 0 EVERYWHERE ON S^4!! NO (log N)/N GAIN POSSIBLE AT ANY SCALE N! <<<", flush=True)
+        print(f"  >>> No positive C_log(P0; v) found among the tested directions. <<<", flush=True)
 
 print(f"\nTotal elapsed: {time.perf_counter()-t0:.2f}s", flush=True)

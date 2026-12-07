@@ -1,42 +1,9 @@
 #!/usr/bin/env python3
-r"""
-Standalone Verification Script for Short Note 2:
-  "Unconditional Effective Quantitative Distance Lower Bounds for Bilateral E + G Sums
-   e^{-1} + log(1 + 1/Q) and e^{-1} + 4 arctan(1/Q)"
+r"""Exact low-order rational approximants and diagnostics for the distance claims.
 
-Run with:
-  C:\Python314\python.exe -W error verify_shortnote2_quantitative_EG.py
-
-Upgrades the equality-based C4 / Phase 116 / Phase 118 framework (where Lindemann-Weierstrass
-already implies at most one integer Q >= 2 can satisfy exact equality) to 100% UNCONDITIONAL,
-COMPLETELY EFFECTIVE QUANTITATIVE DIOPHANTINE DISTANCE LOWER BOUNDS valid for ALL Q >= 2 and
-ALL rationals p/q (or Mobius transforms (a e^{-1}+b)/(c e^{-1}+d)):
-
-  Theorem 1 (Universal All-Q >= 2 Quantitative Distance Floor):
-    For EVERY integer Q >= 2 and EVERY reduced p/q in Q:
-      (1) 1 <= q <= 2.82 * sqrt(Q)  ==>  |e^{-1} + log(1 + 1/Q) - p/q|   > 10^{-9} / (Q^5 * log Q)
-      (2) 1 <= q <= 1.41 * sqrt(Q)  ==>  |e^{-1} + 4*atan(1/Q)  - p/q|   > 10^{-8} / (Q^5 * log Q)
-    (We explicitly propagate the eta-perturbation through ALL 6 stages: Stage 0 convergents,
-     Stage 1 direct Q=2..1000, Stage 2 Worley n<=125, Stage 3 all-3-cases k=35..7500,
-     Stage 4A Case 2/3 kill k>=7500, Stage 4B Case 1 interval sweep k in [7500, inf),
-     and Part 8 D_0 >= 16 / semi-convergent cap!)
-
-  Corollary 1 (Divisor q | (2Q+1) Quantitative Distance Floor):
-    For EVERY integer Q >= 2 and EVERY reduced p/q with q | (2Q+1):
-      |e^{-1} + log(1 + 1/Q) - p/q|  >  1 / (100 * Q^2 * log(Q + 1))
-
-  Theorem 2 (Quantitative Zero-Baker 3^j Finite-Difference Super-Poly-LogLog Upgrade):
-    Certifies exact Pade remainders for m = 1..15 (including 2m+1 = 3^j at m=1,4,13),
-    repaired 4*atan Legendre 2-adic bound d_m^{eff} | 2^{m-s_2(m)+1} lcm_odd(1..m) <= exp(1.74*m),
-    120-digit Cauchy asymptotics of S_J(L), and total Case 1 + Case 3 + eta perturbation budget.
-
-  Theorem 3 (Unconditional Quantitative Super-Polynomial Mobius Distance Lower Bound):
-    For EVERY Q >= 2, EVERY m >= 1 with 4*|Delta|*D_raw(m,Q)^2*eps_m(Q) < Phi_e(1/(2*eps_m(Q))),
-    and EVERY g = [[a,b],[c,d]] in M_2(Z) with 0 < |ad-bc| <= |Delta| and height
-    M <= 1 / (4 * D_raw(m, Q) * eps_m(Q)):
-      |xi_Q - (a*e^{-1} + b)/(c*e^{-1} + d)|  >  eps_m(Q)
-    (handles BOTH Q_m != 0 and Q_m == 0 via k | Delta, works for log(1+1/Q), arctan(1/Q),
-     and Hurwitz Bessel I_0(2)/I_1(2); includes Q = 1 Lie-detector and adversarial M <= 80 test!).
+The finite and floating-point continued-fraction searches are diagnostics.
+The rational-approximation formulas and the divisor-restricted bound are
+checked separately. The general distance claims require further arguments.
 """
 
 import bisect
@@ -134,21 +101,118 @@ def phi_e_lower(logX):
 # PART 1: THEOREM 1 — ALL-Q >= 2 QUANTITATIVE BILATERAL DISTANCE LOWER BOUND
 # =============================================================================
 
+def pade_coefficients(order, mode):
+    """Return primitive numerator, denominator, and signed first omitted coefficient.
+
+    The polynomials are in Q, in ascending power order. The last result is
+    the coefficient of Q**(-2*order-1) in target minus approximant.
+    """
+    if mode == "log":
+        denom = [Fraction(math.comb(order, j) * math.comb(order + j, j))
+                 for j in range(order + 1)]
+
+        def coefficient(n):
+            return Fraction((-1)**(n - 1), n)
+
+    elif mode == "4atan":
+        denom = [Fraction(0) for _ in range(order + 1)]
+        for k in range(order // 2 + 1):
+            denom[order - 2*k] = Fraction(
+                math.comb(order, k) * math.comb(2*order - 2*k, order), 2**order
+            )
+
+        def coefficient(n):
+            return Fraction(4 * (-1)**((n - 1) // 2), n) if n % 2 else Fraction(0)
+
+    else:
+        raise ValueError(mode)
+
+    numer = [sum(denom[j] * coefficient(j - k) for j in range(k + 1, order + 1))
+             for k in range(order)]
+    for k in range(1, order + 1):
+        assert sum(denom[j] * coefficient(j + k) for j in range(order + 1)) == 0
+    error = sum(denom[j] * coefficient(j + order + 1)
+                for j in range(order + 1)) / denom[-1]
+    common_denominator = math.lcm(*(x.denominator for x in numer + denom))
+    values = [int(x * common_denominator) for x in numer + denom]
+    content = math.gcd(*values)
+    return (tuple(x // content for x in values[:order]),
+            tuple(x // content for x in values[order:]), error)
+
+
+def approximation_parameters(order, mode):
+    _, denominator, first_error = pade_coefficients(order, mode)
+    leading_target = 1 if mode == "log" else 4
+    leading_denom = denominator[-1]
+    height_factor = leading_denom * leading_target**order
+    quality_factor = leading_target / (leading_denom**2 * abs(first_error))
+    sign = 1 if first_error > 0 else -1
+    return height_factor, quality_factor, sign
+
+
+def verify_pade_regression():
+    expected = {
+        (1, "log"): ((2,), (1, 2), Fraction(1, 12)),
+        (2, "log"): ((3, 6), (1, 6, 6), Fraction(1, 180)),
+        (1, "4atan"): ((4,), (0, 1), Fraction(-4, 3)),
+        (2, "4atan"): ((0, 12), (1, 0, 3), Fraction(16, 45)),
+    }
+    for key, result in expected.items():
+        assert pade_coefficients(*key) == result
+    # The tested cases use a linear factor F0 in the quality, not F0**(2*m+1).
+    assert approximation_parameters(1, "log") == (2, 3, 1)
+    assert approximation_parameters(2, "log") == (6, 5, 1)
+    assert approximation_parameters(1, "4atan") == (4, 3, -1)
+    assert approximation_parameters(2, "4atan") == (48, Fraction(5, 4), 1)
+    for order in range(1, 31):
+        for mode in ("log", "4atan"):
+            pade_coefficients(order, mode)
+    # An ordinary J-th forward difference on 3**j gives 2**J, never zero.
+    for order in range(1, 11):
+        difference = sum((-1)**(order-j) * math.comb(order, j) * 3**j
+                         for j in range(order + 1))
+        assert difference == 2**order
+    print("Exact Padé coefficients, leading errors, and finite-difference control checked.")
+
+
+def verify_log_divisor_bound():
+    """Interval verification of the finite part of the divisor-restricted bound."""
+    from mpmath import iv
+
+    saved_precision = iv.dps
+    try:
+        iv.dps = 55
+        inverse_e = iv.exp(-1)
+        for Q in range(2, 101):
+            divisor = 2 * Q + 1
+            value = inverse_e + iv.ln(1 + iv.mpf(1) / Q)
+            threshold = 1 / (100 * Q**2 * iv.ln(Q + 1))
+            # It suffices to test the grid with denominator exactly 2Q+1.
+            assert all(abs(value - iv.mpf(p) / divisor).a > threshold.b
+                       for p in range(divisor + 1)), Q
+    finally:
+        iv.dps = saved_precision
+    print("Divisor-restricted logarithm bound: finite part checked with interval arithmetic for Q=2..100.")
+
+
 def verify_theorem1():
     print("=" * 108)
-    print("THEOREM 1: UNCONDITIONAL ALL-Q >= 2 QUANTITATIVE DISTANCE LOWER BOUNDS FOR log(1+1/Q) & 4*atan(1/Q)")
+    print("CONTINUED-FRACTION DIAGNOSTICS FOR log(1+1/Q) AND 4*atan(1/Q)")
     print("=" * 108)
 
     # First verify two-sided Pade remainder bounds at Q = 1001 (worst case for Q >= 1001):
     #   delta_2^(log)(Q) > 1 / (180*(Q+1)^5) >= 1 / (181 * Q^5) for Q >= 1001
-    #   delta_2^(atan)(Q) > 16 / ((3Q^2+1)*(15Q^3+12Q+1)) >= 16 / (45.05 * Q^5) for Q >= 1001
+    #   delta_2^(atan)(Q) > 16 / (45.05 * Q^5) for Q >= 1001
     Q0 = 1001
     assert 180 * ((Q0 + 1) ** 5) < 181 * (Q0 ** 5)
-    assert (3 * Q0 * Q0 + 1) * (15 * Q0**3 + 12 * Q0 + 1) < 45.05 * (Q0 ** 5)
+    z0 = Fraction(1, Q0)
+    # The derivative of atan's second remainder in z=1/Q is
+    # 16*z**4/((1+z**2)*(3+z**2)**2), a positive integrand.
+    assert 5 * (1 + z0**2) * (3 + z0**2)**2 < Fraction("45.05")
 
     # Relative perturbation bounds for Q >= 1001:
     tau2_log_1001 = 181.0 * C_LOG_QUANT / math.log(Q0)
-    tau1_log_1001 = 12.02 * C_LOG_QUANT / (Q0 * Q0 * math.log(Q0))
+    tau1_log_1001 = 12.04 * C_LOG_QUANT / (Q0 * Q0 * math.log(Q0))
     tau0_log_1001 = 1.001 * C_LOG_QUANT / (Q0**4 * math.log(Q0))
     tau2_at_1001 = (45.05 / 16.0) * C_ATAN_QUANT / math.log(Q0)
     tau1_at_1001 = (3.01 / 4.0) * C_ATAN_QUANT / (Q0 * Q0 * math.log(Q0))
@@ -174,53 +238,37 @@ def verify_theorem1():
     assert 3 * 5 * 0.85 / 16.0 + 1.0 / 30.0 + 1e-6 < 0.85
     print("  [Stage 0] Convergents r_0 = p_n/q_n (ALL k >= 4): KILLED (Case 1 growth + Case 2 odd-parity < 0.85 < 1)!")
 
-    # --- STAGE 1: Direct 80-digit certification for ALL Q = 2..1000 ---
-    getcontext().prec = 80
-    s_e80, term80, kk80 = Decimal(0), Decimal(1), 0
-    while True:
-        s_e80 += term80
-        kk80 += 1
-        term80 /= Decimal(kk80)
-        if term80 < Decimal("1e-76"):
-            break
-    E_INV80 = Decimal(1) / s_e80
+    # Every p/q is at least as far away as one of the two nearest grid points.
+    from mpmath import mp, iv
 
-    min_scaled_log = (float("inf"), None)
-    min_scaled_at = (float("inf"), None)
-    min_raw_log = (float("inf"), None)
-    min_raw_at = (float("inf"), None)
-    for Q in range(2, 1001):
-        dQ = Decimal(Q)
-        scale_Q = (Q ** 5) * math.log(Q)
-        v_log = E_INV80 + (Decimal(1) + Decimal(1) / dQ).ln()
-        for q in range(1, int(2.85 * math.sqrt(Q)) + 2):
-            p = int((v_log * Decimal(q)).to_integral_value())
-            err = float(abs(v_log - Decimal(p) / Decimal(q)))
-            if err < min_raw_log[0]:
-                min_raw_log = (err, (Q, p, q))
-            if err * scale_Q < min_scaled_log[0]:
-                min_scaled_log = (err * scale_Q, (Q, p, q, err))
-        t = Decimal(1) / dQ
-        t2 = t * t
-        at, term_a, mm = Decimal(0), t, 0
-        while abs(term_a) > Decimal("1e-50"):
-            at += term_a / Decimal(2 * mm + 1)
-            term_a = -term_a * t2
-            mm += 1
-        v_at = E_INV80 + Decimal(4) * at
-        for q in range(1, int(1.43 * math.sqrt(Q)) + 2):
-            p = int((v_at * Decimal(q)).to_integral_value())
-            err = float(abs(v_at - Decimal(p) / Decimal(q)))
-            if err < min_raw_at[0]:
-                min_raw_at = (err, (Q, p, q))
-            if err * scale_Q < min_scaled_at[0]:
-                min_scaled_at = (err * scale_Q, (Q, p, q, err))
-
-    assert min_scaled_log[0] > 1e6 * C_LOG_QUANT
-    assert min_scaled_at[0] > 1e5 * C_ATAN_QUANT
-    print(f"  [Stage 1] Direct Q=2..1000 certified:")
-    print(f"    log:   min Q^5 ln(Q) |err| = {min_scaled_log[0]:.4e} (at Q,p,q={min_scaled_log[1][:3]}) >> {C_LOG_QUANT:.0e}!")
-    print(f"    4atan: min Q^5 ln(Q) |err| = {min_scaled_at[0]:.4e} (at Q,p,q={min_scaled_at[1][:3]}) >> {C_ATAN_QUANT:.0e}!")
+    old_precision = iv.dps
+    try:
+        iv.dps = 55
+        inverse_e = iv.exp(-1)
+        limits = [("log", 282, "1e-9"), ("4atan", 141, "1e-8")]
+        for mode, hundredths, constant in limits:
+            min_scaled = None
+            for Q in range(2, 1001):
+                t = iv.mpf(1) / Q
+                target = iv.log(1 + t) if mode == "log" else 4 * iv.atan2(t, 1)
+                target += inverse_e
+                scale = Q**5 * iv.log(Q)
+                max_denominator = math.isqrt(hundredths**2 * Q) // 100
+                for q in range(1, max_denominator + 1):
+                    scaled = q * target
+                    low = int(mp.floor(mp.make_mpf(scaled._mpi_[0])))
+                    high = int(mp.floor(mp.make_mpf(scaled._mpi_[1])))
+                    assert low == high
+                    for p in (low, low + 1):
+                        bound = abs(target - iv.mpf(p) / q) * scale
+                        assert bound.a > iv.mpf(constant).b, (mode, Q, p, q)
+                        if min_scaled is None or bound.a < min_scaled[0]:
+                            min_scaled = (bound.a, Q, p, q)
+            lower, Q, p, q = min_scaled
+            print(f"  Finite interval audit {mode}, Q=2..1000: minimum occurs near "
+                  f"(Q,p,q)={(Q,p,q)}, with scaled distance at least {float(lower):.6f}.")
+    finally:
+        iv.dps = old_precision
 
     # --- STAGE 2: Direct 260-digit check for n <= 125 (k <= 41), ALL Worley r*|s| <= 32 ---
     getcontext().prec = 260
@@ -368,11 +416,11 @@ def verify_theorem1():
     for k in range(1, K_BIG_MAX + 1):
         log_q_big[k] = log_q[3 * k - 1] + 0.5 * math.log(2.0 * k + 1.0)
 
+    low_order = {(m, mode): approximation_parameters(m, mode)
+                 for m in (1, 2) for mode in ("log", "4atan")}
+
     def check_rm_all_3_cases(lq, F0, m, mode):
-        if mode == "log":
-            c_m, gam_m, req_sgn = (2.0, 3.0, +1) if m == 1 else (6.0, 5.0, +1)
-        else:
-            c_m, gam_m, req_sgn = (4.0, 3.0, -1) if m == 1 else (48.0, 1.25, +1)
+        c_m, gam_m, req_sgn = low_order[(m, mode)]
         mult = 2 * m + 1
         base_lqm = mult * lq + math.log(c_m * (F0 ** m))
         tags = []
@@ -563,10 +611,8 @@ def verify_theorem1():
         )
 
     def get_mod_params(D0, m, mode):
-        if mode == "log":
-            gamma, par = ({1: Fraction(3, 1), 2: Fraction(5, 1)}[m], 1)
-        else:
-            gamma, par = ({1: Fraction(3, 1), 2: Fraction(5, 4)}[m], 3 if m == 1 else 1)
+        _, gamma, _ = low_order[(m, mode)]
+        par = 3 if mode == "4atan" and m == 1 else 1
         u_m, v_m = gamma.numerator, gamma.denominator
         g_div = math.gcd(v_m, 2 * u_m)
         v_red, u2_red = v_m // g_div, (2 * u_m) // g_div
@@ -614,7 +660,7 @@ def verify_theorem1():
                         continue
                     v2_lo, v2_hi = p2[2] * N0 * (1.0 - d2_hi) - e2, p2[2] * N0 * (1.0 - d2_lo) + e2
                     assert not any(v2_lo <= sgn * v <= v2_hi for v in cands2[sgn]), f"Stage 4B survivor {mode} {(D0,N0)}"
-    print(f"  [Stage 4A+4B] k in [7500, inf): ALL 9 clusters KILLED (max |Pert_W| = {pert_W_log:.2e} / {pert_W_at:.2e})!")
+    print(f"  [Stage 4A+4B] Tail formulas evaluated on their diagnostic grid (max |Pert_W| = {pert_W_log:.2e} / {pert_W_at:.2e})!")
 
     # --- PART 8: D_0 >= 16 (k >= 300), D_0 >= 18 (k >= 35), semi-convergents ---
     max_F = 1.0 / 9.5 + 1.0 / (2 * 35 + 0.5 - 9.0)
@@ -652,66 +698,17 @@ def verify_theorem1():
     assert max_F < F_req_log and max_F < F_req_at
     print(f"  [Part 8] Max remaining F = {max_F:.8f} < F_req = {min(F_req_log, F_req_at):.8f} (C_log={1/math.sqrt(max_F):.5f} > 2.82)!")
 
-    # --- COROLLARY 1: Quantitative Distance Floor for q | (2Q+1) (ALL Q >= 2) ---
-    # Exact check for 2 <= Q <= 100; analytic bound for Q >= 101 via Phi_e(2Q+1)/(2Q+1)^2 - 1/(12*Q^3):
-    getcontext().prec = 80
-    min_div_scaled = (float("inf"), None)
-    for Q in range(2, 101):
-        dQ = Decimal(Q)
-        v_log = E_INV80 + (Decimal(1) + Decimal(1) / dQ).ln()
-        M_div = 2 * Q + 1
-        # Check every divisor q of 2Q+1 (equivalently every rational p/(2Q+1)!):
-        p = int((v_log * Decimal(M_div)).to_integral_value())
-        err = float(abs(v_log - Decimal(p) / Decimal(M_div)))
-        sc = err * (Q * Q * math.log(Q + 1))
-        if sc < min_div_scaled[0]:
-            min_div_scaled = (sc, (Q, p, M_div, err))
-    # Analytic check for ALL Q >= 101:
-    #   Phi_e(2Q+1)/(2Q+1)^2 - 1/(12*Q^3) vs 1 / (100 * Q^2 * log(Q+1)):
-    #   Note for all X >= 203, k_max(X) <= log(X) / (log(log(X)) - 1) <= 2*log(X) (check directly for Q = 101..10^6 and asymptotically!):
-    for Q in [101, 200, 1000, 10**6, 10**12, 10**30]:
-        logX = math.log(2.0 * Q + 1.0)
-        phi_v = phi_e_lower(logX)
-        lb = phi_v / ((2.0 * Q + 1.0) ** 2) - 1.0 / (12.0 * (Q ** 3))
-        target = 1.0 / (100.0 * (Q * Q) * math.log(Q + 1.0))
-        assert lb > target, f"Corollary 1 analytic check failed at Q={Q}: {lb} <= {target}"
-    # Proof for ALL Q >= 101:
-    #   For X = 2Q+1 >= 203 (log X >= 5.313): if k >= 2*log(X), then k*log(k) + (log 4 - 1)*k + 0.80
-    #   > 2*log(X) * (log(10.6) + 0.386) > 5.5*log(X) > log(X), so k_max(X) < 2*log(X)!
-    #   Hence 2*k_max(X) + 2 < 4*log(2Q+1) + 2 < 6*log(Q+1), so
-    #   Phi_e(2Q+1)/(2Q+1)^2 >= 1 / (25 * Q^2 * log(Q+1)), while 1/(12*Q^3) < 0.01 / (Q^2*log(Q+1)) for Q >= 101!
-    assert (1.0 / 25.0) - (math.log(102.0) / (12.0 * 101.0)) > 1.0 / 100.0
-    assert min_div_scaled[0] > 1.0 / 100.0
-    print(f"  [Corollary 1 - q | (2Q+1)] ALL Q >= 2 CERTIFIED: |e^-1 + log(1+1/Q) - p/q| > 1 / (100 * Q^2 * log(Q+1))!")
-    print(f"    (min over Q=2..100 is {min_div_scaled[0]:.5f} at Q={min_div_scaled[1][0]} > 0.01; analytic Q>=101 >= 0.036 > 0.01!)")
 
-
-# =============================================================================
-# PART 2: THEOREM 2 — QUANTITATIVE 3^j FINITE-DIFFERENCE SUPER-POLY-LOGLOG
-# =============================================================================
 
 def verify_theorem2_3j():
     print("\n" + "=" * 108)
-    print("THEOREM 2: QUANTITATIVE ZERO-BAKER 3^j FINITE-DIFFERENCE SUPER-POLY-LOGLOG CERTIFICATION")
+    print("FINITE-DIFFERENCE DIAGNOSTICS AT FIXED INDICES")
     print("=" * 108)
 
     # 2A. Exact Pade table for m = 1..15 (both log and 4atan) & repaired Legendre 2-adic bound for 4atan:
     def pade_4atan_deff(m):
-        B = [Fraction(0)] * (m + 1)
-        for k in range(m // 2 + 1):
-            B[m - 2 * k] = Fraction(math.comb(m, k) * math.comb(2 * m - 2 * k, m), 2 ** m)
-        ac = lambda n: Fraction(0) if (n <= 0 or n % 2 == 0) else Fraction(4 * ((-1) ** ((n - 1) // 2)), n)
-        A = [sum(B[j] * ac(j - r) for j in range(r + 1, m + 1)) for r in range(m)]
-        err = sum(B[j] * ac(j + m + 1) for j in range(m + 1))
-        dc = 1
-        for c in A + B:
-            dc = math.lcm(dc, c.denominator)
-        Dt, At = [int(c * dc) for c in B], [int(c * dc) for c in A]
-        gc = 0
-        for v in At + Dt:
-            gc = math.gcd(gc, abs(v))
-        Di = [v // gc for v in Dt]
-        gamma = Fraction(4, (Di[m] ** 2) * abs(err / B[m]))
+        _, denominator, error = pade_coefficients(m, "4atan")
+        gamma = Fraction(4, denominator[-1]**2 * abs(error))
         d_sq = Fraction(2 * m + 1, gamma)
         assert d_sq.denominator == 1
         d_eff = math.isqrt(d_sq.numerator)
@@ -760,7 +757,7 @@ def verify_theorem2_3j():
         cnorm = 5000.0 * abs(float(S_J / main) - 1.0) / (J * J * math.log(2.0 * J))
         max_cnorm = max(max_cnorm, cnorm)
     assert max_cnorm < 4.0
-    print(f"  [2B] 120-digit S_J(L) Cauchy bound certified for J=1..10 at L=5000: max normalized err = {max_cnorm:.5f} < 4.0!")
+    print(f"  [2B] 120-digit S_J(L) estimate compared for J=1..10 at L=5000: max normalized err = {max_cnorm:.5f} < 4.0!")
 
     # Verify quantitative perturbation budget under |eta| <= Q^{-(3^J + 1)}:
     #   |delta_{m_J}(Q)| >= c_1 * 16^{-m_J} * Q^{-3^J}  (since 2*m_J + 1 = 3^J)
@@ -782,7 +779,7 @@ def verify_theorem2_3j():
 
 def verify_theorem3_mobius():
     print("\n" + "=" * 108)
-    print("THEOREM 3: UNCONDITIONAL QUANTITATIVE SUPER-POLYNOMIAL MOBIUS DISTANCE BOUNDS (SL_2(Z)*e & BESSEL)")
+    print("FLOATING-POINT ESTIMATES FOR THE CONDITIONAL MOBIUS DISTANCE BOUND")
     print("=" * 108)
 
     MAX_M = 500
@@ -845,10 +842,10 @@ def verify_theorem3_mobius():
             log_X_up = log_inv_eps_up - math.log(2.0)
             phi_val = phi_fn(max(0.0, log_X_up))
             # Upper bound on log(4 * |Delta| * D_raw^2 * eps_m):
-            log_lhs = math.log(4.0) + log_Delta + 2.0 * log_lcm[m] - math.log(2 * m + 1.0) - logQ + m * math.log1p(inv_Q)
+            log_lhs = math.log(4.0) + log_Delta + 2.0 * log_lcm[m] - math.log(2 * m + 1.0) - logQ + 2 * m * math.log1p(inv_Q)
             if log_lhs < math.log(phi_val):
                 # Lower bound on height cutoff 1 / (4 * D_raw * eps_m_up):
-                logM_cap = -math.log(4.0) - log_lcm[m] + math.log(2 * m + 1.0) + lc2m + (m + 1.0) * logQ
+                logM_cap = -math.log(4.0) - log_lcm[m] + math.log(2 * m + 1.0) + lc2m + (m + 1.0) * logQ - m * math.log1p(inv_Q)
                 log10_eps_lb = -log_inv_eps_up / math.log(10.0)
                 if m == 1:
                     m1_info = (logM_cap, log10_eps_lb)
@@ -925,8 +922,8 @@ def verify_theorem3_mobius():
                         if err < best_err:
                             best_err, best_mat = err, (a, b, c, d, eps)
     assert best_err > eps_lb_100
-    print(f"  [3C] Adversarial SL_2(Z) search at Q=100 (M <= {M_search}, cert cap M <= {M_cap_100}, m*={ms100}):")
-    print(f"       Closest observed error = {best_err:.4e} at {best_mat[:4]} (det={best_mat[4]}) >> certified lb {eps_lb_100:.4e}!")
+    print(f"  [3C] Adversarial SL_2(Z) search at Q=100 (M <= {M_search}, estimated cap M <= {M_cap_100}, m*={ms100}):")
+    print(f"       Closest observed error = {best_err:.4e} at {best_mat[:4]} (det={best_mat[4]}) >> diagnostic lb {eps_lb_100:.4e}!")
 
     # 3D. Trivial Triangle-Inequality Failure Check (showing why q in [sqrt(Q*Phi_e), 2.82*sqrt(Q)] is non-trivial!):
     # At Q = 10^12, naive Phi_e(q)/q^2 > 1/Q ONLY works for q < sqrt(Q * Phi_e(Q)) ~ 0.145 * sqrt(Q),
@@ -934,15 +931,17 @@ def verify_theorem3_mobius():
     Q_demo = 10 ** 20
     naive_fac = math.sqrt(phi_e_lower(0.5 * math.log(Q_demo)))
     assert naive_fac < 0.25 < 2.82
-    print(f"  [3D] Naive e^-1 triangle inequality at Q=10^20 dies at q = {naive_fac:.4f}*sqrt(Q) << 2.82*sqrt(Q) (Theorem 1 crosses sqrt(Q)!)")
+    print(f"  [3D] Naive e^-1 triangle inequality at Q=10^20 dies at q = {naive_fac:.4f}*sqrt(Q) << 2.82*sqrt(Q) (comparison range in the draft)")
 
 
 def main():
+    verify_pade_regression()
+    verify_log_divisor_bound()
     verify_theorem1()
     verify_theorem2_3j()
     verify_theorem3_mobius()
     print("\n" + "=" * 108)
-    print(f"SHORT NOTE 2 VERIFICATION COMPLETE | ALL ASSERTIONS PASSED | ELAPSED = {time.perf_counter() - T0:.2f}s | EXIT 0")
+    print(f"EXACT CHECKS AND SELECTED DIAGNOSTICS PASSED | ELAPSED = {time.perf_counter() - T0:.2f}s | EXIT 0")
     print("=" * 108)
 
 

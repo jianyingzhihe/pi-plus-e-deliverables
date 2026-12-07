@@ -139,6 +139,49 @@ LEVELS = [
 ]
 
 
+def quadratic_change_of_basis(x, signature, offset, multiplier):
+    """Map (1, gamma, gamma**2) to (1, theta*y/y, theta**2*y/y)."""
+    linear_term = x / (2 * (1 - x))
+    constant_term = signature * (1 - signature) * linear_term
+    return (
+        (Fraction(1), Fraction(0), Fraction(0)),
+        (offset, multiplier, Fraction(0)),
+        (offset**2 / 2 + linear_term * offset + constant_term,
+         multiplier * (offset + linear_term), multiplier**2 / 2),
+    )
+
+
+def verify_gauss_and_clausen_coefficients():
+    """Check the actual Gauss and Clausen series against the cleared identities."""
+    terms = 9
+    for _, signature, _, _ in LEVELS:
+        gauss_a = signature / 2
+        gauss_b = (1 - signature) / 2
+        pq = signature * (1 - signature)
+        p, q = pq.numerator, pq.denominator
+        gauss = [Fraction(1)]
+        clausen = [Fraction(1)]
+        for n in range(1, terms):
+            gauss.append(gauss[-1] * (gauss_a + n - 1) * (gauss_b + n - 1) / n**2)
+            clausen.append(clausen[-1] * (signature + n - 1) *
+                           (Fraction(1, 2) + n - 1) * (n - signature) / n**3)
+            prev = gauss[-2]
+            lhs = 4 * q * (n**2 * gauss[-1] - (n - 1)**2 * prev)
+            rhs = (2 * q * (n - 1) + p) * prev
+            assert lhs == rhs, (signature, n, lhs, rhs)
+        assert poly_mul_trunc(gauss, gauss, terms) == clausen
+        d1 = [n * y for n, y in enumerate(clausen)]
+        d2 = [n * y for n, y in enumerate(d1)]
+        yd2 = poly_mul_trunc(clausen, d2, terms)
+        yy = poly_mul_trunc(clausen, clausen, terms)
+        yd1 = poly_mul_trunc(clausen, d1, terms)
+        dd = poly_mul_trunc(d1, d1, terms)
+        combo = [2 * b - c for b, c in zip(yd2, dd)]
+        for n in range(1, terms):
+            assert combo[n] - combo[n - 1] == yd1[n - 1] + pq * yy[n - 1]
+    print("Gauss recurrence and quadratic identity checked using the actual series for all four signatures.")
+
+
 def clausen_frob(a: Fraction, C_N: int, n: int, L_deg: int):
     a0, a1, a2 = a, Fraction(1, 2), 1 - a
     yn = Fraction(1)
@@ -696,14 +739,15 @@ def certify_pillar6():
         a0 = mp.mpf(a_p.numerator) / a_p.denominator
         a1 = mp.mpf(1) / 2
         a2 = 1 - a0
-        y, thy, t = mp.mpf(1), mp.mpf(0), mp.mpf(1)
+        y, thy, th2y, t = mp.mpf(1), mp.mpf(0), mp.mpf(0), mp.mpf(1)
         for k in range(1, 3000):
             t = t * C_N * (a0 + k - 1) * (a1 + k - 1) * (a2 + k - 1) / (k**3) * u
             y += t
             thy += k * t
+            th2y += k**2 * t
             if k > 5 and abs(t) < mp.mpf('1e-215'):
                 break
-        return y, thy / y
+        return y, thy / y, th2y / y
 
     # All 15 exact CM identities (6 with h=1, 9 with h=2):
     cm_all = [
@@ -740,15 +784,28 @@ def certify_pillar6():
             assert abs(D0) * s_val * s_val == 1728 - jv
             assert b_rat == Fraction(2 * c_val, s_val)
         CS_val = CS_gamma(D0, h, w)
-        y_val, L_val = eval_L(a_p, C_N, u_f)
+        _, L_val, second_log_derivative = eval_L(a_p, C_N, u_f)
         lhs = L_val - mp.mpf(a_N.numerator) / a_N.denominator
         rhs = (mp.mpf(b_rat.numerator) / b_rat.denominator) * mp.sqrt(d_sf) / CS_val
         err = abs(lhs - rhs)
         assert err < mp.mpf('1e-205'), f"Oracle failed for {label}: err={err}"
+
+        # A square-root factor is absorbed in gamma for this row so that the matrix is rational.
+        if d_sf == 1:
+            multiplier, gamma = b_rat, 1 / CS_val
+        else:
+            multiplier, gamma = b_rat * d_sf, 1 / (mp.sqrt(d_sf) * CS_val)
+        matrix = quadratic_change_of_basis(C_N * u_f, a_p, a_N, multiplier)
+        assert exact_det_frac(matrix) == multiplier**3 / 2 != 0
+        second_series_check = sum(
+            mp.mpf(coefficient.numerator) / coefficient.denominator * gamma**j
+            for j, coefficient in enumerate(matrix[2])
+        )
+        assert abs(second_series_check - second_log_derivative) < mp.mpf('1e-205'), label
         print(f"  {label:<20s} | err = {mp.nstr(err, 3):>10s}  (< 1e-205 PASS!)")
 
     # Also check Level-4 y_4(1/4096) = (2 / (7*pi)) * CS(-7) (gives 5+42*L_4 = 56/CS(-7) from Ramanujan Eq. (36)!):
-    y7, _ = eval_L(Fraction(1, 2), 64, Fraction(1, 4096))
+    y7, _, _ = eval_L(Fraction(1, 2), 64, Fraction(1, 4096))
     err_y7 = abs(y7 - (mp.mpf(2) / (7 * mp.pi)) * CS_gamma(-7, 1, 2))
     assert err_y7 < mp.mpf('1e-205')
     print(f"  y_4(1/4096) == (2/(7*pi))*CS(-7): err = {mp.nstr(err_y7, 3)} (< 1e-205 PASS!)")
@@ -757,6 +814,7 @@ def certify_pillar6():
 
 
 def main():
+    verify_gauss_and_clausen_coefficients()
     certify_pillar1_and_2()
     certify_pillar3_and_4()
     cert_data = certify_pillar5()
@@ -764,7 +822,7 @@ def main():
     out_path = Path(__file__).with_name("A1_clausen_certified_bounds.json")
     out_path.write_text(json.dumps(cert_data, indent=2), encoding="utf-8")
     print()
-    print(f"ALL SIX PILLARS CERTIFIED WITH 0 VIOLATIONS! JSON saved to: {out_path}")
+    print(f"Arithmetic checks finished. Numerical exponent data saved to: {out_path}")
 
 
 if __name__ == "__main__":

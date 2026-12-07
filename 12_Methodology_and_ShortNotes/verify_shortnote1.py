@@ -370,12 +370,74 @@ def verify_pillar1_siegel_and_lie_wall():
 
 
 # =============================================================================
-# PILLAR 2: EXACT 5x5 RAMIS-SIBUYA STOKES DECOMPOSITION OF L_5[Phi_r] = 0
+# PILLAR 2: SYMBOLIC CHECKS ON THE HISTORICALLY PROPOSED 5x5 MATRICES
 # =============================================================================
+
+def verify_difference_section(y, coefficients):
+    """Check the difference against both Bessel equations over rational functions."""
+    r, pi_value, integral, bessel_value, exponential = sp.symbols(
+        "r pi_value integral bessel_value exponential"
+    )
+    phi = integral - pi_value * bessel_value + (r - exponential) * bessel_value
+    difference = sp.expand(phi - integral)
+    assert difference == bessel_value * r - bessel_value * pi_value - bessel_value * exponential
+    assert sp.expand(difference.subs(r, pi_value + exponential)) == 0
+    old_phi = phi + 2 * pi_value * bessel_value
+    assert sp.expand((old_phi - integral).subs(r, pi_value + exponential)) == 2 * pi_value * bessel_value
+
+    # For w = exp(shift*y)*I_0(2y), w'' = a*w + b*w'.
+    for shift in (0, 1):
+        a = 4 - shift**2 + shift / y
+        b = 2 * shift - 1 / y
+        current = (sp.S.One, sp.S.Zero)
+        residual = [sp.S.Zero, sp.S.Zero]
+        for coefficient in coefficients:
+            for i in range(2):
+                residual[i] += coefficient * current[i]
+            v, w = current
+            current = (sp.cancel(sp.diff(v, y) + a * w),
+                       sp.cancel(sp.diff(w, y) + v + b * w))
+        assert all(sp.cancel(entry) == 0 for entry in residual), shift
+
+
+def verify_full_section_connection():
+    """Build an annihilator of the corrected sum including the integral."""
+    y, t, lam = sp.symbols("y t lambda")
+    kernel = sp.exp(-2 * y * t) / sp.sqrt(1 + t**2)
+    boundary_term = sp.sqrt(1 + t**2) * sp.exp(-2 * y * t)
+    assert sp.simplify(
+        y * (sp.diff(kernel, y, 2) + 4 * kernel) + sp.diff(kernel, y)
+        + 2 * sp.diff(boundary_term, t)
+    ) == 0
+    assert boundary_term.subs(t, 0) == 1
+    # Integrating yields y*H'' + H' + 4*y*H = 2 for y>0.
+    # Differentiate once to obtain the homogeneous third-order equation for H.
+    connection = sp.diag(
+        sp.Matrix([[0, 1, 0], [0, 0, 1], [-4/y, -4, -2/y]]),
+        sp.Matrix([[0, 1], [4, -1/y]]),
+        sp.Matrix([[0, 1], [3 + 1/y, 2 - 1/y]]),
+    )
+    # Constant multipliers of individual solutions can be absorbed into their initial data.
+    row = sp.Matrix([[1, 0, 0, 1, 0, 1, 0]])
+    rows = []
+    for _ in range(8):
+        rows.append(row)
+        row = (row.diff(y) + row * connection).applyfunc(sp.cancel)
+    jets = sp.Matrix.vstack(*rows[:7])
+    assert jets.subs(y, 1).det() != 0
+    coefficients = jets.T.inv() * (-rows[7].T)
+    coefficients = coefficients.applyfunc(sp.cancel)
+    assert (coefficients.T * jets + rows[7]).applyfunc(sp.cancel) == sp.zeros(1, 7)
+    leading = lam**7 + sum(sp.limit(value, y, sp.oo) * lam**k
+                           for k, value in enumerate(coefficients))
+    assert sp.expand(leading - lam*(lam**2 + 4)*(lam**2 - 4)*(lam + 1)*(lam - 3)) == 0
+    print("  Exact annihilator for the corrected integral-plus-Bessel section: order 7.")
+    print("  Its characteristic roots at infinity include +2i and -2i from the integral.")
+
 
 def verify_pillar2_5x5_stokes():
     print("\n" + "=" * 100)
-    print("PILLAR 2: EXACT 5x5 RAMIS-SIBUYA STOKES ZERO CROSS-BLOCK COUPLING & D_4[Psi_r]")
+    print("PILLAR 2: FORMAL MATRIX IDENTITIES AND THE DIFFERENCE EQUATION")
     print("=" * 100)
 
     s = sp.Symbol("s")  # formal s = sqrt(pi)
@@ -436,8 +498,9 @@ def verify_pillar2_5x5_stokes():
     Mhat3 = sp.diag(-1, 1, -1)
     N_gen = Mhat3 * Spi_gen * S0_gen - sp.eye(3)
     sq_01 = sp.expand((N_gen * N_gen)[0, 1])
-    assert sp.simplify(sq_01 - (2 * I * (b_sym - I * a_sym))) == 0 or sp.simplify(sq_01 / (b_sym - I * a_sym)).is_number
-    print(f"  [2A] 5x5 Ramis-Sibuya Stokes M_inf^RS = Mhat_inf * S_pi * S_0 over Z[i][s]:")
+    assert sp.expand(sq_01 + 2 * I * (b_sym - I * a_sym)) == 0
+    assert (N_gen * N_gen).subs(b_sym, I * a_sym).applyfunc(sp.expand) == sp.zeros(3, 3)
+    print(f"  [2A] Formal 5x5 matrix product M_inf^RS = Mhat_inf * S_pi * S_0 over Z[i][s]:")
     print(f"       (M_inf^RS - I_5)^2 == 0, rank == 2, det == 1, tr == 5, ZERO 3x2 / 2x3 cross-block coupling!")
     print(f"       Global conjugacy M_inf^RS * C == C * M_0^-1 EXACT for ALL formal s (det C = -s^5)!")
     print(f"       Unipotency Stokes consistency entry (0,1) = {sq_01} == 0  <==>  b == i*a!")
@@ -459,20 +522,8 @@ def verify_pillar2_5x5_stokes():
     assert sp.expand(P4_lam - 15 * (lam + 2) * (lam + 1) * (lam - 2) * (lam - 3)) == 0
     assert P4_lam.subs(lam, 0) == 180
 
-    # Verify symbolically that D_4 annihilates BOTH I_0(2y) and e^y * I_0(2y) through y^22!
-    N_D4 = 24
-    I0_ser = sum(y ** (2 * k) / (sp.factorial(k) ** 2) for k in range(N_D4 // 2 + 2))
-    ey_ser = sum(y**k / sp.factorial(k) for k in range(N_D4 + 3))
-    for fn_name, f_ser in [("I_0(2y)", I0_ser), ("e^y * I_0(2y)", sp.expand(ey_ser * I0_ser))]:
-        res_ser = sp.Integer(0)
-        cur_d = f_ser
-        for k in range(5):
-            res_ser += q_polys[k] * cur_d
-            cur_d = sp.diff(cur_d, y)
-        res_poly = sp.Poly(sp.expand(res_ser), y)
-        for deg in range(N_D4 - 4):
-            assert res_poly.coeff_monomial(y**deg) == 0, f"D_4 failed on {fn_name} at y^{deg}!"
-    print(f"  [2B] Exact Order-4 operator D_4[Psi_r] = 0 annihilates I_0(2y) & e^y I_0(2y) through y^{N_D4-5}!")
+    verify_difference_section(y, q_polys)
+    print("  [2B] Exact order-four identity for the corrected difference and both Bessel equations.")
     print(f"       q_4(y) = y^2*(15*y^2 - 1) (q_4(1) = 14 != 0); P_4(lam) = 15*(lam+2)*(lam+1)*(lam-2)*(lam-3), P_4(0) = 180!")
 
 
@@ -528,6 +579,15 @@ def verify_pillar3_borel_and_jossen():
     print("  [3A] Exact Katz slope-1 Borel ODE L_1(B_alpha) = B_sin(t) = t/(1+t^2), L_2 = L_0 o L_1:")
     print("       L_2(t^{-1} exp(-alpha/t)) == 0 identically; ||P_n||_inf == n! for n=1..30;")
     print("       Universal kappa-independent nonlinear DAE (1-y^2)(y''-y') + y(y')^2 == 0 verified!")
+
+    # Pullback f(z) -> f(lambda*z) commutes with the transported derivation
+    # (1/lambda)*d/dz. With d/dz alone the coefficient lambda remains.
+    lam, z = sp.symbols("lambda z", nonzero=True)
+    elementary = sp.Function("f")
+    assert sp.diff(elementary(lam*z), z) == lam * sp.Subs(
+        sp.Derivative(elementary(z), z), z, lam*z
+    )
+    assert sp.diff(lam*z, z) == lam
 
     # 3B. 220-digit + outward-rounded mpmath.iv certification of BOTH Lambert-W Countermodels (Wall #51B)!
     mp.mp.dps = 240
@@ -590,6 +650,7 @@ def verify_pillar3_borel_and_jossen():
 def main():
     verify_pillar1_siegel_and_lie_wall()
     verify_pillar2_5x5_stokes()
+    verify_full_section_connection()
     verify_pillar3_borel_and_jossen()
     print("\n" + "=" * 100)
     print(f"SHORT NOTE 1 VERIFICATION COMPLETE | ALL ASSERTIONS PASSED | ELAPSED = {time.perf_counter() - T0:.2f}s | EXIT 0")

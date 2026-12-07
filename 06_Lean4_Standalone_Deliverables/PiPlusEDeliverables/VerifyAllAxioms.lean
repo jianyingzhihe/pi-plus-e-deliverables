@@ -89,9 +89,12 @@ private def isForbiddenAxiom (ax : Name) : Bool :=
   let privSorted := privTheorems.qsort (fun a b => a.toString < b.toString)
   let allAudit := pubSorted ++ privSorted
   let mut forbiddenHits : Nat := 0
+  let mut withAxiomDependencies : Nat := 0
   let mut details : Array String := #[]
   for name in allAudit do
     let axs ← liftCoreM <| Lean.collectAxioms name
+    if !axs.isEmpty then
+      withAxiomDependencies := withAxiomDependencies + 1
     let bad := axs.filter isForbiddenAxiom
     if !bad.isEmpty then
       forbiddenHits := forbiddenHits + bad.size
@@ -103,6 +106,7 @@ private def isForbiddenAxiom (ax : Name) : Bool :=
   logInfo m!"PUBLIC_THEOREMS_AUDITED = {pubSorted.size}"
   logInfo m!"PRIVATE_THEOREMS_AUDITED = {privSorted.size}"
   logInfo m!"TOTAL_THEOREMS_AUDITED = {allAudit.size}"
+  logInfo m!"THEOREMS_WITH_AXIOM_DEPENDENCIES = {withAxiomDependencies}"
   logInfo m!"FORBIDDEN_HITS = {forbiddenHits}"
   if pubSorted.size == 0 then
     throwError "Audit found 0 public theorems!"

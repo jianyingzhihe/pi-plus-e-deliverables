@@ -24,7 +24,8 @@ namespace PiPlusEDeliverables.A1_Clausen3F2Cert
 -- ============================================================================
 
 /-- Universal cleared quadratic invariant for ANY Clausen signature `(a, 1/2, 1-a; 1, 1; x)`:
-    Writing `a*(1-a) = p / (4*q)` (N=1: p=5, q=9; N=2: p=3, q=4; N=3: p=8, q=9; N=4: p=1, q=1),
+    Writing `a*(1-a) = p / q`, the four signatures give (5,36), (3,16), (2,9), (1,4).
+    The coefficient of `x*F0` in the Gauss equation before clearing denominators is `p/(4*q)`.
     if `F` satisfies `4*q*(1 - x)*F2 = 2*q*x*F1 + p*x*F0` and `y = F0^2`, `y1 = 2*F0*F1`,
     `y2 = 2*F1^2 + 2*F0*F2`, then
       `2*q*(1 - x)*(2*y*y2 - y1^2) - 2*q*x*y*y1 - 2*p*x*y^2 = 0` identically. -/
@@ -62,6 +63,7 @@ theorem clausen_universal_quadratic_invariant
   omega
 
 /-- Universal polarized self-adjoint bilinear pairing for ALL FOUR levels `N in {1, 2, 3, 4}`:
+    Use the same `p / q = a*(1-a)` normalization as above.
     For ANY two solutions `F, G` of `4*q*(1-x)*F2 = 2*q*x*F1 + p*x*F0` and `u = F^2, v = G^2`:
       `2*q*(1-x)*(u*v2 - u1*v1 + v*u2) - q*x*(u*v1 + v*u1) - 2*p*x*u*v = 4*q*(1-x)*(F*G1 - G*F1)^2`. -/
 theorem clausen_universal_bilinear_wronskian

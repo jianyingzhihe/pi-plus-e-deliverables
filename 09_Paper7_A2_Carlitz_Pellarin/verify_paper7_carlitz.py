@@ -1748,7 +1748,18 @@ def run_pillar4() -> None:
     print("  [PASS] 4D: ALL 10 Function-Field LPs certified in pure Fraction (FF-LP1..5B) + exact 5-row Farkas mirror FF-LP5A == EAST-LP3")
 
 
+def verify_degree_scope():
+    # X**q + Y**q has total degree q, but the proof clears q powers
+    # of both denominators.
+    for q in (2, 3, 4, 5, 8, 9):
+        support = ((q, 0), (0, q))
+        assert max(i+j for i, j in support) == q
+        assert max(i for i, _ in support) + max(j for _, j in support) == 2*q
+    print("Denominator alignment uses d1+d2 <= q; unrestricted total degree needs a separate proof.")
+
+
 def main() -> None:
+    verify_degree_scope()
     t0 = time.perf_counter()
     run_pillar1()
     run_pillar2()
