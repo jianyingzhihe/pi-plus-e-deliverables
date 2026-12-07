@@ -1,15 +1,20 @@
 /-
-Copyright (c) 2026. All rights reserved.
-Programmatic Kernel Axiom Auditor for `PiPlusEDeliverables` (S2, S3, S4).
+Copyright (c) 2026 Wenkang Wei. All rights reserved.
+Programmatic Kernel Axiom Auditor for ALL 8 modules of `PiPlusEDeliverables`:
+  - `PiPlusEDeliverables.S2_MuPiSqrt3Cert`
+  - `PiPlusEDeliverables.S3_HyperbolicERigidityCore`
+  - `PiPlusEDeliverables.S4_CoPisotFourExpCore`
+  - `PiPlusEDeliverables.A1_Clausen3F2Cert`
+  - `B1ResonanceQmCert` (`PiPlusEDeliverables.B1_ResonanceQmCert`)
+  - `A2CarlitzPellarinCert` (`PiPlusEDeliverables.A2_CarlitzPellarinCert`)
+  - `SideQuestB` (`PiPlusEDeliverables.SideQuestB_MahlerW2Cert`)
+  - `MuLn2Record` (`PiPlusEDeliverables.MuLn2Record`)
 
 Run with:
   `lake env lean PiPlusEDeliverables/VerifyAllAxioms.lean`
 
-Inspects EVERY theorem declared under:
-  - `PiPlusEDeliverables.S2_MuPiSqrt3Cert`
-  - `PiPlusEDeliverables.S3_HyperbolicERigidityCore`
-  - `PiPlusEDeliverables.S4_CoPisotFourExpCore`
-via `Lean.collectAxioms` and FAILS compilation if ANY theorem depends on ANY forbidden axiom
+Inspects EVERY theorem declared across all 8 modules via `Lean.collectAxioms`
+and FAILS compilation if ANY theorem depends on ANY forbidden axiom
 (`sorryAx`, `Classical.choice`, `Lean.ofReduceBool`, `Lean.trustCompiler`).
 -/
 
@@ -23,10 +28,26 @@ private def hasTargetPrefix (n : Name) : Bool :=
   s.startsWith "PiPlusEDeliverables.S2_MuPiSqrt3Cert." ||
   s.startsWith "PiPlusEDeliverables.S3_HyperbolicERigidityCore." ||
   s.startsWith "PiPlusEDeliverables.S4_CoPisotFourExpCore." ||
-  s.startsWith "PiPlusEDeliverables.A1_Clausen3F2Cert."
+  s.startsWith "PiPlusEDeliverables.A1_Clausen3F2Cert." ||
+  s.startsWith "B1ResonanceQmCert." ||
+  s.startsWith "A2CarlitzPellarinCert." ||
+  s.startsWith "SideQuestB." ||
+  s.startsWith "MuLn2Record."
 
 private def hasSubstr (haystack needle : String) : Bool :=
   (haystack.splitOn needle).length > 1
+
+private def hasTargetPrivate (n : Name) : Bool :=
+  let s := n.toString
+  Lean.isPrivateName n &&
+    (hasSubstr s "S2_MuPiSqrt3Cert" ||
+     hasSubstr s "S3_HyperbolicERigidityCore" ||
+     hasSubstr s "S4_CoPisotFourExpCore" ||
+     hasSubstr s "A1_Clausen3F2Cert" ||
+     hasSubstr s "B1_ResonanceQmCert" ||
+     hasSubstr s "A2_CarlitzPellarinCert" ||
+     hasSubstr s "SideQuestB_MahlerW2Cert" ||
+     hasSubstr s "MuLn2Record")
 
 private def isForbiddenAxiom (ax : Name) : Bool :=
   ax == ``sorryAx ||
@@ -43,11 +64,7 @@ private def isForbiddenAxiom (ax : Name) : Bool :=
     | .thmInfo _ =>
       if hasTargetPrefix name && !name.isInternal then
         pubTheorems := pubTheorems.push name
-      else if Lean.isPrivateName name &&
-          (hasSubstr name.toString "S2_MuPiSqrt3Cert" ||
-           hasSubstr name.toString "S3_HyperbolicERigidityCore" ||
-           hasSubstr name.toString "S4_CoPisotFourExpCore" ||
-           hasSubstr name.toString "A1_Clausen3F2Cert") then
+      else if hasTargetPrivate name then
         privTheorems := privTheorems.push name
     | _ => pure ()
   let pubSorted := pubTheorems.qsort (fun a b => a.toString < b.toString)

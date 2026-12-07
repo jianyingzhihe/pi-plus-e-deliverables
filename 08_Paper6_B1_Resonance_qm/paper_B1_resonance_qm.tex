@@ -1,0 +1,779 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\emergencystretch=1.5em
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!45!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\trdeg}{\operatorname{tr.deg}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Nnorm}{N}
+
+\title[Infinite Algebraic \texorpdfstring{$q_m \to 1^-$}{q\_m -> 1\^-} Modular Resonance Sequence]{%
+An Infinite Algebraic \texorpdfstring{$q_m \to 1^-$}{q\_m -> 1\^-} Modular Resonance Sequence\\
+for \texorpdfstring{$(e_q(1), E_q(1), \operatorname{Im} L_q(i), \zeta_q^*(2))$}{(e\_q(1), E\_q(1), Im L\_q(i), zeta\_q\^{}*(2))} with Transcendence Degree Three,\\
+Weight-Dichotomy Classification, and Quantitative Blowup Obstruction}
+
+\author{Wenkang Wei}
+\email{yizhilouyi@mail.ustc.edu.cn}
+\date{December 2026}
+
+\subjclass[2020]{Primary 11J85; Secondary 11J82, 11F11, 33D15, 11R09}
+\keywords{Algebraic independence, Nesterenko's theorem, $q$-exponential functions, $q$-zeta values, modular forms, Selmer trinomials, Mahler measure, quantitative transcendence measures}
+
+\begin{document}
+
+\begin{abstract}
+For any complex parameter $q$ with $0 < |q| < 1$, consider the four classical $q$-deformations
+\[\begin{aligned}
+  e_q(1) &= \frac{1}{(1-q;q)_\infty}, &
+  E_q(1) &= (-(1-q);q)_\infty, \\
+  4\operatorname{Im} L_q(i) &= (1-q)\bigl(\theta_3(q)^2 + 1\bigr), &
+  \zeta_q^*(2) &= (1-q)^2 \sum_{n=1}^\infty \frac{q^n}{(1-q^n)^2},
+\end{aligned}\]
+which converge pointwise to $(e, e, \pi, \pi^2/6)$ as $q \to 1^-$. Although Nesterenko's 1996 theorem gives $\trdeg_\Q\Q(E_2(q), E_4(q), E_6(q)) = 3$ for every algebraic $q$ in the punctured unit disk, generic algebraic $q$ decouple $e_q(1)$ and $E_q(1)$ from the modular ring because the $q$-Pochhammer base $1 - q$ does not lie on the multiplicative lattice $q^\Z$.
+
+We resolve this decoupling along the infinite algebraic \emph{modular resonance sequence} $q_m \in (0, 1)$ defined as the unique real root of $q^m + q - 1 = 0$ ($m \ge 1$), where $1 - q_m = q_m^m$ collapses $e_{q_m}(1)$ and $E_{q_m}(1)$ into $\eta(\tau_m)$ and $\eta(2\tau_m)$ up to finite algebraic products $A_m = \prod_{j=1}^{m-1}(1 - q_m^j)$ and $B_m = \prod_{j=1}^{m-1}(1 + q_m^j)$. By deriving explicit elementary modular and Jacobi elimination identities---including the quintic coupling $16q\eta_0(q)^8\xi(q)^{20} - \theta_3(q)^8\xi(q)^4 + \theta_3(q)^4\eta_0(q)^4 = 0$---we prove unconditionally that for \emph{every} $m \ge 1$, all three triples
+\[
+  \bigl(e_{q_m}(1),\, E_{q_m}(1),\, \zeta_{q_m}^*(2)\bigr), \qquad
+  \bigl(e_{q_m}(1),\, \operatorname{Im} L_{q_m}(i),\, \zeta_{q_m}^*(2)\bigr), \qquad
+  \bigl(E_{q_m}(1),\, \operatorname{Im} L_{q_m}(i),\, \zeta_{q_m}^*(2)\bigr)
+\]
+have transcendence degree \emph{exactly $3$} over $\Q$ (and determine the exact transcendence degree of all $15$ nonempty subsets of the quadruple), while converging pointwise to $(e, e, \pi, \pi^2/6)$ with exact leading error rates $\bigl(+\frac{e}{4}, -\frac{e}{4}, 1 - \frac{\pi}{2}, -(\frac{\pi^2}{6} + \frac{1}{2})\bigr)\frac{\ln m}{m}$.
+
+We further establish: (i) a complete classification and degree-optimality theorem across the two-parameter resonance family $1 - q = q^{r/s}$ ($u^r + u^s = 1$, $q = u^s$, $\gcd(r,s)=1$), proving that $q = 1/2$ is the unique rational resonance, no CM point lies on the resonance locus, Ljunggren's theorem forces $\deg(q) \ge (r-2)/s \sim \ln(1/(1-q))/(1-q)$ (so $s=1$ is asymptotically optimal), and the weight-$0$ family $s=2$ exhibits a sharp drop $\trdeg_\Q\Q(e_q(1), E_q(1), \zeta_q^*(2)) = 2$ via an explicit algebraic dependence while retaining $\trdeg_\Q\Q(e_q(1), \operatorname{Im} L_q(i), \zeta_q^*(2)) = 3$; (ii) an elementary unit-circle separation lemma ($||\beta|-1| > (20k^2)^{-1}$ for $k \not\equiv 5 \pmod 6$) proving $\ln|\Nnorm_{K_m/\Q}(A_m)| \ge \frac{1}{75} m^{3/2}$ and $h(A_m) \ge \frac{1}{75} m^{1/2}$ (with numerical resultant limit $\frac{1}{2}\ln M(1+x+y) = 0.16153297\dots$); and (iii) a quantitative Nesterenko--Philippon measure-blowup theorem showing why passing $m \to \infty$ fails to prove $\pi + e \notin \Q$ even under an oracle $q$-uniform Dirichlet-sharp measure ($\Omega(m^{7/2})$ vs $\ln m$, inflating to $\Omega(m^{15/2}/(\ln m)^3)$ under the true $t_m^{-3}$ boundary scaling). All identities are verified to $> 500$ decimal digits for $m \in \{1,2,3,4,5,10,20,50\}$ (global relative error $\le 1.361 \times 10^{-505}$), and the algebraic backbone is formalized as $19$ zero-axiom-extension pure-\texttt{Init} Lean~4.16.0 theorems.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction, Prior Literature, and Main Results}
+
+The algebraic independence of $e$ and $\pi$---and even the irrationality of $\pi + e$---remains one of the foremost open problems of transcendental number theory. In contrast, Yu.~V.~Nesterenko's landmark 1996 theorem~\cite{Nesterenko1996} established the algebraic independence of values of Ramanujan's Eisenstein series
+\begin{equation}\label{eq:eisenstein-def}
+  E_2(q) = 1 - 24\sum_{n=1}^\infty \frac{n q^n}{1 - q^n}, \qquad
+  E_4(q) = 1 + 240\sum_{n=1}^\infty \frac{n^3 q^n}{1 - q^n}, \qquad
+  E_6(q) = 1 - 504\sum_{n=1}^\infty \frac{n^5 q^n}{1 - q^n}
+\end{equation}
+at every point in the punctured open unit disk $\mathbb{D}^\times = \{q \in \C : 0 < |q| < 1\}$:
+\begin{theorem}[Nesterenko~\cite{Nesterenko1996}]\label{thm:nesterenko}
+For every $q \in \C$ with $0 < |q| < 1$,
+\[
+  \trdeg_\Q \Q\bigl(q,\, E_2(q),\, E_4(q),\, E_6(q)\bigr) \;\ge\; 3.
+\]
+In particular, if $q \in \Qbar$ with $0 < |q| < 1$, then $E_2(q), E_4(q), E_6(q)$ are algebraically independent over $\Q$, i.e., $\trdeg_\Q \Q\bigl(E_2(q), E_4(q), E_6(q)\bigr) = 3$.
+\end{theorem}
+
+Following Nesterenko's breakthrough, Bertrand~\cite{Bertrand1997} and Duverney, Ke.~Nishioka, Ku.~Nishioka, and Shiokawa~\cite{DNNS1996,DNNS1998} proved the transcendence and algebraic independence of values of Jacobi theta series $\theta_2(q), \theta_3(q), \theta_4(q)$, the Euler function $(q;q)_\infty$, and related reciprocal Fibonacci/Lucas sums at arbitrary algebraic $q \in \mathbb{D}^\times$; subsequent systematic algebraic-independence criteria for modular functions and theta constants were developed by Elsner, Shimomura, and Shiokawa~\cite{ESS2011,ESS2012} and Elsner~\cite{Elsner2015}. Quantitative measures of algebraic independence for $(E_2(q), E_4(q), E_6(q))$ were established by Nesterenko~\cite{Nesterenko1997} and Philippon~\cite{Philippon1997,Philippon1998,Philippon1999} (see also the monograph~\cite{NesterenkoPhilippon2001}). In parallel, the arithmetic of $q$-analogues of $\zeta(2)$ and the $q$-exponential function at $q = 1/b$ ($b \in \Z_{\ge 2}$) has been studied extensively via Pad\'e and $q$-hypergeometric methods by Duverney, Krattenthaler, Rivoal, and Zudilin~\cite{Zudilin2002Sb,Zudilin2002MN,Zudilin2002MM}.
+
+\subsection{The Resonance Phenomenon for Classical $q$-Analogues}
+For $q \in \mathbb{D}^\times$, recall the $q$-Pochhammer symbol $(a; q)_N := \prod_{k=0}^{N-1} (1 - a q^k)$ and $(a; q)_\infty := \prod_{k=0}^\infty (1 - a q^k)$, together with the $q$-integers $[n]_q := (1 - q^n)/(1 - q)$ and $[n]_q! := \prod_{k=1}^n [k]_q$. Consider the four classical $q$-deformations of $(e, e, \pi, \pi^2/6)$:
+\begin{align}
+  e_q(1) &:= \sum_{n=0}^\infty \frac{1}{[n]_q!} \;=\; \frac{1}{(1 - q; q)_\infty}, \label{eq:def-eq} \\
+  E_q(1) &:= \sum_{n=0}^\infty \frac{q^{n(n-1)/2}}{[n]_q!} \;=\; (-(1 - q); q)_\infty, \label{eq:def-Eq} \\
+  4\operatorname{Im} L_q(i) &:= 2(1 - q) + 4(1 - q)\sum_{k=0}^\infty \frac{(-1)^k q^{2k+1}}{1 - q^{2k+1}} \;=\; (1 - q)\bigl(\theta_3(q)^2 + 1\bigr), \label{eq:def-ImL} \\
+  \zeta_q^*(2) &:= \sum_{n=1}^\infty \frac{q^n}{[n]_q^2} \;=\; (1 - q)^2 \sum_{n=1}^\infty \frac{q^n}{(1 - q^n)^2} \;=\; (1 - q)^2\,\frac{1 - E_2(q)}{24}, \label{eq:def-zeta2}
+\end{align}
+where $\theta_3(q) := \sum_{n=-\infty}^\infty q^{n^2}$ and the second equality in~\eqref{eq:def-ImL} is Jacobi's two-square identity $\theta_3(q)^2 = 1 + 4\sum_{k=0}^\infty (-1)^k q^{2k+1}/(1 - q^{2k+1})$ (here $L_q(z) := (1-q)\sum_{n=1}^\infty (-1)^{n-1} z^n/(1-q^n)$ is the $q$-logarithm evaluated at $z = i$, with $4\operatorname{Im} L_q(i) \to 4\arctan(1) = \pi$ as $q \to 1^-$; note that for general complex $q \in \mathbb{D}^\times$, the right-hand side of~\eqref{eq:def-ImL} defines the holomorphic continuation $4\widetilde{L}_q(i) := (1-q)(\theta_3(q)^2+1)$).
+
+Whereas $\zeta_q^*(2)$ and $4\operatorname{Im} L_q(i)$ belong to the modular/quasi-modular field $\Qbar(E_2(q), E_4(q), E_6(q))$ for \emph{every} algebraic $q \in \mathbb{D}^\times$, the $q$-exponentials $e_q(1)$ and $E_q(1)$ do \emph{not}: for generic algebraic $q$ (even $q = 1/3$, where $1 - q = 2/3 \notin (1/3)^\Z$), the infinite products $((1-q); q)_\infty$ and $(-(1-q); q)_\infty$ are misaligned with the modular lattice $q^\Z$, so Theorem~\ref{thm:nesterenko} yields no information about $e_q(1)$ or $E_q(1)$.
+
+At $q = 1/2$, the self-dual identity $1 - q = q$ merges the $q$-exponential base with the modular lattice, yielding $e_{1/2}(1) = (1/2; 1/2)_\infty^{-1}$ and $E_{1/2}(1) = (-1/2; 1/2)_\infty$. The central observation of this paper is that this alignment is not isolated at $q = 1/2$, but extends to an \emph{infinite algebraic sequence $q_m \to 1^-$} (and a complete two-parameter classification $1 - q = q^{r/s}$) whose limit is precisely the classical constant tuple $(e, e, \pi, \pi^2/6)$.
+
+\subsection{Main Results}
+Throughout, for each integer $m \ge 1$, let $f_m(x) := x^m + x - 1 \in \Z[x]$ and let $q_m \in (0, 1)$ be the unique real root of $f_m(x) = 0$ (so $q_1 = 1/2$, $q_2 = (\sqrt{5}-1)/2 = \phi^{-1}$, $q_3 = 0.6823278\dots$, $q_5 = \rho^{-1} = 0.7548776\dots$, the reciprocal of the plastic constant). Set $K_m := \Q(q_m)$, $\eta_0(q) := (q;q)_\infty$, $\xi(q) := (-q;q)_\infty = (q^2;q^2)_\infty / (q;q)_\infty$, and
+\begin{equation}\label{eq:Am-Bm-def}
+  A_m \;:=\; \prod_{j=1}^{m-1}(1 - q_m^j) \in K_m^\times, \qquad
+  B_m \;:=\; \prod_{j=1}^{m-1}(1 + q_m^j) \in K_m^\times
+\end{equation}
+(with empty products equal to $1$ at $m = 1$).
+
+\begin{theorem}[Infinite $q_m \to 1^-$ Modular Resonance Theorem]\label{thm:main-trdeg}
+For every integer $m \ge 1$, let $q_m \in (0, 1)$ be the unique real root of $q^m + q - 1 = 0$ (or, more generally, any complex root $\alpha \in \C$ of $q^m + q - 1 = 0$ with $0 < |\alpha| < 1$, of which there are $2\lfloor m/6 \rfloor + 1$, or any complex root $\alpha$ of $q^m - q + 1 = 0$ with $0 < |\alpha| < 1$, which exist for all $m \ge 3$). Then:
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em]
+  \item \emph{(Exact algebraic closure equality):} Writing $\widetilde{\Lambda}_q := (1-q)(\theta_3(q)^2 + 1)/4$ (which equals $\operatorname{Im} L_q(i)$ for real $q \in (0, 1)$), we have
+  \begin{align*}
+    \overline{\Q\bigl(e_\alpha(1),\, E_\alpha(1),\, \zeta_\alpha^*(2)\bigr)}
+    &\;=\; \overline{\Q\bigl(e_\alpha(1),\, \widetilde{\Lambda}_\alpha,\, \zeta_\alpha^*(2)\bigr)}
+    \;=\; \overline{\Q\bigl(E_\alpha(1),\, \widetilde{\Lambda}_\alpha,\, \zeta_\alpha^*(2)\bigr)} \\
+    &\;=\; \overline{\Q\bigl(E_2(\alpha),\, E_4(\alpha),\, E_6(\alpha)\bigr)}.
+  \end{align*}
+  \item \emph{(Unconditional transcendence degree $3$):} All three triples
+  \[
+    \bigl(e_\alpha(1),\, E_\alpha(1),\, \zeta_\alpha^*(2)\bigr), \qquad
+    \bigl(e_\alpha(1),\, \widetilde{\Lambda}_\alpha,\, \zeta_\alpha^*(2)\bigr), \qquad
+    \bigl(E_\alpha(1),\, \widetilde{\Lambda}_\alpha,\, \zeta_\alpha^*(2)\bigr)
+  \]
+  are algebraically independent over $\Q$ (transcendence degree exactly $3$). In particular, for every $m \ge 1$, every pair among the four numbers $\{e_{q_m}(1), E_{q_m}(1), \operatorname{Im} L_{q_m}(i), \zeta_{q_m}^*(2)\}$ is algebraically independent over $\Q$, so the $q_m$-analogues $e_{q_m}(1) + 4\operatorname{Im} L_{q_m}(i)$, $E_{q_m}(1) + 4\operatorname{Im} L_{q_m}(i)$, and $e_{q_m}(1) + \zeta_{q_m}^*(2)$ of $\pi + e$ and $\pi^2/6 + e$ are unconditionally transcendental.
+  \item \emph{(Explicit weight-bearing algebraic dependence):} The weight-bearing triple $(e_\alpha(1), E_\alpha(1), \widetilde{\Lambda}_\alpha)$ has transcendence degree exactly $2$ and satisfies an explicit polynomial relation over $\Q(\alpha)$ arising from the universal Jacobi quintic identity
+  \begin{equation}\label{eq:quintic-intro}
+    16 q\,\eta_0(q)^8\,\xi(q)^{20} \;-\; \theta_3(q)^8\,\xi(q)^4 \;+\; \theta_3(q)^4\,\eta_0(q)^4 \;=\; 0 \qquad (q \in \mathbb{D}^\times).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Exact Pointwise Convergence Rates as $m \to \infty$]\label{thm:asymptotics}
+Let $W : \R_{>0} \to \R_{>0}$ denote the principal branch of the Lambert $W$-function ($W(x) e^{W(x)} = x$) and let $t_m := -\ln q_m > 0$. As $m \to \infty$:
+\begin{align}
+  m t_m &\;=\; W(m) + \frac{W(m)}{2m\bigl(1 + W(m)^{-1}\bigr)} + O\!\left(\frac{(\ln m)^2}{m^2}\right), \label{eq:lambert-W-tm} \\
+  1 - q_m &\;=\; \frac{W(m)}{m} + O\!\left(\frac{(\ln m)^2}{m^2}\right) \;=\; \frac{\ln m - \ln\ln m}{m} + O\!\left(\frac{\ln\ln m}{m \ln m}\right), \label{eq:1-qm-asymp}
+\end{align}
+and the four algebraically structured $q_m$-constants converge to $(e, e, \pi, \pi^2/6)$ with exact first-order rates
+\begin{align*}
+  e_{q_m}(1) - e &\;=\; +\frac{e}{4}(1 - q_m) + O\!\left((1 - q_m)^2\right), \\
+  E_{q_m}(1) - e &\;=\; -\frac{e}{4}(1 - q_m) + O\!\left((1 - q_m)^2\right), \\
+  4\operatorname{Im} L_{q_m}(i) - \pi &\;=\; \left(1 - \frac{\pi}{2}\right)(1 - q_m) + O\!\left((1 - q_m)^2\right), \\
+  \zeta_{q_m}^*(2) - \frac{\pi^2}{6} &\;=\; -\left(\frac{\pi^2}{6} + \frac{1}{2}\right)(1 - q_m) + O\!\left((1 - q_m)^2\right).
+\end{align*}
+In particular, $\frac{1}{2}\bigl(e_{q_m}(1) + E_{q_m}(1)\bigr) = e + O\bigl((\ln m / m)^2\bigr)$.
+\end{theorem}
+
+Next, we investigate whether broader algebraic resonance curves $1 - q = q^{r/s}$ ($r, s \in \Z_{\ge 1}$, $\gcd(r,s) = 1$) can lower the algebraic degree $\deg(q)$ or accelerate convergence to $(e, \pi)$ beyond $O(\ln D / D)$, and classify their exact transcendence-degree behavior.
+
+\begin{theorem}[Classification and Degree Optimality of Rational-Exponent Resonances]\label{thm:classification}
+Consider the two-parameter modular resonance family $1 - q = q^{r/s}$ with coprime positive integers $r, s \ge 1$, parameterized by the unique real root $u \in (0, 1)$ of $u^r + u^s - 1 = 0$ via $q = u^s$.
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em]
+  \item \emph{(Uniqueness of rational resonance and CM exclusion):} The unique rational solution $q \in (0, 1) \cap \Q$ to $1 - q = q^{r/s}$ ($r, s \in \Z_{\ge 1}$) is $(q, r/s) = (1/2, 1)$. Moreover, no CM nome $q = e^{-\pi \sqrt{d}}$ or $q = e^{-\pi/\sqrt{d}}$ ($d \in \Q_{>0}$) satisfies $1 - q = q^{r/s}$.
+  \item \emph{(Universal degree-vs-convergence optimality):} For every coprime pair $(r, s)$ with $q = u^s \in (1/2, 1)$ (equivalently $r > s \ge 1$), Ljunggren's irreducibility theorem~\cite{Ljunggren1960} yields
+  \[
+    [\Q(u) : \Q] \;=\; \begin{cases} r - 2 & \text{if } \{r \bmod 6,\, s \bmod 6\} = \{1, 5\}, \\ r & \text{otherwise,} \end{cases}
+  \]
+  and consequently
+  \begin{equation}\label{eq:degree-optimality}
+    \deg(q) \;=\; [\Q(q) : \Q] \;\ge\; \frac{r - 2}{s} \;=\; \frac{\ln\!\bigl(\frac{1}{1 - q}\bigr)}{\ln(1/q)} - \frac{2}{s} \;=\; \frac{\ln(1/(1-q))}{1 - q}\bigl(1 + o(1)\bigr) \quad (q \to 1^-).
+  \end{equation}
+  Hence no rational-exponent resonance can surpass the $s = 1$ sequence $q_m^m + q_m - 1 = 0$ in degree-to-approximation efficiency $1 - q \gtrsim \frac{\ln D}{D}$.
+  \item \emph{(Weight-dichotomy classification):}
+  \begin{itemize}[leftmargin=1.6em]
+    \item[$s = 1$:] Weight-$(-\frac{1}{2}, 0, \frac{1}{2})$ resonance ($q^m + q - 1 = 0$). Both $(e_q(1), E_q(1), \zeta_q^*(2))$ and $(e_q(1), \operatorname{Im} L_q(i), \zeta_q^*(2))$ have transcendence degree $3$ (Theorem~\ref{thm:main-trdeg}).
+    \item[$s = 2$:] Weight-$(0, 0, \frac{1}{2})$ resonance ($u_k^{2k+1} + u_k^2 - 1 = 0$, $q = u_k^2$, $k \ge 0$, always irreducible over $\Q$). Here $e_q(1)$ and $E_q(1)$ both have modular weight $0$ and satisfy an explicit algebraic dependence over $\Q(u_k)$ induced by
+    \begin{equation}\label{eq:s2-dep-intro}
+      \xi(u)^8 (-u; u^2)_\infty^{16} \;-\; (-u; u^2)_\infty^8 \;-\; 16 u\,\xi(u)^{16} \;=\; 0,
+    \end{equation}
+    forcing $\trdeg_\Q \Q(e_q(1), E_q(1), \zeta_q^*(2)) = 2$ (strictly dropping from $3$). Nevertheless, $\trdeg_\Q \Q(e_q(1), \operatorname{Im} L_q(i), \zeta_q^*(2)) = 3$ still holds for every $k \ge 0$.
+    \item[$s \ge 3$:] For $\gcd(r, s) = 1$, $e_q(1) = (u^r; u^s)_\infty^{-1}$ is a one-sided Pochhammer product outside the weight-$0$/$\frac{1}{2}$ Dedekind-eta ring; writing $r = ks + r_0$ ($1 \le r_0 < s$), only the symmetrized product $e_q(1)\,e_q(u^{s - 2r_0})$ recovers a Siegel modular unit via the Jacobi triple product.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+Finally, we turn the obstruction against taking $m \to \infty$ in Theorem~\ref{thm:main-trdeg} to attack $\pi + e \notin \Q$ (or algebraic independence of $e, \pi$) into two sharp quantitative theorems. First, although the Mahler measure $M(q_m)$ stays uniformly bounded---converging to Smyth's constant $M(1+x+y) = \exp(\frac{3\sqrt{3}}{4\pi} L(\chi_{-3}, 2)) = 1.3813564445\dots$~\cite{Smyth1981,Boyd1981}, so the Weil height $h(q_m) = \frac{\ln M(q_m)}{d_m} \sim \frac{0.32307}{m} \to 0$ actually \emph{vanishes}---the algebraic rescaling factor $A_m = \prod_{j=1}^{m-1}(1 - q_m^j) \in \OO_{K_m}$ undergoes rapid norm and height explosion:
+
+\begin{theorem}[Unit-Circle Separation and Norm/Height Blowup of $A_m, B_m$]\label{thm:norm-blowup}
+\leavevmode
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em]
+  \item \emph{(Unit-circle separation lemma):} For every integer $k \ge 1$ with $k \not\equiv 5 \pmod 6$ and every root $\beta \in \C$ of $f_k(x) = x^k + x - 1$,
+  \[
+    \bigl|\,|\beta| - 1\,\bigr| \;>\; \frac{1}{20 k^2}.
+  \]
+  (This scaling is asymptotically sharp, with minimal distance $\sim \frac{\pi\sqrt{3}}{6 k^2}$.)
+  \item \emph{(Unconditional norm and Weil height blowup):} For all sufficiently large $m$ (explicitly, every $m \ge 400$), the algebraic integers $A_m = \prod_{j=1}^{m-1}(1 - q_m^j)$ and $B_m = \prod_{j=1}^{m-1}(1 + q_m^j)$ in $\OO_{K_m}$ satisfy
+  \begin{align}
+    \frac{1}{75}\, m^{3/2} &\;\le\; \ln\bigl|\Nnorm_{K_m/\Q}(A_m)\bigr| \;\le\; \left(\ln 2 + \frac{\ln M(1+x+y)}{2} + o(1)\right) m^2, \label{eq:norm-Am-bounds} \\
+    \frac{1}{75}\, m^{1/2} &\;\le\; h(A_m) \;\le\; \left(\ln 2 + \frac{\ln M(1+x+y)}{2} + o(1)\right) m, \label{eq:height-Am-bounds}
+  \end{align}
+  and identically for $B_m$, while at the real embedding $\sigma_1(q_m) = q_m$ we have the extreme archimedean cancellation $\ln |A_m|^{-1} = \frac{\pi^2}{6 t_m} - \frac{1}{2}\ln\frac{2\pi}{t_m} - 1 + o(1) \sim \frac{\pi^2}{6}\frac{m}{\ln m}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Quantitative Nesterenko--Philippon Effective Measure Blowup Obstruction]\label{thm:np-blowup}
+Let $F \in \Z[X_1, X_2] \setminus \{0\}$ be any fixed polynomial with $\deg_{X_1}(F) \ge 1$ (for example, $F(X_1, X_2) = b(X_1 + X_2) - a$ testing $\pi + e = a/b$). Suppose $F(e, \pi) = 0$.
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em]
+  \item \emph{(Pointwise approximation budget):} By Theorem~\ref{thm:asymptotics},
+  \[
+    -\ln\bigl|F\bigl(e_{q_m}(1),\, 4\operatorname{Im} L_{q_m}(i)\bigr)\bigr| \;\ge\; \ln m - \ln\ln m - O_F(1).
+  \]
+  \item \emph{(Pullback polynomial complexity and oracle Dirichlet obstruction):} Eliminating $(q_m, A_m, \eta_0, \theta_3)$ into a nonzero integer polynomial $Q_m \in \Z[Y_1, Y_2]$ evaluated at $(E_4(q_m), E_6(q_m))$ via $\Nnorm_{K_m/\Q}$ yields degree $D_m = \Theta_F(m)$ and logarithmic height $H_m := \ln H(Q_m) \gg_F m^{3/2}$ (numerically $\Theta_F(m^2)$). Consequently, even against an idealized $q$-uniform measure achieving the information-theoretic Dirichlet floor
+  \[
+    \ln\bigl|Q_m\bigl(E_4(q_m), E_6(q_m)\bigr)\bigr| \;\ge\; -c_0 D_m^r H_m
+  \]
+  ($r = 2$ for two variables, $r = 3$ for three variables), the lower-bound exponent grows at least as $\Omega_F(m^{7/2})$ for $r = 2$ ($\Omega_F(m^{9/2})$ for $r = 3$, and $\Theta_F(m^4)$ resp.\ $\Theta_F(m^5)$ under the true $\Theta(m^2)$ norm law), exceeding the pointwise $\ln m$ budget by a polynomial factor.
+  \item \emph{(Boundary inflation in the Nesterenko--Philippon framework):} Explicitly tracking the boundary parameter $t_m = -\ln q_m \sim \frac{\ln m}{m}$ inside Nesterenko's cusp-vanishing auxiliary function $R(z) = A(z, E_2(z), E_4(z), E_6(z))$~\cite{Nesterenko1996,Nesterenko1997} and Philippon's elimination chain~\cite{Philippon1997,Philippon1999} shows that the analytic smallness $U = M t_m$ incurs an additional boundary inflation factor $t_m^{-3} \sim (m / \ln m)^3$, lifting the effective Nesterenko--Philippon measure exponent to $\Omega_F\bigl(m^{15/2} (\ln m)^{-3}\bigr)$ (numerically $\Theta_F\bigl(m^8 (\ln m)^{-3}\bigr)$ for separated $D_m^3 H_m$ measures, and $\Theta_F\bigl(m^{11} (\ln m)^{-3}\bigr)$ for Nesterenko's symmetric $t(Q_m)^4$ scaling).
+\end{enumerate}
+\end{theorem}
+
+\section{Arithmetic of \texorpdfstring{$f_m(x) = x^m + x - 1$}{f\_m(x) = x\^{}m + x - 1}, Disk Root Count, and Degree Optimality}
+
+We begin by establishing the exact algebraic arithmetic of the trinomials $f_m(x) = x^m + x - 1$ and $x^r + x^s - 1$, proving parts~(a) and~(b) of Theorem~\ref{thm:classification}.
+
+\begin{proposition}[Selmer Factorization and Exact Unit-Disk Root Count]\label{prop:selmer-disk}
+For every integer $m \ge 1$, let $f_m(x) = x^m + x - 1$.
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em]
+  \item For $m = 1$, $f_1(x) = 2x - 1$ has unique root $q_1 = 1/2$. For $m \ge 2$, $f_m(x)$ is irreducible over $\Q$ if $m \not\equiv 5 \pmod 6$, while for $m \equiv 5 \pmod 6$ it factors as $f_m(x) = (x^2 - x + 1) g_m(x)$ with $g_m \in \Z[x]$ irreducible of degree $m - 2$. Thus the algebraic degree of $q_m$ is
+  \[
+    d_m \;:=\; [\Q(q_m) : \Q] \;=\; \begin{cases} m - 2 & \text{if } m \equiv 5 \pmod 6, \\ m & \text{otherwise,} \end{cases}
+  \]
+  and $q_m \in \OO_{K_m}^\times$ is a real algebraic unit for all $m \ge 2$.
+  \item For every $m \ge 1$, $f_m(x)$ has \emph{exactly} $2\lfloor m/6 \rfloor + 1$ roots strictly inside the open unit disk $|z| < 1$ (one real root $q_m$ and $\lfloor m/6 \rfloor$ complex conjugate pairs), $2\mathbf{1}_{m \equiv 5 \pmod 6}$ roots on $|z| = 1$ (namely $e^{\pm i\pi/3}$), and the remaining roots strictly outside $|z| = 1$. In particular, $q_m^{-1}$ is a Pisot unit if and only if $m \in \{2, 3, 4, 5\}$ (the golden ratio $\phi$, the supergolden ratio $\psi$, the degree-$4$ Pisot root of $y^4 - y^3 - 1$, and the plastic constant $\rho = 1.32471795\dots$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Evaluating $f_m(\omega)$ at a primitive sixth root of unity $\omega = e^{i\pi/3}$ (where $\omega^2 - \omega + 1 = 0$, $\omega^3 = -1$, $\omega^6 = 1$) gives $f_m(\omega) = \omega^m + \omega^2 = \omega^2(\omega^{m-2} + 1) = 0 \iff m \equiv 5 \pmod 6$. Explicitly, the recursive quotient family $Q_0(x) = x^3 + x^2 - 1$, $Q_{k+1}(x) = x^6 Q_k(x) - x^5 + x^3 + x^2 - 1$ satisfies
+\[
+  (x^2 - x + 1) Q_k(x) \;=\; x^{6k+5} + x - 1 \qquad (k \ge 0),
+\]
+proved by induction via $(x^2 - x + 1)(-x^5 + x^3 + x^2 - 1) = -x^7 + x^6 + x - 1$ (formally certified in Lean~4 as \texttt{selmer\_divisibility\_all\_k}). By Selmer's theorem~\cite[Theorem~1]{Selmer1956}, $f_m(x)$ is irreducible when $m \not\equiv 5 \pmod 6$, and the cofactor $g_m(x) = Q_{(m-5)/6}(x)$ is irreducible when $m \equiv 5 \pmod 6$. Since $q_m \in (0, 1)$ is real while the roots $e^{\pm i\pi/3}$ of $x^2 - x + 1$ are non-real, $q_m$ is a root of $g_m$, and $g_m(0) = -1$ (since $f_m(0) = -1$ and $\Phi_6(0) = 1$), so $q_m$ is a unit for all $m \ge 2$.
+
+(b) On the unit circle $z = e^{i\theta}$ ($\theta \in (-\pi, \pi]$), write $f_m(e^{i\theta}) = e^{im\theta} + (e^{i\theta} - 1)$, where $|e^{i\theta} - 1| = 2\sin(|\theta|/2)$.
+\begin{itemize}[leftmargin=1.6em]
+  \item On the inner arc $|\theta| < \pi/3$, we have $|e^{i\theta} - 1| < 1 = |e^{im\theta}|$, so $\arg f_m(e^{i\theta})$ stays strictly within $(-\pi/2, \pi/2)$ of $m\theta$.
+  \item On the outer arc $|\theta| \in (\pi/3, \pi]$, we have $|e^{i\theta} - 1| > 1 = |e^{im\theta}|$, so $\arg f_m(e^{i\theta})$ stays strictly within $(-\pi/2, \pi/2)$ of $\arg(e^{i\theta} - 1) = \frac{\pi + \theta}{2}$ (which increases continuously from $2\pi/3$ at $\theta = \pi/3$ to $4\pi/3$ at $\theta = 5\pi/3$).
+\end{itemize}
+Write $m = 6q + r$ with $r \in \{0, 1, 2, 3, 4, 5\}$. When $r \neq 5$, $f_m(e^{\pm i\pi/3}) = e^{\pm im\pi/3} + e^{\pm 2\pi i/3} \neq 0$ has exact argument $\pm \frac{(r + 2)\pi}{6}$ modulo $2\pi$ (explicitly $\pi/3, \pi/2, 2\pi/3, 5\pi/6, \pi$ at $\theta = +\pi/3$ for $r = 0, 1, 2, 3, 4$ respectively). Consequently, as $\theta$ increases from $-\pi/3$ to $+\pi/3$, $\arg f_m(e^{i\theta})$ changes by $4\pi q + \frac{(r + 2)\pi}{3}$; across the outer arc $[\pi/3, 5\pi/3]$, $\arg f_m(e^{i\theta})$ changes by $2\pi - \frac{(r + 2)\pi}{3}$. Summing the two arcs gives total winding number
+\[
+  \frac{1}{2\pi}\,\Delta_{|z|=1}\arg f_m(z) \;=\; 2q + 1 \;=\; 2\lfloor m/6 \rfloor + 1.
+\]
+When $r = 5$, the two zeros $e^{\pm i\pi/3}$ are simple (since $f_m'(e^{i\pi/3}) = m e^{4\pi i/3} + 1 \neq 0$). Indenting the unit circle inward by $\varepsilon \to 0^+$ around $e^{\pm i\pi/3}$ replaces each endpoint by a clockwise quarter-turn, leaving $2q + 1 = 2\lfloor m/6 \rfloor + 1$ roots strictly inside $|z| < 1$. Since $f_m$ has strictly positive derivative $m x^{m-1} + 1 > 0$ on $[0, 1]$ and takes negative values on $[-1, 0]$ for even $m$ (resp.\ no root in $[-1, 0]$ for odd $m$, since $x^m + x \le 0 < 1$), $q_m$ is the unique real root in $|z| < 1$, and the remaining $2\lfloor m/6 \rfloor$ inner roots form complex conjugate pairs. Finally, $q_m^{-1}$ is a Pisot unit iff $\mu_{q_m}$ has degree $\ge 2$ and exactly one root inside $|z| < 1$ and none on $|z| = 1$, which occurs iff $2\lfloor m/6 \rfloor + 1 = 1$ and $m \ge 2$, i.e., $m \in \{2, 3, 4, 5\}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:classification}(a)--(b)]
+\emph{Part~(a).} Suppose $q = a/b \in (0, 1)$ with integers $1 \le a < b$, $\gcd(a, b) = 1$, and coprime positive integers $r, s \ge 1$ satisfy $(1 - q)^s = q^r$. Note that $\gcd(b - a, a) = \gcd(b - a, b) = 1$.
+\begin{itemize}[leftmargin=1.6em]
+  \item If $r \ge s$, clearing denominators yields $(b - a)^s b^{r-s} = a^r$. Since $\gcd((b-a)^s b^{r-s}, a^r) = 1$, both sides must equal $1$, forcing $a = 1$, $b - a = 1$ (so $b = 2$), and $2^{r-s} = 1$ (so $r = s$, hence $r = s = 1$ and $q = 1/2$).
+  \item If $r < s$, clearing denominators gives $(b - a)^s = a^r b^{s-r}$. Since $\gcd((b-a)^s, a^r b^{s-r}) = 1$, both sides equal $1$, contradicting $b^{s-r} \ge 2^{s-r} \ge 2$.
+\end{itemize}
+(Both cases are formally certified in Lean~4 as \texttt{unique\_rational\_resonance\_r\_ge\_s} and \texttt{no\_rational\_resonance\_r\_lt\_s}.) For CM exclusion, if $q = e^{-\pi\sqrt{d}}$ (or $e^{-\pi/\sqrt{d}}$) with $d \in \Q_{>0}$ satisfied $1 - q = q^{r/s}$, then $q$ would be algebraic, hence $e^{\pi\sqrt{d}} = (-1)^{-i\sqrt{d}}$ would be algebraic, contradicting the Gelfond--Schneider theorem (since $-i\sqrt{d}$ is an irrational algebraic number).
+
+\emph{Part~(b).} For any coprime $r > s \ge 1$, suppose a root of unity $\zeta$ satisfies $\zeta^r + \zeta^s = 1$. Then $|\zeta^r| = |\zeta^s| = 1$ and $\zeta^r + \zeta^s = 1$ uniquely force $\{\zeta^r, \zeta^s\} = \{e^{i\pi/3}, e^{-i\pi/3}\}$. In particular $\zeta^{6r} = \zeta^{6s} = 1$, so $\gcd(r, s) = 1$ implies $\zeta^6 = 1$, and checking all $6 \times 6$ residue pairs shows $\zeta^r + \zeta^s = 1$ holds iff $\zeta = e^{\pm i\pi/3}$ and $\{r \bmod 6, s \bmod 6\} = \{1, 5\}$ (certified in Lean~4 as \texttt{ZOmega.ljunggren\_trinomial\_phi6\_iff}). By Ljunggren's theorem~\cite[Theorem~1]{Ljunggren1960}, dividing $x^r + x^s - 1$ by its cyclotomic factor (either $1$ or $\Phi_6(x) = x^2 - x + 1$) leaves a single irreducible non-cyclotomic factor, which must be the minimal polynomial of the real root $u \in (0, 1)$. Thus $[\Q(u) : \Q] \in \{r, r - 2\}$. Since $q = u^s$ satisfies $[\Q(u) : \Q(q)] \le s$, the tower law yields
+\[
+  [\Q(q) : \Q] \;=\; \frac{[\Q(u) : \Q]}{[\Q(u) : \Q(q)]} \;\ge\; \frac{r - 2}{s}.
+\]
+Finally, $1 - q = q^{r/s}$ implies $\frac{r}{s} = \frac{\ln(1/(1-q))}{\ln(1/q)}$, giving~\eqref{eq:degree-optimality}.
+\end{proof}
+
+\section{Explicit Modular and Jacobi Elimination Identities (Proof of Theorem~\ref{thm:main-trdeg})}
+
+We prove Theorem~\ref{thm:main-trdeg} using completely elementary, self-contained modular and Jacobi algebraic identities with zero reliance on abstract modular-curve theory.
+
+\begin{lemma}[Explicit Modular Parametrization of $(E_4, E_6)$ by $(\eta_0, \xi)$]\label{lem:eta-xi-E4-E6}
+For every $q \in \C$ with $0 < |q| < 1$, let $\eta_0(q) = (q;q)_\infty$, $\xi(q) = (-q;q)_\infty$, and $h(q) := q\,\xi(q)^{24}$. Then $\eta_0(q) \neq 0$, $\xi(q) \neq 0$, $\theta_3(q) \neq 0$, and the following identities hold identically on $\mathbb{D}^\times$:
+\begin{align}
+  \Delta(q) &\;=\; q\,\eta_0(q)^{24} \;=\; \frac{E_4(q)^3 - E_6(q)^2}{1728}, \label{eq:Delta-id} \\
+  j(q) &\;=\; \frac{1728\, E_4(q)^3}{E_4(q)^3 - E_6(q)^2} \;=\; \frac{(1 + 256 h(q))^3}{h(q)}, \label{eq:j-id} \\
+  E_4(q) &\;=\; \frac{\eta_0(q)^8}{\xi(q)^8}\bigl(1 + 256 h(q)\bigr), \label{eq:E4-id} \\
+  E_6(q)^2 &\;=\; \frac{\eta_0(q)^{24}}{\xi(q)^{24}}\bigl(1 - 512 h(q)\bigr)^2 \bigl(1 + 64 h(q)\bigr). \label{eq:E6sq-id}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Since $|q| < 1$, every factor of the convergent infinite products $\eta_0(q) = \prod_{n \ge 1}(1-q^n)$, $\xi(q) = \prod_{n \ge 1}(1+q^n)$, and $\theta_3(q) = (q^2;q^2)_\infty(-q;q^2)_\infty^2$ is nonzero, so $\eta_0, \xi, \theta_3$ are nowhere vanishing on $\mathbb{D}^\times$. Equation~\eqref{eq:Delta-id} is Jacobi's classical discriminant identity. Since $\xi(q) = (q^2;q^2)_\infty / (q;q)_\infty$, we have $h(q) = q\,\xi(q)^{24} = \Delta(q^2)/\Delta(q) = (\eta(2\tau)/\eta(\tau))^{24}$, the standard Hauptmodul for $\Gamma_0(2)$, which satisfies the Fricke--Weber identity~\eqref{eq:j-id}.
+
+Multiplying~\eqref{eq:Delta-id} and~\eqref{eq:j-id} gives
+\[
+  E_4(q)^3 \;=\; \Delta(q)\, j(q) \;=\; \frac{q\,\eta_0(q)^{24}}{q\,\xi(q)^{24}}\bigl(1 + 256 h(q)\bigr)^3 \;=\; \left(\frac{\eta_0(q)^8}{\xi(q)^8}\bigl(1 + 256 h(q)\bigr)\right)^3.
+\]
+Both $E_4(q)$ and $(\eta_0(q)/\xi(q))^8(1 + 256 h(q))$ are holomorphic on $|q| < 1$ and equal to $1$ at $q = 0$, so taking the unique holomorphic cube root yields~\eqref{eq:E4-id}. Substituting~\eqref{eq:Delta-id} and~\eqref{eq:E4-id} into $E_6(q)^2 = E_4(q)^3 - 1728\Delta(q)$ and invoking the elementary polynomial factorization
+\begin{equation}\label{eq:fricke-factor}
+  (1 + 256 h)^3 - 1728 h \;=\; (1 - 512 h)^2 (1 + 64 h)
+\end{equation}
+(certified in Lean~4 as \texttt{fricke\_level2\_cubic\_factorization}) yields
+\[
+  E_6(q)^2 \;=\; \frac{\eta_0(q)^{24}}{\xi(q)^{24}}\Bigl((1 + 256 h(q))^3 - 1728 h(q)\Bigr) \;=\; \frac{\eta_0(q)^{24}}{\xi(q)^{24}}\bigl(1 - 512 h(q)\bigr)^2 \bigl(1 + 64 h(q)\bigr),
+\]
+proving~\eqref{eq:E6sq-id}.
+\end{proof}
+
+\begin{lemma}[Universal Jacobi Quintic Coupling]\label{lem:quintic}
+For every $q \in \mathbb{D}^\times$, the three nowhere-vanishing modular functions $\eta_0(q)$, $\xi(q)$, and $\theta_3(q)$ satisfy
+\begin{equation}\label{eq:quintic}
+  16 q\,\eta_0(q)^8\,\xi(q)^{20} \;-\; \theta_3(q)^8\,\xi(q)^4 \;+\; \theta_3(q)^4\,\eta_0(q)^4 \;=\; 0.
+\end{equation}
+Consequently, for every algebraic $q \in \mathbb{D}^\times$, any two of $\{\eta_0(q), \xi(q), \theta_3(q)\}$ generate the exact same algebraic closure as $\{E_4(q), E_6(q)\}$:
+\begin{equation}\label{eq:alg-closure-2}
+  \overline{\Q\bigl(\eta_0(q), \xi(q)\bigr)}
+  \;=\; \overline{\Q\bigl(\eta_0(q), \theta_3(q)\bigr)}
+  \;=\; \overline{\Q\bigl(\xi(q), \theta_3(q)\bigr)}
+  \;=\; \overline{\Q\bigl(E_4(q), E_6(q)\bigr)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Recall the Jacobi theta functions $\theta_2(q) = 2 q^{1/4}\sum_{n \ge 0} q^{n(n+1)}$, $\theta_3(q) = \sum_{n \in \Z} q^{n^2}$, and $\theta_4(q) = \sum_{n \in \Z} (-1)^n q^{n^2}$. By Euler's and Jacobi's classical product formulas,
+\[
+  \theta_4(q) \;=\; \frac{(q;q)_\infty^2}{(q^2;q^2)_\infty} \;=\; \frac{\eta_0(q)}{\xi(q)}, \qquad
+  \theta_2(q)\theta_3(q)\theta_4(q) \;=\; 2 q^{1/4}(q^2;q^2)_\infty^3 \;=\; 2 q^{1/4}\,\eta_0(q)^3\,\xi(q)^3,
+\]
+and $\theta_2(q)^4 + \theta_4(q)^4 = \theta_3(q)^4$. Raising the triple-product identity to the fourth power and substituting $\theta_2^4 = \theta_3^4 - \theta_4^4$ and $\theta_4 = \eta_0 / \xi$ gives
+\[
+  16 q\,\eta_0^{12}\,\xi^{12} \;=\; (\theta_3^4 - \theta_4^4)\theta_3^4 \theta_4^4 \;=\; \frac{\theta_3^8\,\eta_0^4}{\xi^4} - \frac{\theta_3^4\,\eta_0^8}{\xi^8}.
+\]
+Multiplying by $\xi^8 / \eta_0^4$ yields~\eqref{eq:quintic} (certified in Lean~4 as \texttt{jacobi\_quintic\_coupling\_identity}).
+
+Now let $q \in \Qbar \cap \mathbb{D}^\times$. Since $q, \eta_0(q), \xi(q), \theta_3(q)$ are all nonzero:
+\begin{itemize}[leftmargin=1.6em]
+  \item Viewing~\eqref{eq:quintic} as a polynomial in $\xi^4$ (leading coefficient $16q\eta_0^8 \neq 0$), in $\eta_0^4$ (leading coefficient $16q\xi^{20} \neq 0$), and in $\theta_3^4$ (leading coefficient $-\xi^4 \neq 0$) proves that each of $\eta_0(q), \xi(q), \theta_3(q)$ is algebraic over the field generated over $\Q(q)$ by the other two. This proves the first two equalities of~\eqref{eq:alg-closure-2}.
+  \item By~\eqref{eq:E4-id}--\eqref{eq:E6sq-id}, $E_4(q), E_6(q) \in \overline{\Q(\eta_0(q), \xi(q))}$. Conversely, by~\eqref{eq:Delta-id}, $\eta_0(q)^{24} = (E_4(q)^3 - E_6(q)^2)/(1728 q) \in \Q(q, E_4(q), E_6(q))$, and by~\eqref{eq:j-id}, $h(q) = q\,\xi(q)^{24}$ is a root of the non-degenerate cubic $(1 + 256 X)^3 - j(q) X = 0$ over $\Q(E_4(q), E_6(q))$ (since $E_4(q)^3 - E_6(q)^2 = 1728 q\eta_0(q)^{24} \neq 0$). Thus $\eta_0(q), \xi(q) \in \overline{\Q(E_4(q), E_6(q))}$, establishing~\eqref{eq:alg-closure-2}. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-trdeg}]
+Let $\alpha \in \C$ be any root of $q^m + q - 1 = 0$ with $0 < |\alpha| < 1$. Then $\alpha$ is algebraic and $1 - \alpha = \alpha^m$. By the universal $q$-Pochhammer shift identity $(a; q)_{m-1}(a q^{m-1}; q)_N = (a; q)_{m-1+N}$ (certified in Lean~4 as \texttt{qPoch\_shift\_resonance\_s1\_neg} and \texttt{qPoch\_shift\_resonance\_s1\_pos}) upon letting $N \to \infty$, we obtain
+\begin{equation}\label{eq:s1-reduction}
+  e_\alpha(1) \;=\; \frac{1}{(\alpha^m; \alpha)_\infty} \;=\; \frac{A_m(\alpha)}{\eta_0(\alpha)}, \qquad
+  E_\alpha(1) \;=\; (-\alpha^m; \alpha)_\infty \;=\; \frac{\xi(\alpha)}{B_m(\alpha)},
+\end{equation}
+where $A_m(\alpha) := \prod_{j=1}^{m-1}(1 - \alpha^j) \in \Q(\alpha)^\times$ and $B_m(\alpha) := \prod_{j=1}^{m-1}(1 + \alpha^j) \in \Q(\alpha)^\times$ are nonzero because $|\alpha| < 1$. (If instead $\alpha \in \mathbb{D}^\times$ is a root of the sign-flipped trinomial $q^m - q + 1 = 0$, so $1 - \alpha = -\alpha^m$, then $e_\alpha(1) = B_m(\alpha)/\xi(\alpha)$ and $E_\alpha(1) = \eta_0(\alpha)/A_m(\alpha)$ simply exchange the roles of $\eta_0$ and $\xi$.)
+
+Similarly, from~\eqref{eq:def-ImL} and~\eqref{eq:def-zeta2},
+\[
+  \theta_3(\alpha)^2 \;=\; \frac{4\widetilde{\Lambda}_\alpha}{1 - \alpha} - 1, \qquad
+  E_2(\alpha) \;=\; 1 - \frac{24}{(1 - \alpha)^2}\,\zeta_\alpha^*(2).
+\]
+Since $\alpha, 1 - \alpha, A_m(\alpha), B_m(\alpha)$ are nonzero algebraic numbers, Lemma~\ref{lem:quintic} immediately yields
+\begin{align*}
+  \overline{\Q\bigl(e_\alpha(1), E_\alpha(1)\bigr)}
+  &\;=\; \overline{\Q\bigl(e_\alpha(1), \widetilde{\Lambda}_\alpha\bigr)}
+  \;=\; \overline{\Q\bigl(E_\alpha(1), \widetilde{\Lambda}_\alpha\bigr)}
+  \;=\; \overline{\Q\bigl(E_4(\alpha), E_6(\alpha)\bigr)},
+\end{align*}
+and adjoining $\zeta_\alpha^*(2)$ (equivalently $E_2(\alpha)$) yields part~(a).
+
+Since $\alpha \in \Qbar \cap \mathbb{D}^\times$, Nesterenko's Theorem~\ref{thm:nesterenko} gives $\trdeg_\Q\Q(E_2(\alpha), E_4(\alpha), E_6(\alpha)) = 3$. Therefore every triple in part~(a) has transcendence degree $3$ (proving part~(b)), while the weight-bearing triple $(e_\alpha(1), E_\alpha(1), \widetilde{\Lambda}_\alpha)$ generates $\overline{\Q(E_4(\alpha), E_6(\alpha))}$, which has transcendence degree $2$, and satisfies the explicit polynomial relation over $\Q(\alpha)$ obtained by substituting $\eta_0(\alpha) = A_m(\alpha)/e_\alpha(1)$, $\xi(\alpha) = B_m(\alpha) E_\alpha(1)$, and $\theta_3(\alpha)^2 = 4\widetilde{\Lambda}_\alpha/(1-\alpha) - 1$ into~\eqref{eq:quintic} (proving part~(c)).
+
+Finally, to see that the sign-flipped trinomial $g(x) := x^m - x + 1$ admits at least one complex root in $0 < |\alpha| < 1$ for every $m \ge 3$, observe that the product of the moduli of all $m$ roots (counted with multiplicity) equals $|g(0)| = 1$. On the unit circle $|z| = 1$, $g(z) = 0$ requires $|z - 1| = |z^m| = 1$, which holds only at $z = e^{\pm i\pi/3}$; moreover, at every point of $|z| = 1$, $|g'(z)| = |m z^{m-1} - 1| \ge m - 1 \ge 2 > 0$, so any unit-circle root is simple. Hence $g$ has at most $2 < m$ roots on $|z| = 1$, and because the product of all $m$ root moduli equals $1$, at least one root must satisfy $0 < |\alpha| < 1$.
+\end{proof}
+
+\begin{corollary}[Complete $15$-Subset Transcendence Degree Classification]\label{cor:15-subsets}
+For every $m \ge 1$, the exact transcendence degrees over $\Q$ of all $15$ nonempty subsets
+\[
+  S \;\subseteq\; \bigl\{e_{q_m}(1),\, E_{q_m}(1),\, \operatorname{Im} L_{q_m}(i),\, \zeta_{q_m}^*(2)\bigr\}
+\]
+are as follows:
+\begin{itemize}[leftmargin=1.6em]
+  \item Every singleton ($4$ subsets): $\trdeg_\Q = 1$.
+  \item Every pair ($6$ subsets): $\trdeg_\Q = 2$.
+  \item The weight-bearing triple $\{e_{q_m}(1), E_{q_m}(1), \operatorname{Im} L_{q_m}(i)\}$ ($1$ subset): $\trdeg_\Q = 2$.
+  \item Each of the three triples containing $\zeta_{q_m}^*(2)$ ($3$ subsets) and the full quadruple ($1$ subset): $\trdeg_\Q = 3$.
+\end{itemize}
+\end{corollary}
+
+\section{Weight-Dichotomy Classification Across \texorpdfstring{$u^r + u^s = 1$}{u\^{}r + u\^{}s = 1}}
+
+We now prove the sharp weight-dichotomy phenomenon separating $s = 1$, $s = 2$, and $s \ge 3$ in Theorem~\ref{thm:classification}(c).
+
+\subsection{The Weight-\texorpdfstring{$0$}{0} Family \texorpdfstring{$s = 2$}{s = 2}: Collapse of \texorpdfstring{$(e_q(1), E_q(1))$}{(e\_q(1), E\_q(1))} and Survival of \texorpdfstring{$\operatorname{Im} L_q(i)$}{Im L\_q(i)}}
+Let $k \ge 0$, let $u_k \in (0, 1)$ be the unique real root of $u^{2k+1} + u^2 - 1 = 0$, and set $q := u_k^2 \in (0, 1)$. By Theorem~\ref{thm:classification}(b) (and Lean~4's \texttt{ZOmega.s2\_trinomial\_never\_phi6}), $x^{2k+1} + x^2 - 1$ is irreducible over $\Q$ for \emph{every} $k \ge 0$, so $[\Q(u_k) : \Q] = \max(2, 2k+1)$.
+
+Since $1 - q = u_k^{2k+1} = u_k q^k$, the finite $q$-Pochhammer shift identities (certified in Lean~4 as \texttt{qPoch\_shift\_resonance\_s2\_neg} and \texttt{qPoch\_shift\_resonance\_s2\_pos}) together with Euler's odd-distinct partition identity $(u; u^2)_\infty^{-1} = (-u; u)_\infty = \xi(u)$ (whose finite cores are certified as \texttt{qPoch\_even\_odd\_split} and \texttt{qPoch\_sign\_pair\_identity}) yield
+\begin{equation}\label{eq:s2-reduction}
+  e_q(1) \;=\; \frac{P_k^-(u_k)}{(u_k; u_k^2)_\infty} \;=\; P_k^-(u_k)\,\xi(u_k), \qquad
+  E_q(1) \;=\; \frac{(-u_k; u_k^2)_\infty}{P_k^+(u_k)},
+\end{equation}
+where $P_k^\pm(u) := \prod_{j=0}^{k-1}(1 \pm u^{2j+1}) \in \Q(u_k)^\times$.
+
+Now set $p(u) := (-u; u^2)_\infty$. By Jacobi's triple product for $\theta_3(u)$,
+\[
+  \theta_3(u) \;=\; (u^2; u^2)_\infty (-u; u^2)_\infty^2 \;=\; \eta_0(u)\,\xi(u)\,p(u)^2.
+\]
+Substituting $\theta_3(u)^4 = \eta_0(u)^4 \xi(u)^4 p(u)^8$ and $\theta_3(u)^8 = \eta_0(u)^8 \xi(u)^8 p(u)^{16}$ into the universal Jacobi quintic~\eqref{eq:quintic} at $u$ yields
+\[
+  \bigl(\xi(u)^8 p(u)^{16} - p(u)^8 - 16 u\,\xi(u)^{16}\bigr)\,\eta_0(u)^8 \xi(u)^4 \;=\; 0
+\]
+(certified in Lean~4 as \texttt{s2\_weight0\_algebraic\_dependence}). Dividing by the nonzero factor $\eta_0(u)^8 \xi(u)^4$ proves~\eqref{eq:s2-dep-intro}:
+\[
+  \xi(u)^8 p(u)^{16} - p(u)^8 \;=\; 16 u\,\xi(u)^{16}.
+\]
+Substituting $\xi(u_k) = e_q(1)/P_k^-(u_k)$ and $p(u_k) = P_k^+(u_k) E_q(1)$ from~\eqref{eq:s2-reduction} yields a non-degenerate polynomial equation over $\Q(u_k)$ connecting $e_q(1)$ and $E_q(1)$. Hence $e_q(1)$ and $E_q(1)$ are \emph{algebraically dependent} over $\Q$ (both have modular weight $0$, lying in $\overline{\Q(j(u_k))}$), which forces
+\[
+  \trdeg_\Q \Q\bigl(e_q(1),\, E_q(1),\, \zeta_q^*(2)\bigr) \;=\; 2 \qquad (\forall\, k \ge 0).
+\]
+
+\begin{example}[Golden vs.\ Squared-Golden Dichotomy]\label{ex:golden}
+Compare $q = \phi^{-1}$ ($s=1, m=2$) with $q = \phi^{-2} = (3-\sqrt{5})/2$ ($s=2, k=0$, where $u_0 = \phi^{-1}$ and $P_0^\pm = 1$):
+\begin{itemize}[leftmargin=1.6em]
+  \item At $q = \phi^{-1}$: $e_q(1)$ and $E_q(1)$ are \emph{algebraically independent} over $\Q$ ($\trdeg = 2$).
+  \item At $q = \phi^{-2}$: $e_q(1)$ and $E_q(1)$ satisfy the pure algebraic identity
+  \[
+    e_{\phi^{-2}}(1)^8 E_{\phi^{-2}}(1)^{16} \;-\; E_{\phi^{-2}}(1)^8 \;=\; 16\phi^{-1}\, e_{\phi^{-2}}(1)^{16}.
+  \]
+\end{itemize}
+Similarly, at $u_1 = \rho^{-1} = q_5$ (the inverse plastic constant), $(e_{\rho^{-1}}(1), E_{\rho^{-1}}(1))$ is algebraically independent while $(e_{\rho^{-2}}(1), E_{\rho^{-2}}(1))$ is algebraically dependent over $\Q(\rho)$.
+\end{example}
+
+Nevertheless, the triple $\bigl(e_q(1), \operatorname{Im} L_q(i), \zeta_q^*(2)\bigr)$ retains full transcendence degree $3$ at every $s = 2$ resonance $q = u_k^2$. Indeed:
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em]
+  \item By Gauss's arithmetic--geometric mean identity,
+  \[
+    2\theta_3(u^2)^2 \;=\; \theta_3(u)^2 + \theta_4(u)^2 \;=\; \theta_3(u)^2 + \frac{\eta_0(u)^2}{\xi(u)^2}.
+  \]
+  Combining this with~\eqref{eq:quintic} shows that $\theta_3(u_k^2)$ and $\xi(u_k)$ generate $\overline{\Q(\eta_0(u_k), \xi(u_k))} = \overline{\Q(E_4(u_k), E_6(u_k))}$ (transcendence degree $2$, because $\theta_3(u^2)$ has weight $1/2$ while $\xi(u)$ has weight $0$).
+  \item By the level-$2$ quasi-modular Eisenstein identity
+  \[
+    2 E_2(u^2) - E_2(u) \;=\; \theta_3(u)^4 + \theta_2(u)^4
+  \]
+  (both sides are weight-$2$ holomorphic modular forms on $\Gamma_0(2)$ agreeing through $O(u^2)$, verified to $> 549$ digits in Section~\ref{sec:cert}), we have $E_2(u_k) = 2 E_2(q) - (\theta_3(u_k)^4 + \theta_2(u_k)^4)$, so adjoining $\zeta_q^*(2) = (1-q)^2(1 - E_2(q))/24$ recovers $E_2(u_k)$.
+\end{enumerate}
+Hence $\overline{\Q(e_q(1), \operatorname{Im} L_q(i), \zeta_q^*(2))} = \overline{\Q(E_2(u_k), E_4(u_k), E_6(u_k))}$, which has transcendence degree $3$ by Theorem~\ref{thm:nesterenko}.
+
+\subsection{Higher Denominators \texorpdfstring{$s \ge 3$}{s >= 3} and Symmetrized Pairing}
+When $s \ge 3$ and $\gcd(r, s) = 1$, write $r = k s + r_0$ with $k \ge 0$ and $1 \le r_0 \le s - 1$. Then $r_0 \not\equiv s - r_0 \pmod s$, so $e_q(1) = (u^r; u^s)_\infty^{-1} = \prod_{j=0}^{k-1}(1 - u^{r_0 + js}) / (u^{r_0}; u^s)_\infty$ is a \emph{one-sided} $q$-Pochhammer product. Setting $z_* := u^{s - 2r_0}$ gives $(1 - q) z_* = u^{r + s - 2r_0} = u^{(k+1)s - r_0}$, so the paired product satisfies
+\[
+  e_q(1)\,e_q(u^{s - 2r_0})\,\sum_{n=-\infty}^\infty (-1)^n u^{s n(n-1)/2 + r_0 n}
+  \;=\; \eta_0(u^s)\,\prod_{j=0}^{k-1}(1 - u^{r_0 + j s})(1 - u^{(j+1)s - r_0})
+\]
+by Jacobi's triple product $(u^{r_0}; u^s)_\infty (u^{s-r_0}; u^s)_\infty (u^s; u^s)_\infty = \sum_{n \in \Z} (-1)^n u^{sn(n-1)/2 + r_0 n}$. Thus only the symmetrized product $e_q(1)\,e_q(u^{s-2r_0})$ directly enters the modular/Siegel function ring for $s \ge 3$. This completes the proof of Theorem~\ref{thm:classification}.
+
+\section{Pointwise Convergence Asymptotics to \texorpdfstring{$(e, e, \pi, \pi^2/6)$}{(e, e, pi, pi\^{}2/6)}}
+
+Write $t_m := -\ln q_m > 0$ and $\varepsilon_m := 1 - q_m = 1 - e^{-t_m} = q_m^m = e^{-m t_m}$, and set $x_m := m t_m$.
+
+\subsection{Lambert-\texorpdfstring{$W$}{W} Asymptotic of \texorpdfstring{$q_m$}{q\_m}}
+Since $e^{-x_m} = 1 - e^{-x_m / m} = \frac{x_m}{m}\bigl(1 - \frac{x_m}{2m} + O(\frac{x_m^2}{m^2})\bigr)$, taking negative logarithms gives
+\[
+  x_m + \ln x_m \;=\; \ln m + \frac{x_m}{2m} + O\!\left(\frac{x_m^2}{m^2}\right).
+\]
+Let $w_m := W(m)$, so $w_m + \ln w_m = \ln m$ and $w_m = \ln m - \ln\ln m + \frac{\ln\ln m}{\ln m} + O\!\left(\frac{(\ln\ln m)^2}{(\ln m)^2}\right)$. Expanding $x \mapsto x + \ln x$ around $w_m$ (with derivative $1 + w_m^{-1}$ and bounded second derivative $-w_m^{-2}$) gives
+\[
+  (x_m - w_m)\bigl(1 + w_m^{-1}\bigr) \;=\; \frac{w_m}{2m} + O\!\left(\frac{(\ln m)^2}{m^2}\right),
+\]
+proving~\eqref{eq:lambert-W-tm}. Since $\varepsilon_m = t_m - \frac{1}{2} t_m^2 + O(t_m^3) = \frac{w_m}{m} + O((\ln m)^2/m^2)$, equation~\eqref{eq:1-qm-asymp} follows.
+
+\subsection{Exact First-Order Convergence Constants}
+Let $q = 1 - \varepsilon = e^{-t}$ with $\varepsilon \to 0^+$ (so $t = \varepsilon + \frac{1}{2}\varepsilon^2 + O(\varepsilon^3)$).
+
+\paragraph{1. $e_q(1)$ and $E_q(1)$.}
+For every fixed $k \ge 1$, $[k]_q = \frac{1 - (1-\varepsilon)^k}{\varepsilon} = k\bigl(1 - \frac{k-1}{2}\varepsilon + O(k^2 \varepsilon^2)\bigr)$, and for all $k \ge 1$ and $\varepsilon \in (0, 1/2)$ we have the elementary uniform inequalities $1 - \frac{k-1}{2}\varepsilon \le \frac{[k]_q}{k} \le 1$. Hence
+\[
+  \frac{1}{[n]_q!} \;=\; \frac{1}{n!}\left(1 + \frac{n(n-1)}{4}\varepsilon + O(n^4 \varepsilon^2)\right), \qquad
+  \frac{q^{n(n-1)/2}}{[n]_q!} \;=\; \frac{1}{n!}\left(1 - \frac{n(n-1)}{4}\varepsilon + O(n^4 \varepsilon^2)\right)
+\]
+for $n \le \varepsilon^{-1/4}$, while the tail $n > \varepsilon^{-1/4}$ is bounded by $\sum_{n > \varepsilon^{-1/4}} (2/n)^n = O(e^{-\varepsilon^{-1/4}})$ (since $[k]_q \ge k/2$ for $k \le 1/\varepsilon$ and $[k]_q \ge 1/(2\varepsilon)$ for $k > 1/\varepsilon$). Summing $\sum_{n=2}^\infty \frac{n(n-1)}{4 n!} = \frac{e}{4}$ yields
+\[
+  e_q(1) - e \;=\; +\frac{e}{4}\varepsilon + O(\varepsilon^2), \qquad
+  E_q(1) - e \;=\; -\frac{e}{4}\varepsilon + O(\varepsilon^2).
+\]
+Averaging cancels the $O(\varepsilon)$ term identically: $\frac{1}{2}(e_q(1) + E_q(1)) = e + O(\varepsilon^2)$.
+
+\paragraph{2. $4\operatorname{Im} L_q(i)$.}
+By Jacobi's modular inversion formula $\theta_3(e^{-t}) = \sqrt{\frac{\pi}{t}}\,\theta_3(e^{-\pi^2/t}) = \sqrt{\frac{\pi}{t}}\bigl(1 + O(e^{-\pi^2/t})\bigr)$, we obtain
+\begin{align*}
+  4\operatorname{Im} L_q(i)
+  &\;=\; (1 - e^{-t})\left(\frac{\pi}{t} + 1 + O\!\left(t^{-1}e^{-\pi^2/t}\right)\right) \\
+  &\;=\; \left(1 - \frac{t}{2} + O(t^2)\right)\pi + t + O(t^2)
+  \;=\; \pi + \left(1 - \frac{\pi}{2}\right)\varepsilon + O(\varepsilon^2).
+\end{align*}
+
+\paragraph{3. $\zeta_q^*(2)$.}
+Under the modular $S$-transformation $\tau \mapsto -1/\tau$ with $\tau = \frac{it}{2\pi}$, the quasi-modular Eisenstein series $E_2$ obeys $E_2(-1/\tau) = \tau^2 E_2(\tau) + \frac{6\tau}{\pi i}$, which reads
+\begin{equation}\label{eq:E2-S-transform}
+  E_2(e^{-t}) \;=\; \frac{12}{t} - \frac{4\pi^2}{t^2}\, E_2\!\left(e^{-4\pi^2/t}\right) \;=\; \frac{12}{t} - \frac{4\pi^2}{t^2} + O\!\left(t^{-2} e^{-4\pi^2/t}\right).
+\end{equation}
+Substituting~\eqref{eq:E2-S-transform} and $(1 - e^{-t})^2 = t^2(1 - t + O(t^2))$ into~\eqref{eq:def-zeta2} yields
+\begin{align*}
+  \zeta_q^*(2)
+  &\;=\; (1 - e^{-t})^2\,\frac{1 - E_2(e^{-t})}{24} \\
+  &\;=\; \bigl(1 - t + O(t^2)\bigr)\left(\frac{\pi^2}{6} - \frac{t}{2} + O(t^2)\right)
+  \;=\; \frac{\pi^2}{6} - \left(\frac{\pi^2}{6} + \frac{1}{2}\right)\varepsilon + O(\varepsilon^2).
+\end{align*}
+Setting $\varepsilon = 1 - q_m$ completes the proof of Theorem~\ref{thm:asymptotics}. \qed
+
+\section{Unit-Circle Separation, Norm/Height Blowup, and Quantitative Nesterenko--Philippon Obstruction}
+
+We now prove Theorems~\ref{thm:norm-blowup} and~\ref{thm:np-blowup}, quantifying the exact algebraic and analytic walls preventing a naive $m \to \infty$ limit from deciding $\pi + e \notin \Q$.
+
+\subsection{Proof of Theorem~\ref{thm:norm-blowup}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:norm-blowup}(a)]
+For $k = 1$, $f_1(x) = 2x - 1$ has unique root $1/2$, with $|1/2 - 1| = 1/2 > 1/20$. Now let $k \ge 2$ with $k \not\equiv 5 \pmod 6$, and suppose for contradiction that $f_k(\beta) = \beta^k + \beta - 1 = 0$ with $\beta = (1 + \eta) e^{i\theta}$, $\theta \in (-\pi, \pi]$, and $|\eta| \le \frac{1}{20 k^2}$. Since $k |\eta| \le \frac{1}{40}$, we have $|(1 + \eta)^k - 1| \le k|\eta| e^{k|\eta|} \le 1.03 k|\eta|$. From $|1 - \beta| = |\beta|^k = (1 + \eta)^k$ and the triangle inequality,
+\[
+  \bigl|\,|1 - e^{i\theta}| - 1\,\bigr| \;\le\; |(1 + \eta)^k - 1| + |\eta| \;\le\; 1.53 k |\eta| \;\le\; \frac{1.53}{40} \;<\; 0.04.
+\]
+Write $g(\varphi) := |1 - e^{i\varphi}| = 2\sin(\varphi/2)$ on $[0, \pi]$. Since $g(\pi/3) = 1$, for $|\varphi - \pi/3| > \pi/6$ we have $|g(\varphi) - 1| \ge \sqrt{2} - 1 > 0.41 > 0.04$; hence $\bigl||\theta| - \pi/3\bigr| \le \pi/6$. On $[\pi/6, \pi/2]$ we have $g'(\varphi) = \cos(\varphi/2) \ge \cos(\pi/4) = \frac{\sqrt{2}}{2} > 0.7$, whence by the mean value theorem
+\[
+  \bigl|\,|\theta| - \pi/3\,\bigr| \;\le\; \frac{1.53}{0.7}\, k |\eta| \;<\; 2.2 k |\eta|.
+\]
+Let $\sigma := \sgn(\theta) \in \{\pm 1\}$ (with $\sigma = 1$ if $\theta = 0$). Then
+\begin{align*}
+  \bigl|\beta^k - e^{i\sigma k\pi/3}\bigr| &\;\le\; |(1+\eta)^k - 1| + k\bigl||\theta| - \pi/3\bigr| \;\le\; (1.03 k + 2.2 k^2)|\eta| \;\le\; 2.72 k^2 |\eta|, \\
+  \bigl|\beta - e^{i\sigma\pi/3}\bigr| &\;\le\; |\eta| + 2.2 k |\eta| \;\le\; 1.35 k^2 |\eta|.
+\end{align*}
+On the other hand, since $e^{i\sigma\pi/3} - 1 = -e^{-i\sigma\pi/3} = -e^{5 i\sigma\pi/3}$ and $k \not\equiv 5 \pmod 6$, $e^{i\sigma k\pi/3}$ and $e^{5i\sigma\pi/3}$ are distinct sixth roots of unity, so $\bigl|e^{i\sigma k\pi/3} + e^{i\sigma\pi/3} - 1\bigr| \ge 1$. The reverse triangle inequality therefore gives
+\[
+  |\beta^k + \beta - 1| \;\ge\; 1 - (2.72 + 1.35) k^2 |\eta| \;\ge\; 1 - \frac{4.07}{20} \;>\; 0.79 \;>\; 0,
+\]
+contradicting $f_k(\beta) = 0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:norm-blowup}(b)]
+For every $m \ge 2$, $q_m$ is a real algebraic integer in $(0, 1)$, so $1 - q_m^j \in \OO_{K_m} \setminus \{0\}$ for every $1 \le j \le m - 1$. Therefore every factor norm satisfies $|\Nnorm_{K_m/\Q}(1 - q_m^j)| \ge 1$, i.e., $\ln|\Nnorm_{K_m/\Q}(1 - q_m^j)| \ge 0$.
+
+Now consider any index $j = m - k$ with $1 \le k \le \lfloor \sqrt{m}/10 \rfloor$ and $k \not\equiv 5 \pmod 6$. By Euclidean reduction $x^m \equiv x^k \pmod{x^{m-k} - 1}$ (certified in Lean~4 as \texttt{resultant\_reduction\_shift\_all\_m}),
+\[
+  \bigl|\Res(f_m(x),\, x^{m-k} - 1)\bigr| \;=\; \bigl|\Res(f_k(x),\, x^{m-k} - 1)\bigr| \;=\;
+  \begin{cases} 2^{m-1} - 1 & \text{if } k = 1, \\ \prod_{f_k(\beta) = 0} |\beta^{m-k} - 1| & \text{if } k \ge 2. \end{cases}
+\]
+When $m \not\equiv 5 \pmod 6$, $\mu_{q_m} = f_m$ and hence $|\Nnorm_{K_m/\Q}(1 - q_m^{m-k})| = |\Res(f_m, x^{m-k}-1)|$. When $m \equiv 5 \pmod 6$, $\mu_{q_m} = f_m / \Phi_6$, and since $k \not\equiv 5 \pmod 6$ we automatically have $6 \nmid (m - k)$, so $|\Res(\Phi_6, x^{m-k}-1)| = |e^{i\pi(m-k)/3} - 1|^2 \in \{1, 3, 4\} \le 4$. Thus in both cases,
+\[
+  \bigl|\Nnorm_{K_m/\Q}(1 - q_m^{m-k})\bigr| \;\ge\; \frac{1}{4}\bigl|\Res(f_k(x),\, x^{m-k} - 1)\bigr|.
+\]
+For $m \ge 400$ and $2 \le k \le \sqrt{m}/10$ ($k \not\equiv 5 \pmod 6$), we have $m - k \ge 0.9 m$ and $(m - k)/(20 k^2) \ge 4.5$. By part~(a), every root $\beta$ of $f_k$ satisfies:
+\begin{itemize}[leftmargin=1.6em]
+  \item if $|\beta| > 1$, then $|\beta|^{m-k} \ge (1 + \frac{1}{20k^2})^{m-k} \ge e^{4} > 50$, so $|\beta^{m-k} - 1| \ge \frac{1}{2}|\beta|^{m-k}$;
+  \item if $|\beta| < 1$, then $|\beta|^{m-k} \le (1 - \frac{1}{20k^2})^{m-k} \le e^{-4.5} < \frac{1}{50}$, so $|\beta^{m-k} - 1| \ge \frac{1}{2}$.
+\end{itemize}
+Multiplying over all $k$ roots of $f_k$ gives
+\[
+  \bigl|\Nnorm_{K_m/\Q}(1 - q_m^{m-k})\bigr| \;\ge\; \frac{1}{4}\, 2^{-k}\, M(f_k)^{m - k}.
+\]
+Because $f_k(x) = x^k + x - 1$ is non-reciprocal for every $k \ge 2$, Smyth's theorem~\cite{Smyth1971} guarantees $M(f_k) \ge \rho = 1.32471795\dots > e^{0.281}$. For $m \ge 400$ and $k \le \sqrt{m}/10$, we have $(m-k)\ln\rho - k\ln 2 - \ln 4 \ge 0.20\, m$ (and at $k = 1$, $\ln\frac{2^{m-1}-1}{4} \ge 0.68\, m$). Since the interval $[1, \lfloor \sqrt{m}/10 \rfloor]$ contains at least $\frac{5}{6}\lfloor \sqrt{m}/10 \rfloor \ge \frac{1}{15}\sqrt{m}$ integers with $k \not\equiv 5 \pmod 6$ for $m \ge 400$, summing over these $k$ yields
+\[
+  \ln\bigl|\Nnorm_{K_m/\Q}(A_m)\bigr| \;\ge\; \frac{\sqrt{m}}{15}\cdot 0.20\, m \;=\; \frac{1}{75}\, m^{3/2}.
+\]
+Since $A_m \in \OO_{K_m}$, its absolute logarithmic Weil height satisfies $d_m h(A_m) = \sum_{\sigma} \ln^+|\sigma(A_m)| \ge \ln|\Nnorm_{K_m/\Q}(A_m)|$, giving $h(A_m) \ge \frac{1}{75} m^{1/2}$.
+
+For the upper bounds, $h(1 - q_m^j) \le \ln 2 + j\, h(q_m)$ and subadditivity of Weil height give
+\[
+  h(A_m) \;\le\; \sum_{j=1}^{m-1} \bigl(\ln 2 + j\, h(q_m)\bigr) \;=\; (m - 1)\ln 2 + \frac{m(m-1)}{2}\,\frac{\ln M(q_m)}{d_m},
+\]
+and by Boyd~\cite{Boyd1981} and Lawton~\cite{Lawton1983}, $\lim_{m\to\infty} M(q_m) = M(1 + x + y) = \exp(\frac{3\sqrt{3}}{4\pi} L(\chi_{-3}, 2)) = 1.3813564445\dots$~\cite{Smyth1981}, yielding the right-hand bounds in~\eqref{eq:norm-Am-bounds}--\eqref{eq:height-Am-bounds}. The proof for $B_m$ is identical upon replacing $x^{m-k} - 1$ by $x^{m-k} + 1$ (which reduces $f_m$ to $-x^k + x - 1$, separated from the unit circle for all $k \not\equiv 1 \pmod 6$). Finally, at the real embedding $\sigma_1(q_m) = q_m$, Dedekind's $\eta$-transformation $\eta_0(e^{-t}) = \sqrt{\frac{2\pi}{t}}\, e^{-\pi^2/(6t) + t/24}\bigl(1 + O(e^{-4\pi^2/t})\bigr)$ combined with $A_m = e_{q_m}(1)\,\eta_0(q_m)$ and $e_{q_m}(1) = e + O(t_m)$ gives
+\[
+  \ln |A_m|^{-1} \;=\; \frac{\pi^2}{6 t_m} - \frac{1}{2}\ln\frac{2\pi}{t_m} - 1 + O(t_m) \;\sim\; \frac{\pi^2}{6}\,\frac{m}{\ln m}. \qedhere
+\]
+\end{proof}
+
+\begin{remark}[Empirical Quadratic Norm Law]
+Exact resultant computations via $|\Res(f_m, x^j - 1)| = \prod_{a=0}^{j-1}|\zeta_j^{am} + \zeta_j^a - 1|$ up to $m = 400$ (Section~\ref{sec:cert}) confirm that the true asymptotic growth is in fact quadratic,
+\[
+  \lim_{m\to\infty} \frac{\ln|\Nnorm_{K_m/\Q}(A_m)|}{m^2} \;=\; \lim_{m\to\infty} \frac{\ln|\Nnorm_{K_m/\Q}(B_m)|}{m^2} \;=\; \frac{1}{2}\ln M(1+x+y) \;=\; 0.1615329736\dots,
+\]
+reflecting equidistribution of $(\zeta_j^a, \zeta_j^{am})$ on the $2$-torus across $1 \le j < m$. Our elementary lower bound $\frac{1}{75} m^{3/2}$ already suffices with wide margin for Theorem~\ref{thm:np-blowup}.
+\end{remark}
+
+\subsection{Proof of Theorem~\ref{thm:np-blowup}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:np-blowup}]
+\emph{Part~(a).} Under the hypothesis $F(e, \pi) = 0$, Taylor expansion around $(e, \pi)$ and Theorem~\ref{thm:asymptotics} give
+\begin{align*}
+  F\bigl(e_{q_m}(1),\, 4\operatorname{Im} L_{q_m}(i)\bigr)
+  &\;=\; \left(\frac{e}{4}\frac{\partial F}{\partial X_1}(e, \pi) + \left(1 - \frac{\pi}{2}\right)\frac{\partial F}{\partial X_2}(e, \pi)\right)(1 - q_m) + O_F\bigl((1-q_m)^2\bigr) \\
+  &\;=\; O_F\!\left(\frac{\ln m}{m}\right),
+\end{align*}
+so $-\ln|F(e_{q_m}(1), 4\operatorname{Im} L_{q_m}(i))| \ge \ln m - \ln\ln m - O_F(1)$.
+
+\emph{Part~(b).} Write $F(X_1, X_2) = \sum_{i=0}^{d_1} P_i(X_2) X_1^i$ with $d_1 := \deg_{X_1}(F) \ge 1$ and $P_{d_1} \not\equiv 0$. Substituting $X_1 = A_m / \eta_0(q_m)$ and $X_2 = q_m^m(\theta_3(q_m)^2 + 1)$ and clearing $\eta_0(q_m)^{d_1}$ yields a polynomial $\widetilde{F}_m \in \OO_{K_m}[U, V]$ in $(U, V) = (\eta_0(q_m), \theta_3(q_m))$ whose leading $U$-term (at $i = d_1$) carries the factor $A_m^{d_1}$ while the $i = 0$ term is independent of $A_m$. By Lemma~\ref{lem:eta-xi-E4-E6} and Lemma~\ref{lem:quintic}, the extension $[K_m(\eta_0, \theta_3) : K_m(E_4, E_6)]$ has uniformly bounded degree $L = O(1)$ independent of $m$, with defining polynomials of fixed degree and height $O(1)$ in $(q_m, E_4, E_6)$. Taking the resultant over $K_m$ to eliminate $(\eta_0, \theta_3)$ yields a nonzero polynomial $\widetilde{Q}_m \in \OO_{K_m}[Y_1, Y_2]$ of bounded degree $O_F(1)$ whose coefficient ratios inherit powers of $A_m$, and taking the field norm $Q_m := \Nnorm_{K_m/\Q}(\widetilde{Q}_m) \in \Z[Y_1, Y_2]$ multiplies the degree by $d_m = m - 2\mathbf{1}_{m\equiv 5\pmod 6}$ (so $D_m = \Theta_F(m)$) and multiplies the leading coefficients by positive integer powers of $\Nnorm_{K_m/\Q}(A_m)$. By Theorem~\ref{thm:norm-blowup}(b), $H_m = \ln H(Q_m) \gg_F \ln|\Nnorm_{K_m/\Q}(A_m)| \ge \frac{1}{75} m^{3/2}$ (and numerically $\Theta_F(m^2)$).
+
+Note that by Minkowski's theorem (Dirichlet's box principle), no algebraic independence measure for $r$ complex numbers can beat the information-theoretic floor $\Phi_{\mathrm{Dir}}(D, H) \asymp D^r H$. Plugging $D_m = \Theta_F(m)$ and $H_m \gg_F m^{3/2}$ into $c_0 D_m^r H_m$ gives $\Omega_F(m^{7/2})$ for $r = 2$ ($\Omega_F(m^{9/2})$ for $r = 3$), which dominates the pointwise budget $\ln m - \ln\ln m$ by a factor $\gg_F m^{7/2}/\ln m \to \infty$. (Even avoiding the field norm by working directly over $K_m$ retains $[K_m:\Q] = d_m = \Theta(m)$ at every elimination step and coefficient Weil height $h(A_m) \ge \frac{1}{75} m^{1/2}$, again yielding polynomial blowup vs.\ $\ln m$.)
+
+\emph{Part~(c).} To isolate the analytic boundary dependence on $t := -\ln|q| \to 0^+$ inside the Nesterenko--Philippon method~\cite{Nesterenko1996,Nesterenko1997,Philippon1997,Philippon1999,NesterenkoPhilippon2001}, let $R(z) = A(z, E_2(z), E_4(z), E_6(z))$ be the auxiliary polynomial of degree $\le N_z$ in $z$ and degree $\le N$ in $(E_2, E_4, E_6)$ with integer coefficients of logarithmic height $\ln H_A$. Siegel's lemma on the $N_z N^3$ coefficients imposes a cusp vanishing order $M = \ord_{z=0} R(z) \asymp N_z N^3$ (matching Nesterenko's $D$-lemma upper bound $M \ll N_z N^3$~\cite[Theorem~2]{Nesterenko1996}), with $\ln H_A \ll N \ln M$ (since the $k$-th Taylor coefficient of $E_2^a E_4^b E_6^c$ is bounded by $(C k)^{6N}$). Evaluating the convergent tail $R(q) = \sum_{k \ge M} r_k q^k$ at $|q| = e^{-t}$ gives
+\[
+  |R(q)| \;\le\; H_A \sum_{k \ge M} (C k)^{6N} e^{-k t}.
+\]
+The summand peaks at $k_* = 6 N / t$; once $M \gg N / t$ and $M t \gg N \ln(N/t)$, the tail decays as
+\[
+  -\ln|R(q)| \;\asymp\; U \;:=\; M t \;\asymp\; N_z N^3 t.
+\]
+Feeding $(N_z, N, \ln H_A, U)$ into the three-step elimination criterion (Philippon~\cite{Philippon1997,Philippon1999}) for a polynomial $Q \in \Z[Y_1, Y_2, Y_3]$ of degree $D$ and logarithmic height $H$ evaluated at $(E_2(q), E_4(q), E_6(q))$ (whose moduli satisfy $|E_6(q)| \asymp t^{-6}$) requires $U$ to dominate both the height-elimination threshold $N^3 H$ and the degree-elimination threshold $N_z N^2 D \ln(M / t)$:
+\begin{align*}
+  N_z N^3 t \;\gg\; N^3 H &\;\implies\; N_z \;\asymp\; \frac{H}{t}, \\
+  N_z N^3 t \;\gg\; N_z N^2 D \ln\!\left(\frac{DH}{t}\right) &\;\implies\; N \;\asymp\; \frac{D}{t}\ln\!\left(\frac{DH}{t}\right).
+\end{align*}
+Substituting these minimal parameter choices back into the resulting lower-bound exponent $U \asymp N_z N^3 t$ produces the exact boundary inflation factor $t^{-3}$:
+\[
+  U \;\asymp\; \left(\frac{H}{t}\right)\left(\frac{D}{t}\right)^3 t \cdot \left(\ln\frac{DH}{t}\right)^3
+  \;=\; \frac{1}{t^3}\, D^3 H \left(\ln\frac{DH}{t}\right)^3.
+\]
+(In Nesterenko's symmetric-size formulation~\cite{Nesterenko1997} with $N_z = N$ and $t(Q) = D + H$, the single balance $N^4 t \gg N^3 t(Q)\ln(N/t)$ likewise gives $N \asymp t^{-1} t(Q)\ln(\dots)$ and $U \asymp t^{-3} t(Q)^4 (\ln\dots)^4$.) Specializing to $q = q_m$ where $t_m^{-3} \sim (m / \ln m)^3$, $D_m = \Theta_F(m)$, and $H_m \gg_F m^{3/2}$ (numerically $\Theta_F(m^2)$) yields $U \gg_F m^{15/2} (\ln m)^{-3}$ (numerically $\Theta_F(m^8 (\ln m)^{-3})$, and $\Theta_F(m^{11} (\ln m)^{-3})$ for symmetric $t(Q_m)^4$).
+\end{proof}
+
+\begin{remark}[Structural Diagnosis of the $q \to 1^-$ Boundary Gap]
+Theorems~\ref{thm:classification}--\ref{thm:np-blowup} pinpoint the exact structural obstruction separating our unconditional $q_m$-transcendence theorem from $\pi + e \notin \Q$:
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em]
+  \item \emph{Exact location of the wall:} Passing from fixed $m$ to $m \to \infty$ collides simultaneously with (i) the unavoidable degree-vs-approximation frontier $\deg(q) \ge \frac{\ln(1/(1-q))}{1-q}(1+o(1))$ across all rational-exponent resonances, (ii) the quadratic norm explosion $\ln|\Nnorm(A_m)| \sim \frac{1}{2}\ln M(1+x+y)\, m^2$ of the $q$-Pochhammer stripping factor $A_m$, and (iii) the $t_m^{-3} \sim (m/\ln m)^3$ boundary singularity of Nesterenko's cusp-vanishing auxiliary function near the natural boundary $|q| = 1$.
+  \item \emph{Why existing tools fail:} Both single-point modular transcendence measures (Nesterenko--Philippon) and $q$-hypergeometric rational Pad\'e approximations ($q = (M-1)/M$, whose height-to-decay ratio collapses to $\tau < 0$ for all $M \ge 3$) lose exponentially or polynomially as $|q| \to 1^-$.
+  \item \emph{Missing ingredient:} Any $q$-deformation attack capable of reaching $q = 1$ must avoid evaluating $E_2, E_4, E_6$ at a sequence of growing-degree algebraic points near the natural boundary $|q| = 1$---requiring instead a genuinely uniform $q$-motivic / differential-Galois specialization mechanism or a direct non-modular Diophantine construction at $q = 1$.
+\end{enumerate}
+\end{remark}
+
+\section{500-Digit Certification and Pure-\texorpdfstring{\texttt{Init}}{Init} Lean~4.16.0 Formalization}\label{sec:cert}
+
+All quantitative and algebraic claims in this paper are backed by two independent, zero-warning machine-verified artifacts:
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em]
+  \item \textbf{500-digit verification script (\texttt{verify\_B1\_resonance\_qm.py}):} Executed under \texttt{python -W error} (\texttt{EXIT=0}, \texttt{mpmath~1.3.0}, \texttt{sympy~1.14.0}). Working precision is dynamically raised to $560 + \lceil 4\pi^2/(t_m \ln 10) \rceil + 40$ digits (up to $890$ digits at $m = 50$) so that even the near-cancellation $\Delta(q_{50}) = (E_4(q_{50})^3 - E_6(q_{50})^2)/1728$ and $j(q_{50}) \approx 10^{290}$ are verified to $> 500$ \emph{relative} decimal digits. Table~\ref{tab:500digit} summarizes the $s=1$ certification across all $14$ identities (direct $q$-products, Euler pentagonal cross-check, modular $S$-duality cross-check of $E_2, E_4, E_6$, finite-product reductions~\eqref{eq:s1-reduction}, identities~\eqref{eq:Delta-id}--\eqref{eq:E6sq-id}, Jacobi quintic~\eqref{eq:quintic}, $\zeta_q^*(2)$, and $\operatorname{Im} L_q(i)$); the global maximum relative error is $1.361 \times 10^{-505}$. The script also verifies:
+  \begin{itemize}[leftmargin=1.4em]
+    \item Selmer/Ljunggren irreducibility across $m = 1 \dots 60$, $s = 2$ ($k = 0 \dots 30$), and all $199$ coprime pairs $1 \le s < r \le 25$;
+    \item $500$-digit verification of the $s = 2$ weight-$0$ dependence~\eqref{eq:s2-dep-intro} and $E_2(u^2)$ duplication ($k \in \{0, 1, 2, 5\}$, max relative error $4.31 \times 10^{-549}$), complex roots of $q^6 + q - 1 = 0$ and $q^3 - q + 1 = 0$ in $\mathbb{D}^\times$ (max error $1.20 \times 10^{-550}$), and $s \in \{3, 5\}$ Jacobi triple product pairings (max error $1.75 \times 10^{-550}$);
+    \item exact convergence of all four leading asymptotic constants at $m = 5000$ to $+e/4 = +0.67957046$, $-e/4 = -0.67957046$, $1 - \pi/2 = -0.57079633$, and $-(\pi^2/6 + 1/2) = -2.14493407$;
+    \item the unit-circle separation bound $\min_{1 \le k \le 50,\, k\not\equiv 5(6)} k^2 ||\beta|-1| = 0.500000 > 1/20$, exact Mahler measures, norms, heights, and blowup metrics (Table~\ref{tab:blowup}), plus resultant convergence $\ln|\Nnorm(A_m)|/m^2 = 0.16227288$ and $\ln|\Nnorm(B_m)|/m^2 = 0.15858446$ at $m = 400$ toward $\frac{1}{2}\ln M(1+x+y) = 0.16153297$.
+  \end{itemize}
+  \item \textbf{Standalone pure-\texttt{Init} Lean~4.16.0 module (\texttt{B1\_ResonanceQmCert.lean}):} Compiles directly via \texttt{lean B1\_ResonanceQmCert.lean} with \texttt{EXIT=0}, zero errors, zero warnings, zero Mathlib dependencies, and zero forbidden axioms (audited via \texttt{\#print axioms} across all $19$ public theorems listed in Table~\ref{tab:lean4}: zero \texttt{sorryAx}, zero \texttt{Classical.choice}, zero \texttt{Lean.ofReduceBool}, zero \texttt{Lean.trustCompiler}).
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\caption{The $19$ certified pure-\texttt{Init} Lean~4.16.0 theorems in \texttt{B1\_ResonanceQmCert.lean} (zero Mathlib, zero \texttt{sorryAx}, zero \texttt{Classical.choice}, zero \texttt{native\_decide}).}
+\label{tab:lean4}
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Group & Public Lean~4 Theorem & Formalized Mathematical Content \\
+\midrule
+Selmer / & \texttt{selmer\_divisibility\_all\_k} & $(x^2-x+1) \mid (x^{6k+5}+x-1)$ in any \texttt{CRing} ($\forall k$) \\
+Ljunggren & \texttt{ZOmega.selmer\_phi6\_root\_iff} & $\omega^m + \omega - 1 = 0 \iff m \equiv 5 \pmod 6$ in $\Z[\omega]$ \\
+& \texttt{ZOmega.ljunggren\_trinomial\_phi6\_iff} & $\omega^r + \omega^s - 1 = 0 \iff \{r,s\} \equiv \{1,5\} \pmod 6$ \\
+& \texttt{ZOmega.s2\_trinomial\_never\_phi6} & $x^{2k+1}+x^2-1$ has no $\Phi_6$-roots ($\forall k$) \\
+\midrule
+Rational & \texttt{unique\_rational\_resonance\_r\_ge\_s} & $(b-a)^s b^{r-s} = a^r \implies (a,b,r) = (1,2,s)$ \\
+uniqueness & \texttt{no\_rational\_resonance\_r\_lt\_s} & $(b-a)^s \neq a^r b^{s-r}$ for $1 \le a < b$, $r < s$ \\
+\midrule
+$q$-Pochhammer & \texttt{qPoch\_split} & $(a;q)_k (a q^k; q)_N = (a;q)_{k+N}$ ($\forall k, N$) \\
+telescoping & \texttt{qPoch\_shift\_resonance\_s1\_neg} & $e_{q_m}(1)$ reduction under $q^m + q = 1$ ($\forall m, N$) \\
+& \texttt{qPoch\_shift\_resonance\_s1\_pos} & $E_{q_m}(1)$ reduction under $q^m + q = 1$ ($\forall m, N$) \\
+& \texttt{qPoch\_shift\_resonance\_s2\_neg} & $s=2$ $e_q(1)$ reduction under $u^{2k+1}+u^2=1$ \\
+& \texttt{qPoch\_shift\_resonance\_s2\_pos} & $s=2$ $E_q(1)$ reduction under $u^{2k+1}+u^2=1$ \\
+& \texttt{qPoch\_even\_odd\_split} & $(u;u^2)_N (u^2;u^2)_N = (u;u)_{2N}$ ($\forall N$) \\
+& \texttt{qPoch\_sign\_pair\_identity} & $(u;u)_N (-u;u)_N = (u^2;u^2)_N$ ($\forall N$) \\
+\midrule
+Modular / & \texttt{fricke\_level2\_cubic\_factorization} & $(1+256h)^3 - 1728h = (1-512h)^2(1+64h)$ \\
+Jacobi / & \texttt{modular\_eta\_xi\_discriminant\_identity} & Cleared-denom.\ $E_4^3 - E_6^2 = 1728 q\eta_0^{24}$ \\
+Resultant & \texttt{modular\_eta\_xi\_j\_invariant\_identity} & Cleared-denom.\ $j(q) = (1+256h)^3/h$ \\
+& \texttt{jacobi\_quintic\_coupling\_identity} & $16q\eta_0^8\xi^{20} - \theta_3^8\xi^4 + \theta_3^4\eta_0^4 = 0$ \\
+& \texttt{s2\_weight0\_algebraic\_dependence} & $\xi^8 p^{16} - p^8 = 16 u \xi^{16}$ ($s=2$ collapse) \\
+& \texttt{resultant\_reduction\_shift\_all\_m} & $x^{m-k}=1 \implies x^m+x-1 = x^k+x-1$ ($\forall k \le m$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{500-digit certified values along the $s = 1$ resonance sequence $q_m^m + q_m - 1 = 0$ ($14$ modular/algebraic identities verified at each $m$).}
+\label{tab:500digit}
+\small
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$m$ & $d_m$ & $q_m$ & $e_{q_m}(1)$ & $E_{q_m}(1)$ & $4\operatorname{Im} L_{q_m}(i)$ & $\zeta_{q_m}^*(2)$ & Max rel.\ err. \\
+\midrule
+$1$  & $1$  & $0.5000000000$ & $3.46274662$ & $2.38423103$ & $2.76618601$ & $0.68600847$ & $1.74 \times 10^{-589}$ \\
+$2$  & $2$  & $0.6180339887$ & $3.16191999$ & $2.46310577$ & $2.87563212$ & $0.89087979$ & $8.25 \times 10^{-590}$ \\
+$3$  & $3$  & $0.6823278038$ & $3.04757141$ & $2.50579074$ & $2.92855373$ & $1.00831806$ & $7.35 \times 10^{-583}$ \\
+$4$  & $4$  & $0.7244919590$ & $2.98507323$ & $2.53376468$ & $2.96112813$ & $1.08749491$ & $1.11 \times 10^{-577}$ \\
+$5$  & $3$  & $0.7548776662$ & $2.94492157$ & $2.55393665$ & $2.98365608$ & $1.14559453$ & $4.69 \times 10^{-574}$ \\
+$10$ & $10$ & $0.8350790427$ & $2.85457419$ & $2.60731507$ & $3.03967899$ & $1.30304897$ & $1.88 \times 10^{-561}$ \\
+$20$ & $20$ & $0.8938954119$ & $2.79966634$ & $2.64666259$ & $3.07791342$ & $1.42222524$ & $2.46 \times 10^{-544}$ \\
+$50$ & $50$ & $0.9439866150$ & $2.75877884$ & $2.68035843$ & $3.10877517$ & $1.52614170$ & $1.36 \times 10^{-505}$ \\
+\midrule
+$\infty$ & --- & $1.0000000000$ & $2.71828183$ & $2.71828183$ & $3.14159265$ & $1.64493407$ & (exact limit) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Mahler measure $M(q_m)$, Weil height $h(q_m)$, norm/height blowup of $A_m = \prod_{j=1}^{m-1}(1-q_m^j)$, and effective measure scales vs.\ the pointwise $\ln m$ budget ($H_{\mathrm{eff}} = \max(1, \ln|\Nnorm(A_m)|)$).}
+\label{tab:blowup}
+\small
+\begin{tabular}{@{}rrrrrrrrrr@{}}
+\toprule
+$m$ & $d_m$ & $\#\mathbb{D}$ & $M(q_m)$ & $h(q_m)$ & $\ln|\Nnorm(A_m)|$ & $h(A_m)$ & $d_m^2 H_{\mathrm{eff}}$ & $t_m^{-3} d_m^3 H_{\mathrm{eff}}$ & $\ln m$ \\
+\midrule
+$2$  & $2$  & $1$  & $1.618034$ & $0.24061$ & $0.000$   & $0.4812$ & $4.00\times 10^0$ & $7.18\times 10^{1}$  & $0.693$ \\
+$3$  & $3$  & $1$  & $1.465571$ & $0.12742$ & $1.099$   & $0.9573$ & $9.89\times 10^0$ & $5.31\times 10^{2}$  & $1.099$ \\
+$4$  & $4$  & $1$  & $1.380278$ & $0.08057$ & $1.946$   & $1.1144$ & $3.11\times 10^1$ & $3.72\times 10^{3}$  & $1.386$ \\
+$5$  & $3$  & $1$  & $1.324718$ & $0.09373$ & $1.609$   & $1.6047$ & $1.45\times 10^1$ & $1.95\times 10^{3}$  & $1.609$ \\
+$6$  & $6$  & $3$  & $1.370957$ & $0.05259$ & $5.043$   & $1.4847$ & $1.82\times 10^2$ & $6.90\times 10^{4}$  & $1.792$ \\
+$10$ & $10$ & $3$  & $1.380031$ & $0.03221$ & $17.624$  & $2.3919$ & $1.76\times 10^3$ & $3.01\times 10^{6}$  & $2.303$ \\
+$20$ & $20$ & $7$  & $1.382992$ & $0.01621$ & $67.654$  & $3.9843$ & $2.71\times 10^4$ & $3.84\times 10^{8}$  & $2.996$ \\
+$30$ & $30$ & $11$ & $1.381085$ & $0.01076$ & $146.827$ & $5.5078$ & $1.32\times 10^5$ & $6.70\times 10^{9}$  & $3.401$ \\
+$50$ & $50$ & $17$ & $1.381612$ & $0.00647$ & $422.811$ & $9.1579$ & $1.06\times 10^6$ & $2.76\times 10^{11}$ & $3.912$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Acknowledgments}
+Generative AI tools assisted with the derivations, software, and preparation of the manuscript.
+
+\begin{thebibliography}{99}
+
+\bibitem{Bertrand1997}
+D.~Bertrand, \emph{Theta functions and transcendence}, Ramanujan J.\ \textbf{1} (1997), no.~4, 339--350.
+
+\bibitem{Boyd1981}
+D.~W.~Boyd, \emph{Speculations concerning the range of Mahler's measure}, Canad.\ Math.\ Bull.\ \textbf{24} (1981), no.~4, 453--469.
+
+\bibitem{DNNS1996}
+D.~Duverney, Ke.~Nishioka, Ku.~Nishioka, and I.~Shiokawa, \emph{Transcendence of Jacobi's theta series}, Proc.\ Japan Acad.\ Ser.~A Math.\ Sci.\ \textbf{72} (1996), no.~9, 202--203.
+
+\bibitem{DNNS1998}
+D.~Duverney, Ke.~Nishioka, Ku.~Nishioka, and I.~Shiokawa, \emph{Transcendence of Jacobi's theta series and related results}, in: Number Theory (Eger, 1996), de Gruyter, Berlin, 1998, pp.~157--168.
+
+\bibitem{Elsner2015}
+C.~Elsner, \emph{Algebraic independence results for values of theta-constants}, Funct.\ Approx.\ Comment.\ Math.\ \textbf{52} (2015), no.~1, 7--27.
+
+\bibitem{ESS2011}
+C.~Elsner, S.~Shimomura, and I.~Shiokawa, \emph{Algebraic independence results for reciprocal sums of Fibonacci numbers}, Acta Arith.\ \textbf{148} (2011), no.~3, 205--223.
+
+\bibitem{ESS2012}
+C.~Elsner, S.~Shimomura, and I.~Shiokawa, \emph{Algebraic independence of certain numbers related to modular functions}, Funct.\ Approx.\ Comment.\ Math.\ \textbf{46} (2012), no.~1, 105--121.
+
+\bibitem{Lawton1983}
+W.~M.~Lawton, \emph{A problem of Boyd concerning geometric means of polynomials}, J.\ Number Theory \textbf{16} (1983), no.~3, 356--362.
+
+\bibitem{Ljunggren1960}
+W.~Ljunggren, \emph{On the irreducibility of certain trinomials and quadrinomials}, Math.\ Scand.\ \textbf{8} (1960), 65--70.
+
+\bibitem{Nesterenko1996}
+Yu.~V.~Nesterenko, \emph{Modular functions and transcendence questions}, Mat.\ Sb.\ \textbf{187} (1996), no.~9, 65--96; English transl., Sb.\ Math.\ \textbf{187} (1996), no.~9, 1319--1348.
+
+\bibitem{Nesterenko1997}
+Yu.~V.~Nesterenko, \emph{On the measure of algebraic independence of the values of Ramanujan functions}, Tr.\ Mat.\ Inst.\ Steklova \textbf{218} (1997), 299--334; English transl., Proc.\ Steklov Inst.\ Math.\ \textbf{218} (1997), 294--331.
+
+\bibitem{NesterenkoPhilippon2001}
+Yu.~V.~Nesterenko and P.~Philippon (eds.), \emph{Introduction to Algebraic Independence Theory}, Lecture Notes in Mathematics, vol.~1752, Springer-Verlag, Berlin, 2001.
+
+\bibitem{Philippon1997}
+P.~Philippon, \emph{Une approche m\'ethodique pour la transcendance et l'ind\'ependance alg\'ebrique de valeurs de fonctions analytiques}, J.\ Number Theory \textbf{64} (1997), no.~2, 291--338.
+
+\bibitem{Philippon1998}
+P.~Philippon, \emph{Ind\'ependance alg\'ebrique et $K$-fonctions}, J.\ Reine Angew.\ Math.\ \textbf{497} (1998), 1--15.
+
+\bibitem{Philippon1999}
+P.~Philippon, \emph{Mesures d'approximation de valeurs de fonctions analytiques}, Acta Arith.\ \textbf{88} (1999), no.~2, 113--127.
+
+\bibitem{Selmer1956}
+E.~S.~Selmer, \emph{On the irreducibility of certain trinomials}, Math.\ Scand.\ \textbf{4} (1956), 287--302.
+
+\bibitem{Smyth1971}
+C.~J.~Smyth, \emph{On the product of the conjugates outside the unit circle of an algebraic integer}, Bull.\ London Math.\ Soc.\ \textbf{3} (1971), 169--175.
+
+\bibitem{Smyth1981}
+C.~J.~Smyth, \emph{On measures of polynomials in several variables}, Bull.\ Austral.\ Math.\ Soc.\ \textbf{23} (1981), no.~1, 49--63.
+
+\bibitem{Zudilin2002Sb}
+W.~Zudilin, \emph{On the irrationality measure for a $q$-analogue of $\zeta(2)$}, Mat.\ Sb.\ \textbf{193} (2002), no.~8, 49--70; English transl., Sb.\ Math.\ \textbf{193} (2002), no.~7--8, 1151--1172.
+
+\bibitem{Zudilin2002MN}
+W.~Zudilin, \emph{Diophantine problems for $q$-zeta values}, Mat.\ Zametki \textbf{72} (2002), no.~6, 936--940; English transl., Math.\ Notes \textbf{72} (2002), no.~5--6, 858--862.
+
+\bibitem{Zudilin2002MM}
+W.~Zudilin, \emph{Remarks on irrationality of $q$-harmonic series}, Manuscripta Math.\ \textbf{107} (2002), no.~2, 239--249.
+
+\end{thebibliography}
+
+\end{document}

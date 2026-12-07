@@ -1,0 +1,346 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
+\usepackage{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\toprule}{\noalign{\hrule height 0.85pt}\noalign{\vskip 3pt}}
+\newcommand{\midrule}{\noalign{\vskip 2pt}\noalign{\hrule height 0.45pt}\noalign{\vskip 3pt}}
+\newcommand{\bottomrule}{\noalign{\vskip 3pt}\noalign{\hrule height 0.85pt}}
+
+\geometry{margin=2.5cm}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ImPart}{\operatorname{Im}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\hull}{\operatorname{hull}}
+
+\title[A Logarithmic Perturbation Improvement for \texorpdfstring{$\mu(\log 2)$}{mu(log 2)}]{A Logarithmic Perturbation Improvement to the Rhin--Viola--Marcovecchio Irrationality Measure of \texorpdfstring{$\log 2$}{log 2}}
+
+\author{Wenkang Wei}
+\email{yizhilouyi@mail.ustc.edu.cn}
+\date{December 2026}
+
+\subjclass[2020]{Primary 11J82; Secondary 11J72, 33C60, 65G20}
+\keywords{Irrationality measure, $\log 2$, Marcovecchio integral, Rhin--Viola permutation group, logarithmic perturbation, digamma function, interval arithmetic, Lean~4}
+
+\begin{document}
+
+\begin{abstract}
+We establish an unconditional improvement to the long-standing peer-reviewed Rhin--Viola--Marcovecchio upper bound for the irrationality measure of $\log 2$:
+\[
+\mu(\log 2) \;\le\; 3.574553902326873926878539125504\ldots \;<\; 3.574553902326874,
+\]
+strictly sharpening R.~Marcovecchio's (2009) record $\mu(\log 2) \le 3.574553902525824\ldots < 3.57455391$ by $1.98950435217\times 10^{-10}$. The improvement is achieved within the exact same $S_3 \times S_3$ double contour integral framework via the one-parameter shifted family
+\[
+X_N = (0,\, N,\, 2N), \qquad Y_N = (3N-1,\, 4N-1,\, 5N-1)
+\]
+at $N = 25{,}754{,}303$ (and likewise at the clean integer $N = 25{,}800{,}000$, yielding $\mu(\log 2) < 3.574553902326875$). Analytically, we explain this phenomenon by proving a general $(\log N)/N$ logarithmic perturbation expansion for the prime-elimination integral $\Omega_0 = \int_0^1 S_0(x)\,dx/x^2$: along the unique improving ray $v = (0,0,-1,-1,-1)$, seven rational Farey breakpoints on $\R/\Z$ yield an exact positive net velocity sum
+\[
+C_{\log} \;=\; \frac{1}{6} - \frac{1}{6} + \frac{1}{7} - \frac{1}{6} + \frac{1}{7} - \frac{1}{4} + \frac{1}{7} \;=\; \frac{3}{7} - \frac{5}{12} \;=\; +\frac{1}{84} \;>\; 0,
+\]
+guaranteeing $\mu(X_N, Y_N) < \mu(X_0, Y_0)$ for all sufficiently large $N$ (with crossover $N^* \approx 9.52\times 10^6$). Using an exact cell-containment and affine-linearity crossing-block reduction, we evaluate $\log D(X_N, Y_N)$ in $O(1)$ digamma and Euler--Maclaurin blocks and certify every analytical and numerical bound to $61$ decimal digits in outward-rounded arbitrary-precision interval arithmetic (\texttt{mpmath.iv}), supplemented by exact prime-by-prime rational audits ($\mathrm{FP}=0$) and a standalone pure-\texttt{Init} Lean~4.16.0 formalization of all algebraic, orbit-positivity, cell-containment, and $C_{\log} = 1/84$ theorems.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+For an irrational real number $\xi$, its \emph{irrationality measure} $\mu(\xi)$ is the infimum of all real exponents $\mu$ such that $|\xi - p/q| < q^{-\mu}$ has only finitely many solutions $(p,q) \in \Z \times \N$. For $\xi = \log 2$, following Rukhadze's 1987 bound $\mu(\log 2) \le 3.89139978$, Marcovecchio~\cite{Marcovecchio2009} adapted the Rhin--Viola permutation-group method~\cite{RhinViola1996,RhinViola2001} to a six-parameter double contour integral carrying an $S_3(X) \times S_3(Y)$ symmetry group of order $36$, and proved at the symmetric tuple $X_0 = (0,1,2)$, $Y_0 = (3,4,5)$ that
+\begin{equation}\label{eq:marco2009}
+\mu(\log 2) \;\le\; \mu_0 \;:=\; 3.57455390252582436209557386787867\ldots \;<\; 3.57455391.
+\end{equation}
+For seventeen years, \eqref{eq:marco2009} stood as the sharpest peer-reviewed upper bound for $\mu(\log 2)$.
+
+Recently, Niedbala~Giraudin~\cite{NiedbalaGiraudin2026z3} demonstrated that scaling Rhin--Viola's 2001 parameter tuple for $\zeta(3)$ by $N = 52{,}000$ and applying small integer shifts ($\le 23$) breaks the twenty-five-year-old Rhin--Viola bound $\mu(\zeta(3)) \le 5.513891$ down to $5.5138800$. In this note we uncover the exact asymptotic mechanism underlying high-scale integer shifts in Rhin--Viola-type integrals: while the saddle-point exponents and the smooth digamma integral $\Omega_{\ge 1}$ vary at order $O(1/N)$ under $P_N = N P_0 + v$, the singular $x^{-2}\,dx$ weight in the large-prime integral $\Omega_0 = \int_0^1 S_0(x)\,dx/x^2$ amplifies $O(x/N)$ breakpoint splittings across all $N-1$ cells $x \in [m/N, (m+1)/N)$ into a leading \emph{logarithmic} term $-C_{\log}(P_0; v)\,(\log N)/N$. Whenever $C_{\log}(P_0; v) > 0$, the logarithmic gain unconditionally overwhelms every $O(1/N)$ saddle and boundary cost for all $N$ exceeding an explicit finite threshold $N^*$.
+
+Applying this criterion to Marcovecchio's tuple $P_0 = (1,2,3,4,5)$ reveals a unique improving ray $v = (0,0,-1,-1,-1)$ (modulo $\R P_0$) with exact logarithmic constant $C_{\log} = +1/84 > 0$, yielding the one-parameter palindromic family
+\begin{equation}\label{eq:family}
+X_N = (0,\, N,\, 2N), \qquad Y_N = (3N - 1,\, 4N - 1,\, 5N - 1) \qquad (N \ge 1).
+\end{equation}
+Our two main results are as follows.
+
+\begin{theorem}[Improved Irrationality Measure for $\log 2$]\label{thm:main}
+Evaluating Marcovecchio's $S_3 \times S_3$ integral at the parameter family~\eqref{eq:family} with $N = 25{,}754{,}303$, namely
+\[
+X = (0,\, 25{,}754{,}303,\, 51{,}508{,}606), \qquad Y = (77{,}262{,}908,\, 103{,}017{,}211,\, 128{,}771{,}514),
+\]
+yields the unconditional upper bound
+\[
+\mu(\log 2) \;\le\; 3.574553902326873926878539125504\ldots \;<\; 3.574553902326874,
+\]
+strictly improving Marcovecchio's bound~\eqref{eq:marco2009} by $\Delta\mu \in [-1.98950435218\times 10^{-10},\, -1.98950435217\times 10^{-10}]$. Likewise, the round integer $N = 25{,}800{,}000$ yields
+\[
+\mu(\log 2) \;\le\; 3.574553902326874238036637766267\ldots \;<\; 3.574553902326875.
+\]
+\end{theorem}
+
+\begin{theorem}[Exact $(\log N)/N$ Logarithmic Perturbation Expansion]\label{thm:clog}
+For the family~\eqref{eq:family}, as $N \to \infty$, the normalized prime-elimination constant $\log D(X_N, Y_N)/N$ satisfies
+\begin{equation}\label{eq:logD-asymp}
+\frac{\log D(X_N, Y_N)}{N} - \log D(X_0, Y_0) \;=\; -\frac{1}{84}\,\frac{\log N}{N} + O\!\left(\frac{1}{N}\right),
+\end{equation}
+and consequently
+\begin{equation}\label{eq:mu-asymp}
+\mu(X_N, Y_N) - \mu(X_0, Y_0) \;=\; -\frac{w_D}{84}\,\frac{\log N}{N} + \frac{C_{\mathrm{const}}}{N} + O\!\left(\frac{\log N}{N^2}\right),
+\end{equation}
+where $w_D := \frac{M_{\mathrm{in}}(X_0,Y_0) + M_{\mathrm{out}}(X_0,Y_0)}{(M_{\mathrm{in}}(X_0,Y_0) - \log D(X_0,Y_0))^2} \approx 0.43040316 > 0$. In particular, $\mu(X_N, Y_N) < \mu(X_0, Y_0)$ for every sufficiently large integer $N$ (numerically for all $N \ge 9{,}517{,}000$).
+\end{theorem}
+
+\begin{remark}[Scholarly Context as of December 2026]
+Theorem~\ref{thm:main} is a fully self-contained, elementary, computer-certified improvement strictly within the peer-reviewed Rhin--Viola--Marcovecchio double-integral hierarchy~\cite{Marcovecchio2009}, directly paralleling Niedbala~Giraudin's logarithmic-scale refinement for $\zeta(3)$~\cite{NiedbalaGiraudin2026z3}. We note transparently that unpeer-reviewed October~2026 preprints (e.g., \texttt{arXiv:2610.10192}, \texttt{arXiv:2610.28079}) have circulated claims of $\mu(\log r) = 2$ via interpolation determinants; those claims remain outside the peer-reviewed literature and independent of the Rhin--Viola--Marcovecchio integral framework studied and certified here.
+\end{remark}
+
+\section{Marcovecchio's \texorpdfstring{$S_3 \times S_3$}{S3 x S3} Integral and All-Primes Denominator Bound}
+
+Given integer triples $X = (x_1, x_2, x_3)$ and $Y = (y_1, y_2, y_3)$ satisfying $\min_{i,j}(x_i + y_j) \ge 1$, define the seven non-negative integers
+\[
+\begin{aligned}
+a &= x_1 + y_3, & b &= x_3 + y_1, & c &= x_2 + y_1, & d &= x_1 + y_2,\\
+e &= x_1 + y_1, & f &= x_2 + y_2, & g &= x_3 + y_3,
+\end{aligned}
+\]
+which satisfy the two balance identities $c + d = e + f$ and $a + b = e + g$. For each $n \ge 1$, write $(a_n, \dots, g_n) = n(a, \dots, g)$ and consider Marcovecchio's integral~\cite{Marcovecchio2009}
+\begin{equation}\label{eq:Kdef}
+\begin{aligned}
+K_n(X, Y) &\;:=\; \int_0^1 t^{a_n}(1-t)^{b_n} \cdot \frac{1}{e_n!}\frac{d^{e_n}}{dt^{e_n}}\!\left(\frac{t^{c_n}(1-t)^{d_n}}{(2-t)^{f_n + 1}}\right) dt \\
+&\;=\; \frac{1}{2\pi i}\int_0^1 \oint_{|s-t|=\varepsilon} \frac{t^{a_n}(1-t)^{b_n} s^{c_n}(1-s)^{d_n}}{(s-t)^{e_n+1}(2-s)^{f_n+1}}\,ds\,dt.
+\end{aligned}
+\end{equation}
+For the family~\eqref{eq:family}, every integer $N \ge 1$ yields the palindromic parameters
+\[
+a = b = f = 5N - 1, \qquad c = d = 4N - 1, \qquad e = 3N - 1, \qquad g = 7N - 1,
+\]
+with strict all-orbit positivity $\min_{i,j}(x_i + y_j) = 3N - 1 \ge 2$ and strict derivative headroom $a, b, c, d > e$.
+
+\begin{lemma}[Exact Denominator Bound and $S_3 \times S_3$ Invariance~\cite{Marcovecchio2009}]\label{lem:denom-base}
+Let $M(X, Y) := \max(e, f, g)$ and $d_m := \lcm(1, 2, \dots, m)$.
+\begin{enumerate}
+\item For every tuple $(X, Y)$ with $x_i + y_j \ge 1$, the integral~\eqref{eq:Kdef} evaluates to $K_n(X, Y) = A_n \log 2 + B_n$ with $A_n \in \Z$ and $2^{\max(0, y_2 - y_3)n} d_{M(X, Y) n} B_n \in \Z$. In particular, for~\eqref{eq:family} (where $y_1 < y_2 < y_3$), $A_n \in \Z$ and $d_{M(X_N, Y_N) n} B_n \in \Z$.
+\item The renormalized quantity
+\[
+J_n(X, Y) \;:=\; (-1)^{x_1 n}\, 2^{y_2 n}\, e_n!\, f_n!\, g_n!\, K_n(X, Y)
+\]
+is strictly invariant under all $36$ permutations $(\sigma, \tau) \in S_3(X) \times S_3(Y)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}[Self-contained proof of odd-prime denominator bound in (1)]
+Substituting $u = 2 - t \in [1, 2]$ gives $K_n = \int_1^2 F_1(u)\,du$, where $F_1(u) = (-1)^{e_n} P_1(u)\cdot \frac{1}{e_n!}\frac{d^{e_n}}{du^{e_n}}(P_2(u)/u^{f_n+1})$, with $P_1(u) = (2-u)^{a_n}(u-1)^{b_n} \in \Z[u]$ of degree $e_n + g_n$ and $P_2(u) = (2-u)^{c_n}(u-1)^{d_n} \in \Z[u]$ of degree $e_n + f_n$. Dividing $P_2(u)$ by $u^{f_n+1}$ yields $P_2(u)/u^{f_n+1} = \sum_{r=1}^{f_n+1} \beta_r u^{-r} + Q_0(u)$ with $\deg Q_0 \le e_n - 1$, so $\frac{d^{e_n}}{du^{e_n}} Q_0 \equiv 0$. Hence $F_1(u) \in \Z[u, u^{-1}]$ contains no positive power exceeding $u^{(e_n+g_n) - (e_n+1)} = u^{g_n - 1}$.
+
+Integrating by parts $e_n$ times (all boundary terms vanish since $a_n, b_n, c_n, d_n \ge e_n$ in the base orbit; more generally via the contour integral~\eqref{eq:Kdef}) shows that $F_1(u) - F_2(u) = \frac{d}{du} H(u)$ for $F_2(u) = \frac{P_2(u)}{u^{f_n+1}} \cdot \frac{1}{e_n!}\frac{d^{e_n}}{du^{e_n}} P_1(u) \in \Z[u, u^{-1}]$ and some $H(u) = H_-(u) + H_+(u) \in \Z[u, u^{-1}]$ with $H_- \in u^{-1}\Z[u^{-1}]$, $H_+ \in \Z[u]$. Since $F_2(u)$ contains no power below $u^{-(f_n+1)}$, the Laurent polynomial $G(u) := F_1(u) - H_-'(u) = F_2(u) + H_+'(u) \in \Z[u, u^{-1}]$ is supported exclusively on $\{u^{-(f_n+1)}, \dots, u^{g_n - 1}\}$. Therefore
+\[
+K_n \;=\; \int_1^2 G(u)\,du + H_-(2) - H_-(1) \;\in\; \Z \log 2 + \frac{1}{d_{\max(f_n, g_n)}}\Z\!\left[\frac{1}{2}\right],
+\]
+establishing $v_p(d_{M n} B_n) \ge 0$ for every odd prime $p$. The sharp $2$-adic bound and full $S_3 \times S_3$ invariance follow from~\cite[Lemmas~2.3 and~3.1]{Marcovecchio2009} (and are explicitly verified in exact $\Q$ arithmetic across all $36$ orbits in Pillar~1 of \texttt{certify\_mu\_ln2\_iv.py}).
+\end{proof}
+
+Applying the $36$ orbit identities of Lemma~\ref{lem:denom-base}(2) to the five distinct orbit matching triples of~\eqref{eq:family}, namely
+\begin{align*}
+\mathcal{T}_N \;=\; \bigl\{&(3N-1,5N-1,7N-1),\;(3N-1,6N-1,6N-1),\;(4N-1,4N-1,7N-1),\\
+&(4N-1,5N-1,6N-1),\;(5N-1,5N-1,5N-1)\bigr\},
+\end{align*}
+each prime $p > \sqrt{(7N-1)n}$ divides the common numerator of $d_{(7N-1)n} A_n$ and $d_{(7N-1)n} B_n$ to order at least $S_{\ge 1}(\{n/p\})$ if $p \le n$, and to order at least $S_0(n/p)$ if $p > n$, where for $x \in [0, 1)$,
+\begin{align}
+\Delta_\pi(x) &\;:=\; \lfloor e' x \rfloor + \lfloor f' x \rfloor + \lfloor g' x \rfloor - \bigl(\lfloor (3N-1)x \rfloor + \lfloor (5N-1)x \rfloor + \lfloor (7N-1)x \rfloor\bigr),\nonumber\\
+S_{\ge 1}(x) &\;:=\; \max_{(e',f',g') \in \mathcal{T}_N} \Delta_\pi(x), \label{eq:Sge1}\\
+S_0(x) &\;:=\; \mathbf{1}_{x \ge \frac{1}{7N-1}} + \max_{(e',f',g') \in \mathcal{T}_N} \bigl(\Delta_\pi(x) - \mathbf{1}_{x \ge \frac{1}{\max(e',f',g')}}\bigr).\label{eq:S0}
+\end{align}
+By the Prime Number Theorem as $n \to \infty$ (with $N$ fixed), the reduced denominator $D_n = d_{(7N-1)n} / \Omega_n$ satisfies $\lim_{n\to\infty} \frac{1}{n}\log D_n = \log D(X_N, Y_N)$ with
+\begin{equation}\label{eq:logD-exact}
+\log D(X_N, Y_N) \;=\; (7N - 1) - \Omega_{\ge 1}(N) - \Omega_0(N),
+\end{equation}
+where $\Omega_{\ge 1}(N) := \int_0^1 S_{\ge 1}(x)\,d\psi(1 + x)$ and $\Omega_0(N) := \int_0^1 S_0(x)\,\frac{dx}{x^2}$, and $\psi = \Gamma'/\Gamma$ is the digamma function. (At $p = 2$, $y_1 < y_2 < y_3$ implies $\max_\pi ((y'_2 - y_2) + \min(0, y'_3 - y'_2)) = \operatorname{median}(Y_N) - y_2 = 0$, so there is zero $2$-adic loss.)
+
+\section{Cell Containment, Exact Proof of \texorpdfstring{$C_{\log} = +1/84$}{C\_log = +1/84}, and \texorpdfstring{$O(1)$}{O(1)} Digamma Evaluation}
+
+The structure of~\eqref{eq:family} enjoys a remarkable arithmetic decoupling across the $N$ subintervals $[m/N, (m+1)/N)$ ($m = 0, 1, \dots, N-1$).
+
+\begin{lemma}[Universal Cell Containment and $S_0 = S_{\ge 1}$ Reduction]\label{lem:cell}
+Let $N \ge 2$ be any integer.
+\begin{enumerate}
+\item For every cell index $m \in \{1, \dots, N-1\}$, every $k \in \{3, 4, 5, 6, 7\}$, and every $j \in \{0, \dots, k-1\}$, the rational breakpoint $x_{k,j}(m) := \frac{km + j}{kN - 1}$ of $\lfloor (kN-1)x \rfloor$ satisfies
+\begin{equation}\label{eq:cell-contain}
+\frac{m}{N} \;<\; \frac{km + j}{kN - 1} \;\le\; \frac{m + 1}{N}.
+\end{equation}
+Consequently, every cell $[m/N, (m+1)/N)$ ($1 \le m \le N-1$) contains exactly the same $25$ indexed breakpoints $\{x_{k,j}(m)\}$ with no breakpoint ever crossing a cell boundary.
+\item For every $x \in [1/N, 1)$, every orbit maximum $M' \in \{5N-1, 6N-1, 7N-1\}$ satisfies $1/M' < 1/N \le x$, so all indicator terms in~\eqref{eq:S0} equal $1$ and $S_0(x) = S_{\ge 1}(x)$ identically on $[1/N, 1)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Cross-multiplying~\eqref{eq:cell-contain} by $N(kN-1) > 0$ gives $m(kN-1) = Nkm - m < Nkm + Nj$ (since $m \ge 1$ and $j \ge 0$) and $N(km + j) = Nkm + Nj \le Nkm + N(k-1) = (m+1)(kN-1) + (m + 1 - N) \le (m+1)(kN-1)$ (since $j \le k - 1$ and $m \le N - 1$). For (2), $5N - 1 > N$ holds for all $N \ge 2$. Both statements are also machine-checked in \texttt{MuLn2Record.lean}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:clog}]
+For $m \in \{1, \dots, N-1\}$ and $x = (m+u)/N \in [m/N, (m+1)/N)$ ($u \in [0, 1)$), we have
+\[
+\lfloor (kN-1)x \rfloor \;=\; km + \left\lfloor ku - \frac{m+u}{N} \right\rfloor.
+\]
+Since $\sum_{r=1}^3 k_r(\pi) = 15$ for all five triples in $\mathcal{T}_N$, the $km$ terms cancel identically in $\Delta_\pi((m+u)/N)$. For $m \ll N$ (with $t := m/N \to 0^+$), each jump of $\lfloor ku - t \rfloor$ around a Farey breakpoint $u_0 \in [0, 1)$ of $\{3,4,5,6,7\}$ shifts right with velocity $+1/k$, i.e., to $u = u_0 + t/k + O(1/N)$. Writing $S_{\ge 1}^{(0)}(u)$ for the unperturbed Marcovecchio step function at $N = 1$, the change in the cell integral $\int_0^1 (S_{\ge 1}((m+u)/N) - S_{\ge 1}^{(0)}(u))\,du$ equals $C_{\log}\cdot (m/N) + O((m/N)^2)$, where $C_{\log} = \sum_{u_0} \Delta C_{\log}(u_0)$ sums the local velocity-splitting areas over all $18$ Farey breakpoints $u_0 \in \{r/k : k \in \{3,4,5,6,7\},\, 0 \le r < k\}$ on $\R/\Z$.
+
+A direct evaluation at all $18$ breakpoints shows that $11$ contribute $0$ and exactly $7$ contribute non-zero rational areas, listed in Table~\ref{tab:clog}.
+
+\begin{table}[ht]
+\centering
+\caption{Exact rational per-breakpoint contributions to $C_{\log}((0,1,2;3,4,5);\,(0,0,-1,-1,-1))$ on $\R/\Z$. Every other Farey breakpoint of $\{3,4,5,6,7\}$ contributes $0$.}
+\label{tab:clog}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+Breakpoint $u_0$ & Hitting $k \in \{3,4,5,6,7\}$ & $S_{\ge 1}^{(0)}(u_0^-)$ & $S_{\ge 1}^{(0)}(u_0^+)$ & $\Delta C_{\log}(u_0)$ & $420\,\Delta C_{\log}(u_0)$ \\
+\midrule
+$0$   & $\{3, 4, 5, 6, 7\}$ & $0$ & $0$ & $+1/6$ & $+70$ \\
+$1/6$ & $\{6\}$             & $0$ & $1$ & $-1/6$ & $-70$ \\
+$3/7$ & $\{7\}$             & $1$ & $0$ & $+1/7$ & $+60$ \\
+$1/2$ & $\{4, 6\}$          & $0$ & $1$ & $-1/6$ & $-70$ \\
+$5/7$ & $\{7\}$             & $1$ & $0$ & $+1/7$ & $+60$ \\
+$3/4$ & $\{4\}$             & $0$ & $1$ & $-1/4$ & $-105$ \\
+$6/7$ & $\{7\}$             & $1$ & $0$ & $+1/7$ & $+60$ \\
+\midrule
+\textbf{Total} & \textbf{All $18$ Farey points} & & & $\mathbf{+1/84}$ & $\mathbf{+5}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Indeed, at $u_0 = 0$ (where $S_{\ge 1}^{(0)}(0^-) = S_{\ge 1}^{(0)}(0^+) = 0$), the shifted jumps at $w = t/7 < t/6 < t/5 < t/4 < t/3$ open a new $S_{\ge 1} = 1$ window on $(t/6, t/3)$ (achieved by $(3,6,6)$ on $(t/6, t/5)$ and $(5,5,5)$ on $(t/5, t/3)$), contributing $+(\frac{1}{3} - \frac{1}{6}) = +\frac{1}{6}$. At $u_0 = 1/2$, $k = 6$ jumps at $t/6$ before $k = 4$ at $t/4$, moving the upward step $0 \to 1$ right by $t/6$ and contributing $-1/6$. The five single-frequency jumps at $1/6, 3/7, 5/7, 3/4, 6/7$ contribute $(S_{\ge 1}^{(0)}(u_0^-) - S_{\ge 1}^{(0)}(u_0^+))/k$. Summing Table~\ref{tab:clog} gives
+\[
+C_{\log} \;=\; \frac{1}{6} - \frac{1}{6} + \frac{1}{7} - \frac{1}{6} + \frac{1}{7} - \frac{1}{4} + \frac{1}{7} \;=\; \frac{3}{7} - \frac{5}{12} \;=\; +\frac{1}{84} \;>\; 0.
+\]
+Now by Lemma~\ref{lem:cell}(2), for $m \ge 1$ we have $S_0((m+u)/N) = S_{\ge 1}((m+u)/N)$. Summing the $x^{-2}\,dx$ integral over cells $m = 1, \dots, N-1$ gives
+\[
+\frac{\Omega_0(N)}{N} \;=\; \frac{1}{N}\int_{0}^{1/N} \frac{S_0(x)}{x^2}\,dx + \sum_{m=1}^{N-1} \frac{1}{m^2}\left(\int_0^1 S_{\ge 1}^{(0)}(u)\,du + C_{\log}\frac{m}{N} + O\!\left(\frac{m^2}{N^2}\right)\right) + O\!\left(\frac{1}{N}\right).
+\]
+Here $\sum_{m=1}^{N-1} \frac{1}{m^2}\int_0^1 S_{\ge 1}^{(0)}(u)\,du$ combines with the cell-$0$ term and the $O(1)$ remainder of $\Omega_{\ge 1}(N)/N$ to reproduce $\Omega_{\ge 1}(1) + \Omega_0(1) + O(1/N)$, while the middle term contributes
+\[
+\frac{C_{\log}}{N}\sum_{m=1}^{N-1} \frac{1}{m} \;=\; \frac{1}{84}\,\frac{\log N}{N} + O\!\left(\frac{1}{N}\right).
+\]
+Meanwhile $\Omega_{\ge 1}(N)/N = \Omega_{\ge 1}(1) + O(1/N)$ (since $d\psi(1+x)/dx = \psi'(1+x)$ is bounded on $[0,1]$), yielding~\eqref{eq:logD-asymp}. Since $M_{\mathrm{in}}(X_N, Y_N)/N = M_{\mathrm{in}}(X_0, Y_0) + O(1/N)$ and $M_{\mathrm{out}}(X_N, Y_N)/N = M_{\mathrm{out}}(X_0, Y_0) + O(1/N)$ are smooth in $1/N$, first-order differentiation of $\mu = 1 + (M_{\mathrm{out}} + \log D)/(M_{\mathrm{in}} - \log D)$ with respect to $\log D$ gives~\eqref{eq:mu-asymp} with $w_D = \partial\mu/\partial(\log D) = (M_{\mathrm{in}} + M_{\mathrm{out}})/(M_{\mathrm{in}} - \log D)^2 > 0$.
+\end{proof}
+
+\subsection{Exact \texorpdfstring{$O(1)$}{O(1)} Crossing-Block Reduction for Arbitrary \texorpdfstring{$N$}{N}}
+To evaluate $\log D(X_N, Y_N)$ rigorously at $N \approx 2.58\times 10^7$ without iterating over $N$ cells, observe that two breakpoints $x_{k_1, j_1}(m)$ and $x_{k_2, j_2}(m)$ cross only when the affine linear function
+\begin{align*}
+L_{(k_1,j_1),(k_2,j_2)}(m)
+&\;:=\; (k_1 m + j_1)(k_2 N - 1) - (k_2 m + j_2)(k_1 N - 1)\\
+&\;=\; (k_2 - k_1)m - (j_2 k_1 - j_1 k_2)N - (j_1 - j_2)
+\end{align*}
+changes sign. This partitions $\{1, \dots, N-1\}$ into at most $23$ contiguous integer blocks $[m_a, m_b - 1]$ on which the strict ordering of all $25$ breakpoints (and cell edges) is \emph{provably constant}—certified directly by checking exact rational strict inequalities at the two endpoints $m = m_a$ and $m = m_b - 1$ (by affine linearity of $L$, identical strict order at both endpoints implies identical strict order at every $m \in [m_a, m_b - 1]$).
+
+On each certified block $[m_a, m_b - 1]$, $S_0 = S_{\ge 1}$ takes a fixed integer value on each ordered sub-interval, so summing by parts over $m$ reduces $\Omega_0$ and $\Omega_{\ge 1}$ to finite linear combinations of two primitive block sums:
+\begin{enumerate}
+\item \textbf{Exact closed form for $\Omega_0$ (zero approximation):}
+\[
+\sum_{m = m_a}^{m_b - 1} \frac{1}{x_{k,j}(m)} \;=\; \frac{kN - 1}{k}\sum_{m = m_a}^{m_b - 1} \frac{1}{m + j/k} \;=\; \frac{kN - 1}{k}\left(\psi\!\left(m_b + \frac{j}{k}\right) - \psi\!\left(m_a + \frac{j}{k}\right)\right).
+\]
+\item \textbf{Certified Euler--Maclaurin sum for $\Omega_{\ge 1}$:} With $c = k/(kN-1)$, $d = j/(kN-1)$, and $g(t) := \psi(1 + ct + d)$, every even derivative $g^{(2r)}(t) = c^{2r}\psi^{(2r)}(1+ct+d)$ is strictly negative on $[m_a, m_b]$. Using $|\tilde{B}_{2R}(t)| \le |B_{2R}|$ everywhere on $\R$, the Euler--Maclaurin remainder $R_R$ of order $2R$ satisfies the elementary rigorous bound
+\[
+|R_R| \;=\; \left|\int_{m_a}^{m_b} \frac{\tilde{B}_{2R}(t)}{(2R)!}\,g^{(2R)}(t)\,dt\right| \;\le\; \frac{|B_{2R}|}{(2R)!}\,c^{2R-1}\Bigl(\psi^{(2R-1)}(1 + c m_a + d) - \psi^{(2R-1)}(1 + c m_b + d)\Bigr).
+\]
+At $N \approx 2.58\times 10^7$ and $R = 6$, we have $c^{11} \approx 3\times 10^{-82}$, so the rigorous remainder width is below $10^{-60}$.
+\end{enumerate}
+
+\section{Saddle-Point Certification, Prime Audits, and Formal Verification}
+
+For fixed $N$, the saddle-point asymptotics of~\eqref{eq:Kdef} as $n \to \infty$ are governed by the critical points of
+\[
+\Phi(t, s) \;=\; a\log t + b\log(1-t) + c\log s + d\log(1-s) - e\log(s-t) - f\log(2-s).
+\]
+Because the normalized parameter vector $(a,b,c,d,e,f)/N = (5,5,4,4,3,5) - N^{-1}(1,1,1,1,1,1)$ lies within $3.9\times 10^{-8}$ of Marcovecchio's tuple $(5,5,4,4,3,5)$, the saddle topology and contour deformations of~\cite[Section~4]{Marcovecchio2009} persist identically: an inner complex-conjugate saddle pair $(t_{\mathrm{in}}, s_{\mathrm{in}})$ with $\RePart t_{\mathrm{in}}, \RePart s_{\mathrm{in}} \in (0,1)$, $\ImPart t_{\mathrm{in}} < 0 < \ImPart s_{\mathrm{in}}$ governs $\limsup_{n\to\infty} |K_n|^{1/n} = e^{-M_{\mathrm{in}}}$ (with $M_{\mathrm{in}} = -\RePart\Phi(t_{\mathrm{in}}, s_{\mathrm{in}})$), while an outer real saddle $(t_{\mathrm{out}}, s_{\mathrm{out}})$ with $t_{\mathrm{out}} > s_{\mathrm{out}} > 2$ governs $\limsup_{n\to\infty} |A_n|^{1/n} \le e^{M_{\mathrm{out}}}$ (with $M_{\mathrm{out}} = \RePart\Phi(t_{\mathrm{out}}, s_{\mathrm{out}})$). By the standard Rhin--Viola--Marcovecchio irrationality criterion, provided $\alpha := M_{\mathrm{in}} - \log D > 0$, the complex Hessian at $(t_{\mathrm{in}}, s_{\mathrm{in}})$ is nonsingular, and the oscillation phase $\theta := \ImPart\Phi(t_{\mathrm{in}}, s_{\mathrm{in}})$ satisfies $\sin\theta \ne 0$, one obtains
+\[
+\mu(\log 2) \;\le\; 1 + \frac{M_{\mathrm{out}} + \log D}{M_{\mathrm{in}} - \log D}.
+\]
+
+All analytic and arithmetic claims of Theorem~\ref{thm:main} are independently certified by two machine-checked artifacts in our repository:
+
+\begin{enumerate}
+\item \textbf{65-Digit Outward-Rounded Interval Certificate (\texttt{certify\_mu\_ln2\_iv.py}):} Executed at \texttt{iv.dps = 65} in \texttt{mpmath.iv} (total runtime $17.7\,\mathrm{s}$, exit code~$0$), verifying five pillars:
+\begin{itemize}
+\item \emph{Pillar 1 (Exact $\Q$ Arithmetic \& Prime Audit):} Verifies exact $36/36$ $S_3 \times S_3$ invariance of $J_1(X_2, Y_2)$ in \texttt{fractions.Fraction}, confirms $A_n \in \Z$, $d_{(7N-1)n} B_n \in \Z$, and $140$-digit non-vanishing $|K_n| > 0$, and audits every prime $p \ge \sqrt{(7N-1)n}$ across $11$ pairs $(N, n)$ ($N \in \{1,2,3,4\}$, $n \in \{1,2,3,4\}$): $126$ prime checks, \textbf{$\mathrm{FP} = 0$} (zero false positives).
+\item \emph{Pillar 2 (Special-Function Enclosures):} Outward-rounded shift-plus-Binet/Stirling alternating-remainder enclosures for $\psi$, $\log\Gamma$, and odd-order $\psi^{(2r-1)}$, plus the rigorous Euler--Maclaurin block sum, self-tested against direct summation to $< 10^{-50}$.
+\item \emph{Pillar 3 (Crossing-Block $\log D$ Certification):} Cross-checks the $O(1)$ affine-certified crossing-block enclosure against brute-force interval evaluation at $N = 2, 5, 10$ (exact overlap, widths $\le 1.5\times 10^{-61}$), then certifies all $23$ affine crossing blocks at $N = 25{,}754{,}303$ and $N = 25{,}800{,}000$.
+\item \emph{Pillar 4 (4D Complex \& 2D Real Krawczyk Certification):} Proves existence, uniqueness, and nonsingular Hessian ($|\det H_{\mathrm{in}}| > 7.19\times 10^{17}$, $|\det H_{\mathrm{out}}| > 1.10\times 10^{16}$) of both saddles inside interval boxes of radius $10^{-45}$.
+\item \emph{Pillar 5 (Strict Separation \& Non-Vanishing Phase):} Certifies the strict positivity $|\sin\theta| > 0.932966$ (enclosed in $[0.932966355514,\, 0.932966355515]$) at $N = 25{,}754{,}303$, together with the strict interval separation in Table~\ref{tab:cert}.
+\end{itemize}
+
+\item \textbf{Standalone Pure-\texttt{Init} Lean~4.16.0 Proof (\texttt{MuLn2Record.lean}):} Compiles cleanly under \texttt{lean.exe} with zero external dependencies, zero \texttt{sorry}, and zero custom axioms, formally proving for all $N \ge 1$ the parameter identities, strict $36$-orbit positivity and matching-sum invariance, $2$-adic balance, Lemma~\ref{lem:cell} (universal cell containment and $S_0 = S_{\ge 1}$ reduction for all $N \ge 2$), the exact $18$-breakpoint computation $420\,C_{\log} = 5$ (Table~\ref{tab:clog}), and the concrete parameter instantiations at $N = 25{,}754{,}303$ and $N = 25{,}800{,}000$.
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\caption{Certified outward-rounded \texttt{mpmath.iv} enclosures (\texttt{iv.dps = 65}) comparing Marcovecchio's 2009 baseline with Theorem~\ref{thm:main}. All quoted digits are rigorously verified on both endpoints (interval width $\le 7.84\times 10^{-61}$).}
+\label{tab:cert}
+\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Quantity & Marcovecchio (2009) & Theorem~\ref{thm:main} (Opt.) & Theorem~\ref{thm:main} (Clean) \\
+         & $N = 1$ & $N = 25{,}754{,}303$ & $N = 25{,}800{,}000$ \\
+\midrule
+$M_{\mathrm{in}}/N$  & $10.3100291278839545\ldots$ & $10.3100290511673528\ldots$ & $10.3100290513032333\ldots$ \\
+$M_{\mathrm{out}}/N$ & $19.3771109566806495\ldots$ & $19.3771107928778086\ldots$ & $19.3771107931679364\ldots$ \\
+$\log D / N$         & $2.0048976641823438\ldots$  & $2.0048976542900619\ldots$  & $2.0048976543067652\ldots$ \\
+$\alpha / N$         & $8.3051314637016106\ldots$  & $8.3051313968772908\ldots$  & $8.3051313969964681\ldots$ \\
+$\mu(\log 2)$        & $3.57455390252582436\ldots$ & $\mathbf{3.57455390232687392\ldots}$ & $\mathbf{3.57455390232687423\ldots}$ \\
+$\Delta\mu$ vs.\ 2009 & $0$ & $\mathbf{-1.989504352\times 10^{-10}}$ & $\mathbf{-1.989501241\times 10^{-10}}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The Logarithmic Lock Dichotomy Across Classical Integrals}
+
+The analytical oracle $C_{\log}(P_0; v)$ developed for Theorem~\ref{thm:clog} applies universally to any Rhin--Viola-type integral family and reveals a sharp structural dichotomy among classical record-holding parameter tuples:
+\begin{itemize}
+\item \textbf{Logarithmically Unstable ($\max_{v \in S^4 \cap P_0^\perp} C_{\log}(P_0; v) > 0$):}
+  \begin{itemize}
+  \item \emph{Marcovecchio (2009) $\mu(\log 2)$} at $X=(0,1,2)$, $Y=(3,4,5)$: unique positive ray $v = (0,0,-1,-1,-1)$ with $C_{\log} = +1/84 > 0$, broken here at $N = 25{,}754{,}303$ (Theorem~\ref{thm:main}).
+  \item \emph{Androsenko (2015) $\mu(\pi/\sqrt{3})$} at $(0,2,0;3,4,6)$: wide positive cone ($\max C_{\log} = +0.47299 > 0$, $477/3{,}124$ directions in $\{-2,\dots,2\}^5$), previously broken by the author down to $4.2172035134$ at $X=(0,32,-1)$, $Y=(50,66,98)$.
+  \end{itemize}
+\item \textbf{Logarithmically Locked ($\max_{v \in S^4 \cap P_0^\perp} C_{\log}(P_0; v) < 0$):}
+  \begin{itemize}
+  \item \emph{Our $S_2\times S_3$ $\mu(\pi/\sqrt{3})$ record} at $(0,32,-1;50,66,98)$: $\max C_{\log} = -0.001459 < 0$ across all $3{,}124$ grid and $30{,}000$ spherical directions (no finite-$N$ logarithmic perturbation can improve it).
+  \item \emph{Rhin--Viola (1996) $\mu(\zeta(2))$} at $2X = (9,11,13,15,17)$: $\max C_{\log} = -0.071713 < 0$, explaining structurally why beating $\mu(\zeta(2)) \le 5.441243$ required jumping to Zudilin's two-tale Whipple/$W(D_5)$ intersection~\cite{Zudilin2014}, whereas Rhin--Viola's $\zeta(3)$ tuple was susceptible to finite-$N$ shifts~\cite{NiedbalaGiraudin2026z3}.
+  \end{itemize}
+\end{itemize}
+
+\subsection*{Acknowledgments and AI-Assistance Statement}
+The author thanks the developers of \texttt{mpmath} and Lean~4. Computational exploration of the $(\log N)/N$ perturbation oracle, drafting of the interval-certification and Lean~4 scripts, and manuscript preparation were carried out with the assistance of AI research tools; every mathematical theorem, analytical identity, outward-rounded $65$-digit interval bound, exact prime audit, and Lean~4 formal proof has been independently executed and machine-verified end-to-end.
+
+\begin{thebibliography}{9}
+
+\bibitem{Marcovecchio2009}
+R.~Marcovecchio, \emph{The Rhin--Viola method for $\log 2$}, Acta Arith.\ \textbf{139} (2009), no.~2, 147--184.
+
+\bibitem{NiedbalaGiraudin2026z3}
+D.~Niedbala~Giraudin, \emph{An improved irrationality measure for $\zeta(3)$}, preprint (2026), \texttt{arXiv:2609.26980}.
+
+\bibitem{RhinViola1996}
+G.~Rhin and C.~Viola, \emph{On a permutation group related to $\zeta(2)$}, Acta Arith.\ \textbf{77} (1996), no.~1, 23--56.
+
+\bibitem{RhinViola2001}
+G.~Rhin and C.~Viola, \emph{The group structure for $\zeta(3)$}, Acta Arith.\ \textbf{97} (2001), no.~3, 269--293.
+
+\bibitem{Zudilin2014}
+W.~Zudilin, \emph{Two hypergeometric tales and a new irrationality measure of $\zeta(2)$}, Ann.\ Math.\ Qu\'ebec \textbf{38} (2014), no.~1, 101--117.
+
+\end{thebibliography}
+
+\end{document}

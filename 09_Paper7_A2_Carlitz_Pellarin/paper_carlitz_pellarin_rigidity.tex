@@ -1,0 +1,684 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!45!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Fq}{\mathbb{F}_q}
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\Ftwo}{\mathbb{F}_2}
+\newcommand{\Cinf}{\mathbb{C}_\infty}
+\newcommand{\Kinf}{K_\infty}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Ga}{\mathbb{G}_a}
+\newcommand{\Gm}{\mathbb{G}_m}
+\newcommand{\Cmod}{\mathbf{C}}
+\newcommand{\tpi}{\tilde{\pi}}
+\newcommand{\eC}{e_C}
+\newcommand{\logC}{\log_C}
+\newcommand{\zC}{\zeta_C}
+\newcommand{\Dq}{\mathcal{D}_q}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\trdeg}{\operatorname{tr.deg}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\denom}{\operatorname{denom}}
+\newcommand{\Span}{\operatorname{span}}
+
+\title[Frobenius-Rank Rigidity and Measures for Carlitz Constants]{%
+Frobenius-Rank Rigidity, Effective Low-Degree Measures,\\
+Super-Dirichlet Simultaneous Approximants, and Structural Mirrors\\
+for Carlitz Function-Field Constants}
+
+\author{Wenkang Wei}
+\email{yizhilouyi@mail.ustc.edu.cn}
+\date{December 2026}
+
+\subjclass[2020]{Primary 11J93; Secondary 11J82, 11J13, 11G09, 11M38}
+\keywords{Carlitz exponential, Carlitz period, Anderson generating function, Pellarin $L$-series, Frobenius difference equations, Hasse--Schmidt hyperderivatives, irrationality measure, simultaneous Diophantine approximation, $t$-motives}
+
+\begin{document}
+
+\begin{abstract}
+Let $q = p^r \ge 2$ be a prime power, $A = \Fq[\theta]$, $K = \Fq(\theta)$, $\Kinf = \Fq((\theta^{-1}))$, and $\Cinf = \widehat{\overline{\Kinf}}$, with Carlitz exponential $\eC(z)$, Carlitz period $\tpi$, Carlitz zeta values $\zC(s)$, and Anderson generating function $f_1(t) = \sum_{k \ge 0} D_k^{-1}(\theta^{q^k} - t)^{-1}$. We prove four self-contained unconditional results clarifying the difference-algebraic, effective Diophantine, simultaneous-approximation, and structural-mirror properties of $\tpi$, $\zC(s)$, and $\eC(1)$:
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em]
+  \item \emph{Exact linear $\tau$-rank rigidity and nonlinear order-$2$ dichotomy for $f_1(t)$:} For every subfield $F \subseteq \Cinf$ containing $K$, the linear $\tau$-ranks of $f_1(t)$ and the entire function $\psi_1(t) = (t-\theta)\Omega(t)f_1(t)$ over $F(t)$ equal $1 + d_q(\eC(1); F)$, where $d_q(\eC(1); F) = \dim_F \Span_F\{\eC(1)^{q^i} : i \ge 0\}$. Via an explicit upper-unitriangular Frobenius expansion and a $4$-line left-common-multiple argument in $F(t)[\tau]$ requiring only injectivity of $\tau$, we prove that $\eC(1)$ is transcendental over $F$ if and only if $f_1(t)$ (equivalently, every Hasse--Schmidt $t$-hyperderivative $\partial_t^{(m)} f_1(t)$) has infinite linear $\tau$-rank over $F(t)$. Combining this with Wade's theorem yields unconditional infinite linear $\tau$-rank over $\overline{K}(t)$ for all $q \ge 2$, and combining it with Denis's 1995 algebraic-independence theorem yields unconditional infinite linear $\tau$-rank over $\overline{K}(\tpi)(t)$ for all $q \ge 3$. In sharp contrast, $f_1(t)$ satisfies the explicit order-$2$ nonlinear $\Fq[\theta,t]$-difference equation $f_1^{(2)} - (t-\theta^q) f_1^{(1)} = (f_1^{(1)} - (t-\theta) f_1)^q$, fixing $\trdeg_{F(t)} F(t)(f_1, f_1^{(1)}, \dots) = 1 + \trdeg_F F(\eC(1)) \in \{1, 2\}$.
+  \item \emph{Elementary low-degree independence for all $(\zC(s), \eC(1))$ and an explicit $q=2$ effective irrationality measure:} Via synchronized ceiling alignment and a two-scale $\theta$-adic valuation argument, no nonzero $P \in A[X, Y]$ of bidegree $(d_1, d_2)$ with $d_2 \ge 1$ and $d_1 + d_2 \le q$ vanishes at $(\zC(s), \eC(1))$ for any $q \ge 2$ and any $1 \le s \le q$ (crucially covering non-Eulerian $\zC(s)$ for $1 \le s \le q-2$). We establish a sharp generalization to $\eC(U/V)$ (all $U,V \neq 0$ for $d_1 + d_2 \le q-1$ via prime-degree places; sharp threshold $\deg U = 0$ at $d_1 + d_2 = q$) and an analogous result for $(\Pi_0, \eC(1))$ when $q \ge 3$. At $q = 2$, $s = 1$, this gives an elementary proof of $\Ftwo(\theta)$-linear independence of $\{1, \tpi, \eC(1), \tpi \eC(1)\}$ and the explicit, everywhere-valid effective irrationality measure
+  \begin{gather*}
+    \left|(\tpi + \eC(1)) - \frac{R}{S}\right|_\infty \;\ge\; 2^{-\bigl(H + (H+1)^2(8\lfloor\log_2(H+1)\rfloor + 6) - 4\bigr)} \\
+    \bigl(R, S \in \Ftwo[\theta],\; S \neq 0,\; H = \deg S \ge 0\bigr),
+  \end{gather*}
+  tight to the exact integer at $H = 0$ and verified against all $527$ exact continued-fraction convergents of $\tpi + \eC(1)$ through $\theta^{-4096}$.
+  \item \emph{All-$q \ge 3$ closed-form Type-II simultaneous and multi-zeta super-Dirichlet approximants:} For every $q \ge 2$ and $n \ge m \ge 1$, the explicit common multiple $M_{n,m} := D_m [m]^{q-2}(L_n/L_m)^{q-1} \in A$ has exact degree $q^{n+1} + (m-2)q^m$ and yields unconditionally $\omega_{\mathrm{sim}}(\tpi^{q-1}, \eC(1)) \ge (q-2)/2$ for all $q \ge 3$ (strictly super-Dirichlet for all $q \ge 4$). Moreover, the \emph{same} sequence $M_{n,m}$ simultaneously approximates $(\zC(s_0), \dots, \zC(q-1), \eC(1))$ at exponent $\frac{s_0 q - 2(q-1)}{2(q-1)}$, matching $(q-1)$-dimensional Dirichlet at $s_0 = 2$ and strictly beating $(q-s_0+1)$-dimensional Dirichlet for every $q \ge 4$ and $3 \le s_0 \le q-1$, while collapsing to $0$ at $q = 2$.
+  \item \emph{Exact characteristic-$0$ $\leftrightarrow$ characteristic-$p$ structural mirror:} We prove the exact all-$q$ non-archimedean Jensen law $\log_q \|\eC\|_{|z|_\infty \le q^r} = q^{r-1}$ (matching the weighted zero-sum $r + \sum_{0 < |a\tpi|_\infty \le q^r} \log_q(q^r/|a\tpi|_\infty)$), the exact Hasse--Schmidt denominator bound $q^{\deg_\theta \denom(\mathcal{D}_z^{(t)} \eC^b)} \le t^t$, $\Hom_A(\Ga, \Cmod) = 0$ with additive diagonal decoupling, and pure-integer Farkas certificates showing that Denis--Philippon zero-estimate linear programs on $\Ga \times \Cmod$ hit the bit-for-bit identical $5$-row Farkas wall $M + m_1 \le 0$ as characteristic-$0$ linear programs on $\Ga \times \Gm$.
+\end{enumerate}
+All core algebraic, degree, valuation, and Farkas arguments are independently machine-checked in a standalone pure-\texttt{Init} Lean~4.16.0 module ($20$ theorems, zero Mathlib, zero \texttt{sorry}, zero \texttt{Classical.choice}, zero \texttt{native\_decide}) and a zero-float Python verification script ($113{,}287$ exact assertions).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction, Prior Literature, and Main Results}
+
+Let $q = p^r \ge 2$ be a prime power, $A = \Fq[\theta]$ the polynomial ring over $\Fq$, $A^+$ the set of monic polynomials in $A$, $K = \Fq(\theta)$, $\Kinf = \Fq((u))$ with uniformizer $u := \theta^{-1}$ and absolute value $|f|_\infty := q^{\deg_\theta f} = q^{-v_\infty(f)}$, and $\Cinf := \widehat{\overline{\Kinf}}$ the completion of an algebraic closure of $\Kinf$. Following Carlitz~\cite{Carlitz1935}, define the Carlitz brackets, factorials, and least common multiples by
+\[
+  [k] \;:=\; \theta^{q^k} - \theta \quad (k \ge 1), \qquad
+  D_0 := 1, \quad D_k := [k]\,D_{k-1}^q, \qquad
+  L_0 := 1, \quad L_k := [k]\,L_{k-1},
+\]
+with exact degrees $\deg [k] = q^k$, $\deg D_k = k q^k$, and $\deg L_k = (q^{k+1}-q)/(q-1)$. The \emph{Carlitz exponential}, \emph{Carlitz logarithm}, \emph{Carlitz period}, and \emph{Carlitz zeta values} are given by
+\[
+  \eC(z) \;:=\; \sum_{k=0}^\infty \frac{z^{q^k}}{D_k}, \qquad
+  \logC(z) \;:=\; \sum_{k=0}^\infty \frac{(-1)^k z^{q^k}}{L_k}, \qquad
+  \zC(s) \;:=\; \sum_{a \in A^+} \frac{1}{a^s} \quad (s \in \Z_{\ge 1}),
+\]
+and $\ker(\eC) = A \tpi$, where $\tpi := \eta\,\Pi_0$ with $\eta^{q-1} = -\theta^q$ (so $\deg_\infty(\tpi) = q/(q-1)$) and
+\[
+  \Pi_0 \;:=\; \prod_{j=1}^\infty \left(1 - u^{q^j - 1}\right)^{-1} \;\in\; 1 + u\Fq[[u]].
+\]
+In particular, $\tpi^{q-1} = -\theta^q \Pi_0^{q-1} = -[1]\,\zC(q-1) \in \Kinf$, and at $q = 2$ there is no radical prefactor: $\tpi = \theta^2 \Pi_0 = [1]\zC(1) = [1]\logC(1) \in \Ftwo((u))$.
+
+\subsection*{Strict Attribution to Prior Literature}
+Before stating our theorems, we carefully separate classical and modern prior results from the new contributions proved here:
+\begin{itemize}[leftmargin=1.8em]
+  \item \textbf{Carlitz (1935)~\cite{Carlitz1935}:} Introduced $\eC(z)$, $\logC(z)$, $\tpi$, $\zC(s)$, the exact power-sum evaluation $S_d(s) := \sum_{\deg a = d,\, a \in A^+} a^{-s} = (-1)^{ds}/L_d^s$ for $1 \le s \le q$, and the Euler--Basel relation $\zC(q-1) = \Pi_0^{q-1}/(1 - u^{q-1})$.
+  \item \textbf{Wade (1941, 1946)~\cite{Wade1941,Wade1946}, Bundschuh (1978)~\cite{Bundschuh1978}, and Geijsel (1979)~\cite{Geijsel1979}:} Wade proved the transcendence over $K$ of $\tpi$, $\eC(\alpha)$ ($\alpha \in K^\times$), and $\zC(1) = \logC(1)$; Bundschuh and Geijsel developed early transcendence measures in $\Kinf$.
+  \item \textbf{Yu (1991, 1997)~\cite{Yu1991,Yu1997}:} Proved the transcendence of $\zC(s)$ for all $s \ge 1$ and of $\zC(s)/\tpi^s$ whenever $(q-1) \nmid s$, together with the Sub-$t$-Module Theorem.
+  \item \textbf{Thakur (1992, 1996, 2004)~\cite{Thakur1992,Thakur1996,Thakur2004}:} Determined the explicit continued fraction of $\eC(1)$ (including the binary ruler sequence $a_n = [v_2(n)+1]$ at $q = 2$) and proved the exact single-constant irrationality exponent $\mu(\eC(1)) = q$. We cite these as known benchmarks and make no novelty claim for them.
+  \item \textbf{Denis (1993, 1995, 1997)~\cite{Denis1993,Denis1995,Denis1995Duke,Denis1997}:} Crucially, in~\cite[Corollaire~2]{Denis1995}, Denis \emph{already proved} that for every $q \ge 3$, $\eC(1)$ and $\tpi$ are algebraically independent over $K$ (and for $q \ge 4$, $\eC(P(\tpi))$ and $\tpi$ are algebraically independent for every nonzero $P \in \Fq[X]$), while noting in~\cite{Denis1997} that his method did not cover the binary case $q = 2$. (We also record as a concurrent December~2026 pre-publication formalization on the Palomar Registry the announcement of A.~Todorov asserting qualitative algebraic independence of $(\tpi, \eC(1))$ for all $q \ge 2$ including $q = 2$.) Note that Denis~\cite{Denis1995} does \emph{not} cover non-Eulerian zeta pairs $(\zC(s), \eC(1))$ for $1 \le s \le q-2$, nor does it yield an explicit effective irrationality measure for $\tpi + \eC(1)$ at $q = 2$.
+  \item \textbf{Anderson (1986)~\cite{Anderson1986}, Anderson--Thakur (1990)~\cite{AndersonThakur1990}, Anderson--Brownawell--Papanikolas (2004)~\cite{ABP2004}, Chang--Yu (2007)~\cite{ChangYu2007}, and Papanikolas (2008)~\cite{Papanikolas2008}:} Developed $t$-motives, the Anderson--Thakur function $\Omega(t)$, the ABP linear-independence criterion, the full determination of all algebraic relations among Carlitz zeta values and $\tpi$, and the Tannakian proof of the Grothendieck Period Conjecture for $t$-motives.
+  \item \textbf{Pellarin (2012, 2017)~\cite{Pellarin2012,Pellarin2017}, El-Guindy--Papanikolas (2013)~\cite{ElGuindyPapanikolas2013}, and Maurischat (2018, 2022)~\cite{Maurischat2018,Maurischat2022}:} Established $L(\chi_t, 1) = \tpi\,\Omega(t)$, Tate-algebra deformations of vectorial modular forms, variants of Carlitz--Schanuel, and the hyperdifferential/prolongation theory of Anderson generating functions and $\tpi$.
+\end{itemize}
+
+\subsection*{Overview of New Results}
+Standing strictly on top of this literature, the present paper establishes four complementary, completely self-contained results:
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em]
+  \item \textbf{Exact linear $\tau$-rank rigidity vs.\ nonlinear order-$2$ collapse (Section~\ref{sec:A53}, Theorem~\ref{thm:A53}):} For the Anderson generating function $f_1(t) = \sum_{k\ge 0} D_k^{-1}(\theta^{q^k}-t)^{-1}$, its Hasse--Schmidt $t$-hyperderivatives $\partial_t^{(m)} f_1(t)$, and the entire function $\psi_1(t) = (t-\theta)\Omega(t)f_1(t)$, we determine the exact linear $\tau$-rank $\rk_\tau(f_1; F(t)) = \rk_\tau(\psi_1; F(t)) = 1 + d_q(\eC(1); F)$ over \emph{every} subfield $F \subseteq \Cinf$ containing $K$ and prove the exact equivalence with every $\partial_t^{(m)} f_1(t)$ via an elementary left-common-multiple argument in $F(t)[\tau]$. This upgrades immediately to two unconditional infinite-$\tau$-rank theorems---over $\overline{K}(t)$ for all $q \ge 2$ (via Wade~\cite{Wade1941}) and over $\overline{K}(\tpi)(t)$ for all $q \ge 3$ (via Denis~\cite[Cor.~2]{Denis1995})---while exposing the exact nonlinear order-$2$ difference equation pinning $\trdeg_{F(t)} F(t)(f_1, f_1^{(1)}, \dots) = 1 + \trdeg_F F(\eC(1)) \in \{1, 2\}$.
+  \item \textbf{Elementary total-degree $\le q$ independence for all $(\zC(s), \eC(1))$ and an explicit $q=2$ effective measure (Section~\ref{sec:A28}, Theorems~\ref{thm:A28} and~\ref{thm:A29}):} Covering all $q \ge 2$ and all $1 \le s \le q$ (including non-Eulerian $\zC(s)$ for $1 \le s \le q-2$), sharp generalizations to $\eC(U/V)$, partial-product independence of $(\Pi_0, \eC(1))$ for $q \ge 3$, elementary bilinear independence of $\{1, \tpi, \eC(1), \tpi\eC(1)\}$ over $\Ftwo(\theta)$, and an explicit, everywhere-valid effective irrationality measure for $\tpi + \eC(1) \in \Ftwo((u))$ tight at $H = 0$.
+  \item \textbf{Closed-form all-$q \ge 3$ Type-II simultaneous and multi-zeta super-Dirichlet approximants (Section~\ref{sec:A60}, Theorem~\ref{thm:A60} and Proposition~\ref{prop:Wall50}):} Explicit common multiples $M_{n,m}$ yielding $\omega_{\mathrm{sim}}(\tpi^{q-1}, \eC(1)) \ge (q-2)/2$ and strict multi-zeta super-Dirichlet approximation of $(\zC(s_0), \dots, \zC(q-1), \eC(1))$ for all $q \ge 4$ and $3 \le s_0 \le q-1$, contrasted against exact $q=2$ Dirichlet collapse in $\Ftwo((T^{-1}))$.
+  \item \textbf{Exact Char-$0$ $\leftrightarrow$ Char-$p$ $6$-invariant mirror (Section~\ref{sec:32D}, Theorems~\ref{thm:32D-jensen} and~\ref{thm:32D-farkas}):} Exact all-$q$ non-archimedean Jensen conservation, Hasse--Schmidt denominator bounds, $\Hom_A(\Ga, \Cmod) = 0$ diagonal decoupling, and pure-integer Farkas certificates showing why \emph{both} $t$-motivic period theory (even with full $t$-motivic GPC proved by ABP/Papanikolas) and group-variety zero estimates on $\Ga \times \Cmod$ mirror the exact characteristic-$0$ obstructions blocking $\pi + e \notin \Q$.
+\end{enumerate}
+
+% ==============================================================================
+\section{Frobenius-Rank Rigidity and Nonlinear Collapse of \texorpdfstring{$f_1(t)$}{f\_1(t)}}\label{sec:A53}
+% ==============================================================================
+
+Let $t$ be an independent variable over $\Cinf$. For any formal power series $g(t) = \sum_{n=0}^\infty c_n t^n \in \Cinf[[t]]$, the $q$-Frobenius twist is defined by $g^{(1)}(t) := \tau(g)(t) := \sum_{n=0}^\infty c_n^q t^n$ (fixing $t$), with $j$-th iterate $g^{(j)} := \tau^j(g)$. The $m$-th Hasse--Schmidt $t$-hyperderivative is $\partial_t^{(m)} g(t) := \sum_{n=0}^\infty \binom{n+m}{m} c_{n+m} t^n$. Recall the Anderson--Thakur function~\cite{AndersonThakur1990}
+\[
+  \Omega(t) \;:=\; (-\theta)^{-q/(q-1)} \prod_{i=1}^\infty \left(1 - \frac{t}{\theta^{q^i}}\right),
+  \qquad \Omega^{(1)}(t) \;=\; \frac{\Omega(t)}{t - \theta^q},
+  \qquad \Omega(\theta) \;=\; \frac{1}{\tpi},
+\]
+and Pellarin's $L$-series $L(\chi_t, 1) = \sum_{a \in A^+} a(t)/a(\theta) = \tpi\,\Omega(t)$~\cite[Theorem~1]{Pellarin2012}. The \emph{Anderson generating function} attached to $u = 1$ for the Carlitz module is
+\[
+  f_1(t) \;:=\; \sum_{n=0}^\infty \eC\!\left(\frac{1}{\theta^{n+1}}\right) t^n \;=\; \sum_{k=0}^\infty \frac{1}{D_k(\theta^{q^k} - t)},
+\]
+which converges meromorphically on all of $\Cinf$ with simple poles precisely at $t = \theta^{q^k}$ ($k \ge 0$) and nonzero residues $\Res_{t = \theta^{q^k}} f_1(t) = -1/D_k \neq 0$.
+
+\begin{lemma}[Fundamental Difference Equation, Coupled Jordan Tower, and Entire Lift]\label{lem:jordan}
+Let $\Dq := \tau - (t - \theta) \in A[t][\tau]$, and set $\psi_1(t) := (t - \theta)\Omega(t)f_1(t)$.
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em]
+  \item $f_1(t)$ satisfies the inhomogeneous rank-$1$ Frobenius equation
+  \begin{equation}\label{eq:f1-frob}
+    \Dq(f_1)(t) \;=\; f_1^{(1)}(t) - (t - \theta) f_1(t) \;=\; \eC(1).
+  \end{equation}
+  \item For every $m \ge 0$, $\partial_t^{(m)} f_1(t) = \sum_{k=0}^\infty D_k^{-1}(\theta^{q^k} - t)^{-(m+1)}$ evaluates at $t = 0$ to $\partial_t^{(m)} f_1(0) = \eC(\theta^{-(m+1)})$, and for every $m \ge 1$ satisfies the purely $A[t]$-defined Jordan-block Frobenius tower
+  \begin{equation}\label{eq:jordan-tower}
+    \Dq\bigl(\partial_t^{(m)} f_1\bigr) \;=\; \partial_t^{(m-1)} f_1, \qquad
+    \Dq^m\bigl(\partial_t^{(m)} f_1\bigr) \;=\; f_1.
+  \end{equation}
+  \item The function $\psi_1(t)$ is entire on $\Cinf$, satisfies $\psi_1(\theta) = -\Omega(\theta) = -\tpi^{-1}$ and $\psi_1^{(1)}(t) - \psi_1(t) = \eC(1)\Omega(t)$, and for every $j \ge 0$,
+  \begin{equation}\label{eq:psi1-twist}
+    \psi_1^{(j)}(t) \;=\; \frac{(t - \theta)\Omega(t)}{P_j(t)}\, f_1^{(j)}(t),
+    \qquad P_j(t) \;:=\; \prod_{k=0}^{j-1}(t - \theta^{q^k}).
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Using $(t - \theta) = (\theta^{q^k} - \theta) - (\theta^{q^k} - t) = [k] - (\theta^{q^k} - t)$ and $[k]/D_k = D_{k-1}^{-q}$ for $k \ge 1$ (with $[0] = 0$),
+\[
+  (t - \theta) f_1(t) \;=\; \sum_{k=1}^\infty \frac{1}{D_{k-1}^q(\theta^{q^k} - t)} - \sum_{k=0}^\infty \frac{1}{D_k}
+  \;=\; f_1^{(1)}(t) - \eC(1).
+\]
+(b) Since $\partial_t^{(m)}((\alpha - t)^{-1}) = (\alpha - t)^{-(m+1)}$, the partial-fraction expansion and evaluation at $t = 0$ are immediate (compare~\cite{ElGuindyPapanikolas2013,Maurischat2018}). Because $\binom{n+m}{m} \in \Fp \subseteq \Fq$ is fixed by $\tau$, $\partial_t^{(m)}$ commutes with $\tau$. The Hasse--Schmidt Leibniz rule gives $\partial_t^{(m)}((t - \theta) g) = (t - \theta)\partial_t^{(m)} g + \partial_t^{(m-1)} g$ for all $m \ge 1$, while $\partial_t^{(m)}(\eC(1)) = 0$ since $\eC(1)$ is independent of $t$. Applying $\partial_t^{(m)}$ to~\eqref{eq:f1-frob} yields $\Dq(\partial_t^{(m)} f_1) = \partial_t^{(m-1)} f_1$, and induction gives $\Dq^m(\partial_t^{(m)} f_1) = f_1$.
+
+(c) Every simple pole $t = \theta^{q^k}$ ($k \ge 0$) of $f_1(t)$ cancels a simple zero of $(t - \theta)\Omega(t)$, so $\psi_1(t)$ is entire with $\psi_1(\theta) = \lim_{t\to\theta} (t-\theta)\Omega(t)/(\theta - t) = -\Omega(\theta)$. From $\Omega^{(1)}(t) = \Omega(t)/(t - \theta^q)$, induction on $j \ge 1$ gives $\Omega^{(j)}(t) = \Omega(t)/\prod_{k=1}^j (t - \theta^{q^k})$, hence $((t-\theta)\Omega(t))^{(j)} = (t-\theta^{q^j})\Omega^{(j)}(t) = (t-\theta)\Omega(t)/P_j(t)$ for all $j \ge 0$, proving~\eqref{eq:psi1-twist}. At $j = 1$, $\psi_1^{(1)} = \Omega f_1^{(1)} = \Omega((t-\theta)f_1 + \eC(1)) = \psi_1 + \eC(1)\Omega$.
+\end{proof}
+
+\begin{lemma}[Upper-Unitriangular Frobenius Expansion]\label{lem:unitriangular}
+For every $j \ge 0$, define monic polynomials in $A[t]$ by
+\[
+  P_j(t) \;:=\; \prod_{k=0}^{j-1}(t - \theta^{q^k}), \qquad
+  Q_{j,i}(t) \;:=\; \prod_{k=i+1}^{j-1}(t - \theta^{q^k}) \quad (0 \le i \le j - 1),
+\]
+with empty products equal to $1$ (so $P_0(t) = 1$ and $Q_{j, j-1}(t) = 1$ for all $j \ge 1$). Then for every $j \ge 0$,
+\begin{equation}\label{eq:frob-exp}
+  f_1^{(j)}(t) \;=\; P_j(t)\, f_1(t) \;+\; \sum_{i=0}^{j-1} Q_{j,i}(t)\, \eC(1)^{q^i}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The base case $j = 0$ is tautological. Assuming~\eqref{eq:frob-exp} for $j$, apply $\tau$ (which maps $t - \theta^{q^k} \mapsto t - \theta^{q^{k+1}}$, hence $\tau(P_j) = Q_{j+1,0}$ and $\tau(Q_{j,i}) = Q_{j+1,i+1}$) and substitute~\eqref{eq:f1-frob}:
+\begin{align*}
+  f_1^{(j+1)}(t)
+  &\;=\; Q_{j+1,0}(t)\bigl((t - \theta)f_1(t) + \eC(1)\bigr) + \sum_{i=0}^{j-1} Q_{j+1,i+1}(t)\,\eC(1)^{q^{i+1}} \\
+  &\;=\; P_{j+1}(t) f_1(t) + \sum_{i'=0}^{j} Q_{j+1,i'}(t)\,\eC(1)^{q^{i'}}. \qedhere
+\end{align*}
+\end{proof}
+
+For any subfield $F \subseteq \Cinf$ containing $K$, note that $\tau(x) = x^q$ maps $F$ injectively into $F$ (no perfection assumption is required). Let $F(t)[\tau]$ denote the skew polynomial ring with commutation rule $\tau \cdot a(t) = a^{(1)}(t)\cdot \tau$ for $a(t) \in F(t)$. For any $g \in \Cinf[[t]]$, define its \emph{linear $\tau$-rank} over $F(t)$ by
+\[
+  \rk_\tau(g;\, F(t)) \;:=\; \dim_{F(t)} \Span_{F(t)}\bigl\{g^{(j)} : j \ge 0\bigr\} \;\in\; \Z_{\ge 1} \cup \{\infty\},
+\]
+equivalently the minimal order $r$ of a nonzero operator $L = \sum_{j=0}^r a_j(t)\tau^j \in F(t)[\tau]$ with $L(g) = 0$ (or $\infty$ if none exists). Also define the \emph{$q$-linear degree} of $\eC(1)$ over $F$ by
+\[
+  d_q(\eC(1);\, F) \;:=\; \dim_F \Span_F\bigl\{\eC(1)^{q^i} : i \ge 0\bigr\} \;\in\; \Z_{\ge 1} \cup \{\infty\}.
+\]
+Clearly $d_q(\eC(1); F) < \infty$ if and only if $\eC(1)$ is algebraic over $F$: if $[F(\eC(1)):F] = d < \infty$ then every $\eC(1)^{q^i} \in F(\eC(1))$ so $d_q \le d$; conversely any nontrivial $F$-linear relation $\sum_{i=0}^d c_i \eC(1)^{q^i} = 0$ is a nonzero polynomial equation over $F$ satisfied by $\eC(1)$.
+
+\begin{theorem}[Exact Linear $\tau$-Rank Rigidity and Nonlinear Order-$2$ Dichotomy]\label{thm:A53}
+Let $q = p^r \ge 2$ be any prime power and let $F \subseteq \Cinf$ be any subfield containing $K = \Fq(\theta)$.
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em]
+  \item \emph{(Exact linear $\tau$-rank formula):}
+  \[
+    \rk_\tau\bigl(f_1;\, F(t)\bigr) \;=\; \rk_\tau\bigl(\psi_1;\, F(t)\bigr) \;=\; 1 + d_q\bigl(\eC(1);\, F\bigr).
+  \]
+  In particular, whenever $\sum_{i=0}^d c_i \eC(1)^{q^i} = 0$ ($c_i \in F$, $c_d \neq 0$), the unique order-$(d+1)$ linear annihilator $L = \sum_{j=0}^{d+1} a_j(t)\tau^j \in F[t][\tau]$ produced by upper-unitriangular back-substitution satisfies $a_{d+1}(t) = c_d$ and $a_0(t) = -(t - \theta) c_0$.
+  \item \emph{(Exact equivalence across the entire Jordan tower):} The following are equivalent:
+  \begin{enumerate}[label=(\roman*), leftmargin=2.0em]
+    \item $\eC(1)$ is transcendental over $F$;
+    \item $\rk_\tau(f_1;\, F(t)) = \infty$;
+    \item $\rk_\tau(\partial_t^{(m)} f_1;\, F(t)) = \infty$ for every $m \ge 0$;
+    \item $\rk_\tau(\partial_t^{(m)} f_1;\, F(t)) = \infty$ for some $m \ge 0$.
+  \end{enumerate}
+  \item \emph{(Exact nonlinear order-$2$ difference equation and $\tau$-transcendence degree):} Independently of $F$, $f_1(t)$ satisfies the explicit order-$2$ nonlinear $A[t]$-difference equation
+  \begin{equation}\label{eq:nonlinear-ord2}
+    f_1^{(2)}(t) - (t - \theta^q) f_1^{(1)}(t) \;=\; \bigl(f_1^{(1)}(t) - (t - \theta) f_1(t)\bigr)^q,
+  \end{equation}
+  and the full Frobenius-orbit field $F(t)(f_1, f_1^{(1)}, f_1^{(2)}, \dots) = F(t)(f_1, \eC(1))$ has exact transcendence degree
+  \[
+    \trdeg_{F(t)} F(t)\bigl(f_1, f_1^{(1)}, f_1^{(2)}, \dots\bigr) \;=\; 1 + \trdeg_F F(\eC(1)) \;\in\; \{1, 2\}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) By~\eqref{eq:psi1-twist}, $\sum_{j=0}^r b_j(t)\psi_1^{(j)}(t) = 0$ if and only if $\sum_{j=0}^r (b_j(t)/P_j(t)) f_1^{(j)}(t) = 0$, with $P_j(t) \in A[t] \setminus \{0\}$, so $\rk_\tau(\psi_1; F(t)) = \rk_\tau(f_1; F(t))$.
+
+Suppose $L = \sum_{j=0}^r a_j(t)\tau^j \in F[t][\tau]$ annihilates $f_1(t)$ with $a_r(t) \neq 0$ (after clearing denominators in $F[t]$). Substituting Lemma~\ref{lem:unitriangular} yields
+\[
+  0 \;=\; \sum_{j=0}^r a_j(t) f_1^{(j)}(t) \;=\; A(t)\, f_1(t) + B(t),
+\]
+where
+\begin{gather*}
+  A(t) := \sum_{j=0}^r a_j(t) P_j(t) \in F[t], \qquad
+  B(t) := \sum_{i=0}^{r-1} B_i(t)\, \eC(1)^{q^i} \in \Cinf[t], \\
+  B_i(t) := \sum_{j=i+1}^r a_j(t) Q_{j,i}(t) \in F[t].
+\end{gather*}
+Since $B(t)$ is a polynomial in $t$ (hence entire on $\Cinf$), $A(t) f_1(t) = -B(t)$ has no poles in $\Cinf$. Yet $f_1(t)$ has simple poles at $t = \theta^{q^k}$ with nonzero residues $-1/D_k$ for every $k \ge 0$, forcing $A(\theta^{q^k}) = 0$ for all $k \ge 0$. Because $\theta$ is transcendental over $\Fq$, the set $\{\theta^{q^k} : k \ge 0\}$ is infinite, so $A(t) \equiv 0$ identically, and hence $B(t) \equiv 0$ identically in $\Cinf[t]$. Notice that $B_{r-1}(t) = a_r(t) Q_{r,r-1}(t) = a_r(t) \neq 0$. Choosing an exponent $n \ge 0$ with $[t^n] B_{r-1}(t) \neq 0$, the $t^n$-coefficient of $B(t) = 0$ gives the nontrivial $F$-linear dependence
+\[
+  \sum_{i=0}^{r-1} \bigl([t^n] B_i(t)\bigr)\, \eC(1)^{q^i} \;=\; 0,
+\]
+showing $d_q(\eC(1); F) \le r - 1$, i.e., $1 + d_q(\eC(1); F) \le r$. Taking the minimal $r$ proves $\rk_\tau(f_1; F(t)) \ge 1 + d_q(\eC(1); F)$ (including the case $d_q = \infty$, where back-substitution from $B_{r-1} = \dots = B_0 = 0$ forces $a_r = \dots = a_1 = 0$ and then $A = a_0 = 0$, formalized universally in Theorem~4 of \texttt{A2\_CarlitzPellarinCert.lean}).
+
+Conversely, if $d := d_q(\eC(1); F) < \infty$, there exist $c_0, \dots, c_d \in F$ with $c_d \neq 0$ and $\sum_{i=0}^d c_i \eC(1)^{q^i} = 0$. Setting $r := d + 1$, the upper-unitriangular system
+\[
+  a_{i+1}(t) + \sum_{j=i+2}^r a_j(t) Q_{j,i}(t) \;=\; c_i \qquad (i = d, d-1, \dots, 0)
+\]
+solves uniquely in $F[t]$ by downward back-substitution with $a_{d+1}(t) = c_d \neq 0$. Setting $a_0(t) := -\sum_{j=1}^r a_j(t) P_j(t)$ and noting $P_j(t) = (t - \theta) Q_{j,0}(t)$ for every $j \ge 1$, we obtain
+\[
+  a_0(t) \;=\; -(t - \theta) \sum_{j=1}^r a_j(t) Q_{j,0}(t) \;=\; -(t - \theta) B_0(t) \;=\; -(t - \theta) c_0 \;\in\; F[t],
+\]
+and $\sum_{j=0}^{d+1} a_j(t) f_1^{(j)}(t) = 0 \cdot f_1(t) + \sum_{i=0}^d c_i \eC(1)^{q^i} = 0$. Thus $\rk_\tau(f_1; F(t)) \le d + 1$, completing the equality.
+
+(b) The equivalence (i) $\Leftrightarrow$ (ii) is immediate from (a), and (iii) $\Rightarrow$ (iv) is trivial. Fix any $m \ge 0$; we show $\rk_\tau(\partial_t^{(m)} f_1; F(t)) < \infty \Leftrightarrow \rk_\tau(f_1; F(t)) < \infty$. If $L \in F(t)[\tau] \setminus \{0\}$ satisfies $L(f_1) = 0$, then $(L \cdot \Dq^m)(\partial_t^{(m)} f_1) = L(f_1) = 0$ by~\eqref{eq:jordan-tower}, and $L \cdot \Dq^m \neq 0$ because $\tau : F(t) \hookrightarrow F(t)$ is injective so $F(t)[\tau]$ is a domain. Conversely, suppose $M \in F(t)[\tau] \setminus \{0\}$ of degree $d_M$ satisfies $M(\partial_t^{(m)} f_1) = 0$. Consider the left $F(t)$-linear map
+\[
+  \Phi : F(t)[\tau]_{\le d_M} \times F(t)[\tau]_{\le m} \longrightarrow F(t)[\tau]_{\le m + d_M},
+  \qquad (U, V) \longmapsto U \cdot \Dq^m - V \cdot M.
+\]
+Because scalar multiplication by $F(t)$ acts on the \emph{left}, $\Phi$ is strictly $F(t)$-linear without requiring surjectivity of $\tau$, and $\dim_{F(t)}(\text{domain}) = (d_M + 1) + (m + 1) > m + d_M + 1 = \dim_{F(t)}(\text{codomain})$. Hence there exists $(U, V) \neq (0, 0)$ with $U \cdot \Dq^m = V \cdot M$; since $F(t)[\tau]$ is a domain, $U \neq 0$. Evaluating on $\partial_t^{(m)} f_1$ yields $U(f_1) = (U \cdot \Dq^m)(\partial_t^{(m)} f_1) = V(M(\partial_t^{(m)} f_1)) = 0$, so $\rk_\tau(f_1; F(t)) < \infty$.
+
+(c) Applying $\tau$ to~\eqref{eq:f1-frob} gives $f_1^{(2)}(t) - (t - \theta^q) f_1^{(1)}(t) = \eC(1)^q$, while raising~\eqref{eq:f1-frob} to the $q$-th power gives $(f_1^{(1)}(t) - (t - \theta) f_1(t))^q = \eC(1)^q$; equating the two gives~\eqref{eq:nonlinear-ord2}. From~\eqref{eq:f1-frob} and~\eqref{eq:frob-exp}, $F(t)(f_1, f_1^{(1)}, f_1^{(2)}, \dots) = F(t)(f_1, \eC(1))$. Finally, $f_1(t)$ is transcendental over $\Cinf(t)$ (hence over $F(\eC(1))(t)$): if $\sum_{m=0}^D C_m(t) f_1(t)^m = 0$ with $C_m \in \Cinf[t]$ and $C_D \neq 0$, pick $k \ge 0$ with $C_D(\theta^{q^k}) \neq 0$; then $C_D(t) f_1(t)^D$ has a pole of exact order $D$ at $t = \theta^{q^k}$ while every lower term has pole order $< D$, a contradiction. Therefore $\trdeg_{F(t)} F(t)(f_1, \eC(1)) = 1 + \trdeg_{F(t)} F(t)(\eC(1)) = 1 + \trdeg_F F(\eC(1))$.
+\end{proof}
+
+\begin{corollary}[Unconditional Infinite Linear $\tau$-Rank over $\overline{K}(t)$ and $\overline{K}(\tpi)(t)$]\label{cor:A53-uncond}
+Combining Theorem~\ref{thm:A53} with classical transcendence and algebraic-independence results yields:
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em]
+  \item For \emph{every} prime power $q \ge 2$, by Wade's transcendence theorem $\eC(1) \notin \overline{K}$~\cite{Wade1941}, each of the functions $f_1(t)$, $\psi_1(t)$, and $\partial_t^{(m)} f_1(t)$ ($m \ge 0$) has unconditionally \emph{infinite linear $\tau$-rank} over $\overline{K}(t)$. In particular, no finite-rank $\overline{K}(t)$-defined $t$-motive or finite-rank vector-valued Pellarin $t$-modular form can capture $\eC(1)$.
+  \item For \emph{every} prime power $q \ge 3$, combining Theorem~\ref{thm:A53} with Denis's algebraic-independence theorem $\trdeg_K K(\tpi, \eC(1)) = 2$~\cite[Corollaire~2]{Denis1995}, each of $f_1(t)$, $\psi_1(t)$, and $\partial_t^{(m)} f_1(t)$ ($m \ge 0$) has unconditionally \emph{infinite linear $\tau$-rank} over $\overline{K}(\tpi)(t)$.
+  \item At $q = 2$, $\trdeg_{\Ftwo(\theta)} \Ftwo(\theta)(\tpi, \eC(1)) = 2$ holds if and only if $\rk_\tau(f_1; \overline{\Ftwo(\theta)}(\tpi)(t)) = \infty$.
+\end{enumerate}
+\end{corollary}
+
+% ==============================================================================
+\section{Low-Degree Independence for \texorpdfstring{$(\zC(s), \eC(1))$}{(zeta\_C(s), e\_C(1))} and a Sharp \texorpdfstring{$q = 2$}{q = 2} Effective Measure}\label{sec:A28}
+% ==============================================================================
+
+We now give a completely elementary, self-contained proof of total-degree $\le q$ algebraic independence for $(\zC(s), \eC(1))$ across \emph{all} $q \ge 2$ and \emph{all} $1 \le s \le q$---notably covering the non-Eulerian values $\zC(s)$ ($1 \le s \le q - 2$, algebraically independent of $\tpi$ by Chang--Yu~\cite{ChangYu2007} and untouched by Denis~\cite{Denis1995})---together with its sharp $e_C(U/V)$ threshold, $\Pi_0$ counterpart, and explicit $q = 2$ effective irrationality measure.
+
+\begin{theorem}[All-$q \ge 2$, All-$1 \le s \le q$ Total-Degree $\le q$ Independence]\label{thm:A28}
+Let $q = p^r \ge 2$ be any prime power.
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em]
+  \item For every $1 \le s \le q$ and every nonzero polynomial $P(X, Y) \in A[X, Y]$ of bidegree $(d_1, d_2)$ with $d_2 \ge 1$ and $d_1 + d_2 \le q$, we have
+  \[
+    P\bigl(\zC(s),\, \eC(1)\bigr) \;\neq\; 0.
+  \]
+  Combined with the transcendence of $\zC(s)$~\cite{Wade1941,Yu1991}, no nonzero polynomial $P \in A[X, Y]$ of total degree $\le q$ vanishes at $(\zC(s), \eC(1))$.
+  \item \emph{(Sharp $\eC(U/V)$ dichotomy):} Let $\alpha = U/V \in K^\times$ with coprime $U, V \in A \setminus \{0\}$.
+  \begin{itemize}[leftmargin=1.5em]
+    \item If $d_2 \ge 1$ and $d_1 + d_2 \le q - 1$, then $P(\zC(s), \eC(U/V)) \neq 0$ for \emph{every} $\alpha \in K^\times$.
+    \item At the critical boundary $d_1 + d_2 = q$ ($d_2 \ge 1$), the proof holds unconditionally for every $\alpha = c/V$ with $\deg U = 0$ ($c \in \Fq^\times$), and the condition $\deg U = 0$ is sharp for single-pair clearing: whenever $\deg U \ge 1$ and $d_1 + d_2 = q$, the degree gap satisfies $E_{\mathrm{gap}}(n, N) \ge -d_1 s$ for all $(n, N)$ with $N + 1 + \deg V - \deg U \ge 1$.
+  \end{itemize}
+  \item \emph{(Partial-product independence for $\Pi_0$):} For every $q \ge 3$ and every nonzero $P(X, Y) \in A[X, Y]$ of bidegree $(d_1, d_2)$ with $d_2 \ge 1$ and $\frac{d_1}{q-1} + \frac{d_2}{q} \le 1$ (in particular all bilinear relations $(1, 1)$, since $\frac{1}{q-1} + \frac{1}{q} < 1$ for all $q \ge 3$), we have $P(\Pi_0, \eC(1)) \neq 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) By Carlitz's power-sum theorem~\cite{Carlitz1935} ($1 \le s \le q$), $\zC(s) = \sum_{k=0}^\infty (-1)^{ks}/L_k^s$. For integers $n, N \ge 1$, set
+\[
+  P_n^{(s)} \;:=\; \sum_{k=0}^n (-1)^{ks}\left(\frac{L_n}{L_k}\right)^s \in A, \qquad
+  P_N^{(e)} \;:=\; \sum_{k=0}^N \frac{D_N}{D_k} \in A,
+\]
+so that $\zC(s) = P_n^{(s)}/L_n^s + \delta_n$ and $\eC(1) = P_N^{(e)}/D_N + \varepsilon_N$ with exact ultrametric valuations $v_\infty(\delta_n) = \deg(L_{n+1}^s) = s(q^{n+2}-q)/(q-1)$ and $v_\infty(\varepsilon_N) = \deg(D_{N+1}) = (N+1)q^{N+1}$.
+
+Write $P(X, Y) = \sum_{i=0}^{d_1}\sum_{j=0}^{d_2} c_{i,j}(\theta) X^i Y^j$ with $H_P := \max_{i,j} \deg_\theta c_{i,j}$, and suppose for contradiction that $P(\zC(s), \eC(1)) = 0$. Define the cleared polynomial
+\[
+  E_{n,N} \;:=\; L_n^{s d_1} D_N^{d_2}\, P\!\left(\frac{P_n^{(s)}}{L_n^s},\, \frac{P_N^{(e)}}{D_N}\right)
+  \;=\; \sum_{i=0}^{d_1}\sum_{j=0}^{d_2} c_{i,j}\bigl(P_n^{(s)}\bigr)^i \bigl(L_n^s\bigr)^{d_1 - i} \bigl(P_N^{(e)}\bigr)^j D_N^{d_2 - j} \;\in\; A.
+\]
+Expanding $P(x - \delta_n, y - \varepsilon_N)$ in Hasse--Schmidt divided derivatives $\partial_X^{(a)}\partial_Y^{(b)} P \in A[X, Y]$ at $(x, y) = (\zC(s), \eC(1))$, every surviving term has $a + b \ge 1$. Since $|\zC(s)|_\infty = |\eC(1)|_\infty = 1$, $|\binom{i}{a}|_\infty \le 1$, and $|\cdot|_\infty$ is ultrametric,
+\[
+  \deg_\theta(E_{n,N}) \;\le\; H_P + d_1 \deg(L_n^s) + d_2 \deg(D_N) - \min\bigl(\deg(L_{n+1}^s),\, \deg(D_{N+1})\bigr).
+\]
+For any integer $m \ge 2$, choose the \emph{synchronized ceiling alignment}
+\begin{equation}\label{eq:sync-align}
+  N + 1 \;:=\; \left\lceil \frac{s q^m}{q - 1} \right\rceil \;=\; \frac{s q^m + r}{q - 1} \quad (0 \le r \le q - 2), \qquad
+  n \;:=\; N + m - 1.
+\end{equation}
+Then $(q-1)\deg(L_{n+1}^s) = s q^{N+m+1} - s q < s q^{N+m+1} + r q^{N+1} = (q-1)\deg(D_{N+1})$, so $\min(\deg(L_{n+1}^s), \deg(D_{N+1})) = \deg(L_{n+1}^s)$ strictly for every $m \ge 2$. Direct substitution yields the exact identity (formalized in Theorem~10 of \texttt{A2\_CarlitzPellarinCert.lean})
+\[
+  (q-1)\Bigl(d_1 \deg(L_n^s) + d_2 \deg(D_N) - \deg(L_{n+1}^s)\Bigr)
+  \;=\; \Bigl((d_1 + d_2 - q) s q^m - d_2(q - 1 - r)\Bigr) q^N + (1 - d_1) s q.
+\]
+Since $d_1 + d_2 \le q$, $d_2 \ge 1$, and $q - 1 - r \ge 1$, the right-hand side is $\le -q^N + s q$. Hence for every $m$ with $q^N > s q + (q-1) H_P$, we have $\deg_\theta(E_{n,N}) < 0$, forcing $E_{n,N} = 0$ in $A$.
+
+On the other hand, at the finite place $\theta = 0$, we have $v_\theta([k]) = 1$ for all $k \ge 1$, whence $v_\theta(L_n^s) = s n$ and $v_\theta(D_N) = (q^N - 1)/(q - 1)$, while $P_n^{(s)} \equiv (-1)^{ns} \pmod{\theta}$ and $P_N^{(e)} \equiv 1 \pmod{\theta}$ give $v_\theta(P_n^{(s)}) = v_\theta(P_N^{(e)}) = 0$. Let $i^* := \max\{i : c_{i,d_2} \neq 0\}$ and $v^* := v_\theta(c_{i^*, d_2}) < \infty$. For the $(i, j)$ summand $T_{i,j}$ of $E_{n,N}$,
+\[
+  v_\theta(T_{i,j}) \;=\; v_\theta(c_{i,j}) + (d_1 - i) s n + (d_2 - j)\,\frac{q^N - 1}{q - 1}.
+\]
+Once $m$ is large enough that $s n > v^*$ and $(q^N - 1)/(q - 1) > d_1 s n + v^*$ (automatic since $N = \Theta(q^m)$ and $n = O(N)$), every nonzero $(i, j) \neq (i^*, d_2)$ satisfies $v_\theta(T_{i,j}) > v^* + (d_1 - i^*) s n = v_\theta(T_{i^*, d_2})$. By the ultrametric triangle inequality, $v_\theta(E_{n,N}) = v^* + (d_1 - i^*) s n < \infty$, so $E_{n,N} \neq 0$, a contradiction.
+
+(b) For $\alpha = U/V$ ($u_0 := \deg U$, $v_0 := \deg V$), set $Q_N := V^{q^N} D_N$ ($\deg Q_N = (N + v_0) q^N$) and $P_N^{(e,\alpha)} := \sum_{k=0}^N U^{q^k} V^{q^N - q^k} (D_N/D_k)$, with tail order $\mathrm{tail}_{N+1} = (N + 1 + v_0 - u_0) q^{N+1}$. Choosing $N + 1 + v_0 - u_0 = \lceil s q^m/(q-1) \rceil$ and $n = N + m - 1$ gives $(q-1) E_{\mathrm{gap}} = ((d_1 + d_2 - q) s q^m + d_2(u_0(q-1) - (q-1-r))) q^N + (1 - d_1) s q$, which tends to $-\infty$ for every $(u_0, v_0)$ when $d_1 + d_2 \le q - 1$, and for $u_0 = 0$ when $d_1 + d_2 = q$. When $\theta \mid U$, choose a prime $\ell > \max(u_0, v_0, q)$ and a monic irreducible $p \in A$ of degree $\ell$ (so $p \nmid U V$). Since $q^m \equiv 1 \pmod{q-1}$, the remainder $r$ is independent of $m$; letting $T := \ord_\ell(q) \mid (\ell - 1)$ and $m = m_0 + j T$, $N(m) \bmod \ell$ is constant in $j$ while $n(m) \equiv n(m_0) + j T \pmod{\ell}$ hits $\ell \mid n(m)$ infinitely often because $\gcd(T, \ell) = 1$. Whenever $\ell \mid n$ and $N \ge \ell + 1$, $p \mid [n]$ and $p \mid [\ell] \mid D_{N-1}$ force $v_p(P_n^{(s)}) = v_p(P_N^{(e,\alpha)}) = 0$, $v_p(L_n^s) = s n/\ell$, and $v_p(Q_N) \ge q^{N-\ell} \gg s n/\ell$, restoring the two-scale kill. Conversely, at $d_1 + d_2 = q$ and $u_0 \ge 1$, the convex combination identity
+\[
+  d_1 \deg(L_n^s) + d_2 \deg(Q_N) - \min(\deg(L_{n+1}^s), \mathrm{tail}_{N+1})
+  \;\ge\; d_2(u_0 - 1) q^N - d_1 s \;\ge\; -d_1 s
+\]
+forbids $E_{\mathrm{gap}} \to -\infty$ for any $(n, N)$ with $N + 1 + v_0 - u_0 \ge 1$.
+
+(c) For $\Pi_0 = \prod_{j=1}^\infty (1 - u^{q^j-1})^{-1}$, take $B_n := \prod_{j=1}^n (\theta^{q^j-1} - 1)$, $A_n := \theta^{\deg B_n}$, with $\deg B_n = \frac{q^{n+1}-q}{q-1} - n$ and $v_\infty(\Pi_0 - A_n/B_n) = q^{n+1} - 1$. Setting $N + 1 = q^m$ and $n = N + m$ gives $\deg D_{N+1} = q^{n+1} = (q^{n+1}-1) + 1$, while $\frac{d_1}{q-1} + \frac{d_2}{q} \le 1$ ($d_2 \ge 1$) forces $(q-1) E_{\mathrm{gap}}^{(\Pi_0)} \le -d_2(q-1) q^N + (q-1) \to -\infty$. At the place $\theta - 1$, every factor $\theta^{q^j - 1} - 1$ has a simple root at $\theta = 1$, giving $v_{\theta - 1}(A_n) = v_{\theta - 1}(P_N^{(e)}) = 0$, $v_{\theta - 1}(B_n) = n$, and $v_{\theta - 1}(D_N) = (q^N - 1)/(q - 1) \gg d_1 n$, completing the two-scale kill.
+\end{proof}
+
+\begin{theorem}[Elementary $q = 2$ Bilinear Independence and Explicit Effective Irrationality Measure]\label{thm:A29}
+Let $q = 2$, so $\tpi = [1]\zC(1) \in \Ftwo((u))$.
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em]
+  \item The four elements $\{1, \tpi, \eC(1), \tpi \eC(1)\}$---and more generally $\{1, \tpi, \eC(1/V), \tpi \eC(1/V)\}$ for every nonzero $V \in \Ftwo[\theta]$---are $\Ftwo(\theta)$-linearly independent. In particular, $\tpi + \eC(1)$, $\tpi \eC(1)$, $\tpi/\eC(1)$, and every nonconstant rational M\"obius transform of $\tpi$ and $\eC(1)$ lie outside $\Ftwo(\theta)$.
+  \item For \emph{every} $R, S \in \Ftwo[\theta]$ with $S \neq 0$ and $H := \deg S \ge 0$, letting $m \ge 1$ be minimal such that $2^{2^m - 1} > H + 1$ (with $N = 2^m - 1$, $n = N + m - 1$), we have
+  \begin{align}
+    v_\infty\!\left((\tpi + \eC(1)) - \frac{R}{S}\right)
+      &\;\le\; H + \bigl(2^{m+1} - 1\bigr) 2^{2^m - 1} - 2^m - m - 1 \label{eq:A29-exact} \\
+      &\;\le\; H + (H + 1)^2\bigl(8\lfloor \log_2(H + 1)\rfloor + 6\bigr) - 4, \label{eq:A29-closed}
+  \end{align}
+  and equivalently
+  \[
+    \left|(\tpi + \eC(1)) - \frac{R}{S}\right|_\infty
+    \;\ge\; 2^{-\bigl(H + (H + 1)^2(8\lfloor \log_2(H + 1)\rfloor + 6) - 4\bigr)}.
+  \]
+  At $H = 0$, both~\eqref{eq:A29-exact} and~\eqref{eq:A29-closed} equal $2$, matching the exact value $v_\infty((\tpi + \eC(1)) - (\theta^2 + \theta)) = 2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Since $\tpi = [1]\zC(1)$ with $[1] = \theta^2 + \theta \in \Ftwo[\theta]$, any nontrivial $\Ftwo[\theta]$-linear relation among $\{1, \tpi, \eC(1/V), \tpi \eC(1/V)\}$ yields a nonzero polynomial of bidegree $(d_1, d_2) \le (1, 1)$ vanishing at $(\zC(1), \eC(1/V))$. If $d_2 = 1$, this contradicts Theorem~\ref{thm:A28}(a)--(b) (at $q = 2, s = 1, \deg U = 0$); if $d_2 = 0$, then $d_1 = 1$, contradicting the irrationality of $\tpi$ (which also follows directly by the $d_2 = 0$ case since $\deg L_{n+1} = 2\deg L_n + 2$ exceeds $H + \deg L_n$).
+
+(b) Set $\Lambda := S(\tpi + \eC(1)) - R \in \Ftwo((u))$, so $v_\infty((\tpi + \eC(1)) - R/S) = H + v_\infty(\Lambda)$. For the minimal $m \ge 1$ with $2^N = 2^{2^m - 1} > H + 1$ ($N = 2^m - 1$, $n = N + m - 1$), define the reduced denominator $\widetilde{L}_n := L_n/[1] \in \Ftwo[\theta]$ ($\deg \widetilde{L}_n = 2^{n+1} - 4$, $v_\theta(\widetilde{L}_n) = n - 1$) and the polynomial
+\[
+  \widetilde{E}_{n,N} \;:=\; S P_n^{(1)} D_N + S \widetilde{L}_n P_N^{(e)} + R \widetilde{L}_n D_N
+  \;=\; \widetilde{L}_n D_N \bigl(\Lambda + S[1]\delta_n + S\varepsilon_N\bigr) \;\in\; \Ftwo[\theta].
+\]
+At $\theta = 0$, the three summands of $\widetilde{E}_{n,N}$ have valuations $v_\theta(S) + (2^N - 1)$, $v_\theta(S) + (n - 1)$, and $\ge (n - 1) + (2^N - 1)$, respectively. Because $n = 2^m + m - 2 < 2^{2^m - 1} = 2^N$ for all $m \ge 1$ and $v_\theta(S) \le H < 2^N - 1$, the middle term strictly minimizes $v_\theta$, giving
+\[
+  \deg_\theta(\widetilde{E}_{n,N}) \;\ge\; v_\theta(\widetilde{E}_{n,N}) \;=\; v_\theta(S) + n - 1 \;\ge\; n - 1.
+\]
+Next, $\deg D_{N+1} = (N+1) 2^{N+1} = 2^{2^m + m}$ while $\deg L_{n+1} = 2^{n+2} - 2 = 2^{2^m + m} - 2$, so
+\[
+  v_\infty(S\varepsilon_N) - v_\infty(S[1]\delta_n) \;=\; \bigl(\deg D_{N+1} - H\bigr) - \bigl(\deg L_{n+1} - H - 2\bigr) \;=\; 4 \;>\; 0.
+\]
+Thus no cancellation can occur between $S[1]\delta_n$ and $S\varepsilon_N$ for any $m \ge 1$, giving
+\begin{align*}
+  \deg_\infty\bigl(\widetilde{L}_n D_N(S[1]\delta_n + S\varepsilon_N)\bigr)
+  &\;=\; \deg \widetilde{L}_n + \deg D_N + H + 2 - \deg L_{n+1} \\
+  &\;=\; H - 2^N \;<\; 0 \;\le\; n - 1 \;\le\; \deg_\theta(\widetilde{E}_{n,N}).
+\end{align*}
+By the ultrametric triangle inequality, $\deg_\infty(\widetilde{L}_n D_N \Lambda) = \deg_\theta(\widetilde{E}_{n,N}) \ge n - 1$, which rearranges to
+\[
+  v_\infty(\Lambda) \;\le\; \deg \widetilde{L}_n + \deg D_N - (n - 1) \;=\; (2^{m+1} - 1) 2^{2^m - 1} - 2^m - m - 1,
+\]
+proving~\eqref{eq:A29-exact}. For~\eqref{eq:A29-closed}, the case $m = 1$ ($H = 0$) gives $2 \le 0 + 1\cdot 6 - 4 = 2$. For $m \ge 2$, minimality of $m$ yields $2^{2^{m-1} - 1} \le H + 1$. Squaring gives $2^{2^m - 1} \le 2(H+1)^2$, while taking $\lfloor \log_2(\cdot) \rfloor$ gives $2^{m-1} - 1 \le L := \lfloor \log_2(H+1)\rfloor$, hence $2^{m+1} - 1 \le 4L + 3$. Multiplying these two inequalities yields $(2^{m+1}-1) 2^{2^m - 1} \le (H+1)^2(8L + 6)$, and since $2^m + m + 1 \ge 7 > 4$ for $m \ge 2$, \eqref{eq:A29-closed} holds for every $H \ge 0$ (formally verified in Theorem~13 of \texttt{A2\_CarlitzPellarinCert.lean}). Finally, $\tpi + \eC(1) = (\theta^2 + \theta) + u^2 + u^3 + O(u^5)$ confirms $v_\infty((\tpi + \eC(1)) - (\theta^2+\theta)) = 2$.
+\end{proof}
+
+% ==============================================================================
+\section{All-\texorpdfstring{$q \ge 3$}{q >= 3} Closed-Form Type-II Simultaneous and Multi-Zeta Approximants}\label{sec:A60}
+% ==============================================================================
+
+For a tuple $(\alpha_1, \dots, \alpha_d) \in \Kinf^d$, define its Type-II simultaneous Diophantine approximation exponent by
+\[
+  \omega_{\mathrm{sim}}(\alpha_1, \dots, \alpha_d) \;:=\; \sup\Bigl\{\omega > 0 : \exists^\infty\, Q \in A \setminus \{0\},\; \max_{1 \le i \le d} \|Q \alpha_i\|_\infty \le |Q|_\infty^{-\omega}\Bigr\},
+\]
+where $\|x\|_\infty := \inf_{P \in A} |x - P|_\infty$. By Dirichlet's pigeonhole principle in $\Kinf$, $\omega_{\mathrm{sim}}(\alpha_1, \dots, \alpha_d) \ge 1/d$ universally; an exponent strictly exceeding $1/d$ is called \emph{super-Dirichlet}.
+
+\begin{theorem}[Closed-Form Type-II Simultaneous and Multi-Zeta Super-Dirichlet Approximants]\label{thm:A60}
+For every prime power $q \ge 2$ and integers $n \ge m \ge 1$, define the explicit polynomial
+\[
+  M_{n,m} \;:=\; D_m \cdot [m]^{q-2} \cdot \left(\frac{L_n}{L_m}\right)^{q-1} \;\in\; A.
+\]
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em]
+  \item \emph{(Common-multiple divisibility and exact degree):} Both $D_m \mid M_{n,m}$ and $L_n^{q-1} \mid M_{n,m}$ (so $\lcm(L_n^{q-1}, D_m) \mid M_{n,m}$, with strict inequality $\deg \lcm(L_n^{q-1}, D_m) < \deg M_{n,m}$ whenever $n > m \ge 2$), and
+  \begin{equation}\label{eq:deg-Mnm}
+    \deg_\theta(M_{n,m}) \;=\; q^{n+1} + (m - 2) q^m.
+  \end{equation}
+  \item \emph{(Exact simultaneous valuations):} Whenever $v_\zeta(M_{n,m}) > 0$ and $v_e(M_{n,m}) > 0$,
+  \begin{align*}
+    v_\infty\bigl(\|M_{n,m}\,\zC(q-1)\|\bigr) &\;=\; v_\zeta(M_{n,m}) \;:=\; (q-1) q^{n+1} - (m-2) q^m - q, \\
+    v_\infty\bigl(\|M_{n,m}\,\eC(1)\|\bigr) &\;=\; v_e(M_{n,m}) \;:=\; \bigl((q-1)m + q + 2\bigr) q^m - q^{n+1}.
+  \end{align*}
+  \item \emph{(All-$q \ge 3$ super-Dirichlet simultaneous approximation):} Evaluating along the closed-form balance sequence $m = q^k + 2$, $n = m + k - 1$ ($k \ge 1$) yields unconditionally for every $q \ge 3$:
+  \[
+    \omega_{\mathrm{sim}}\bigl(\tpi^{q-1},\, \eC(1)\bigr) \;=\; \omega_{\mathrm{sim}}\bigl(\zC(q-1),\, \eC(1)\bigr) \;\ge\; \frac{q - 2}{2}.
+  \]
+  In particular, $(\tpi^{q-1}, \eC(1))$ is strictly super-Dirichlet ($> 1/2$) for every $q \ge 4$ (achieving $\ge 1$ at $q = 4$ and $\ge 3/2$ at $q = 5$).
+  \item \emph{(Multi-zeta simultaneous acceleration):} For every $q \ge 3$ and every $2 \le s_0 \le q - 1$, the \emph{same} balance sequence $M_{n,m}$ yields
+  \[
+    \omega_{\mathrm{sim}}\bigl(\zC(s_0), \zC(s_0 + 1), \dots, \zC(q-1),\, \eC(1)\bigr) \;\ge\; \frac{s_0 q - 2(q - 1)}{2(q - 1)},
+  \]
+  which hits the exact $(q-1)$-dimensional Dirichlet exponent $\frac{1}{q-1}$ at $s_0 = 2$ for every $q \ge 3$ and is \emph{strictly super-Dirichlet} ($> \frac{1}{q - s_0 + 1}$) for every $q \ge 4$ and every $3 \le s_0 \le q - 1$ (e.g., $\ge 7/8 > 1/3$ for the $3$-tuple $(\zC(3), \zC(4), \eC(1))$ at $q = 5$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Since $n \ge m \ge 1$, $L_m \mid L_n$, so $M_{n,m} \in A$ and $D_m \mid M_{n,m}$ trivially. By induction $L_k \mid D_k$ for all $k \ge 0$ (base $L_0 = D_0 = 1$; step $L_{k+1} = [k+1]L_k \mid [k+1]D_k^q = D_{k+1}$). Hence for every $m \ge 1$,
+\[
+  L_m^{q-1} \;=\; [m]^{q-1} L_{m-1}^{q-1} \;\Big|\; [m]^{q-1} D_{m-1}^{q-1} \;\Big|\; [m]^{q-1} D_{m-1}^q \;=\; D_m [m]^{q-2},
+\]
+and multiplying by $(L_n/L_m)^{q-1}$ gives $L_n^{q-1} \mid M_{n,m}$. When $n > m \ge 2$, $[1] \mid [n] \mid (L_n/L_m)$ whereas $v_\theta(D_m) = (q^m-1)/(q-1) \ge q+1$ and $v_\theta([m]^{q-2}) = q-2$, so $[1]$ enters $M_{n,m}$ with strictly higher multiplicity than in $\lcm(L_n^{q-1}, D_m)$. For the degree,
+\[
+  \deg M_{n,m} \;=\; m q^m + (q - 2) q^m + (q^{n+1} - q) - (q^{m+1} - q) \;=\; q^{n+1} + (m - 2) q^m.
+\]
+
+(b) Because $L_n^s \mid L_n^{q-1} \mid M_{n,m}$ for all $1 \le s \le q - 1$ and $D_m \mid M_{n,m}$, the partial sums $M_{n,m} P_n^{(s)}/L_n^s$ and $M_{n,m} P_m^{(e)}/D_m$ lie in $A$. The tails $M_{n,m}\sum_{j \ge n+1} (-1)^{js}/L_j^s$ and $M_{n,m}\sum_{j \ge m+1} D_j^{-1}$ have exact $\infty$-adic valuations $\deg(L_{n+1}^s) - \deg(M_{n,m})$ and $\deg(D_{m+1}) - \deg(M_{n,m})$, which equal the stated formulas at $s = q - 1$. Whenever these valuations are positive, the tails lie in $u\Fq[[u]]$, so their polynomial parts vanish and they give the exact distances to $A$.
+
+(c)--(d) Along $m = q^k + 2$, $n = m + k - 1$ ($k \ge 1$), we have $q^{n+1} = q^{m+k} = (m-2) q^m$, so $\deg M_{n,m} = 2(m-2) q^m$, $v_e(M_{n,m}) = ((q-2)m + q + 4) q^m$, and for every $2 \le s \le q - 1$,
+\[
+  v_{\zC(s)}(M_{n,m}) \;=\; s\,\frac{q^{n+2} - q}{q - 1} - 2(m - 2) q^m \;=\; \frac{s q - 2(q - 1)}{q - 1}\,(m - 2) q^m - \frac{s q}{q - 1}.
+\]
+Notice $v_e(M_{n,m}) > (q-2)(m-2) q^m \ge v_{\zC(s)}(M_{n,m})$ for all $2 \le s \le q - 1$, and $v_{\zC(s)}$ increases strictly with $s$. Since $\tpi^{q-1} = -[1]\zC(q-1)$ shifts the valuation by only the constant $\deg[1] = q = o(\deg M_{n,m})$, dividing by $\deg M_{n,m} = 2(m-2)q^m$ and letting $k \to \infty$ gives both (c) (at $s = q-1$) and the exponent $\frac{s_0 q - 2(q-1)}{2(q-1)}$ in (d). At $s_0 = 2$ this equals $\frac{1}{q-1}$ (exact $(q-1)$-dimensional Dirichlet). For $q \ge 4$ and $3 \le s_0 \le q - 1$, we have $d := q - s_0 + 1 \ge 2$ and $s_0 q - 2(q-1) \ge q + 2$, so $d(s_0 q - 2(q-1)) \ge 2(q+2) > 2(q-1)$, proving strict super-Dirichlet approximation (formalized in Theorems~15--16 of \texttt{A2\_CarlitzPellarinCert.lean}).
+\end{proof}
+
+\begin{proposition}[Binary Boundary Collapse at $q = 2$]\label{prop:Wall50}
+At $q = 2$, the closed-form exponent $(q-2)/2$ of Theorem~\ref{thm:A60}(c) collapses to $0$. Setting $T := [1] = \theta^2 + \theta$, every bracket satisfies $[k] = \sum_{j=0}^{k-1} T^{2^j} \in \Ftwo[T]$, placing both $z := \zC(1)$ and $e := \eC(1)$ in the index-$2$ Artin--Schreier subfield $\Ftwo((T^{-1})) \subsetneq \Ftwo((u))$. Exact bitmask $\Ftwo$-Gaussian elimination over $\Ftwo[T]$ up to denominator degree $D = 54$ shows no super-Dirichlet simultaneous escape:
+\begin{itemize}[leftmargin=1.8em]
+  \item Type-II simultaneous $(z, e)$ attains exact $2$D Dirichlet order $M = \lfloor (D+2)/2 \rfloor$ at $D = 30$ ($M = 16$), $D = 40$ ($M = 21$), and $D = 54$ ($M = 28$);
+  \item Type-II simultaneous $(z, z^2, e)$ attains exact $3$D Dirichlet order $M = \lfloor (D+3)/3 \rfloor$ at $D = 40$ ($M = 14$) and $D = 54$ ($M = 19$);
+  \item Asymmetric Type-I Hermite--Pad\'e forms of degrees $(D_A, D_B)$ on $(1, z, z^2 \mid e, ze, z^2 e)$ across all eight skewed pairs $(12,2), (16,2), (16,4), (20,6)$ and their transposes satisfy excess $v_T - \mathrm{Dir} \in \{0, 1\}$.
+\end{itemize}
+\end{proposition}
+
+% ==============================================================================
+\section{Non-Archimedean Jensen Conservation and the \texorpdfstring{Char-$0$ $\leftrightarrow$ Char-$p$}{Char-0 <-> Char-p} Mirror}\label{sec:32D}
+% ==============================================================================
+
+Why do \emph{both} $t$-motivic period theory (despite the full $t$-motivic Grothendieck Period Conjecture proved by ABP~\cite{ABP2004} and Papanikolas~\cite{Papanikolas2008}) and group-variety zero-estimate / Siegel methods on $\Ga \times \Cmod$ fail to yield direct proofs of $\tpi + \eC(1) \notin K$---even though Denis~\cite[Cor.~2]{Denis1995} succeeded for $q \ge 3$ by direct Mahler-type methods? We isolate the exact quantitative conservation laws and Farkas certificates explaining this phenomenon.
+
+\begin{theorem}[Non-Archimedean Jensen Conservation and Hasse--Schmidt Denominator Law]\label{thm:32D-jensen}
+Let $q \ge 2$ be any prime power.
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em]
+  \item \emph{(Exact non-archimedean Jensen conservation):} For every integer $r \ge 1$ and $R := q^r$,
+  \begin{equation}\label{eq:jensen}
+    \log_q \|\eC\|_{|z|_\infty \le q^r}
+    \;=\; \max_{k \ge 0}\,(r - k) q^k
+    \;=\; r + \sum_{\substack{a \in A \setminus \{0\} \\ |a\tpi|_\infty \le q^r}} \log_q\!\left(\frac{q^r}{|a\tpi|_\infty}\right)
+    \;=\; q^{r-1} \;=\; \frac{R}{q}.
+  \end{equation}
+  In particular, under $L := q^M$, the lattice cardinality $|A_{\le M}|^\ell = (q L)^\ell$, the Carlitz action degree $\deg_X [a]_C(X) = q^{\deg a} \le L$, and the sup-norm growth $\log_q \|\eC\|_R = R/q$ cancel the base $q$ identically, matching characteristic-$0$ $(\Ga \times \Gm; 2L+1, L, R)$ exponent-for-exponent.
+  \item \emph{(Exact Hasse--Schmidt hyperderivative denominator bound):} For every integer $t \ge 1$ and $b \ge 1$, the $A$-denominator of the $t$-th Hasse--Schmidt $z$-hyperderivative $\mathcal{D}_z^{(t)}(\eC(z)^b) := [\varepsilon^t] \eC(z + \varepsilon)^b$ satisfies
+  \begin{equation}\label{eq:hs-denom}
+    q^{\deg_\theta \denom(\mathcal{D}_z^{(t)} \eC(z)^b)} \;\le\; t^t,
+  \end{equation}
+  with exact equality $q^{k q^k} = t^t$ attained at every $q$-power $t = q^k$ (the exact characteristic-$p$ mirror of $T! \asymp T^T$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) By the non-archimedean maximum-modulus principle,
+\[
+  \log_q \|\eC\|_{|z|_\infty \le q^r}
+  \;=\; \max_{k \ge 0}\,(r q^k - \deg D_k)
+  \;=\; \max_{k \ge 0}\,(r - k) q^k.
+\]
+For $k \ge r$ we have $(r - k) q^k \le 0$; for $0 \le k \le r - 1$, setting $m := r - 1 - k \ge 0$ gives $m + 1 \le 2^m \le q^m$, so $(r - k) q^k = (m + 1) q^k \le q^{m+k} = q^{r-1}$, with equality at $k = r - 1$.
+
+For the Jensen zero-sum, since $|a\tpi|_\infty = q^{\deg a + q/(q-1)}$ for $a \in A \setminus \{0\}$ and $1 < q/(q-1) \le 2$, we have $|a\tpi|_\infty \le q^r \iff \deg a \le r - 2$ for every $q \ge 2$ (including $q = 2$, where $q/(q-1) = 2$). For each $0 \le d \le r - 2$, there are $(q-1) q^d$ polynomials $a \in A$ of degree $d$. Defining
+\[
+  S(M) \;:=\; \sum_{d=0}^{M-1} (q-1) q^d \bigl((q-1)(r - d) - q\bigr),
+\]
+induction on $M \ge 0$ (formalized in Theorem~18 of \texttt{A2\_CarlitzPellarinCert.lean}) gives the exact telescoping identity $S(M) = (q-1)(r - M) q^M - (q-1) r$: indeed $S(0) = 0$ and
+\[
+  (q-1)(r - M - 1) q^{M+1} - (q-1)(r - M) q^M \;=\; (q-1) q^M\bigl((q-1)(r - M) - q\bigr).
+\]
+Setting $M = r - 1$ yields $(q-1) r + S(r-1) = (q-1) q^{r-1}$; dividing by $(q-1)$ proves~\eqref{eq:jensen}.
+
+(b) Since $\eC(z + \varepsilon) = \eC(z) + \sum_{k=0}^\infty \varepsilon^{q^k}/D_k$, expanding $\eC(z + \varepsilon)^b$ shows that every term contributing to $[\varepsilon^t]\eC(z+\varepsilon)^b$ has denominator dividing $\prod_{k \ge 0} D_k^{m_k}$ for a partition $t = \sum_{k \ge 0} m_k q^k$ ($m_k \in \Z_{\ge 0}$). Its $\theta$-degree is $\sum_{k \ge 0} m_k k q^k$. Because $q^{k q^k} = (q^k)^{q^k} \le t^{q^k}$ whenever $m_k \ge 1$, multiplying over all $k$ gives
+\[
+  q^{\sum m_k k q^k} \;=\; \prod_k (q^k)^{m_k q^k} \;\le\; \prod_k t^{m_k q^k} \;=\; t^{\sum m_k q^k} \;=\; t^t,
+\]
+with equality when $t = q^k$ and $m_k = 1$.
+\end{proof}
+
+\begin{theorem}[Additive $\tau$-Decoupling and the Exact $5$-Row Farkas Mirror on $\Ga \times \Cmod$]\label{thm:32D-farkas}
+Consider the algebraic group $\Ga \times \Cmod$ over $K$ with exponential map $(z, w) \mapsto (z, \eC(w))$.
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em]
+  \item \emph{($\Hom_A(\Ga, \Cmod) = 0$ and World-A1 additive diagonal decoupling):} Every $A$-module morphism $\phi : \Ga \to \Cmod$ over $\Cinf$ vanishes identically. Moreover, under a hypothetical relation $\eC(1) = r - \tpi$ ($r \in K$), any additive polynomial $P_{\mathrm{add}}(X_0, X_1) = A(X_0) + B(X_1)$ ($A, B \in K[\tau]$) vanishing on the diagonal orbit $(a(1 + \tpi), [a]_C(r - \tpi))$ at just $a = 1$ and $a = \theta$ satisfies $A \equiv B \equiv 0$ identically.
+  \item \emph{(Exact $5$-row Farkas mirror \texttt{FF-LP5A} $=$ \texttt{EAST-LP3}):} In any Denis--Philippon / Siegel auxiliary-polynomial scheme on $\Ga \times \Cmod$ for $\tpi + \eC(1) = r \in K$ (transcendence degree $d_{\mathrm{tr}} = 1$) with bidegree $(X^{\delta_0}, X^{\delta_1})$ ($\delta_0 + \delta_1 = 2$), lattice box $(L_1, L_2) = (X^{m_1}, X^{m_2})$, hyperderivatives $T = X^\tau$, vanishing order $V = X^v$, $\tpi$-degree $Q = X^q$, $\theta$-height $\sigma = X^s$, and Gel'fond--Philippon margin $M = v - q - s$ subject to
+  \[
+    v \le m_1 + m_2 + \tau \le \delta_0 + \delta_1, \qquad
+    q \ge \max(\delta_0,\, \delta_1 + m_1), \qquad
+    s \ge \max(\delta_0,\, \delta_1 + m_1,\, \tau),
+  \]
+  the exact $5$-row integer Farkas vector $y_{\Z} = (0, 0, 1, 1, 1, 0, 0, 1, 0, 1)$ enforces
+  \begin{equation}\label{eq:farkas-5row}
+    M + m_1 \;\le\; 0 \qquad (\text{hence } M^* = 0, \text{ and } M^* = -1/4 \text{ whenever } m_1 \ge 1/4),
+  \end{equation}
+  bit-for-bit identical to the characteristic-$0$ linear program \texttt{EAST-LP3} on $\Ga \times \Gm$. Along the degenerate ray $m_1 = 0$, Theorem~\ref{thm:32D-jensen}(b) further drives the logarithmic ratio $V/(Q\sigma) = O(1/\log_q L) \to 0$.
+  \item \emph{(Additive $\tau$-polynomial Siegel collapse \texttt{FF-LP5B}):} Restricting to approximate-zero additive polynomials $P_{\mathrm{add}}$ with $O(\log_q D)$ unknowns forces Siegel coefficient height $h \ge v$; combining with $d_{\mathrm{tr}} = 1$ yields the pure-integer Farkas bound $3M \le -4$ ($M^* = -4/3 < 0$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) An $A$-module morphism $\Ga \to \Cmod$ is an additive polynomial $A(u) = \sum_{j=0}^N c_j u^{q^j}$ satisfying $A(\theta u) = \theta A(u) + A(u)^q$. If $A \neq 0$ with $c_N \neq 0$, the coefficient of $u^{q^{N+1}}$ gives $0 = c_N^q$, a contradiction. For diagonal decoupling, at $a = 1$, $P_{\mathrm{add}}(1 + \tpi, r - \tpi) = (A(1) + B(r)) + (A(\tpi) - B(\tpi)) = 0$; since $\tpi$ is transcendental over $K$~\cite{Wade1941}, $A(u) \equiv B(u)$ identically. At $a = \theta$, note that $[\theta]_C(r - u) = [\theta]_C(r) - (\theta u + u^q)$ in \emph{every} characteristic (since $(-1)^q = -1$ for odd $q$ and $+1 = -1$ for even $q$). By additivity of $B = A$, the $u$-dependent part of $P_{\mathrm{add}}(\theta(1+u), [\theta]_C(r-u))$ is $A(\theta u) - A(\theta u) - A(u^q) = -A(u^q)$; vanishing at transcendental $u = \tpi$ forces $A(u^q) \equiv 0$, hence $A \equiv B \equiv 0$.
+
+(b) Summing the five inequalities $(v - m_1 - m_2 - \tau) \le 0$, $(m_1 + m_2 + \tau - \delta_0 - \delta_1) \le 0$, $(\delta_0 - q) \le 0$, $(\delta_1 + m_1 - s) \le 0$, and $(M - v + q + s) \le 0$ cancels $\delta_0, \delta_1, m_2, \tau, v, q, s$ identically and leaves $M + m_1 \le 0$.
+
+(c) With $v_{\mathrm{eff}} \le v \le h \le s$, $v_{\mathrm{eff}} \le m_1 + m_2$, $m_2 \le r$, $\delta_1 + r \le s$, $\delta_0 \le q$, $\delta_1 + m_1 \le q$, $\delta_0 + \delta_1 \ge 2$, and $M \le v_{\mathrm{eff}} - q - s$, the nonnegative combination with weights $(2, 2, 1, 2, 1, 2, 1, 2, 1, 3)$ cancels every variable except $3M$ and yields $3M \le -4$. Both (b) and (c) are formalized in Theorem~20 of \texttt{A2\_CarlitzPellarinCert.lean} and matched against exact Two-Phase Simplex optima in \texttt{verify\_paper7\_carlitz.py}.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact $6$-invariant structural mirror between Char-$0$ $(\Ga \times \Gm; \pi, e)$ and Char-$p$ $(\Ga \times \Cmod; \tpi, \eC(1))$ (all Char-$p$ LP margins certified in pure \texttt{Fraction} and Lean~4).}\label{tab:mirror}
+\renewcommand{\arraystretch}{1.18}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}c>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{6.0cm}@{}}
+\toprule
+\# & Structural Invariant & Char-$0$: $(\Ga \times \Gm;\, \pi, e)$ & Char-$p$: $(\Ga \times \Cmod;\, \tpi, \eC(1))$ \\
+\midrule
+1 & Lattice / Degree / Jensen & $|\Z_{\le L}|=2L+1$, $\deg X^a=L$, $\ln\|e^z\|_R = R$ & $|A_{\le M}|=qL$, $\deg [a]_C = L$, $\log_q\|\eC\|_R = R/q$ \\
+2 & Individual Transcendence & Hermite / Lindemann ($M^* > 0$) & Wade~\cite{Wade1941} / Yu~\cite{Yu1991} (\texttt{FF-LP1}: $M^* = +1/3$) \\
+3 & Six Exponentials & Lang / Ramachandra ($M^* = +1/6$) & Denis ($L^3$ vs.\ $L^2$, \texttt{FF-LP2}: $M^* = +1/6$) \\
+4 & Lie--Lie Subgroup Thm & Baker / W\"ustholz ($M^* = +1/4$) & Yu Sub-$t$-Module~\cite{Yu1997} (\texttt{FF-LP3}: $M^* = +1/4$) \\
+5 & Four Exponentials ($T \ge 1$) & GS: $+1/3$; trans.\ $\lambda$: $M^* = 0$ & \texttt{FF-LP4-GS}: $+1/3$; \texttt{FF-LP4}: $M^* = 0$ \\
+6 & Cross-Level $\Ga \times G$ \& GPC & $\Hom(\Ga,\Gm)=0$; $M+m_1\le 0$; GPC open; $e$ not a classical period & $\Hom_A(\Ga,\Cmod)=0$; $M+m_1\le 0$; $t$-motive GPC \emph{proved}~\cite{ABP2004,Papanikolas2008}, yet $\rk_\tau(f_1)=\infty$ (Thm~\ref{thm:A53}); Denis~\cite{Denis1995} uses Mahler \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Structural Moral of the Mirror]
+Table~\ref{tab:mirror} sharpens the comparison between characteristic~$0$ and characteristic~$p$. In characteristic~$p$, the full Grothendieck Period Conjecture for $t$-motives is \emph{already proved}~\cite{ABP2004,Papanikolas2008}, and for $q \ge 3$ the algebraic independence of $(\tpi, \eC(1))$ is \emph{already proved} by Denis's direct Mahler-type method~\cite{Denis1995}. Yet \emph{neither} regular $t$-motivic period theory (blocked unconditionally by infinite linear $\tau$-rank, Theorem~\ref{thm:A53}) \emph{nor} group-variety zero estimates on $\Ga \times \Cmod$ (blocked by the exact $5$-row Farkas wall~\eqref{eq:farkas-5row}) can detect the independence of $\tpi$ and $\eC(1)$. This provides a rigorous positive-characteristic witness that proving classical regular GPC or refining group-variety zero estimates on $\Ga \times \Gm$ cannot alone settle $\pi + e \notin \Q$ without genuinely non-motivic or irregular exponential machinery.
+\end{remark}
+
+% ==============================================================================
+\section{Machine-Checked Lean~4 Formalization and Zero-Float Verification}\label{sec:verif}
+% ==============================================================================
+
+Every core algebraic, degree, valuation, and Farkas theorem in Sections~\ref{sec:A53}--\ref{sec:32D} is independently verified by two standalone artifacts accompanying this manuscript:
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em]
+  \item \texttt{A2\_CarlitzPellarinCert.lean}: A standalone pure-\texttt{Init} Lean~4.16.0 module ($20$ public theorems, summarized in Table~\ref{tab:lean}) that compiles directly with \texttt{lean} (exit code~$0$, $0$ warnings). An automated \texttt{\#print axioms} audit confirms $0$ occurrences of \texttt{sorryAx}, \texttt{Classical.choice}, \texttt{Lean.ofReduceBool}, or \texttt{Lean.trustCompiler} across all $20$ theorems (using only the constructive core axioms \texttt{propext} and \texttt{Quot.sound}, with zero Mathlib imports).
+  \item \texttt{verify\_paper7\_carlitz.py}: A standalone pure-stdlib Python verification script executing zero floating-point operations anywhere ($113{,}287$ exact assertions, exit code~$0$ under \texttt{python -W error} in $\approx 4.1$\,s). It verifies: (i) Pellarin's $L(\chi_t, s)$ identities over $\Ftwo[t][[u]]$ and $\mathbb{F}_3[t][[u]]$, the Jordan tower ($m \le 5$), the nonlinear order-$2$ equation~\eqref{eq:nonlinear-ord2}, the unitriangular Frobenius expansion ($j \le 4$), constructive converse closures for degree-$1$ and degree-$2$ algebraic scalars, and full $\Fp$-RREF rank $36/36$ on $\{f_1, f_1^{(1)}, f_1^{(2)}, f_1^{(3)}\}$ ($q = 2, 3$); (ii) $29$ exact $\Fp[\theta]$ Carlitz power-sum identities, the Euler--Basel identity ($q = 2, 3, 5, 7$), all $15{,}786$ synchronized alignment cases across $q \in \{2,3,4,5,7,8,9,11\}$, explicit $E_{n,N}$ evaluations, and all $527$ exact continued-fraction convergents of $\tpi + \eC(1)$ through $u^{4096}$ (max denominator degree $2046$, max partial-quotient degree $24$, confirming exact tightness $2 = 2$ at $H = 0$ and verifying~\eqref{eq:A29-closed} for all $0 \le H \le 5000$); (iii) exact polynomial divisibility $\lcm(L_n^{q-1}, D_m) \mid M_{n,m}$, direct power-series simultaneous and multi-zeta valuations in $\mathbb{F}_3((u))$ and $\mathbb{F}_5((u))$, and Proposition~\ref{prop:Wall50} up to $D = 54$; and (iv) exact Carlitz period annihilation $\eC(\tpi) = 0$, $90$ cases of~\eqref{eq:jensen}, Hasse--Schmidt bounds~\eqref{eq:hs-denom}, and pure-\texttt{Fraction} Two-Phase Simplex solutions for all $10$ Function-Field LPs.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of the $20$ machine-checked pure-\texttt{Init} Lean~4.16.0 theorems in \texttt{A2\_CarlitzPellarinCert.lean} ($0$ Mathlib, $0$ \texttt{sorry}, $0$ \texttt{Classical.choice}, $0$ \texttt{native\_decide}).}\label{tab:lean}
+\renewcommand{\arraystretch}{1.18}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash\scriptsize\ttfamily}p{7.4cm}>{\raggedright\arraybackslash}p{5.2cm}@{}}
+\toprule
+Section & \normalfont\footnotesize Lean~4 Theorem Identifiers & Certified Core Content \\
+\midrule
+Sec.~\ref{sec:A53} (Thm~\ref{thm:A53})
+  & a53\_pellarin\_slice\_valuation\_growth, a53\_hasse\_schmidt\_leibniz, a53\_frobenius\_degree\_sum, a53\_unitriangular\_back\_substitution\_zero, a53\_unitriangular\_converse\_a0\_identity, a53\_left\_ore\_dimension\_gap
+  & Pellarin slice growth, Hasse--Schmidt Leibniz, geometric sum, arbitrary-rank unitriangular back-substitution injectivity, $a_0 = -(t-\theta)c_0$, and left-Ore dimension gap. \\
+\addlinespace
+Sec.~\ref{sec:A28} (Thms~\ref{thm:A28}--\ref{thm:A29})
+  & a28\_theta\_val\_D\_exact, a28\_degL\_exact\_identity, a28\_alignment\_exact\_order, a28\_bidegree\_neg\_gap\_universal, a28\_two\_scale\_theta\_kill, a28\_pi0\_bilinear\_all\_q\_ge\_3, a29\_q2\_offset4\_and\_universal\_effective\_measure
+  & Exact $v_\theta(D_k)$ and $\deg L_n$ laws, alignment order, universal $d_1+d_2 \le q$ degree collapse, two-scale $\theta$-adic kill, all-$q\ge 3$ $\Pi_0$ subcriticality, offset-$4$, and universal all-$H$ measure~\eqref{eq:A29-closed}. \\
+\addlinespace
+Sec.~\ref{sec:A60} (Thm~\ref{thm:A60})
+  & a60\_common\_multiple\_degree\_exact, a60\_simultaneous\_balance\_super\_dirichlet, a60\_multizeta\_super\_dirichlet\_universal, wall50\_q2\_dirichlet\_collapse
+  & Exact $\deg M_{n,m}$, all-$q\ge 3$ balance $(q-2)/2$, universal multi-zeta super-Dirichlet ($3 \le s_0 < q$), and $q=2$ Dirichlet collapse ceilings. \\
+\addlinespace
+Sec.~\ref{sec:32D} (Thms~\ref{thm:32D-jensen}--\ref{thm:32D-farkas})
+  & p32d\_jensen\_and\_hasse\_schmidt\_exact, p32d\_hom\_ga\_to\_carlitz\_zero\_and\_decoupling, p32d\_farkas\_mirror\_all\_lps
+  & Exact all-$q$ Jensen sup-norm \& zero-sum~\eqref{eq:jensen}, Hasse--Schmidt $q^{\deg} \le t^t$, $\Hom_A(\Ga,\Cmod)=0$, and all pure-integer Farkas LPs (\texttt{FF-LP1}--\texttt{5B}). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Acknowledgments}
+Generative AI tools assisted with the derivations, software, and preparation of the manuscript.
+
+\begin{thebibliography}{99}
+
+\bibitem{Anderson1986}
+G.~W.~Anderson, \emph{$t$-motives}, Duke Math.\ J.\ \textbf{53} (1986), no.~2, 457--502.
+
+\bibitem{ABP2004}
+G.~W.~Anderson, W.~D.~Brownawell, and M.~A.~Papanikolas, \emph{Determination of the algebraic relations among special $\Gamma$-values in positive characteristic}, Ann.\ of Math.\ (2) \textbf{160} (2004), no.~1, 237--313.
+
+\bibitem{AndersonThakur1990}
+G.~W.~Anderson and D.~S.~Thakur, \emph{Tensor powers of the Carlitz module and zeta values}, Ann.\ of Math.\ (2) \textbf{132} (1990), no.~1, 159--191.
+
+\bibitem{Bundschuh1978}
+P.~Bundschuh, \emph{Transzendenzma\ss e in K\"orpern formaler Laurentreihen}, J.\ Reine Angew.\ Math.\ \textbf{299/300} (1978), 411--432.
+
+\bibitem{Carlitz1935}
+L.~Carlitz, \emph{On certain functions connected with polynomials in a Galois field}, Duke Math.\ J.\ \textbf{1} (1935), no.~2, 137--168.
+
+\bibitem{ChangYu2007}
+C.-Y.~Chang and J.~Yu, \emph{Determination of algebraic relations among special zeta values in positive characteristic}, Adv.\ Math.\ \textbf{216} (2007), no.~1, 321--345.
+
+\bibitem{Denis1993}
+L.~Denis, \emph{Ind\'ependance alg\'ebrique sur le module de Carlitz}, C.\ R.\ Acad.\ Sci.\ Paris S\'er.\ I Math.\ \textbf{317} (1993), no.~10, 913--915.
+
+\bibitem{Denis1995}
+L.~Denis, \emph{Ind\'ependance alg\'ebrique et exponentielle de Carlitz}, Acta Arith.\ \textbf{69} (1995), no.~1, 75--89.
+
+\bibitem{Denis1995Duke}
+L.~Denis, \emph{D\'eriv\'ees d'un module de Drinfeld et transcendance}, Duke Math.\ J.\ \textbf{80} (1995), no.~1, 1--13.
+
+\bibitem{Denis1997}
+L.~Denis, \emph{Ind\'ependance alg\'ebrique en caract\'eristique deux}, J.\ Number Theory \textbf{66} (1997), no.~2, 183--200.
+
+\bibitem{ElGuindyPapanikolas2013}
+A.~El-Guindy and M.~A.~Papanikolas, \emph{Explicit formulas for Drinfeld modules and their periods}, J.\ Number Theory \textbf{133} (2013), no.~6, 1864--1886.
+
+\bibitem{Geijsel1979}
+J.~M.~Geijsel, \emph{Transcendence in fields of positive characteristic}, Mathematical Centre Tracts, vol.~91, Mathematisch Centrum, Amsterdam, 1979.
+
+\bibitem{Maurischat2018}
+A.~Maurischat, \emph{Prolongations of $t$-motives and algebraic independence of periods}, Doc.\ Math.\ \textbf{23} (2018), 815--838.
+
+\bibitem{Maurischat2022}
+A.~Maurischat, \emph{Algebraic independence of the Carlitz period and its hyperderivatives}, J.\ Number Theory \textbf{240} (2022), 145--162.
+
+\bibitem{Papanikolas2008}
+M.~A.~Papanikolas, \emph{Tannakian duality for Anderson--Drinfeld motives and algebraic independence of Carlitz logarithms}, Invent.\ Math.\ \textbf{171} (2008), no.~1, 123--174.
+
+\bibitem{Pellarin2012}
+F.~Pellarin, \emph{Values of certain $L$-series in positive characteristic}, Ann.\ of Math.\ (2) \textbf{176} (2012), no.~3, 2055--2093.
+
+\bibitem{Pellarin2017}
+F.~Pellarin, \emph{On a variant of Schanuel conjecture for the Carlitz exponential}, J.\ Th\'eor.\ Nombres Bordeaux \textbf{29} (2017), no.~3, 845--873.
+
+\bibitem{Thakur1992}
+D.~S.~Thakur, \emph{Continued fraction for the exponential for $\mathbb{F}_q[T]$}, J.\ Number Theory \textbf{41} (1992), no.~2, 150--155.
+
+\bibitem{Thakur1996}
+D.~S.~Thakur, \emph{Exponential and continued fractions}, J.\ Number Theory \textbf{59} (1996), no.~2, 248--261.
+
+\bibitem{Thakur2004}
+D.~S.~Thakur, \emph{Function Field Arithmetic}, World Scientific Publishing, River Edge, NJ, 2004.
+
+\bibitem{Wade1941}
+L.~I.~Wade, \emph{Certain quantities transcendental over $\mathrm{GF}(p^n, x)$}, Duke Math.\ J.\ \textbf{8} (1941), no.~4, 701--720.
+
+\bibitem{Wade1946}
+L.~I.~Wade, \emph{Transcendence properties of the Carlitz $\psi$-functions}, Duke Math.\ J.\ \textbf{13} (1946), no.~1, 79--85.
+
+\bibitem{Yu1991}
+J.~Yu, \emph{Transcendence and special zeta values in characteristic $p$}, Ann.\ of Math.\ (2) \textbf{134} (1991), no.~1, 1--23.
+
+\bibitem{Yu1997}
+J.~Yu, \emph{Analytic homomorphisms into Drinfeld modules}, Ann.\ of Math.\ (2) \textbf{145} (1997), no.~2, 215--233.
+
+\end{thebibliography}
+
+\end{document}

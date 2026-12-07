@@ -1,0 +1,341 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{margin=2.45cm}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\CS}{\operatorname{CS}}
+\newcommand{\disc}{\operatorname{Disc}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\dimH}{\dim_{\mathcal{H}}}
+
+\title[Auditing AI-Assisted Diophantine Proofs]{Auditing AI-Assisted Diophantine Proofs: Dual-Oracle Lie Detectors, Outward-Rounded Interval Arithmetic, and Pure-\texttt{Init} Lean~4 Certification}
+
+\author{Wenkang Wei}
+\email{yizhilouyi@mail.ustc.edu.cn}
+\date{December 2026}
+
+\subjclass[2020]{Primary 68V15, 65G20, 11J82; Secondary 11Y99, 68T20}
+\keywords{Computer-assisted proofs, Diophantine approximation, interval arithmetic, Lean~4 formalization, Krawczyk operator, adversarial falsification, software auditing}
+
+\begin{document}
+
+\begin{abstract}
+Large language models and automated symbolic-search agents can now discover genuinely new Diophantine parameter optima, hypergeometric Pad\'e identities, and algebraic rigidity proofs. Yet standard AI-assisted workflows exhibit four silent epistemic hazards: verification scripts that exit with status~\texttt{0} despite severe mathematical bugs, drift between proof prose and numerical code, circular heuristic ``near-proofs'' that fail basic falsification controls, and inflated formalization metrics that conflate trivial LP-feasibility shells with deep mathematical certificates. We present a concrete, empirically validated verification architecture developed during a large-scale 2026 Diophantine approximation program targeting irrationality measures, $E$-function rigidity, and structural barriers around $\pi + e$. Our architecture combines: \textup{(i)}~\emph{Dual-Oracle Lie Detectors} and double-key route-review governance; \textup{(ii)}~a \emph{Three-Layer Verification Stack} progressing from exact rational/symbolic algebra to outward-rounded arbitrary-precision interval arithmetic (\texttt{mpmath.iv} Krawczyk, Binet digamma, interval-Hessian Sylvester, and adaptive centered-form quadtrees, achieving an $878.2\times$ box-cover compression from $2{,}308{,}761$ \texttt{float64} boxes to $2{,}629$ certified interval boxes) and zero-Mathlib pure-\texttt{Init} Lean~4.16.0 with a programmatic \texttt{Lean.collectAxioms} gate; \textup{(iii)}~a \emph{forensic empirical audit} of $11$ genuine hidden bugs caught and repaired between draft and certified versions of two flagship Diophantine papers (including a silent derivative typo that corrupted a saddle Hessian eigenvalue by $40.00\%$ while still exiting~\texttt{0}, and an exponent typo that yielded a falsely optimistic irrationality measure $8.3967$ versus the true elementary bound $8.4478$); and \textup{(iv)}~an \emph{honest three-tier substance taxonomy} of our four-codebase pure-\texttt{Init} Lean~4 corpus ($110$ total files, $85{,}833$ lines, $2{,}112$ public / $3{,}674$ total user theorems, zero \texttt{sorry}, zero custom axioms, zero \texttt{native\_decide}), transparently separating $81.0\%$ high-substance mathematical certificates from mixed and Farkas LP modules.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Diophantine approximation and transcendence theory rely heavily on hybrid arguments combining delicate algebraic identities (Rhin--Viola permutation groups, Hermite--Pad\'e recurrences, $p$-adic Kummer carry cancellations) with rigorous analytic estimates (complex saddle-point contours, global maximum bounds on compact subsets of $\C^2$, spectral radii of Poincaré recurrence matrices). In recent years, AI-assisted mathematical workflows—coupling LLM symbolic reasoning with Python, SymPy, arbitrary-precision arithmetic, and interactive theorem provers—have become remarkably effective at discovering new constructions and parameter optima~\cite{Buzzard2024,Avigad2024}.
+
+At the same time, our 2026 Diophantine research program—which produced five standalone certified papers on unscaled Chowla--Selberg measures (\textbf{S1}, \textbf{A1}), a new irrationality-measure record $\mu(\pi/\sqrt{3}) < 4.21720352$ (\textbf{S2}), Brody-hyperbolic affine rigidity over the ring $\mathbf{E}$ of $E$-function values (\textbf{S3}), and co-Pisot/four-exponentials rigidity (\textbf{S4}), alongside a $50+$-wall structural barrier atlas around $\pi + e$—exposed a sobering empirical reality: \emph{AI-drafted proofs and verification scripts frequently contain deep, silent mathematical bugs even when all draft unit tests pass with exit code~\texttt{0}}.
+
+Rather than offering speculative philosophy about AI in mathematics, this paper documents the concrete verification architecture, adversarial controls, empirical bug forensics, and honest formalization accounting that transformed AI-assisted drafts into referee-ready certified proofs. Every quantitative audit figure reported here—including exact reproductions of the silent $40.00\%$ Hessian corruption, the falsely optimistic Clausen ${}_3F_2$ measure, the $878.2\times$ box compression, and the live Lean~4 corpus statistics—is independently reproduced with zero warnings (\texttt{EXIT 0}, runtime $\approx 0.20\,\mathrm{s}$) by the standalone script \texttt{verify\_\allowbreak paper8\_\allowbreak audit\_\allowbreak metrics.py}.
+
+\section{Dual-Oracle Lie Detectors and Double-Key Route Governance}
+
+In open-problem research (especially around notorious targets such as $\pi + e \notin \Q$), the highest-cost failure mode is not an algebraic typo—it is investing weeks in a heuristic mechanism that looks numerically encouraging for $\pi + e$ while secretly failing to exploit any arithmetic property distinguishing $\pi + e$ from a rational number. To eliminate such false positives systematically, every candidate mechanism in our program had to pass four operational \emph{Lie Detectors} before advancing to formal proof.
+
+\subsection{Four Classes of Falsification Oracles}
+
+\begin{definition}[Operational Lie Detector]
+Let $\mathcal{M}$ be a proposed Diophantine mechanism claiming to witness irrationality or algebraic independence for a target tuple $\boldsymbol{\alpha} = (\alpha_1, \dots, \alpha_k) \in \R^k$ using a hypothesis list $\mathcal{H}$. A \emph{Lie detector} for $(\mathcal{M}, \mathcal{H})$ is an explicit decoy object $\tilde{\boldsymbol{\alpha}}$ (or decoy ring $\tilde{\mathcal{R}}$) that satisfies every hypothesis in $\mathcal{H}$ yet violates the target conclusion (e.g., $\tilde{\alpha}_1 + \tilde{\alpha}_2 \in \Q$). Whenever $\mathcal{M}$ produces the same positive numerical or structural signature on $\tilde{\boldsymbol{\alpha}}$ as on $\boldsymbol{\alpha}$, $\mathcal{M}$ is unconditionally disqualified as a standalone proof mechanism under $\mathcal{H}$.
+\end{definition}
+
+In practice, four complementary Lie detectors proved decisive across our program:
+
+\begin{enumerate}
+  \item \emph{Cantor Masquerade Sets and Dual Substitution Oracles.}
+  For any real target $\alpha$ (such as $\pi$), one can construct an explicit uncountable Cantor set $\mathcal{C}(\alpha)$ of Hausdorff dimension $\dimH(\mathcal{C}(\alpha)) = 1$ whose elements match $\alpha$ to arbitrarily high Diophantine order yet satisfy $6 - \tilde{\alpha} \in \Q + \tilde{\alpha}$ or share prescribed continued-fraction prefixes. More simply and sharply, the \emph{dual substitution oracles}
+  \[
+    \mathcal{O}_1 : (\pi, e) \longmapsto (\pi,\, 6 - \pi), \qquad
+    \mathcal{O}_2 : (\pi, e) \longmapsto (6 - e,\, e)
+  \]
+  force the sum to equal the exact integer~$6$ while preserving every single-constant analytic, Pad\'e, differential, and arithmetic property of $\pi$ (under $\mathcal{O}_1$) or of $e$ (under $\mathcal{O}_2$, where in fact $6 - e \in \mathbf{E}$ belongs to the ring of $E$-function values!). Any criterion claiming to certify $\pi + e \notin \Q$ that does not visibly break under both $\mathcal{O}_1$ and $\mathcal{O}_2$ cannot possibly be valid.
+
+  \item \emph{Wrong-Candidate Controls ($r = 6$).}
+  When a numerical scheme tests whether $\pi + e \ne r$ by measuring an exponent ratio such as $\lambda_N(r) := \log Q_N(r) / (-\log |L_N(r)|)$ along a sequence of linear forms $L_N(r) = P_N + Q_N r$, one must run the identical code on a known rational decoy such as $r = 6$ (or $r = \lfloor \pi + e \rfloor = 5$). In our ledger route \texttt{P3} (a $q$-hypergeometric / Hilbert-space construction), the diagnostic ratio satisfied $\log Q_N / (-\log U_N) = 1 + O(1/\log N)$ \emph{identically} for the rational control $r = 6$, immediately exposing that the observed exponent was an artifact of generic rational approximation rather than an irrationality obstruction.
+
+  \item \emph{Algebraic and Differential Countermodels.}
+  When a route relies on high-level conjectures rather than numerical Pad\'e approximants, the appropriate Lie detector is an isomorphic mathematical countermodel. For Jossen's (2021)~\cite{Jossen2021} entire-quotient and common-zero hypotheses \textup{(J1)--(J2)} on $E$-functions, scaling the argument via $\mathcal{E}_\lambda := \{f(\lambda z) : f \in \mathcal{E}_{\mathrm{func}}(\Qbar)\}$ preserves \textup{(J1)}, \textup{(J2)}, Ritt's factorization theorem, Shapiro's conjecture, and the differential Galois group $\mathbb{G}_m^2$ identically, yet at $\lambda_* = W_0(\pi) = 1.073658\ldots$ and $\lambda_+ = 1.247541\ldots$ achieves $\zeta_*/e_* = 1$ and $\zeta_+ + e_+ = 6$ exactly~\cite{WeiSN1}. Likewise, in quantitative M\"obius repulsion between $\log(1+1/Q)$ and $\mathrm{SL}_2(\Z)\cdot e^{-1}$~\cite{WeiSN2}, testing the certification inequality at $Q = 1$ acts as a sharp boundary Lie detector: it cleanly returns $m^* = 0$ (inactive), as required because $e - 1 = (1 - e^{-1})/e^{-1}$ has matrix height $M = 1$ and determinant $1$.
+
+  \item \emph{Adversarial Small-Instance Stress Tests.}
+  Whenever a quantitative Diophantine inequality is claimed above a threshold, exhaustive search over small instances—such as testing all $\mathrm{SL}_2(\Z)$ matrices of height $M \le 80$ against $\log(1+1/100)$ in~\cite{WeiSN2}, or scanning small integers $U \ge 2$ against algebraic conjectures—rapidly catches missing edge cases; for instance, a user counterexample $U = 121$ immediately refuted our early draft claim \texttt{Theorem D2}.
+\end{enumerate}
+
+\subsection{Pre-Registered Double-Key Route Governance}
+To prevent both premature abandonment (false kills) and unbounded sunk-cost spinning on dead routes, we enforced a persistent ledger protocol (\emph{double-key governance}) across all research threads:
+\begin{itemize}
+  \item Every research route opens with a \emph{route card} stating its exact mathematical target, round budget, pre-registered kill/promote criteria, and explicit evidence tags: \texttt{[T]} (complete proof or machine-checked theorem), \texttt{[R]} (rigorous conditional reduction), \texttt{[H]} (heuristic/numerical signal), \texttt{[F]} (falsified), and \texttt{[C]} (open conjecture).
+  \item Every working round logs a quantitative $\Delta\mathrm{Allowed}$ update recording whether the admissible parameter/hypothesis space actually shrank.
+  \item \emph{Double-key separation:} A working thread is strictly forbidden from unilaterally declaring a ``no-go'', retiring a route, or extending past its round budget. Every such decision must submit a review dossier to an independent reviewer thread performing scope, false-kill, control, and lever audits before recording a verdict in the ledger (for example, the independent \texttt{RETIRE} verdict on ledger route \texttt{P4} on 2026-12-06, which retired only the specific construction while logging exact revival conditions and leaving the underlying open problem intact).
+\end{itemize}
+
+\section{The Three-Layer Verification Stack}
+
+Once a theorem passes adversarial Lie-detector testing, promoting it from an AI-assisted draft to a publication-grade proof requires passing sequentially through three orthogonal verification layers, designed so that silent errors in one layer are structurally caught by the next.
+
+\subsection{Layer 1: Exact Rational and Symbolic Algebra}
+Every algebraic identity, differential operator, Pad\'e recurrence, Rhin--Viola symmetry transformation, and linear-programming barrier is verified without floating-point arithmetic:
+\begin{itemize}
+  \item \emph{Exact rational arithmetic (\texttt{fractions.Fraction}):} All linear-programming barrier exponents (such as the $96$ genus-$g$ Siegel LPs and $15$ Cartan domain checks in~\cite{WeiSN1}) are certified by exact two-phase rational Simplex producing explicit primal feasible points and dual/Farkas witnesses with exact rational equality $\mathrm{Primal} = \mathrm{Dual}$.
+  \item \emph{Symbolic cross-differentiation (\texttt{SymPy}):} Every hand-coded derivative, rational partial-fraction decomposition, Stokes matrix product over $\Z[i][\sqrt{\pi}]$, and hypergeometric Casoratian is cross-checked symbolically against its defining expression. As documented in Section~\ref{sec:forensics}, this single discipline caught three of our most dangerous hidden draft bugs (\textbf{S2-\#1}, \textbf{S2-\#3}, and \textbf{S2-\#7}).
+\end{itemize}
+
+\subsection{Layer 2: Outward-Rounded Arbitrary-Precision Interval Arithmetic}
+In Diophantine approximation, analytic estimates—saddle-point locations, complex contour maxima, and digamma prime-cancellation integrals—are frequently verified in exploratory scripts using IEEE-754 \texttt{float64} Newton solvers, heuristic safety pads (such as adding `1e-11`), and uniform sampling grids. \emph{None of these constitute mathematical proofs}: rounding errors, uncertified derivative bounds, and off-grid spikes can invalidate a claimed irrationality measure without triggering any exception.
+
+Layer~2 eliminates floating-point heuristics completely using genuine outward-rounded interval arithmetic (\texttt{mpmath.iv}~\cite{mpmath} and Arb~\cite{Johansson2017} at $60$--$220$ decimal digits):
+\begin{enumerate}
+  \item \emph{Interval Krawczyk operator for saddle-point existence and uniqueness:} Given a smooth map $F : \R^2 \to \R^2$ (real and imaginary parts of $\nabla \Phi$ for a double contour integral), a point $x_0$, an approximate inverse $Y \approx J_F(x_0)^{-1}$, and an interval box $X \ni x_0$, verifying
+  \[
+    K(X) \;:=\; x_0 - Y F(x_0) + \bigl(I_2 - Y\, J_F(X)\bigr)(X - x_0) \;\subset\; \operatorname{int}(X)
+  \]
+  in outward-rounded interval arithmetic proves unconditionally by Brouwer's fixed-point theorem and contraction that $F$ has a \emph{unique} zero $x_* \in X$. In \textbf{S2}~\cite{WeiS2}, this certified both critical points of the Marcovecchio potential to interval width $\le 2.85 \times 10^{-55}$.
+  \item \emph{Alternating Binet digamma remainder for prime-cancellation integrals:} Instead of uncertified float64 digamma evaluations for $\log D = \int_0^1 \omega(t)\,d\psi(t)$, we use Binet's exact alternating asymptotic series for $\psi(z)$ at order $K = 24$ (shifting arguments to $\Re(z) \ge 25$ via the exact recurrence $\psi(z+1) = \psi(z) + 1/z$), whose truncation error is strictly bracketed between consecutive terms of opposite sign.
+  \item \emph{Interval-Hessian Sylvester certification plus adaptive centered-form quadtrees:} To certify $\Re\Phi(x, y) \le M_{\mathrm{in}}$ on a compact $2\mathrm{D}$ domain $[0, \tfrac{1}{4}]^2$ containing an interior saddle $(x_*, y_*)$, a naive uniform \texttt{float64} grid requires millions of boxes and still lacks rigorous rounding guarantees. Replacing it with: (a)~an explicit interval-Hessian negative-definiteness proof (Sylvester's criterion $H_{11} < 0$ and $H_{11}H_{22} - H_{12}^2 > 0$ on $64 + 64$ small boxes covering the saddle neighborhood), and (b)~an adaptive centered-form quadtree
+  \[
+    f(B) \;\subset\; f(m_B) + \nabla f(B) \cdot (B - m_B)
+  \]
+  on the complement shrank \textbf{S2}'s global contour cover from \textbf{$2{,}308{,}761$ uncertified \texttt{float64} boxes} ($712{,}672 + 1{,}596{,}089$) to \textbf{$2{,}629$ certified \texttt{mpmath.iv} boxes} ($1{,}272 + 1{,}229$ plus $64 + 64$ Hessian boxes)—an \textbf{$878.2\times$ reduction} executing in $4.19$--$5.85\,\mathrm{s}$!
+  \item \emph{Strict IVT bracketing for $1\mathrm{D}$ global maxima:} In \textbf{A1}~\cite{WeiA1}, replacing a coarse $2000$-point search grid for $H_{\mathrm{arch}} = \max_{t \in [0, 1]} \phi(t)$ by interval-monotone derivative bisection bracketed the exact maximizer to $10^{-68}$, catching grid underestimation on $\mathrm{CS}(-123)$.
+\end{enumerate}
+
+\subsection{Layer 3: Zero-Mathlib Pure-\texttt{Init} Lean~4.16.0 with Programmatic Axiom Gate}
+To certify the discrete algebraic cores—Casoratian nonvanishing, $p$-adic Kummer carry bounds, Rhin--Viola rational transfer identities, Hurwitz unit-group and Brody-hyperbolicity lemmas, and exact $5 \times 5$ Stokes / $\mathcal{D}_4$ operators—we adopted a deliberately minimalist Lean~4.16.0 architecture:
+\begin{itemize}
+  \item \emph{Zero external dependencies (pure \texttt{Init}):} Every module compiles directly against the standard Lean~4.16.0 \texttt{Init} library, with \emph{zero Mathlib dependency}. This eliminates version-drift fragility, ensures fast cold builds across $100+$ files, and keeps the trusted computing base minimal.
+  \item \emph{Zero \texttt{native\_decide}:} In Lean~4, \texttt{native\_decide} delegates evaluation to compiled C code, introducing outside-kernel axioms (\texttt{ofReduceBool}, \texttt{trustCompiler}). We banned \texttt{native\_decide} across all four codebases, relying strictly on kernel-checked \texttt{decide}, \texttt{omega}, and algebraic tactics.
+  \item \emph{Programmatic \texttt{Lean.collectAxioms} gate:} Rather than inspecting \texttt{\#print axioms} manually (easily omitted on private lemmas), each deliverable package includes an automated gate (\texttt{VerifyAllAxioms.lean} or \texttt{VerifyAxioms.lean}) calling \texttt{Lean.\allowbreak collectAxioms} on every \texttt{thmInfo} declaration and failing the build if any declaration touches \texttt{sorryAx}, \texttt{Lean.\allowbreak ofReduceBool}, \texttt{Lean.\allowbreak trustCompiler}, custom axioms, or (for constructive cores) \texttt{Classical.choice}.
+\end{itemize}
+
+\section{Empirical Forensic Case Study: Eleven Genuine Hidden Bugs Caught}\label{sec:forensics}
+
+The strongest evidence for the Three-Layer Stack is empirical: during the transition from working AI-assisted drafts to our certified papers \textbf{S2} ($\mu(\pi/\sqrt{3}) < 4.21720352$~\cite{WeiS2}) and \textbf{A1} (four-level Ramanujan--Clausen ${}_3F_2$ measures~\cite{WeiA1}), systematic auditing uncovered and repaired \textbf{$11$ genuine hidden bugs} ($8$ in \textbf{S2}, $3$ in \textbf{A1}), in addition to $4$ earlier refuted draft claims across other tracks. Table~\ref{tab:11bugs} summarizes the complete taxonomy.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete forensic taxonomy of the $11$ genuine hidden bugs caught and repaired during the draft-to-certified audits of \textbf{S2} (\texttt{p101\_32} $\to$ \cite{WeiS2}) and \textbf{A1} (Phase~9 $\to$ \cite{WeiA1}).}\label{tab:11bugs}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}cllll@{}}
+\toprule
+ID & Origin & Hidden bug & Catching layer & Certified repair \\
+\midrule
+S2-\#1 & Lem.~1 (\textbf{S2}) & Opposite sign in $\frac{d}{dx}\frac{2x-1}{W^k}$ & Layer~1 (SymPy) & True $\frac{3k}{W^{k+1}} - \frac{4k-2}{W^k}$ proved \\
+S2-\#2 & Lem.~2(2) (\textbf{S2}) & Pinched contour at $0, \frac{1}{4}$ & Proof audit & $\varepsilon \to 0^+$ corners + $O(\varepsilon^{65n+1/2})$ DCT \\
+S2-\#3 & Thm.~1 (\textbf{S2}) & $4\times$ prefactor ($\frac{1}{2}$ vs.\ $2$) & Layer~1 (SymPy) & Exact $I_{\mathrm{AS}} = 2\cdot 4^{y_2-y_3} K$ \\
+S2-\#4 & Thm.~1 $\sigma_{13}$ & Missing holomorphy $\Omega_a$ & Proof audit & Explicit $d+g'-a > -1$, $c \ge 0$ check \\
+S2-\#5 & Thm.~2(4) (\textbf{S2}) & Non-int.\ $D_n$ called int.\ ($S=2$) & Layer~1 (Exact) & Rational $D_n = \tilde{D}_n/\Omega_n \in \Q_{>0}$ \\
+S2-\#6 & Thm.~2(1--3) & Cutoff $\sqrt{2(e+f)}$; $v_3(B)$ sign & Layer~1 (Exact) & $\sqrt{N_{\max}}$; $\min(0, x_3-x_2)$ term \\
+S2-\#7 & \texttt{p101\_32} L620 & \textbf{\texttt{0.25*c1} vs.\ \texttt{0.5*c1}} (40\% err!) & Layer~1 (SymPy) & Exact cubic deriv.\ + SymPy check \\
+S2-\#8 & \texttt{p101\_32} & Float64, 2.31M boxes, $\sqrt{\det M}$ & Layer~2 (\texttt{iv}) & Krawczyk, Binet, 2,629 boxes, homotopy \\
+\midrule
+A1-\#1 & \texttt{phase9\_front9L} & \textbf{Exp.\ 3 vs.\ 2} in 2D Euler rem. & Layer~1 + 2 & True $8.4478$ elem / $8.3084$ Poincar\'e \\
+A1-\#2 & Phase~9 Tab.~1 & 2000-grid max; stale $3.7403$ & Layer~2 (\texttt{iv}) & $10^{-68}$ IVT; exact $3.50131884$ \\
+A1-\#3 & Phase~9 L75 & $2\times$ $a_1(-163)$; equal-$|\Lambda|$ gap & 220d $\Gamma$ + Proof & $545140134$; $9\times 9$ Cramer limit matrix \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Forensic Deep Dive A: S2-\#7 (Silent \texorpdfstring{$40.00\%$}{40.00\%} Hessian Corruption Passing \texttt{EXIT 0})}
+Arguably the most instructive bug discovered in our entire program occurred in lines~620--655 of the legacy verification script \texttt{p101\_32} for $\mu(\pi/\sqrt{3})$~\cite{WeiS2}. To deform the double contour integral through its interior saddle, the vertical displacement of the contour arcs $U(x)$ and $V(x)$ on $[0, \tfrac{1}{4}]$ was parameterized by a cubic polynomial
+\[
+  y(x) \;=\; x\!\left(\frac{1}{4} - x\right)(c_0 + c_1 x)
+  \;=\; \frac{1}{4} c_0\, x + \left(\frac{1}{4} c_1 - c_0\right) x^2 - c_1\, x^3.
+\]
+Its exact first and second derivatives are
+\[
+  y'(x) \;=\; \frac{1}{4} c_0 + \left(\frac{1}{2} c_1 - 2 c_0\right) x - 3 c_1 x^2, \qquad
+  y''(x) \;=\; \frac{1}{2} c_1 - 2 c_0 - 6 c_1 x.
+\]
+In the AI-generated draft script \texttt{p101\_32}, however, the factor of~$2$ from differentiating $x^2$ on the $\frac{1}{4} c_1 x^2$ term was silently dropped, coding \texttt{0.25*c1} instead of \texttt{0.5*c1} in both \texttt{arc\_U\_d1}/\texttt{d2} and \texttt{arc\_V\_d1}/\texttt{d2}!
+
+Because the script never cross-checked its hand-coded derivatives against a symbolic differentiator (or against finite differences), this typo silently corrupted:
+\begin{itemize}
+  \item every global Lipschitz bound used to certify the contour maximum on $[0, \tfrac{1}{4}]^2$; and
+  \item the largest eigenvalue $\lambda_{\max}$ of the real $2\times 2$ Hessian of $\Re\Phi(U(x), V(y))$ at the saddle $(x_*, y_*)$: as reproduced live in \texttt{verify\_paper8\_audit\_metrics.py}, the buggy code computed
+  \[
+    \lambda_{\max}^{\mathrm{buggy}} = -3904.8845 \qquad\text{versus true}\qquad \lambda_{\max}^{\mathrm{true}} = -6508.5515,
+  \]
+  a \textbf{$40.00\%$ relative corruption} of the Hessian eigenvalue!
+\end{itemize}
+Crucially, because $-3904.8845$ remained strictly negative, every assertion in \texttt{p101\_32} passed silently and the script exited with status~\texttt{0}. Only when Layer~1 symbolic differentiation via SymPy was enforced during the certification audit did the discrepancy surface immediately.
+
+\subsection{Forensic Deep Dive B: A1-\#1 (Falsely Optimistic Irrationality Measure from Exponent 3 vs.\ 2)}
+A second cautionary failure mode—where a bug makes a published Diophantine bound \emph{strictly false} (too optimistic)—occurred in line~235 of the Phase~9 exploratory script \texttt{phase9\_front9L} for unscaled Chowla--Selberg gamma quotients~\cite{WeiA1}. In the two-dimensional Euler integral remainder for the Clausen ${}_3F_2$ Type~I approximant at $x = C_N u$, the true logarithmic growth rate is
+\[
+  R_{\mathrm{true}}(x) \;=\; 3\ln|x| + \ln\frac{4}{27} + \mathbf{2}\ln\frac{u_1^2(1 - u_1)}{1 - x u_1^2},
+\]
+whereas the draft script placed all three factors inside a single exponent~$3$:
+\[
+  R_{\mathrm{buggy}}(x) \;=\; \mathbf{3}\ln\!\left(|x|\,\frac{u_1^2(1 - u_1)}{1 - x u_1^2}\right).
+\]
+At $x = 0$, the saddle satisfies $u_1 = \frac{2}{3}$, where $\frac{u_1^2(1-u_1)}{1} = \frac{4}{27}$, so $R_{\mathrm{buggy}}(0) = R_{\mathrm{true}}(0)$ matched identically at the origin—causing all $x = 0$ sanity checks to pass! Yet for $x \ne 0$, the error drifted by $\frac{1}{2} g_{{}_3F_2}(x)$. As reproduced in \texttt{verify\_paper8\_audit\_metrics.py}:
+\begin{itemize}
+  \item For $\CS(-51)$ ($u = -1/1728000$, $x = -1/1000$), the buggy formula produced an elementary upper bound $\mu_1^{\mathrm{buggy}} = 8.3967$, which is \emph{falsely optimistic} relative to the true elementary bound $\mu_1^{\mathrm{elem}}(\CS(-51)) = 8.4478$! (The repair in~\cite{WeiA1} both corrected the elementary bound to $8.4478$ and closed the equal-modulus Poincar\'e gap \textbf{A1-\#3} via an exact nonsingular $9 \times 9$ Cramer limit matrix, rigorously achieving the sharper Poincar\'e bound $\mu_1(\CS(-51)) < 8.3084$.)
+  \item For $\CS(-40)$, the same typo shifted the draft bound from $9.1508$ to the certified true value $9.1414$.
+\end{itemize}
+Meanwhile, two companion bugs in Phase~9 illustrated the dangers of coarse grids and manual table transcription: \textbf{A1-\#2} caught both a $2000$-point grid underestimation of $\omega_2^{\mathrm{elem}}(\CS(-123))$ ($19.9839$ draft vs.\ $19.9908$ certified) and a stale table entry $C_{\mathrm{eff}}^{(\mathrm{II})}(4) = 3.7403$ (exact value $2C_{\mathrm{eff}}^{(\mathrm{I})}(4) - 4 = 3.50131884$, error $+0.2390$); and \textbf{A1-\#3} caught a factor-of-$2$ denominator typo in the Chudnovsky constant $a_1(-163)$ ($1{,}090{,}280{,}268 = 2 \times 545{,}140{,}134$) via a $220$-digit $\Gamma$-function oracle.
+
+\subsection{Four Earlier Refuted Draft Claims Across Other Tracks}
+Table~\ref{tab:refuted} records four additional draft claims caught earlier in the program before reaching manuscript stage, demonstrating how Lie detectors and exhaustive case audits prevent flawed intermediate theorems from propagating.
+
+\begin{table}[htbp]
+\centering
+\caption{Four earlier draft claims refuted and repaired prior to manuscript preparation.}\label{tab:refuted}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Draft claim & Defect caught & Detection mechanism & Final resolution \\
+\midrule
+\texttt{Theorem D2} & False algebraic implication & Counterexample $U = 121$ & Retracted; exact scope logged \\
+Route~2 Ph.~6A & $\disc(ip/q) = -4pq$ ($\alpha = 1/19$) & Exact discriminant check & Fixed to $-4p^2q^2$ ($\alpha_{\mathrm{true}} = 1$) \\
+\texttt{p115\_s1\_02b} & Omitted Worley Cases~2/3 \& $r_0$ & Exhaustive Worley audit & Repaired in~\cite{WeiSN2} (6 stages) \\
+\texttt{p115\_s1\_01} & False $d_m^{\mathrm{eff}} \le e^{1.04m}$ ($4\arctan$) & Rational check ($m \ge 8$) & Exact $2$-adic bound $\le e^{1.74m}$~\cite{WeiSN2} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Honest Substance Taxonomy of the Four-Codebase Lean~4 Corpus}
+
+In AI-assisted formalization, a pervasive reporting hazard is \emph{theorem-count inflation}: citing a raw aggregate count of Lean \texttt{theorem} declarations without distinguishing genuine algebraic/analytic formalizations from auto-generated LP Farkas certificates or boilerplate arithmetic lemmas. To establish a transparent reporting standard, we performed a full line-by-line audit of all four pure-\texttt{Init} Lean~4.16.0 codebases produced in our program (reconciled live by \texttt{verify\_paper8\_audit\_metrics.py}).
+
+\begin{table}[htbp]
+\centering
+\caption{Complete reconciled inventory of the four pure-\texttt{Init} Lean~4.16.0 codebases (zero Mathlib, zero \texttt{sorry}, zero custom axioms, zero \texttt{native\_decide}, $100\%$ build pass).}\label{tab:lean-corpus}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrl@{}}
+\toprule
+Codebase & Files & Lines & Pub. & Tot. & Build / Axioms & \texttt{Classical.choice} \\
+\midrule
+\texttt{gemma-revision} (\textbf{S1}) & $15$ & $4{,}790$ & $222$ & $245$ & $15/15$ PASS, 0 forb. & $0$ (\texttt{CS4}); $2$ (\texttt{Ext}) \\
+\texttt{pi\_plus\_e\_lean} (40 imp.) & $40$ & $54{,}897$ & $1{,}037$ & $2{,}378$ & $40/40$ PASS, 0 forb. & $0/839$ audited \\
+\quad \emph{+ root \& \texttt{VerifyAxioms}} & $2$ & $972$ & $0$ & $0$ & Gate PASS & --- \\
+\quad \emph{+ 2 unimp.\ legacy} & $2$ & $1{,}304$ & $82$ & $84$ & Legacy (unimp.) & --- \\
+\texttt{deepwater\_standalone} & $45$ & $21{,}332$ & $712$ & $874$ & $45/45$ PASS, 0 warn & $19$ lines (8 files) \\
+\texttt{PiPlusEDeliverables} & $6$ & $2{,}538$ & $59$ & $93$ & $6/6$ PASS, 0 forb. & $0/198$ \texttt{thmInfo} \\
+\midrule
+\textbf{Grand Total (all files)} & $\mathbf{110}$ & $\mathbf{85{,}833}$ & $\mathbf{2{,}112}$ & $\mathbf{3{,}674}$ & \textbf{100\% PASS, 0 forb.} & \textbf{Disclosed above} \\
+\textbf{Active Core (excl.\ leg./gate)} & $\mathbf{106}$ & $\mathbf{83{,}557}$ & $\mathbf{2{,}030}$ & $\mathbf{3{,}590}$ & \textbf{100\% PASS, 0 forb.} & \textbf{Disclosed above} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:lean-corpus} deliberately separates active core files ($106$ files, $83{,}557$ lines) from the $2$ unimported legacy modules and $2$ root/gate files of \texttt{pi\_plus\_e\_lean} (totaling $110$ files, $85{,}833$ lines). In particular, \texttt{PiPlusEDeliverables} comprises six files:
+\begin{itemize}
+  \item \texttt{S2\_MuPiSqrt3Cert.lean} ($437$ lines), \texttt{S3\_HyperbolicERigidityCore.lean} ($602$ lines),
+  \item \texttt{S4\_CoPisotFourExpCore.lean} ($663$ lines), \texttt{A1\_Clausen3F2Cert.lean} ($747$ lines),
+  \item \texttt{VerifyAllAxioms.lean} ($75$ lines), and the root file \texttt{PiPlusEDeliverables.lean} ($14$ lines),
+\end{itemize}
+whose programmatic \texttt{Lean.collectAxioms} gate audits $198$ internal \texttt{thmInfo} declarations ($133$ public, $65$ private) with \texttt{FORBIDDEN\_HITS = 0}.
+
+Crucially, to avoid overstating mathematical depth, we classified all $40$ imported modules ($54{,}897$ lines) of \texttt{pi\_plus\_e\_lean} into three honest substance tiers (Table~\ref{tab:tiers}):
+\begin{itemize}
+  \item \textbf{Tier~A (High-Substance Mathematical Certificates):} Genuine multi-step algebraic, $p$-adic, hypergeometric, Casoratian, differential-operator, or Diophantine-reduction proofs with zero LP-shell padding. (Note that $100\%$ of \texttt{gemma-revision} and $100\%$ of \texttt{PiPlusEDeliverables} also belong to Tier~A.)
+  \item \textbf{Tier~B (Mixed Structural + Farkas LP Certificates):} Modules combining substantive algebraic/combinatorial structure theorems with explicit rational Farkas LP barrier witnesses.
+  \item \textbf{Tier~C (Predominantly Farkas LP / Barrier Shells):} Modules primarily encoding linear-programming infeasibility certificates (\texttt{Phase27RadicalCoreAssault.lean} and \texttt{Phase31ConjecturesAssault.lean}).
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Honest three-tier substance breakdown of the $40$ imported modules ($54{,}897$ lines) in \texttt{pi\_plus\_e\_lean}, separating deep algebraic certificates from Farkas LP shells.}\label{tab:tiers}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Substance Tier & Modules & Lines (\% of total) & Public thms & Total thms \\
+\midrule
+Tier~A: High-substance mathematical certificates & $26$ & $44{,}484$ (\textbf{81.0\%}) & $635$ & $1{,}926$ \\
+Tier~B: Mixed structural + Farkas LP modules & $12$ & $9{,}012$ (16.4\%) & $335$ & $383$ \\
+Tier~C: Predominantly Farkas LP barrier shells & $2$ & $1{,}401$ (2.6\%) & $67$ & $69$ \\
+\midrule
+Total imported \texttt{pi\_plus\_e\_lean} & $40$ & $54{,}897$ (100.0\%) & $1{,}037$ & $2{,}378$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As Table~\ref{tab:tiers} shows, $81.0\%$ of the imported library ($44{,}484$ lines) consists of Tier~A high-substance mathematical certificates, while the $2.6\%$ Tier~C Farkas shells are explicitly isolated rather than bundled into inflated headline counts. Likewise, standard \texttt{Classical.choice} usage is reported transparently: the constructive cores (\texttt{PiPlusEDeliverables} $198/198$, \texttt{pi\_plus\_e\_lean} $839/839$, \texttt{CS4Measure} $63/63$) use \emph{zero} \texttt{Classical.choice}, while classical choice appears strictly in $2$ analytic-extension lemmas of \texttt{VerifiedExtensions} inside \texttt{gemma-revision} and $19$ axiom-print lines across $8$ deepwater standalone files.
+
+\section{A Seven-Point Audit Checklist for Referee-Ready AI-Assisted Proofs}
+
+Synthesizing our empirical findings across all $11$ repaired bugs, $4$ refuted draft claims, and $110$ Lean~4 files yields a concrete seven-point checklist for authors and referees evaluating AI-assisted papers in experimental mathematics and Diophantine approximation:
+
+\begin{enumerate}
+  \item \emph{Lie-detector stress test:} Run every heuristic or new proof mechanism on an explicit rational decoy (e.g., $e \mapsto 6 - \pi$, $r = 6$, boundary $Q = 1$, or an isomorphic countermodel) and confirm that the mechanism visibly fails on the decoy.
+  \item \emph{Symbolic cross-differentiation:} Never trust hand-coded or AI-coded derivatives, partial fractions, or recurrences inside a verifier; cross-check every analytic formula symbolically (e.g., with SymPy) against its primary definition (prevents \textbf{S2-\#1}, \textbf{S2-\#3}, \textbf{S2-\#7}, \textbf{A1-\#1}).
+  \item \emph{Zero \texttt{float64} proof steps:} Replace all \texttt{float64} root-finders, uniform grids, and ad-hoc safety pads by genuine outward-rounded interval arithmetic (\texttt{mpmath.iv} / Arb) using Krawczyk operators, exact alternating remainder bounds, Sylvester interval Hessians, and centered-form quadtrees (prevents \textbf{S2-\#8}, \textbf{A1-\#2}).
+  \item \emph{Independent high-precision constant oracle:} Cross-check every rational constant, CM evaluation, and table entry against an independent $200+$-digit numerical oracle directly from the manuscript's printed expressions (prevents \textbf{A1-\#2} stale tables and \textbf{A1-\#3} $2\times$ typos).
+  \item \emph{Exact scope and boundary checks:} Audit every intermediate holomorphy domain, prime cutoff ($\sqrt{N_{\max}}$), non-integrality case ($D_n \in \Q_{>0}$), and equal-modulus spectral-radius hypothesis explicitly (prevents \textbf{S2-\#2}, \textbf{S2-\#4}, \textbf{S2-\#5}, \textbf{S2-\#6}, \textbf{A1-\#3}).
+  \item \emph{Programmatic axiom gate in Lean~4:} Enforce \texttt{Lean.collectAxioms} over all public and private declarations, banning \texttt{sorryAx}, custom axioms, and \texttt{native\_decide} (which injects \texttt{ofReduceBool} and \texttt{trustCompiler}), and disclose \texttt{Classical.choice} usage explicitly.
+  \item \emph{Honest substance accounting:} Partition formalization metrics into substance tiers (separating deep algebraic certificates from Farkas LP shells) and publish standalone, zero-warning (\texttt{python -W error}) reproduction scripts alongside every manuscript.
+\end{enumerate}
+
+When these seven safeguards are enforced together, AI-assisted mathematical discovery retains its full exploratory speed while achieving an auditability and rigor exceeding conventional unformalized pencil-and-paper workflows.
+
+\paragraph{Reproducibility and acknowledgments.}
+All empirical bug reproductions (\textbf{S2-\#1}, \textbf{S2-\#7}, \textbf{S2-\#8}, \textbf{A1-\#1}, \textbf{A1-\#2}, \textbf{A1-\#3}) and live Lean~4 corpus tallies in Tables~\ref{tab:11bugs}--\ref{tab:tiers} are independently reproduced with zero warnings (\texttt{EXIT 0}, runtime $\approx 0.20\,\mathrm{s}$) by the standalone script \texttt{verify\_paper8\_audit\_metrics.py}. Generative AI tools assisted with the derivations, software, and preparation of the manuscript.
+
+\begin{thebibliography}{10}
+
+\bibitem{Avigad2024}
+J.~Avigad, \emph{Mathematics and the formal turn}, Bull.\ Amer.\ Math.\ Soc.\ \textbf{61} (2024), no.~2, 225--240.
+
+\bibitem{Buzzard2024}
+K.~Buzzard, \emph{Mathematical reasoning and the computer}, Bull.\ Amer.\ Math.\ Soc.\ \textbf{61} (2024), no.~2, 211--224.
+
+\bibitem{Johansson2017}
+F.~Johansson, \emph{Arb: efficient arbitrary-precision midpoint-radius interval arithmetic}, IEEE Trans.\ Comput.\ \textbf{66} (2017), no.~8, 1281--1292.
+
+\bibitem{Jossen2021}
+P.~Jossen, \emph{On the arithmetic of $E$-functions}, talk/manuscript on entire quotients of $E$-functions (2021).
+
+\bibitem{mpmath}
+The mpmath development team, \emph{mpmath: a Python library for arbitrary-precision floating-point arithmetic (version 1.3.0)}, \url{http://mpmath.org/}, 2023.
+
+\bibitem{MouraUllrich2021}
+L.~de~Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, Automated Deduction -- CADE 28, Lecture Notes in Comput.\ Sci.\ \textbf{12699}, Springer (2021), 625--635.
+
+\bibitem{Tucker2011}
+W.~Tucker, \emph{Validated Numerics: A Short Introduction to Rigorous Computations}, Princeton University Press, 2011.
+
+\bibitem{WeiS2}
+W.~Wei, \emph{An improved irrationality measure for $\pi/\sqrt{3}$ certified by outward-rounded interval arithmetic}, preprint (December 2026).
+
+\bibitem{WeiA1}
+W.~Wei, \emph{Universal four-level Ramanujan--Clausen ${}_3F_2$ irrationality and explicit quadratic transcendence measures for unscaled Chowla--Selberg gamma quotients}, preprint (December 2026).
+
+\bibitem{WeiSN1}
+W.~Wei, \emph{Genus-$g$ Siegel multipoint elimination, a Lie-algebra dimension-ratio barrier, and a Lambert-$W$ countermodel to Jossen's quotient hypothesis}, companion short note (December 2026).
+
+\bibitem{WeiSN2}
+W.~Wei, \emph{Unconditional effective quantitative distance lower bounds for bilateral $E+G$ sums $e^{-1} + \log(1+1/Q)$ and $e^{-1} + 4\arctan(1/Q)$}, companion short note (December 2026).
+
+\end{thebibliography}
+
+\end{document}

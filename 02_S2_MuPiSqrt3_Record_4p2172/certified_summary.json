@@ -163,7 +163,7 @@
     "outer_centered_clears": 222,
     "outer_max_depth": 3,
     "outer_margin_lb": "0.008147823192",
-    "outer_time_s": 2.086,
+    "outer_time_s": 1.105,
     "inner_saddle_square": "[45/256, 48/256] x [42/256, 45/256]",
     "inner_hessian_boxes": 64,
     "inner_lam_max_ub": "-2304.186147",
@@ -178,8 +178,8 @@
     "inner_centered_clears": 373,
     "inner_max_depth": 3,
     "inner_margin_lb": "0.01693486248",
-    "inner_time_s": 1.551,
+    "inner_time_s": 0.839,
     "total_iv_boxes": 2629,
-    "total_runtime_s": 5.847
+    "total_runtime_s": 2.944
   }
 }

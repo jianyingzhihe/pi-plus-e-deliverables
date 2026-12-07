@@ -1,0 +1,555 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Open Question}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Bad}{\mathrm{Bad}}
+
+\title[Catalan--Mahler Numbers with $\mu=2$ and Arbitrarily Large $w_2^*$]{Explicit Linear Mahler Numbers with Irrationality Exponent $2$, Arbitrarily Large Quadratic Approximation Exponent, and Unconditional Linear and M\"obius Independence from $\log 2$ and $\pi$}
+
+\author{Wenkang Wei}
+\email{yizhilouyi@mail.ustc.edu.cn}
+\date{December 2026}
+
+\subjclass[2020]{11J82, 11J81, 11J72, 11B85, 11A55}
+\keywords{Mahler functions, automatic numbers, Catalan numbers, irrationality exponent, quadratic approximation exponent, Hankel determinants, Pad\'e approximation, $\log 2$}
+
+\begin{document}
+
+\begin{abstract}
+For every integer $m \ge 1$, define the truncated Catalan polynomial
+\[
+  T_{2^m}(u) := \sum_{n=1}^{2^m} C_{n-1} u^n \in \Z[u], \qquad C_j := \frac{1}{j+1}\binom{2j}{j},
+\]
+and the associated linear Mahler function
+\[
+  F_{2^m}(u) := \sum_{r=0}^{\infty} T_{2^m}\bigl(u^{D^r}\bigr), \qquad D := 2^{m+1},
+\]
+which satisfies the functional equation $F_{2^m}(u) - F_{2^m}(u^{2^{m+1}}) = T_{2^m}(u)$ and is holomorphic on the open unit disk $|u|<1$. For every integer $Q \ge 2$, let $\alpha_{m,Q} := F_{2^m}(1/Q)$. We prove unconditionally that:
+\begin{enumerate}
+  \item $\alpha_{m,Q}$ has minimal irrationality exponent $\mu(\alpha_{m,Q}) = 2$ (equivalently $w_1(\alpha_{m,Q}) = 1$), so first-order rational approximation cannot distinguish $\alpha_{m,Q}$ from algebraic irrationals or generic transcendental constants;
+  \item its quadratic approximation exponents satisfy $w_2^*(\alpha_{m,Q}) \ge 2^m$, $\mu_2(\alpha_{m,Q}) := w_2^*(\alpha_{m,Q}) + 1 \ge 2^m + 1$, and $w_2(\alpha_{m,Q}) \ge 2^m$;
+  \item for every $Q > C_{2^m - 1}$, the base-$Q$ expansion of $\alpha_{m,Q}$ is strictly $2^{m+1}$-automatic.
+\end{enumerate}
+The proof of $\mu(\alpha_{m,Q}) = 2$ exploits an exact mod-$2$ congruence $F_{2^m}(u)/u \equiv \sum_{j=0}^\infty C_j u^j \pmod{2}$, which forces every Hankel determinant $H_n^{(0)}(F_{2^m}(u)/u)$ to be odd (hence nonzero) via the ballot-triangle Cholesky factorization $(C_{i+j}) = L L^{\mathsf{T}}$, allowing all diagonal Pad\'e approximants to be pushed forward along the Mahler orbit $u \mapsto u^{D^r}$ without coefficient growth.
+
+Combining $w_2^*(\alpha_{m,Q}) \ge 2^m$ with $\GL_2(\Q)$-invariance of $\mu_2$ and Marcovecchio's (2014) bound $\mu_2(\log 2) < 12.841618$, we obtain unconditionally that for every $m \ge 4$ ($2^m \ge 16$) and every integer $Q \ge 2$,
+\[
+  \log 2 + \alpha_{m,Q} \notin \Q \qquad\text{and}\qquad \alpha_{m,Q} \notin \GL_2(\Q)\cdot \log 2.
+\]
+More generally, for every non-quadratic real number $\beta$ with finite nonquadraticity exponent $\mu_2(\beta) < \infty$---including $\pi$, $\pi^2$, $e^r$ ($r \in \Q^\times$, already for $m \ge 2$), and $\log \gamma$ for algebraic $\gamma > 0$, $\gamma \neq 1$---taking any $m > \log_2(\mu_2(\beta)-1)$ yields $\beta + \alpha_{m,Q} \notin \Q$ and $\alpha_{m,Q} \notin \GL_2(\Q)\cdot \beta$ for all $Q \ge 2$. Key algebraic identities, Catalan parity, non-square discriminants, and exponent bounds are formally machine-checked in standalone Lean~4.16.0.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+\subsection{Background and Motivation}
+Proving the irrationality of sums $\beta + \alpha$ connecting classical periods or $E$-/$G$-function values (such as $\log 2$, $\pi$, or $e$) to Mahler or automatic constants is generally intractable by direct elimination. A classical separation principle uses Diophantine approximation exponents: if $\xi, \eta \in \R$ satisfy a rational linear or M\"obius relation $\eta = (a\xi + b)/(c\xi + d)$ with $\binom{a\ b}{c\ d} \in \GL_2(\Q)$, then all of their Mahler and Koksma approximation exponents coincide:
+\[
+  w_n(\xi) = w_n(\eta), \qquad w_n^*(\xi) = w_n^*(\eta) \qquad (n \ge 1).
+\]
+At degree $n = 1$, separating $\beta$ from $\alpha$ by rational approximation alone requires $\mu(\alpha) > \mu(\beta)$, which trivially holds for Liouville numbers ($\mu(\alpha) = \infty$) or sparse lacunary series $\sum Q^{-d^k}$ with $d > \mu(\beta)$. By contrast, when $\alpha$ has the minimal irrationality exponent $\mu(\alpha) = 2$ (equivalently $w_1(\alpha) = 1$)---the generic value shared by all algebraic irrationals (Roth's theorem), $e$, and almost all real numbers---degree-$1$ rational approximation is completely blind to any separation between $\alpha$ and classical constants such as $\log 2$ or $\pi$. One must ascend at least to degree $n = 2$, separating $\alpha$ from $\beta$ via the quadratic approximation exponents $w_2^*$ and $w_2$.
+
+In the setting of \emph{automatic continued fractions} (numbers whose continued fraction partial quotients are generated by a finite automaton, hence bounded when the alphabet is finite), Bugeaud~\cite{Bugeaud2013,Bugeaud2015} proved transcendence and showed that the spectra of $w_2$ and $w_2^*$ contain every sufficiently large rational number. However, automatic continued fractions are not known in general to arise as values $F(1/Q)$ of Mahler functions (or as base-$Q$ automatic numbers). For genuine Mahler-function values with $w_1 = 1$, achieving large quadratic exponents has been substantially harder: the Kempner series $F_2(1/Q) = \sum_{k \ge 0} Q^{-2^k}$ (which has bounded partial quotients by Shallit~\cite{Shallit1979}) yields $w_2 \ge 2.5$, the alternating Kempner series $\sum_{k \ge 0} (-1)^k Q^{-2^k}$ yields $w_2 \ge 3.0$, and the $3$-periodic discriminant-matched Mahler product $M_{3;(1,-2,-8)}(1/Q) = \prod_{k \ge 0}(1+Q^{-27^k})(1-2Q^{-3\cdot 27^k})(1-8Q^{-9\cdot 27^k})$ yields $w_2 \ge 5.0$ (though without a complete all-$n$ proof of $w_1 = 1$; see Section~\ref{sec:comp}). Even $w_2 \ge 5.0$ falls far short of beating Marcovecchio's~\cite{Marcovecchio2014} sharp nonquadraticity bound $\mu_2(\log 2) < 12.841618$ (equivalently $w_2^*(\log 2) < 11.841618$).
+
+In this note we resolve this gap completely by constructing an explicit one-parameter family of linear Mahler functions $F_{2^m}(u)$ whose evaluations $\alpha_{m,Q} = F_{2^m}(1/Q)$ achieve \emph{simultaneously}:
+\begin{itemize}
+  \item exact minimal irrationality exponent $\mu(\alpha_{m,Q}) = 2$ ($w_1(\alpha_{m,Q}) = 1$), proved unconditionally for all $m \ge 1$ and $Q \ge 2$ via a mod-$2$ Catalan Hankel-determinant and Pad\'e-pushing argument in the spirit of Bugeaud~\cite{Bugeaud2011} and Bugeaud--Han--Wen--Yao~\cite{BHWY2016};
+  \item arbitrarily large quadratic approximation exponent $w_2^*(\alpha_{m,Q}) \ge 2^m$ (so $\mu_2(\alpha_{m,Q}) \ge 2^m + 1$ and $w_2(\alpha_{m,Q}) \ge 2^m$), proved elementarily via explicit irreducible quadratic approximations derived from the algebraic Catalan series $Y(u) = (1 - \sqrt{1-4u})/2$.
+\end{itemize}
+
+\subsection{Definitions and Notation}
+Let $\xi \in \R \setminus \Q$. For a nonzero polynomial $P(X) = \sum_{i=0}^d a_i X^i \in \Z[X]$, its naive height is $H(P) := \max_{0 \le i \le d} |a_i|$. For an algebraic number $\beta \in \Qbar$, its naive height $H(\beta)$ is the naive height of its primitive minimal polynomial over $\Z$.
+\begin{definition}[Approximation exponents]
+\leavevmode
+\begin{enumerate}
+  \item The \emph{irrationality exponent} of $\xi \in \R \setminus \Q$ is
+  \[
+    \mu(\xi) := \sup\Bigl\{\mu \in \R : 0 < \Bigl|\xi - \frac{p}{q}\Bigr| < q^{-\mu} \text{ for infinitely many } \frac{p}{q} \in \Q\Bigr\},
+  \]
+  and Mahler's degree-$1$ exponent is $w_1(\xi) := \mu(\xi) - 1$. By Dirichlet's theorem, $\mu(\xi) \ge 2$ ($w_1(\xi) \ge 1$).
+  \item If $\xi \in \R$ is neither rational nor quadratic irrational, Mahler's and Koksma's degree-$2$ exponents are
+  \begin{align*}
+    w_2(\xi) &:= \sup\bigl\{w \in \R : 0 < |P(\xi)| < H(P)^{-w} \text{ for infinitely many } P \in \Z[X],\ \deg P \le 2\bigr\}, \\
+    w_2^*(\xi) &:= \sup\bigl\{w \in \R : 0 < |\xi - \beta| < H(\beta)^{-(w+1)} \text{ for infinitely many } \beta \in \Qbar,\ \deg \beta \le 2\bigr\}.
+  \end{align*}
+  Following Marcovecchio and Viola~\cite{MarcovecchioViola2012,Marcovecchio2014}, the \emph{nonquadraticity exponent} of $\xi$ is
+  \[
+    \mu_2(\xi) := w_2^*(\xi) + 1 = \sup\bigl\{\mu \in \R : 0 < |\xi - \beta| < H(\beta)^{-\mu} \text{ for infinitely many } \beta \in \Qbar,\ \deg \beta \le 2\bigr\}.
+  \]
+  Always $w_2^*(\xi) \le w_2(\xi) \le w_2^*(\xi) + 1$ (see~\cite{Bugeaud2004}).
+\end{enumerate}
+\end{definition}
+
+\begin{remark}[Terminology: $\mu = 2$ versus $\Bad$]
+Every badly approximable number $\xi \in \Bad$ (bounded continued fraction partial quotients) satisfies $\mu(\xi) = 2$ ($w_1(\xi) = 1$), but the inclusion $\Bad \subsetneq \{\xi : \mu(\xi) = 2\}$ is strict (e.g., $e$ and Thue--Morse--Mahler numbers~\cite{Bugeaud2011}). In this paper we prove $\mu(\alpha_{m,Q}) = 2$ unconditionally; we do not claim $\alpha_{m,Q} \in \Bad$ (see Section~\ref{sec:comp} and Open Question~\ref{q:bad}).
+\end{remark}
+
+\subsection{Main Theorems}
+For $j \ge 0$, let $C_j := \frac{1}{j+1}\binom{2j}{j} \in \Z_{>0}$ be the $j$-th Catalan number. For each integer $m \ge 1$, set $K := 2^m$ and $D := 2^{m+1} = 2K$, define
+\[
+  T_K(u) := \sum_{n=1}^{K} C_{n-1} u^n \in \Z[u], \qquad F_K(u) := \sum_{r=0}^{\infty} T_K\bigl(u^{D^r}\bigr) \in \Z[[u]],
+\]
+and for each integer $Q \ge 2$ define the real number
+\[
+  \alpha_{m,Q} := F_{2^m}(1/Q) = \sum_{r=0}^{\infty}\sum_{n=1}^{2^m} C_{n-1} Q^{-n \cdot 2^{(m+1)r}}.
+\]
+
+\begin{theorem}[Catalan--Mahler Structure and Minimal Irrationality Exponent]\label{thm:main-w1}
+For every integer $m \ge 1$ and every integer $Q \ge 2$:
+\begin{enumerate}
+  \item $F_{2^m}(u)$ is holomorphic on $\{u \in \C : |u| < 1\}$, satisfies the linear Mahler functional equation
+  \[
+    F_{2^m}(u) - F_{2^m}\bigl(u^{2^{m+1}}\bigr) = T_{2^m}(u),
+  \]
+  has pairwise disjoint monomial support across $r \ge 0$, and is transcendental over $\C(u)$. Moreover, whenever $Q > C_{2^m-1}$, the base-$Q$ expansion of $\alpha_{m,Q}$ is strictly $2^{m+1}$-automatic.
+  \item The irrationality exponent of $\alpha_{m,Q}$ is
+  \[
+    \mu(\alpha_{m,Q}) = 2 \qquad \bigl(\text{equivalently } w_1(\alpha_{m,Q}) = 1\bigr).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Arbitrarily Large Quadratic Approximation Exponent]\label{thm:main-w2}
+For every integer $m \ge 1$ and every integer $Q \ge 2$, the number $\alpha_{m,Q}$ is neither rational nor quadratic irrational, and its quadratic approximation exponents satisfy
+\[
+  w_2^*(\alpha_{m,Q}) \ge 2^m, \qquad \mu_2(\alpha_{m,Q}) \ge 2^m + 1, \qquad w_2(\alpha_{m,Q}) \ge 2^m.
+\]
+\end{theorem}
+
+\begin{corollary}[Unconditional Cross-World Linear and M\"obius Independence]\label{cor:indep}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Against $\log 2$:} For every integer $m \ge 4$ ($K = 2^m \ge 16$) and every integer $Q \ge 2$,
+  \[
+    \log 2 + \alpha_{m,Q} \notin \Q \qquad\text{and}\qquad \alpha_{m,Q} \notin \GL_2(\Q)\cdot \log 2.
+  \]
+  In particular, $1, \log 2, \alpha_{m,Q}$ are $\Q$-linearly independent, and $\alpha_{m,Q}\log 2 \notin \Q$.
+  \item \emph{Against $e^r$:} For every integer $m \ge 2$ ($K = 2^m \ge 4$), every integer $Q \ge 2$, and every $r \in \Q^\times$,
+  \[
+    e^r + \alpha_{m,Q} \notin \Q \qquad\text{and}\qquad \alpha_{m,Q} \notin \GL_2(\Q)\cdot e^r.
+  \]
+  \item \emph{General finite-$\mu_2$ constants (including $\pi$, $\pi^2$, and $\log\gamma$):} Let $\beta \in \R$ be any non-quadratic real number with $\mu_2(\beta) < \infty$ (for instance $\beta = \pi$, $\pi^2$, or $\log \gamma$ for algebraic $\gamma > 0$, $\gamma \neq 1$). Then for every integer $m > \log_2(\mu_2(\beta) - 1)$ and every integer $Q \ge 2$,
+  \[
+    \beta + \alpha_{m,Q} \notin \Q \qquad\text{and}\qquad \alpha_{m,Q} \notin \GL_2(\Q)\cdot \beta.
+  \]
+\end{enumerate}
+\end{corollary}
+
+\section{Structure, Mod-2 Catalan Alignment, and Hankel Determinants}
+
+Throughout, fix an integer $m \ge 1$ and set $K = 2^m \ge 2$, $D = 2^{m+1} = 2K \ge 4$. Write $f(u) := F_K(u) = \sum_{k=1}^{\infty} a_k u^k \in \Z[[u]]$ and $g(u) := f(u)/u = \sum_{j=0}^{\infty} b_j u^j$ with $b_j := a_{j+1}$.
+
+\begin{lemma}[Disjoint Support, Analyticity, and Automaticity]\label{lem:support}
+For every $k \ge 1$, there is at most one pair $(n, r) \in \{1,\dots,K\} \times \Z_{\ge 0}$ such that $k = n D^r$. Consequently:
+\begin{enumerate}
+  \item $a_k = C_{n-1}$ if $k = n D^r$ with $1 \le n \le K$, and $a_k = 0$ otherwise;
+  \item $f(u)$ is holomorphic on $|u| < 1$ with natural boundary $|u| = 1$, hence transcendental over $\C(u)$;
+  \item if $Q > C_{K-1}$, the base-$Q$ fractional digits of $\alpha_{m,Q}$ are precisely $(a_k)_{k \ge 1}$ and form a $D$-automatic sequence.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Suppose $n_1 D^{r_1} = n_2 D^{r_2}$ with $1 \le n_1, n_2 \le K$ and $r_1 < r_2$. Canceling $D^{r_1}$ yields $n_1 = n_2 D^{r_2 - r_1} \ge 1 \cdot D = 2K > K$, a contradiction. By symmetry $r_1 = r_2$, and hence $n_1 = n_2$. This gives~(1).
+
+For $|u| \le \rho < 1$, we have $|T_K(u)| \le M_0 |u|$ with $M_0 := \sum_{n=1}^K C_{n-1}$, so $\sum_{r=0}^\infty |T_K(u^{D^r})| \le M_0 \sum_{r=0}^\infty \rho^{D^r} < \infty$. Thus $f(u)$ is holomorphic on $|u| < 1$ and satisfies $f(u) - f(u^D) = T_K(u)$. As $t \to 1^-$, $T_K(t) \to M_0 > 0$, so $f(t) \to +\infty$. For any $D^s$-th root of unity $\zeta$, the iterated relation $f(u) = \sum_{j=0}^{s-1} T_K(u^{D^j}) + f(u^{D^s})$ implies $|f(t\zeta)| \to +\infty$ as $t \to 1^-$. Since the $D^s$-th roots of unity are dense on $|u| = 1$, the unit circle is a natural boundary of $f$, so $f$ cannot be algebraic over $\C(u)$.
+
+Finally, in base $D = 2K$, an integer $k \ge 1$ has the form $n D^r$ ($1 \le n \le K$, $r \ge 0$) if and only if its base-$D$ expansion consists of a single leading digit $n \in \{1,\dots,K\}$ followed by $r$ zeros. This language is accepted by a deterministic finite automaton outputting $C_{n-1}$ on the state associated with digit $n$ and $0$ otherwise. When $Q > C_{K-1} = \max_{1 \le n \le K} C_{n-1}$, every $a_k$ lies in $\{0,1,\dots,Q-1\}$ with no carries, so $(a_k)_{k \ge 1}$ is the base-$Q$ expansion of $\alpha_{m,Q}$.
+\end{proof}
+
+\begin{lemma}[All-$n$ Catalan Parity and Mod-$2$ Congruence]\label{lem:parity}
+For every integer $j \ge 0$, $C_j \equiv 1 \pmod{2}$ if and only if $j + 1 = 2^t$ for some $t \ge 0$. Consequently,
+\[
+  f(u) \equiv \sum_{e=0}^{\infty} u^{2^e} \pmod{2} \qquad\text{and}\qquad g(u) = \frac{f(u)}{u} \equiv \sum_{j=0}^{\infty} C_j u^j \pmod{2}.
+\]
+\end{lemma}
+
+\begin{proof}
+We use Segner's recurrence $C_0 = 1$ and $C_{n+1} = \sum_{i=0}^{n} C_i C_{n-i}$ ($n \ge 0$). If $n = 2k + 1$ is odd, the summands pair up disjointly via $i \leftrightarrow n - i$, giving $C_{2k+2} = 2\sum_{i=0}^{k} C_i C_{2k+1-i} \equiv 0 \pmod{2}$. If $n = 2k$ is even, pairing $i \neq 2k - i$ cancels modulo $2$ and leaves only the middle term $i = k$, yielding $C_{2k+1} \equiv C_k^2 \equiv C_k \pmod{2}$. Since $2k+3$ is never a power of $2$, while $(2k+1)+1 = 2(k+1)$ is a power of $2$ if and only if $k+1$ is a power of $2$, strong induction gives $C_j \equiv 1 \pmod{2} \iff j + 1 = 2^t$.
+
+Hence $T_K(u) = \sum_{n=1}^{2^m} C_{n-1} u^n \equiv \sum_{t=0}^{m} u^{2^t} \pmod{2}$. Every integer $e \ge 0$ decomposes uniquely by Euclidean division as $e = (m+1)r + t$ with $r \ge 0$ and $0 \le t \le m$, so $2^e = 2^t \cdot D^r$ with $1 \le 2^t \le 2^m = K$. By Lemma~\ref{lem:support}(1),
+\[
+  f(u) = \sum_{r=0}^{\infty} T_K\bigl(u^{D^r}\bigr) \equiv \sum_{r=0}^{\infty}\sum_{t=0}^{m} u^{2^t D^r} = \sum_{e=0}^{\infty} u^{2^e} \pmod{2}.
+\]
+Dividing by $u$ yields $b_j = a_{j+1} \equiv 1 \pmod{2} \iff j+1 = 2^e \iff C_j \equiv 1 \pmod{2}$.
+\end{proof}
+
+\begin{lemma}[Nonvanishing of All Hankel Determinants]\label{lem:hankel}
+For every integer $n \ge 1$, the $n \times n$ Hankel determinant
+\[
+  H_n^{(0)}(g) := \det\bigl(b_{i+j}\bigr)_{0 \le i,j \le n-1} \in \Z
+\]
+satisfies $H_n^{(0)}(g) \equiv 1 \pmod{2}$. In particular, $H_n^{(0)}(g) \neq 0$ for all $n \ge 1$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:parity}, $b_{i+j} \equiv C_{i+j} \pmod{2}$ for all $i, j \ge 0$, so $H_n^{(0)}(g) \equiv \det(C_{i+j})_{0 \le i,j \le n-1} \pmod{2}$. We show $\det(C_{i+j})_{0 \le i,j \le n-1} = 1$ via a unit lower-triangular factorization. Define the $n \times n$ matrix $L = (L_{i,k})_{0 \le i,k \le n-1}$ by
+\[
+  L_{i,k} := \binom{2i}{i-k} - \binom{2i}{i-k-1} \quad (0 \le k \le i), \qquad L_{i,k} := 0 \quad (k > i),
+\]
+with the convention $\binom{2i}{-1} = 0$. Clearly $L_{i,i} = 1$, so $L$ is unit lower-triangular and $\det L = 1$.
+
+Now interpret $C_{i+j}$ as the number of Dyck paths from $(0,0)$ to $(2i+2j, 0)$ taking steps $(1,+1)$ and $(1,-1)$ that never fall below the horizontal axis. Splitting each Dyck path at abscissa $x = 2i$, its ordinate there must be an even integer $2k$ with $0 \le k \le \min(i,j)$. By the reflection principle, the number of nonnegative paths from $(0,0)$ to $(2i, 2k)$ is exactly $L_{i,k}$; by horizontal reversal, the number of nonnegative paths from $(2i, 2k)$ to $(2i+2j, 0)$ is $L_{j,k}$. Summing over $k$ yields
+\[
+  C_{i+j} = \sum_{k=0}^{\min(i,j)} L_{i,k} L_{j,k} = \bigl(L L^{\mathsf{T}}\bigr)_{i,j}.
+\]
+Hence $\det(C_{i+j})_{0 \le i,j \le n-1} = (\det L)^2 = 1$, and $H_n^{(0)}(g) \equiv 1 \pmod{2}$.
+\end{proof}
+
+\section{Exact Pad\'e Approximants and Minimal Irrationality Exponent}
+
+\begin{lemma}[Cofactor Pad\'e Approximants and Monomial Determinant]\label{lem:pade}
+For every integer $n \ge 1$, there exist polynomials $P_n(u), Q_n(u) \in \Z[u]$ of degree at most $n$ such that:
+\begin{enumerate}
+  \item $Q_n(0) = H_n^{(0)}(g) \neq 0$;
+  \item $Q_n(u) f(u) - P_n(u) = H_{n+1}^{(0)}(g)\, u^{2n+1} + O(u^{2n+2})$ in $\Z[[u]]$;
+  \item $Q_n(u) P_{n+1}(u) - Q_{n+1}(u) P_n(u) = \bigl(H_{n+1}^{(0)}(g)\bigr)^2 u^{2n+1}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Consider the $(n+1) \times (n+1)$ Hankel matrix $M_{n+1} := (b_{i+l})_{0 \le i,l \le n}$, whose determinant is $H_{n+1}^{(0)}(g)$. For each $0 \le l \le n$, let $q_{n-l} \in \Z$ denote the cofactor of the $(n, l)$-entry of $M_{n+1}$. Then:
+\begin{itemize}
+  \item for $l = n$, $q_0 = (-1)^{2n} \det(b_{i+l})_{0 \le i,l \le n-1} = H_n^{(0)}(g) \neq 0$ (Lemma~\ref{lem:hankel});
+  \item by cofactor expansion with a repeated row, $\sum_{l=0}^{n} q_{n-l} b_{i+l} = 0$ for all $0 \le i \le n - 1$;
+  \item by cofactor expansion along the last row, $\sum_{l=0}^{n} q_{n-l} b_{n+l} = \det M_{n+1} = H_{n+1}^{(0)}(g)$.
+\end{itemize}
+Set $Q_n(u) := \sum_{k=0}^{n} q_k u^k \in \Z[u]$ and let $R_n(u) \in \Z[u]$ be the truncation of $Q_n(u) g(u)$ to degree at most $n - 1$. For any $i \ge 0$, the coefficient of $u^{n+i}$ in $Q_n(u) g(u)$ is $\sum_{k=0}^{n} q_k b_{n+i-k} = \sum_{l=0}^{n} q_{n-l} b_{i+l}$, which vanishes for $0 \le i \le n-1$ and equals $H_{n+1}^{(0)}(g)$ for $i = n$. Therefore $Q_n(u) g(u) - R_n(u) = H_{n+1}^{(0)}(g)\, u^{2n} + O(u^{2n+1})$. Setting $P_n(u) := u R_n(u)$ gives $\deg P_n \le n$ and~(1)--(2).
+
+For~(3), set $\Delta_n(u) := Q_n(u) P_{n+1}(u) - Q_{n+1}(u) P_n(u)$. Then $\deg \Delta_n \le 2n + 1$, while
+\begin{align*}
+  \Delta_n(u) &= Q_{n+1}(u)\bigl(Q_n(u) f(u) - P_n(u)\bigr) - Q_n(u)\bigl(Q_{n+1}(u) f(u) - P_{n+1}(u)\bigr) \\
+              &= Q_{n+1}(u)\bigl(H_{n+1}^{(0)}(g)\, u^{2n+1} + O(u^{2n+2})\bigr) - Q_n(u)\cdot O(u^{2n+3}) \\
+              &= Q_{n+1}(0) H_{n+1}^{(0)}(g)\, u^{2n+1} + O(u^{2n+2}) = \bigl(H_{n+1}^{(0)}(g)\bigr)^2 u^{2n+1} + O(u^{2n+2}).
+\end{align*}
+Since $\deg \Delta_n \le 2n + 1$, all higher-order terms vanish identically, proving~(3).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-w1}]
+Part~(1) was proved in Lemma~\ref{lem:support}. To prove part~(2), fix $m \ge 1$ ($K = 2^m$, $D = 2^{m+1}$) and $Q \ge 2$, and set $\alpha := \alpha_{m,Q} = f(1/Q)$. For every $r \ge 1$, define the partial sum polynomial
+\[
+  S_{r-1}(u) := \sum_{j=0}^{r-1} T_K\bigl(u^{D^j}\bigr) \in \Z[u], \qquad \deg S_{r-1} = K D^{r-1} = \frac{1}{2} D^r \in \Z_{>0}.
+\]
+The iterated Mahler functional equation reads $f(u) = S_{r-1}(u) + f(u^{D^r})$. For every $n \ge 1$ and $r \ge 1$, define the pushed polynomials
+\[
+  \widetilde{Q}_{n,r}(u) := Q_n\bigl(u^{D^r}\bigr), \qquad \widetilde{P}_{n,r}(u) := Q_n\bigl(u^{D^r}\bigr) S_{r-1}(u) + P_n\bigl(u^{D^r}\bigr),
+\]
+where $(P_n, Q_n)$ are given by Lemma~\ref{lem:pade}. Then $\deg \widetilde{Q}_{n,r} \le n D^r$ and $\deg \widetilde{P}_{n,r} \le \bigl(n + \frac{1}{2}\bigr) D^r$. Set
+\[
+  E(n, r) := \Bigl(n + \frac{1}{2}\Bigr) D^r \in \Z_{>0}, \qquad \sigma_n := \operatorname{sgn}\bigl(H_n^{(0)}(g)\bigr) \in \{+1,-1\},
+\]
+and clear denominators at $u = 1/Q$ by defining the exact integers
+\[
+  q_{n,r} := \sigma_n Q^{E(n,r)} \widetilde{Q}_{n,r}(1/Q) \in \Z, \qquad p_{n,r} := \sigma_n Q^{E(n,r)} \widetilde{P}_{n,r}(1/Q) \in \Z.
+\]
+Observe the exact cancellation of exponents: since $u_r := Q^{-D^r} \to 0$ as $r \to \infty$ and $f$ is holomorphic on $|u| < 1$, Lemma~\ref{lem:pade}(1)--(2) implies that for each \emph{fixed} $n \ge 1$ as $r \to \infty$,
+\begin{align}
+  q_{n,r} &= |H_n^{(0)}(g)|\, Q^{E(n,r)} \bigl(1 + O_n(Q^{-D^r})\bigr), \label{eq:q-asymp}\\
+  q_{n,r}\alpha - p_{n,r} &= \sigma_n Q^{E(n,r)}\bigl(Q_n(u_r) f(u_r) - P_n(u_r)\bigr) \notag\\
+  &= \sigma_n H_{n+1}^{(0)}(g)\, Q^{E(n,r) - (2n+1) D^r} \bigl(1 + O_n(Q^{-D^r})\bigr) \notag\\
+  &= \sigma_n H_{n+1}^{(0)}(g)\, Q^{-E(n,r)} \bigl(1 + O_n(Q^{-D^r})\bigr), \label{eq:rem-asymp}
+\end{align}
+because $E(n,r) - (2n+1) D^r = \bigl(n + \frac{1}{2} - 2n - 1\bigr) D^r = -E(n,r)$ identically. In particular, taking $n = 1$ gives $0 < |q_{1,r}\alpha - p_{1,r}| \to 0$ as $r \to \infty$, proving $\alpha \notin \Q$ and hence $\mu(\alpha) \ge 2$.
+
+Moreover, substituting $u \mapsto u^{D^r}$ into Lemma~\ref{lem:pade}(3), the $S_{r-1}(u)$ terms cancel identically:
+\begin{align*}
+  \widetilde{Q}_{n,r}(u)\widetilde{P}_{n+1,r}(u) - \widetilde{Q}_{n+1,r}(u)\widetilde{P}_{n,r}(u)
+  &= Q_n(u^{D^r}) P_{n+1}(u^{D^r}) - Q_{n+1}(u^{D^r}) P_n(u^{D^r}) \\
+  &= \bigl(H_{n+1}^{(0)}(g)\bigr)^2 u^{(2n+1)D^r}.
+\end{align*}
+Multiplying by $\sigma_n \sigma_{n+1} Q^{E(n,r) + E(n+1,r)} = \sigma_n \sigma_{n+1} Q^{(2n+2)D^r}$ at $u = 1/Q$ yields
+\begin{equation}\label{eq:pushed-det}
+  |q_{n,r} p_{n+1,r} - q_{n+1,r} p_{n,r}| = \bigl(H_{n+1}^{(0)}(g)\bigr)^2 Q^{D^r} \ge 1 \qquad (\forall n, r \ge 1).
+\end{equation}
+
+Now fix an arbitrary integer $L \ge 2$ and let $\mathcal{B}_L := \{L, L+1, \dots, DL - 1\}$. Because $\mathcal{B}_L$ is finite, \eqref{eq:q-asymp}--\eqref{eq:rem-asymp} furnish a threshold $r_0(L) \ge 1$ and positive constants $c_1(L), c_2(L), c_3(L), c_4(L)$ such that for all $r \ge r_0(L)$ and all $n \in \mathcal{B}_L$,
+\[
+  c_1(L) Q^{E(n,r)} \le q_{n,r} \le c_2(L) Q^{E(n,r)}, \qquad c_3(L) Q^{-E(n,r)} \le |q_{n,r}\alpha - p_{n,r}| \le c_4(L) Q^{-E(n,r)}.
+\]
+Order the pairs $(r, n) \in \Z_{\ge r_0(L)} \times \mathcal{B}_L$ lexicographically (increasing $r$, and within each $r$, $n = L, L+1, \dots, DL-1$), obtaining a single sequence $(P_k, Q_k, E_k)_{k \ge 1}$. Let us check strict monotonicity, bounded consecutive ratios, and distinctness of consecutive rationals:
+\begin{itemize}
+  \item \emph{Within a fixed $r$:} $E(n+1, r) - E(n, r) = D^r > 0$, the ratio is
+  \[
+    \frac{E(n+1, r)}{E(n, r)} = \frac{n + 3/2}{n + 1/2} \le \frac{2L + 3}{2L + 1} =: \rho(L),
+  \]
+  and $p_{n,r}/q_{n,r} \neq p_{n+1,r}/q_{n+1,r}$ by~\eqref{eq:pushed-det}.
+  \item \emph{At the wraparound $(r, DL-1) \to (r+1, L)$:} we have
+  \[
+    E(L, r+1) - E(DL-1, r) = \Bigl(L + \frac{1}{2}\Bigr) D^{r+1} - \Bigl(DL - \frac{1}{2}\Bigr) D^r = \frac{D + 1}{2} D^r > 0,
+  \]
+  and the ratio satisfies
+  \[
+    \frac{E(L, r+1)}{E(DL-1, r)} = \frac{2DL + D}{2DL - 1} < \frac{2L + 3}{2L + 1} = \rho(L),
+  \]
+  since $(2L+3)(2DL-1) - (2DL+D)(2L+1) = 2DL - D - 2L - 3 > 0$ for all $D \ge 4$ and $L \ge 2$. Moreover,
+  \[
+    \frac{|\alpha - p_{L,r+1}/q_{L,r+1}|}{|\alpha - p_{DL-1,r}/q_{DL-1,r}|} \le \frac{c_2(L) c_4(L)}{c_1(L) c_3(L)} Q^{-2(E(L,r+1) - E(DL-1,r))} = \frac{c_2(L) c_4(L)}{c_1(L) c_3(L)} Q^{-(D+1) D^r} \xrightarrow{r \to \infty} 0.
+  \]
+  Increasing $r_0(L)$ once so that this ratio is $< 1$ for all $r \ge r_0(L)$ ensures $p_{DL-1,r}/q_{DL-1,r} \neq p_{L,r+1}/q_{L,r+1}$.
+\end{itemize}
+Thus $E_{k+1}/E_k \le \rho(L)$ and $P_k/Q_k \neq P_{k+1}/Q_{k+1}$ for all $k \ge 1$.
+
+Finally, let $p/q \in \Q$ be any rational number with $q > Q^{E_1}/(2 c_4(L))$. Choose the minimal index $k \ge 2$ such that $Q^{E_k} \ge 2 c_4(L) q$; by minimality of $k$, $Q^{E_{k-1}} < 2 c_4(L) q$. Since $P_k/Q_k \neq P_{k+1}/Q_{k+1}$, there exists $j \in \{k, k+1\}$ with $p/q \neq P_j/Q_j$, so $|q P_j - p Q_j| \ge 1$. On the other hand, $q |Q_j \alpha - P_j| \le q c_4(L) Q^{-E_j} \le q c_4(L) Q^{-E_k} \le \frac{1}{2}$. By the triangle inequality,
+\[
+  1 \le |q P_j - p Q_j| \le q |Q_j \alpha - P_j| + Q_j |q\alpha - p| \le \frac{1}{2} + Q_j |q\alpha - p|,
+\]
+whence $|\alpha - p/q| \ge 1/(2 q Q_j)$. Since $j \in \{k, k+1\}$, we have $E_j \le E_{k+1}$ and $E_{k+1}/E_{k-1} \le \rho(L)^2$, so
+\[
+  Q_j \le c_2(L) Q^{E_j} \le c_2(L) Q^{E_{k+1}} = c_2(L) \bigl(Q^{E_{k-1}}\bigr)^{E_{k+1}/E_{k-1}} < c_2(L) \bigl(2 c_4(L) q\bigr)^{\rho(L)^2},
+\]
+and therefore $|\alpha - p/q| \ge c_5(L)\, q^{-(1 + \rho(L)^2)}$ for all sufficiently large $q$. Hence $\mu(\alpha) \le 1 + \rho(L)^2 = 1 + \bigl(1 + \frac{2}{2L+1}\bigr)^2$. Letting $L \to \infty$ gives $\mu(\alpha) \le 2$, and hence $\mu(\alpha) = 2$.
+\end{proof}
+
+\section{Explicit Quadratic Approximants and Cross-World Independence}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-w2}]
+Fix $m \ge 1$ ($K = 2^m \ge 2$, $D = 2^{m+1} = 2K \ge 4$) and $Q \ge 2$, and write $\alpha := \alpha_{m,Q}$. For every integer $r \ge 1$, set
+\[
+  M_r := K D^{r-1} = \frac{1}{2} D^r \ge 2, \qquad B_r := Q^{M_r} \ge 2^2 = 4, \qquad u_r := Q^{-D^r} = B_r^{-2} \le \frac{1}{16}.
+\]
+Let $p_r := B_r S_{r-1}(1/Q) \in \Z_{>0}$, where $S_{r-1}(u) = \sum_{j=0}^{r-1} T_K(u^{D^j})$ has degree $M_r$. Because every coefficient of $F_K$ is positive, $0 < p_r / B_r = S_{r-1}(1/Q) < \alpha$, and $\alpha = p_r/B_r + F_K(u_r)$.
+
+Consider the quadratic algebraic Catalan generating function
+\[
+  Y(u) := \frac{1 - \sqrt{1 - 4u}}{2} = \sum_{n=1}^{\infty} C_{n-1} u^n \qquad (|u| < 1/4),
+\]
+which satisfies $Y(u)^2 - Y(u) + u = 0$. Since $0 < u_r \le \frac{1}{16} < \frac{1}{4}$, the number
+\[
+  \beta_r := \frac{p_r}{B_r} + Y(u_r) = \frac{p_r}{B_r} + \frac{1 - \sqrt{1 - 4 B_r^{-2}}}{2}
+\]
+is well-defined and is a root of the integer quadratic polynomial
+\begin{align*}
+  R_r(X) &:= B_r^2 \left[\Bigl(X - \frac{p_r}{B_r}\Bigr)^2 - \Bigl(X - \frac{p_r}{B_r}\Bigr) + B_r^{-2}\right] \\
+         &= (B_r X - p_r)^2 - B_r (B_r X - p_r) + 1 \\
+         &= B_r^2 X^2 - B_r (2 p_r + B_r) X + (p_r^2 + p_r B_r + 1) \in \Z[X].
+\end{align*}
+
+\medskip\noindent\emph{Step 1: Irreducibility of $R_r(X)$.}
+The discriminant of $R_r(X)$ is
+\[
+  \Delta_r = B_r^2 (2 p_r + B_r)^2 - 4 B_r^2 (p_r^2 + p_r B_r + 1) = B_r^2 (B_r^2 - 4).
+\]
+Setting $S := B_r^2 \ge 16$, we have
+\[
+  (S - 3)^2 = S^2 - 6S + 9 < S^2 - 4S = \Delta_r < S^2 - 4S + 4 = (S - 2)^2,
+\]
+because $2S > 9$ holds for all $S \ge 9$ (i.e., $B_r \ge 3$). Hence $\Delta_r$ is strictly trapped between two consecutive integer squares and is not a perfect square in $\Z$. Therefore $R_r(X)$ is irreducible over $\Q$, and $\beta_r$ is a quadratic irrational for every $r \ge 1$.
+
+\medskip\noindent\emph{Step 2: Height bound.}
+Since $0 < p_r < \alpha B_r$, the coefficients of $R_r(X)$ satisfy
+\[
+  H(\beta_r) \le H(R_r) = \max\bigl(B_r^2,\; B_r(2p_r + B_r),\; p_r^2 + p_r B_r + 1\bigr) \le C_{\mathrm{ht}}\, B_r^2,
+\]
+where $C_{\mathrm{ht}} := \max(2\alpha + 1,\; \alpha^2 + \alpha + 1) > 1$ depends only on $m$ and $Q$.
+
+\medskip\noindent\emph{Step 3: Exact two-sided approximation sandwich.}
+By definition of $F_K$ and $Y$,
+\[
+  \beta_r - \alpha = Y(u_r) - F_K(u_r) = \sum_{n=K+1}^{\infty} C_{n-1} u_r^n - F_K\bigl(u_r^{2K}\bigr).
+\]
+Using the elementary bound $C_{n-1} = \frac{1}{n}\binom{2n-2}{n-1} \le 4^{n-1}$ and $4 u_r \le \frac{1}{4}$, we have
+\[
+  C_K u_r^{K+1} < \sum_{n=K+1}^{\infty} C_{n-1} u_r^n \le \frac{1}{4}\sum_{n=K+1}^{\infty} (4 u_r)^n = \frac{4^K u_r^{K+1}}{1 - 4 u_r} \le \frac{4}{3}\, 4^K u_r^{K+1}.
+\]
+For the Mahler tail, for every $0 < t \le \frac{1}{16}$ we have $T_K(t) \le \sum_{n=1}^{\infty} 4^{n-1} t^n = \frac{t}{1-4t} \le \frac{4}{3} t$, hence
+\[
+  0 < F_K\bigl(u_r^{2K}\bigr) = \sum_{j=0}^{\infty} T_K\bigl(u_r^{(2K)^{j+1}}\bigr) \le \frac{4}{3}\sum_{j=0}^{\infty} u_r^{(2K)^{j+1}} \le 2 u_r^{2K}.
+\]
+Since $K = 2^m \ge 2$, we have $2K \ge K + 2$, so $2 u_r^{2K} \le 2 u_r^{K+2} \le \frac{2}{16} u_r^{K+1} = \frac{1}{8} u_r^{K+1}$, while $C_K \ge C_2 = 2$. Consequently, for \emph{every} $r \ge 1$,
+\begin{equation}\label{eq:sandwich}
+  \frac{15}{8} u_r^{K+1} \le \Bigl(C_K - \frac{1}{8}\Bigr) u_r^{K+1} < \beta_r - \alpha < \frac{4}{3}\, 4^K u_r^{K+1}.
+\end{equation}
+
+\medskip\noindent\emph{Step 4: Non-quadraticity and exponent lower bounds.}
+By~\eqref{eq:sandwich}, $\beta_r - \alpha > 0$ and $\beta_r \to \alpha$ as $r \to \infty$. In particular, any fixed quadratic irrational can appear at most finitely many times in $\{\beta_r\}_{r \ge 1}$; since only finitely many quadratic irrationals have bounded height, $H(\beta_r) \to \infty$. Substituting $u_r = B_r^{-2} \le C_{\mathrm{ht}}\, H(\beta_r)^{-1}$ into~\eqref{eq:sandwich} gives
+\begin{equation}\label{eq:koksma-bound}
+  0 < |\alpha - \beta_r| < \frac{4}{3}\, 4^K C_{\mathrm{ht}}^{K+1}\, H(\beta_r)^{-(K+1)} \qquad (\forall r \ge 1).
+\end{equation}
+We verify elementarily that $\alpha$ cannot be rational or quadratic irrational: let $A(X) \in \Z[X]$ be any nonzero polynomial of degree $d \in \{1, 2\}$ with $A(\alpha) = 0$. Note that the conjugate root $\beta_r' = p_r/B_r + \frac{1 + \sqrt{1-4u_r}}{2}$ satisfies $\beta_r' - \alpha = \frac{1 + \sqrt{1-4u_r}}{2} - F_K(u_r) \in (\frac{1}{2}, 1)$ for all $r \ge 1$. Because $\beta_r \neq \alpha$, $\beta_r \to \alpha$, and $R_r$ is irreducible of degree $2$, for all sufficiently large $r$ the polynomials $A$ and $R_r$ have no common root, so their resultant $\mathrm{Res}(A, R_r) = (B_r^2)^d A(\beta_r) A(\beta_r')$ is a nonzero integer, hence $|\mathrm{Res}(A, R_r)| \ge 1$. Yet $A(\beta_r) = A(\beta_r) - A(\alpha) = O_A(|\alpha - \beta_r|)$ and $A(\beta_r') = O_A(1)$, so
+\[
+  1 \le |\mathrm{Res}(A, R_r)| \ll_A B_r^{2d} |\alpha - \beta_r| \ll_{A,m,Q} B_r^4 \cdot B_r^{-2(K+1)} = B_r^{-2(K-1)} \to 0
+\]
+as $r \to \infty$ (since $d \le 2$ and $K \ge 2$), a contradiction.
+
+Therefore~\eqref{eq:koksma-bound} directly implies $w_2^*(\alpha) \ge K = 2^m$ and $\mu_2(\alpha) = w_2^*(\alpha) + 1 \ge 2^m + 1$. Finally, using $\beta_r' - \alpha \in (\frac{1}{2}, 1)$ again gives
+\[
+  0 < |R_r(\alpha)| = B_r^2 |\alpha - \beta_r|\,|\alpha - \beta_r'| < \frac{4}{3}\, 4^K B_r^{-2K} \le \frac{4}{3}\, 4^K C_{\mathrm{ht}}^K\, H(R_r)^{-K},
+\]
+confirming $w_2(\alpha) \ge K = 2^m$ directly as well.
+\end{proof}
+
+\begin{lemma}[$\GL_2(\Q)$-Invariance of $\mu_2$, $w_2^*$, and $w_2$]\label{lem:gl2}
+Let $\xi, \eta \in \R$ be neither rational nor quadratic irrational. If $\eta = (a\xi + b)/(c\xi + d)$ for some $\binom{a\ b}{c\ d} \in \GL_2(\Q)$, then $\mu_2(\eta) = \mu_2(\xi)$, $w_2^*(\eta) = w_2^*(\xi)$, and $w_2(\eta) = w_2(\xi)$.
+\end{lemma}
+
+\begin{proof}
+Clearing denominators, take $a, b, c, d \in \Z$ with $\delta := ad - bc \neq 0$, and note $c\xi + d \neq 0$ because $\xi \notin \Q$. By symmetry of $\GL_2(\Q)$, it suffices to prove $\mu_2(\eta) \ge \mu_2(\xi)$ and $w_2(\eta) \ge w_2(\xi)$. For any nonzero quadratic polynomial $P(X) = A X^2 + B X + C \in \Z[X]$, define
+\[
+  \widetilde{P}(Y) := A(dY - b)^2 + B(dY - b)(-cY + a) + C(-cY + a)^2 \in \Z[Y].
+\]
+Homogenizing with $\eta = \eta_N / \eta_D$ where $\eta_N = a\xi + b$ and $\eta_D = c\xi + d$, the exact ring identities $d\eta_N - b\eta_D = \delta \xi$ and $-c\eta_N + a\eta_D = \delta$ give
+\[
+  \widetilde{P}(\eta) = \frac{\delta^2}{(c\xi + d)^2} P(\xi), \qquad H(\widetilde{P}) \le C_1 H(P),
+\]
+for a constant $C_1 = C_1(a,b,c,d) > 0$. Thus $P(\xi) \neq 0 \iff \widetilde{P}(\eta) \neq 0$ and $|\widetilde{P}(\eta)| \asymp |P(\xi)|$, yielding $w_2(\eta) \ge w_2(\xi)$. Similarly, if $\beta \in \Qbar$ ($\deg \beta \le 2$) is close to $\xi$ so that $c\beta + d$ is bounded away from $0$, then $\widetilde{\beta} := (a\beta + b)/(c\beta + d)$ satisfies $H(\widetilde{\beta}) \le C_1 H(\beta)$ (via $\widetilde{P}_\beta$ when $\deg \beta = 2$, and by clearing denominators directly when $\deg \beta = 1$) and
+\[
+  |\eta - \widetilde{\beta}| = \frac{|\delta|}{|c\xi + d|\,|c\beta + d|} |\xi - \beta| \asymp |\xi - \beta|,
+\]
+yielding $\mu_2(\eta) \ge \mu_2(\xi)$ and $w_2^*(\eta) \ge w_2^*(\xi)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:indep}]
+By Lemma~\ref{lem:gl2}, if $\beta \in \R$ is non-quadratic and $\mu_2(\alpha_{m,Q}) > \mu_2(\beta)$, then $\alpha_{m,Q} \notin \GL_2(\Q)\cdot \beta$. In particular, for any $(r, s) \in \Q^2 \setminus \{(0,0)\}$, $r\beta + s\alpha_{m,Q} \notin \Q$ (hence $\beta + \alpha_{m,Q} \notin \Q$ and $1, \beta, \alpha_{m,Q}$ are $\Q$-linearly independent), and since $\alpha_{m,Q}, \beta \neq 0$, if $\alpha_{m,Q}\beta = q \in \Q$ then $q \neq 0$ and $\alpha_{m,Q} = (0\cdot \beta + q)/(1\cdot \beta + 0)$ with $\det\binom{0\ q}{1\ 0} = -q \neq 0$, a contradiction; thus $\alpha_{m,Q}\beta \notin \Q$.
+\begin{enumerate}
+  \item By Marcovecchio~\cite{Marcovecchio2014} (improving his earlier naive-height bound $\mu_2(\log 2) < 15.651421$ in~\cite{Marcovecchio2009}), $\mu_2(\log 2) < 12.841618$ (with respect to the naive height $H(\beta)$). For every $m \ge 4$ and $Q \ge 2$, Theorem~\ref{thm:main-w2} yields $\mu_2(\alpha_{m,Q}) \ge 2^m + 1 \ge 17 > 12.841618 > \mu_2(\log 2)$ (exceeding even the 2009 bound).
+  \item By Mahler~\cite{Mahler1932}, $w_2(e^r) = 2$ for every $r \in \Q^\times$, so $\mu_2(e^r) \le w_2(e^r) + 1 = 3$. For every $m \ge 2$ and $Q \ge 2$, Theorem~\ref{thm:main-w2} gives $\mu_2(\alpha_{m,Q}) \ge 2^m + 1 \ge 5 > 3 \ge \mu_2(e^r)$.
+  \item For any non-quadratic $\beta$ with $\mu_2(\beta) < \infty$ (which holds for $\pi$ and $\pi^2$ by transcendence measures of Mahler~\cite{Mahler1953} and Feldman~\cite{Feldman1960}, and for $\log\gamma$ with algebraic $\gamma > 0$, $\gamma \neq 1$ by Mahler~\cite{Mahler1932} and Feldman's sharp linear-form estimate~\cite{Feldman1968}, with explicit low-degree refinements in~\cite{MarcovecchioViola2012}), any $m > \log_2(\mu_2(\beta) - 1)$ satisfies $\mu_2(\alpha_{m,Q}) \ge 2^m + 1 > \mu_2(\beta)$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\section{Computational Audit, Lean 4 Formalization, and Open Questions}\label{sec:comp}
+
+\subsection{High-Precision Numerical Certification and Audit of Prior Records}
+The companion script \texttt{verify\_sidequestB\_mahler\_w2.py} (executed under Python~3.14 with \texttt{-W error}, exit code $0$) performs exact symbolic checks and multi-thousand-digit decimal verifications:
+\begin{itemize}
+  \item Exact $2$-adic valuation $v_2(C_j) = s_2(j) - v_2(j+1)$ and parity $C_j \equiv 1 \pmod{2} \iff j+1 = 2^t$ for $0 \le j < 260$, and exact ballot-triangle factorization $(C_{i+j}) = L L^{\mathsf{T}}$ for $0 \le i,j < 20$.
+  \item Disjoint support, mod-$2$ Kempner alignment, and oddness of $H_n^{(0)}(g)$ ($1 \le n \le 12$) for $m \in \{1,2,3,4,5\}$, plus exact symbolic verification of Lemma~\ref{lem:pade} and the Mahler-pushed determinant~\eqref{eq:pushed-det} for $m=2$ ($n \le 8$) and $m=4$ ($n \le 6$).
+  \item High-precision (up to $9{,}500$-digit) verification of the quadratic approximants $\beta_r$ and two-sided sandwich~\eqref{eq:sandwich}; representative results are summarized in Table~\ref{tab:numerics}.
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{High-precision certification of $\alpha_{m,Q} = F_{2^m}(1/Q)$ (all proved to satisfy $\mu = 2$). Here $\hat{\mu}_2 := -\log|\alpha-\beta_r|/\log H(\beta_r)$ and $\hat{w}_2 := -\log|R_r(\alpha)|/\log H(R_r)$.}
+\label{tab:numerics}
+\begin{tabular}{@{}ccccccccc@{}}
+\toprule
+$m$ & $K$ & $D$ & $Q$ & $r$ & $M_r$ & $\log_{10} H(\beta_r)$ & $\hat{\mu}_2$ (th.\ $\ge K{+}1$) & $\hat{w}_2$ (th.\ $\ge K$) \\
+\midrule
+$1$ & $2$  & $4$  & $2$  & $4$ & $128$ & $77.2$  & $2.9915$ ($\ge 3$)  & $1.9853$ ($\ge 2$) \\
+$2$ & $4$  & $8$  & $2$  & $3$ & $256$ & $154.4$ & $4.9842$ ($\ge 5$)  & $3.9781$ ($\ge 4$) \\
+$3$ & $8$  & $16$ & $2$  & $2$ & $128$ & $78.3$  & $8.8224$ ($\ge 9$)  & $7.8076$ ($\ge 8$) \\
+$4$ & $16$ & $32$ & $2$  & $2$ & $512$ & $313.0$ & $16.7178$ ($\ge 17$) & $15.7179$ ($\ge 16$) \\
+$4$ & $16$ & $32$ & $3$  & $2$ & $512$ & $489.3$ & $16.9591$ ($\ge 17$) & $15.9606$ ($\ge 16$) \\
+$4$ & $16$ & $32$ & $10$ & $1$ & $16$  & $31.8$  & $16.8763$ ($\ge 17$) & $15.7207$ ($\ge 16$) \\
+$5$ & $32$ & $64$ & $10$ & $1$ & $32$  & $63.8$  & $32.8476$ ($\ge 33$) & $31.6946$ ($\ge 32$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We also audited the earlier $w_2 \ge 5.0$ Mahler product $M_{3;(1,-2,-8)}(1/Q)$: while its quadratic exponent $w_2 \ge 5.0$ is rigorously established by the vanishing order $K = 12$ of $(2-2u+2u^2)X^2 - 3X + (1+u)$, no all-$n$ proof of $w_1 = 1$ is available for it, and a $5{,}000$-digit continued fraction scan reveals partial quotients reaching $596{,}975$ at $Q=10$ and $48{,}630$ at $Q=3$. Similarly, $5{,}000$-digit continued fraction scans of $\alpha_{m,Q}$ show slowly growing partial quotients (e.g., max partial quotient $1{,}201$ up to $q \approx 10^{2200}$ for $\alpha_{2,5}$, $1{,}393$ for $\alpha_{3,10}$, and $540$ for $\alpha_{4,10}$), consistent with $\mu(\alpha_{m,Q}) = 2$ without bounded partial quotients.
+
+\subsection{Lean 4.16.0 Formal Certification}
+The standalone pure-\texttt{Init} Lean~4.16.0 file \texttt{SideQuestB\_\allowbreak MahlerW2Cert.lean} (zero external dependencies, zero \texttt{sorry}, zero warnings under \texttt{lean}) formally machine-checks the core discrete and algebraic theorems of this paper:
+\begin{itemize}
+  \item \texttt{disjoint\_support\_unique}: Lemma~\ref{lem:support}(1) for all $K \ge 1$;
+  \item \texttt{catalan\_odd\_iff\_pow2} and \texttt{mod2\_kempner\_alignment}: Lemma~\ref{lem:parity} for all $n, m, k \in \N$ via structural Segner recursion;
+  \item \texttt{quadratic\_poly\_identity}, \texttt{discriminant\_exact}, \texttt{disc\_not\_square\_int}, and\\ \texttt{Q\_pow\_Mr\_ge\_4}: non-squareness of $\Delta_r$ (implying irreducibility of $R_r(X)$ over $\Q$) for all $Q \ge 2$, $m \ge 1$, $r \ge 1$;
+  \item \texttt{pade\_exponent\_symmetry}, \texttt{wraparound\_ratio\_bound}, and\\ \texttt{tail\_dominance\_gap}: exact exponent cancellation and wraparound bounds;
+  \item \texttt{gl2\_quadratic\_transform}, \texttt{marcovecchio\_2014\_beats\_log2}, and\\ \texttt{mahler\_1932\_beats\_exp}: homogenized $\GL_2(\Z)$ quadratic covariance and threshold inequalities for $m \ge 4$ ($\log 2$) and $m \ge 2$ ($e^r$).
+\end{itemize}
+
+\subsection{Open Question}
+\begin{question}\label{q:bad}
+Does there exist an explicit Mahler function $F(u) \in \Z[[u]]$ (or a base-$Q$ automatic number $\alpha = F(1/Q)$) that belongs strictly to $\Bad$ (bounded continued fraction partial quotients, strengthening $\mu(\alpha) = 2$) while simultaneously achieving $w_2^*(\alpha) \ge 12$ (or arbitrarily large $w_2^*(\alpha)$)?
+\end{question}
+
+\section*{Acknowledgments}
+This research was conducted with transparent AI-assisted symbolic exploration, literature verification, numerical computation, and Lean~4 formalization. All mathematical proofs, verification scripts, and formal certificates were independently audited and verified by the author.
+
+\begin{thebibliography}{99}
+
+\bibitem{Bugeaud2004}
+Y.~Bugeaud,
+\emph{Approximation by Algebraic Numbers},
+Cambridge Tracts in Mathematics, Vol.~160, Cambridge University Press, 2004.
+
+\bibitem{Bugeaud2011}
+Y.~Bugeaud,
+\emph{On the rational approximation to the Thue--Morse--Mahler numbers},
+Ann. Inst. Fourier (Grenoble) \textbf{61} (2011), no.~5, 2065--2076.
+
+\bibitem{Bugeaud2013}
+Y.~Bugeaud,
+\emph{Automatic continued fractions are transcendental or quadratic},
+Ann. Sci. \'Ec. Norm. Sup\'er. (4) \textbf{46} (2013), no.~6, 1005--1022.
+
+\bibitem{Bugeaud2015}
+Y.~Bugeaud,
+\emph{Quadratic approximation to automatic continued fractions},
+J. Th\'eor. Nombres Bordeaux \textbf{27} (2015), no.~2, 463--482.
+
+\bibitem{BHWY2016}
+Y.~Bugeaud, G.-N.~Han, Z.-Y.~Wen, and J.-Y.~Yao,
+\emph{Hankel determinants, Pad\'e approximations, and irrationality exponents},
+Int. Math. Res. Not. IMRN (2016), no.~5, 1467--1496 (arXiv:1503.02797).
+
+\bibitem{Feldman1960}
+N.~I.~Feldman,
+\emph{Measure of transcendence of $\pi$},
+Izv. Akad. Nauk SSSR Ser. Mat. \textbf{24} (1960), 357--368 (Russian).
+
+\bibitem{Feldman1968}
+N.~I.~Feldman,
+\emph{Improved estimate for a linear form of the logarithms of algebraic numbers},
+Mat. Sb. (N.S.) \textbf{77} (119) (1968), no.~3, 423--436 (Russian).
+
+\bibitem{Mahler1932}
+K.~Mahler,
+\emph{Zur Approximation der Exponentialfunktion und des Logarithmus.~I},
+J. Reine Angew. Math. \textbf{166} (1932), 118--136.
+
+\bibitem{Mahler1953}
+K.~Mahler,
+\emph{On the approximation of $\pi$},
+Indag. Math. \textbf{15} (1953), 30--42.
+
+\bibitem{Marcovecchio2009}
+R.~Marcovecchio,
+\emph{The Rhin--Viola method for $\log 2$},
+Acta Arith. \textbf{139} (2009), no.~2, 147--184.
+
+\bibitem{Marcovecchio2014}
+R.~Marcovecchio,
+\emph{Multiple Legendre polynomials in Diophantine approximation},
+Int. J. Number Theory \textbf{10} (2014), no.~7, 1829--1855 (arXiv:2512.12890).
+
+\bibitem{MarcovecchioViola2012}
+R.~Marcovecchio and C.~Viola,
+\emph{Irrationality and nonquadraticity measures for logarithms of algebraic numbers},
+J. Aust. Math. Soc. \textbf{92} (2012), no.~2, 237--267.
+
+\bibitem{Shallit1979}
+J.~Shallit,
+\emph{Simple continued fractions for some irrational numbers},
+J. Number Theory \textbf{11} (1979), no.~2, 209--217.
+
+\end{thebibliography}
+
+\end{document}
